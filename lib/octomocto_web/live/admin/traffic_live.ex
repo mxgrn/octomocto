@@ -2,7 +2,8 @@ defmodule OctomoctoWeb.Admin.TrafficLive do
   @moduledoc """
   The last requests on all nodes (see `Octomocto.RecentRequests`), grouped
   by IP or by user agent, the most requests first, with buttons that add
-  them to the blocklist. Only the top 10 rows.
+  them to the blocklist. Only the top 10 rows. The summary line gives the
+  time that the requests cover: a short time shows a burst of requests.
   """
   use OctomoctoWeb, :live_view
 
@@ -49,7 +50,20 @@ defmodule OctomoctoWeb.Admin.TrafficLive do
     socket
     |> assign(:nodes, length(summaries))
     |> assign(:requests, summaries |> Enum.flat_map(&Map.values/1) |> Enum.sum_by(& &1.count))
+    |> assign(:oldest_at, RecentRequests.oldest_at(summaries))
     |> assign(:loaded_at, DateTime.utc_now())
+  end
+
+  @doc ~S|The time from `oldest_at` to `now` as a short text, for example "3 h 12 min".|
+  def span(oldest_at, now) do
+    seconds = DateTime.diff(now, oldest_at)
+
+    cond do
+      seconds < 60 -> "minute"
+      seconds < 3600 -> "#{div(seconds, 60)} min"
+      seconds < 86_400 -> "#{div(seconds, 3600)} h #{div(rem(seconds, 3600), 60)} min"
+      true -> "#{div(seconds, 86_400)} d #{div(rem(seconds, 86_400), 3600)} h"
+    end
   end
 
   # Adds if the IP is blocked for all user agents, and for each user agent
@@ -116,7 +130,11 @@ defmodule OctomoctoWeb.Admin.TrafficLive do
               Traffic
             </h1>
             <p id="traffic-summary" class="mt-1 text-sm text-base-content/60">
-              The last {@requests} requests on {@nodes} {if @nodes == 1, do: "node", else: "nodes"}, at {Calendar.strftime(
+              The last {@requests} requests on {@nodes} {if @nodes == 1, do: "node", else: "nodes"}<span
+                :if={@oldest_at}
+                id="traffic-span"
+                class="font-semibold text-base-content/80"
+              > cover the last {span(@oldest_at, @loaded_at)}</span>. Loaded at {Calendar.strftime(
                 @loaded_at,
                 "%H:%M:%S"
               )} UTC. Static files are not included.

@@ -27,6 +27,21 @@ defmodule OctomoctoWeb.Admin.TrafficLiveTest do
     assert has_element?(view, row, "TrafficTestBot/1.0")
   end
 
+  test "shows the time that the requests cover", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/admin/traffic")
+
+    assert has_element?(view, "#traffic-span")
+  end
+
+  test "gives the time span as text" do
+    now = ~U[2026-11-22 12:00:00Z]
+
+    assert TrafficLive.span(~U[2026-11-22 11:59:30Z], now) == "minute"
+    assert TrafficLive.span(~U[2026-11-22 11:46:00Z], now) == "14 min"
+    assert TrafficLive.span(~U[2026-11-22 08:48:00Z], now) == "3 h 12 min"
+    assert TrafficLive.span(~U[2026-11-20 07:00:00Z], now) == "2 d 5 h"
+  end
+
   test "blocks the IP", %{conn: conn, ip: ip, row: row} do
     {:ok, view, _html} = live(conn, ~p"/admin/traffic")
 

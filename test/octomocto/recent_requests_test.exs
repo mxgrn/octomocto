@@ -28,19 +28,47 @@ defmodule Octomocto.RecentRequestsTest do
              RecentRequests.top_ips([RecentRequests.summary(table)])
   end
 
-  test "adds the counts of the nodes" do
-    at = DateTime.utc_now()
+  test "adds the counts of the nodes, and keeps the time of the first request" do
+    at = ~U[2026-11-22 12:00:00Z]
+    earlier = ~U[2026-11-22 11:00:00Z]
 
     node1 = %{
-      "192.0.2.1" => %{count: 2, user_agents: %{"bot" => 2}, last_at: at, last_path: "/a"}
+      "192.0.2.1" => %{
+        count: 2,
+        user_agents: %{"bot" => 2},
+        first_at: at,
+        last_at: at,
+        last_path: "/a"
+      }
     }
 
     node2 = %{
-      "192.0.2.1" => %{count: 1, user_agents: %{"bot" => 1}, last_at: at, last_path: "/b"}
+      "192.0.2.1" => %{
+        count: 1,
+        user_agents: %{"bot" => 1},
+        first_at: earlier,
+        last_at: earlier,
+        last_path: "/b"
+      }
     }
 
-    assert [%{ip: "192.0.2.1", count: 3, user_agents: [{"bot", 3}]}] =
+    assert [%{ip: "192.0.2.1", count: 3, user_agents: [{"bot", 3}], first_at: ^earlier}] =
              RecentRequests.top_ips([node1, node2])
+  end
+
+  test "gives the time of the oldest request of all nodes", %{table: table} do
+    at = ~U[2026-11-22 12:00:00Z]
+    earlier = ~U[2026-11-22 11:00:00Z]
+
+    assert RecentRequests.oldest_at([
+             %{"192.0.2.1" => %{first_at: at}},
+             %{"192.0.2.2" => %{first_at: earlier}}
+           ]) == earlier
+
+    assert RecentRequests.oldest_at([RecentRequests.summary(table)]) == nil
+
+    RecentRequests.record(table, {192, 0, 2, 1}, nil, "GET", "/")
+    assert %DateTime{} = RecentRequests.oldest_at([RecentRequests.summary(table)])
   end
 
   test "finds the bot name in a user agent" do

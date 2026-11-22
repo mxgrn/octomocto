@@ -46,13 +46,20 @@ defmodule Octomocto.RecentRequests do
 
   @doc """
   Groups the requests in the `table` of this node by IP:
-  `%{ip => %{count:, user_agents: %{user_agent => count}, last_at:, last_path:}}`.
+  `%{ip => %{count:, user_agents: %{user_agent => count}, first_at:, last_at:, last_path:}}`.
   """
   def summary(table \\ __MODULE__) do
     table
     |> :ets.match({{:request, :_}, :"$1", :"$2", :_, :"$3", :"$4"})
     |> Enum.reduce(%{}, fn [ip, user_agent, path, at], acc ->
-      request = %{count: 1, user_agents: %{user_agent => 1}, last_at: at, last_path: path}
+      request = %{
+        count: 1,
+        user_agents: %{user_agent => 1},
+        first_at: at,
+        last_at: at,
+        last_path: path
+      }
+
       Map.update(acc, ip, request, &add(&1, request))
     end)
   end
@@ -63,6 +70,7 @@ defmodule Octomocto.RecentRequests do
     %{
       count: a.count + b.count,
       user_agents: Map.merge(a.user_agents, b.user_agents, fn _ua, x, y -> x + y end),
+      first_at: Enum.min([a.first_at, b.first_at], DateTime),
       last_at: last.last_at,
       last_path: last.last_path
     }
@@ -76,6 +84,17 @@ defmodule Octomocto.RecentRequests do
       {:ok, summary} -> [summary]
       _error -> []
     end)
+  end
+
+  @doc """
+  Gives the time of the oldest request in the `summaries` of the nodes, or
+  nil when they have no requests.
+  """
+  def oldest_at(summaries) do
+    summaries
+    |> Enum.flat_map(&Map.values/1)
+    |> Enum.map(& &1.first_at)
+    |> Enum.min(DateTime, fn -> nil end)
   end
 
   @doc """
