@@ -74,9 +74,21 @@
       id="games-by-game"
       class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-base-content/10 dark:bg-base-100 sm:p-6"
     >
-      <div class="mb-4 flex items-baseline justify-between gap-4">
+      <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 class="font-semibold text-octo-navy dark:text-base-content">By game</h2>
-        <span class="text-xs text-base-content/50">{period_label(@today?, @days_count)}</span>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-base-content/50">
+          <span class="flex items-center gap-1.5">
+            <span class="size-2 rounded-full bg-octo-indigo dark:bg-octo-indigo-light"></span>
+            Solo
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="size-2 overflow-hidden rounded-full bg-octo-indigo dark:bg-octo-indigo-light">
+              <span class="block size-full bg-octo-navy/40"></span>
+            </span>
+            Multiplayer
+          </span>
+          <span>{period_label(@today?, @days_count)}</span>
+        </div>
       </div>
       <ul class="flex flex-col gap-3">
         <li :for={game <- @by_game} id={"stats-#{game.id}"} class="flex items-center gap-3">
@@ -103,9 +115,18 @@
             </div>
             <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-base-content/5">
               <div
-                class="h-full rounded-full bg-octo-indigo dark:bg-octo-indigo-light"
+                class="h-full overflow-hidden rounded-full bg-octo-indigo dark:bg-octo-indigo-light"
                 style={"width: #{if most > 0, do: game.count / most * 100, else: 0}%"}
               >
+                <%!-- The multiplayer part: navy on the blue of the bar gives the darker shade --%>
+                <div
+                  :if={game.multiplayer > 0}
+                  id={"stats-multiplayer-#{game.id}"}
+                  title={"#{game.multiplayer} multiplayer #{if game.multiplayer == 1, do: "game", else: "games"} of #{game.count}"}
+                  class="h-full bg-octo-navy/40"
+                  style={"width: #{game.multiplayer / game.count * 100}%"}
+                >
+                </div>
               </div>
             </div>
           </div>

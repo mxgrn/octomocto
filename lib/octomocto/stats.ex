@@ -58,23 +58,52 @@ defmodule Octomocto.Stats do
   @doc """
   Gives the games played in each of the `days` days that end on `today`
   (the current day by default), `today` included.
-  Each day is `%{date: date, total: n, by_game: %{game_id => n}}`, oldest
-  first. A day without games has a total of 0.
+  Each day is
+  `%{date: date, total: n, by_game: %{game_id => n}, multiplayer: %{game_id => n}}`,
+  oldest first. The `multiplayer` counts are the part of the `by_game`
+  counts with more than one player. A day without games has a total of 0.
   """
   def games_per_day(days, today \\ Date.utc_today()) do
     first = Date.add(today, 1 - days)
 
-    counts =
+    rows =
       @results
-      |> Enum.map(fn {game, schema} -> daily_counts(game, schema, first, today) end)
+      |> Enum.map(fn {game, schema} -> daily_rounds(game, schema, first, today) end)
       |> Enum.reduce(fn query, acc -> union_all(acc, ^query) end)
       |> Repo.all()
-      |> Enum.group_by(& &1.date, &{&1.game, &1.count})
+      |> Enum.group_by(& &1.date)
 
     for date <- Date.range(first, today) do
-      by_game = counts |> Map.get(date, []) |> Map.new()
-      %{date: date, total: by_game |> Map.values() |> Enum.sum(), by_game: by_game}
+      day = Map.get(rows, date, [])
+      by_game = Map.new(day, &{&1.game, &1.count})
+
+      %{
+        date: date,
+        total: by_game |> Map.values() |> Enum.sum(),
+        by_game: by_game,
+        multiplayer: Map.new(day, &{&1.game, &1.multiplayer})
+      }
     end
+  end
+
+  # The counts of `daily_counts/4`, and the number of the games with more
+  # than one player. All players of a game have a row, so a multiplayer
+  # game is a round with more than one row.
+  defp daily_rounds(game, schema, first, today) do
+    rounds =
+      from r in schema,
+        where: r.inserted_at >= ^since(first) and r.inserted_at < ^until(today),
+        group_by: [r.game_id, r.inserted_at],
+        select: %{date: fragment("?::date", r.inserted_at), players: count()}
+
+    from r in subquery(rounds),
+      group_by: r.date,
+      select: %{
+        game: type(^game, :string),
+        date: r.date,
+        count: count(),
+        multiplayer: count() |> filter(r.players > 1)
+      }
   end
 
   defp daily_counts(game, schema, first, today) do

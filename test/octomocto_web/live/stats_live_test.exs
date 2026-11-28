@@ -21,6 +21,26 @@ defmodule OctomoctoWeb.StatsLiveTest do
            )
   end
 
+  test "shows the multiplayer games as a part of the bar of the game", %{conn: conn} do
+    user = user_fixture()
+    other = user_fixture()
+    NimbleMosaic.save_results("a", @settings, 1000, [%{user_id: user.id, score: 90}])
+
+    NimbleMosaic.save_results("b", @settings, 1000, [
+      %{user_id: user.id, score: 90},
+      %{user_id: other.id, score: 80}
+    ])
+
+    {:ok, view, _html} = live(conn, ~p"/stats?today=1")
+
+    assert has_element?(
+             view,
+             ~s|#stats-multiplayer-nimble-mosaic[title="1 multiplayer game of 2"][style="width: 50.0%"]|
+           )
+
+    refute has_element?(view, "#stats-multiplayer-memory")
+  end
+
   test "gives the chart colors to the most played games first and repeats them after ten",
        %{conn: conn} do
     user = user_fixture()

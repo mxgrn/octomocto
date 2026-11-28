@@ -172,13 +172,19 @@ defmodule OctomoctoWeb.StatsLive do
     """
   end
 
-  # The games of the front page with their counts in each day and their
-  # totals for all days, the most played first
+  # The games of the front page with their counts in each day, their totals
+  # for all days, and the part of the total with more than one player, the
+  # most played first
   defp games_by_count(days) do
     HomeLive.games()
     |> Enum.map(fn game ->
       counts = Enum.map(days, &games_in(&1, game))
-      game |> Map.put(:days, counts) |> Map.put(:count, Enum.sum(counts))
+
+      Map.merge(game, %{
+        days: counts,
+        count: Enum.sum(counts),
+        multiplayer: Enum.sum_by(days, &Map.get(&1.multiplayer, game.id, 0))
+      })
     end)
     |> Enum.sort_by(& &1.count, :desc)
   end
