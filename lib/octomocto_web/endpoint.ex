@@ -23,6 +23,8 @@ defmodule OctomoctoWeb.Endpoint do
     websocket: [connect_info: [:user_agent, session: @session_options]],
     longpoll: false
 
+  plug OctomoctoWeb.NoIndex
+
   # The images of the Overlap and Memory cards do not change (new images get
   # new names), and the game code links them by their plain names. So the
   # browser keeps them for one week and does not ask the server again before
