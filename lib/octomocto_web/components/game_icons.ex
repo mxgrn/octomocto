@@ -214,6 +214,23 @@ defmodule OctomoctoWeb.GameIcons do
     """
   end
 
+  # An octopus that peeks out of a hole, and a mallet above it
+  def game_icon(%{game: "whack"} = assigns) do
+    ~H"""
+    <svg viewBox="0 0 48 48" class={@class} aria-hidden="true">
+      <ellipse cx="22" cy="38" rx="16" ry="5" fill="#374151" />
+      <path d="M10 38 V28 a12 12 0 0 1 24 0 V38 Z" fill="#5E5EC9" />
+      <circle cx="17.5" cy="28" r="2.2" fill="#ffffff" />
+      <circle cx="26.5" cy="28" r="2.2" fill="#ffffff" />
+      <circle cx="17.5" cy="28.5" r="1" fill="#1f2933" />
+      <circle cx="26.5" cy="28.5" r="1" fill="#1f2933" />
+      <ellipse cx="22" cy="40" rx="16" ry="3" fill="#374151" />
+      <rect x="30" y="4" width="14" height="8" rx="2" fill="#F97316" transform="rotate(30 37 8)" />
+      <rect x="34" y="10" width="3" height="14" rx="1.5" fill="#92400E" transform="rotate(30 37 8)" />
+    </svg>
+    """
+  end
+
   # A circle with its energy ring, near a food square that it goes to and
   # a red square that it keeps away from
   def game_icon(%{game: "graze"} = assigns) do

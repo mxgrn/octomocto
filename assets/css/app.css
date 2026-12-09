@@ -247,6 +247,53 @@
 .schulte-flash { animation: nimble-mosaic-flash 1s ease-out; }
 .schulte-next { animation: nimble-mosaic-next-in 200ms ease-out; }
 
+/* Whack (alpha): a board with 9 holes. An octopus (or a bomb) comes up
+   from a hole: only the part above the middle of the hole shows. It pops
+   up, goes down when its time is over, and squashes down when whacked. */
+.whack-board { background: #ffffff; --tw-ring-color: #e2e8f0; }
+.whack-dirt { background: #3f3a36; box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.45); }
+.whack-lip { border-bottom: 4px solid #6b5e55; }
+.whack-hole { cursor: default; border-radius: 1rem; transition: background-color 150ms; }
+.whack-hole.is-clickable { cursor: pointer; }
+.whack-hole.is-clickable:hover { background: rgba(94, 94, 201, 0.06); }
+.whack-octopus { fill: var(--color-octo-indigo); }
+
+@keyframes whack-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.whack-mole { animation: whack-up 120ms ease-out; transform-origin: 50% 100%; transition: transform 140ms ease-in, opacity 140ms; }
+.whack-mole.is-down { transform: translateY(105%); }
+.whack-mole.is-hit { transform: translateY(105%) scale(1.15, 0.6); transition: transform 260ms ease-in; }
+.whack-mole.is-hit-other { opacity: 0.5; }
+
+@keyframes whack-spark {
+  50% { opacity: 0.3; transform: scale(0.7); }
+}
+
+.whack-spark { transform-box: fill-box; transform-origin: center; animation: whack-spark 300ms ease-in-out infinite; }
+
+@keyframes whack-popup {
+  0% { opacity: 0; transform: translateY(10%) scale(0.7); }
+  15% { opacity: 1; transform: translateY(0) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-60%) scale(1); }
+}
+
+.whack-popup { animation: whack-popup 700ms ease-out forwards; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+.whack-popup.is-good { color: var(--color-octo-indigo); }
+.whack-popup.is-bad { color: #ef4444; }
+
+[data-theme=dark] .whack-board { background: rgba(255, 255, 255, 0.05); --tw-ring-color: rgba(255, 255, 255, 0.1); }
+[data-theme=dark] .whack-dirt { background: #0f0d0c; }
+[data-theme=dark] .whack-lip { border-bottom-color: #3f3a36; }
+[data-theme=dark] .whack-octopus { fill: var(--color-octo-indigo-light); }
+[data-theme=dark] .whack-popup.is-good { color: var(--color-octo-indigo-light); }
+
+@media (prefers-reduced-motion: reduce) {
+  .whack-mole, .whack-spark { animation: none; }
+}
+
 /* Graze: a white field with black food squares and red danger squares.
    My circle is black, the others are gray. In the dark theme, the field is
    dark, and my circle and the food are white. The ring on the inner edge of

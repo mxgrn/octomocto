@@ -37,6 +37,7 @@ import {playOverlapSound} from "./overlap_sounds"
 import {playSnapSound} from "./snap_sounds"
 import {playAfterglowSound} from "./afterglow_sounds"
 import {playInkTrailSound} from "./ink_trail_sounds"
+import {playWhackSound} from "./whack_sounds"
 import {LobbySound} from "./lobby_sounds"
 import {setGameMenu} from "./game_menu"
 import "./rating"
@@ -515,6 +516,57 @@ if (grazeNode) {
   graze.ports.grazePlaySound.subscribe(playNimbleMosaicSound)
   graze.ports.grazeSaveMuted.subscribe(value => {
     try { localStorage.setItem("graze-muted", String(value)) } catch (_e) {}
+  })
+}
+
+// Start Whack (alpha) and connect its ports to the game channel. It works
+// as Graze above. The page has no menu channel (setGameMenu), because Whack
+// is not in the games of the front page yet.
+const whackNode = document.getElementById("whack-main")
+if (whackNode) {
+  if (navigator.userActivation?.hasBeenActive) unlockAudio()
+  document.addEventListener("pointerdown", unlockAudio, {once: true})
+  let muted = false
+  try { muted = localStorage.getItem("whack-muted") === "true" } catch (_e) {}
+
+  const whack = window.Elm.Whack.init({node: whackNode, flags: {gameUrl: window.location.href, settingsUrl: whackNode.dataset.settingsUrl, nextGame: {name: whackNode.dataset.nextGameName, path: whackNode.dataset.nextGamePath}, guest: !whackNode.dataset.userToken, muted}})
+  const socket = new Socket("/socket", {params: {user_token: whackNode.dataset.userToken, _csrf_token: csrfToken}})
+  socket.connect()
+
+  const tokenKey = `whack-token:${whackNode.dataset.gameId}`
+  let token = null
+  try { token = sessionStorage.getItem(tokenKey) } catch (_e) {}
+  const joined = reply => {
+    token = reply.token
+    try {
+      if (token) sessionStorage.setItem(tokenKey, token)
+      else sessionStorage.removeItem(tokenKey)
+    } catch (_e) {}
+    whack.ports.whackJoined.send(reply)
+    whack.ports.whackWatchers.send(reply.watchers ?? 0)
+  }
+  const watch = new URLSearchParams(window.location.search).has("watch")
+  const channel = socket.channel(`whack:${whackNode.dataset.gameId}`, () => token ? {token} : (watch ? {watch} : lobbyParams))
+  channel.on("state", state => whack.ports.whackState.send(state))
+  channel.on("joined", joined)
+  channel.on("watchers", ({count}) => whack.ports.whackWatchers.send(count))
+  channel.join()
+    .receive("ok", joined)
+    .receive("error", ({reason}) => {
+      // The server of the game stopped a moment ago. The channel tries again.
+      if (reason === "unavailable") return
+      if (reason === "not_found") return window.location.reload()
+      channel.leave()
+      whack.ports.whackJoinFailed.send(reason)
+    })
+
+  whack.ports.whackHit.subscribe(hit => channel.push("whack", hit))
+  whack.ports.whackRestart.subscribe(() => channel.push("restart", {}))
+  connectNextGame(whack.ports.whackNextGame, channel, whackNode)
+  whack.ports.whackCopyText.subscribe(text => navigator.clipboard.writeText(text))
+  whack.ports.whackPlaySound.subscribe(playWhackSound)
+  whack.ports.whackSaveMuted.subscribe(value => {
+    try { localStorage.setItem("whack-muted", String(value)) } catch (_e) {}
   })
 }
 

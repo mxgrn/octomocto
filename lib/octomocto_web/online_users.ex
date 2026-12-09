@@ -17,7 +17,8 @@ defmodule OctomoctoWeb.OnlineUsers do
     SetGameLive,
     SnapLive,
     SudokuLive,
-    TrainsLive
+    TrainsLive,
+    WhackLive
   }
 
   @kinds %{
@@ -33,7 +34,8 @@ defmodule OctomoctoWeb.OnlineUsers do
     SetGameLive => "set",
     SnapLive => "snap",
     SudokuLive => "sudoku",
-    TrainsLive => "trains"
+    TrainsLive => "trains",
+    WhackLive => "whack"
   }
 
   def on_mount(:default, _params, _session, socket) do

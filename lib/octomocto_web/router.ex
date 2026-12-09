@@ -129,6 +129,9 @@ defmodule OctomoctoWeb.Router do
       live "/schulte/lobby", SchulteLive, :lobby
       live "/graze", GrazeLive, :index
       live "/graze/lobby", GrazeLive, :lobby
+      # Alpha: not on the front page
+      live "/whack", WhackLive, :index
+      live "/whack/lobby", WhackLive, :lobby
       live "/stats", StatsLive
       live "/stats/:game", GameStatsLive
       live "/stats/languages/:language", LanguageStatsLive
@@ -150,6 +153,7 @@ defmodule OctomoctoWeb.Router do
     get "/afterglow/:id", AfterglowController, :show
     get "/ink-trail/:id", InkTrailController, :show
     get "/graze/:id", GrazeController, :show
+    get "/whack/:id", WhackController, :show
   end
 
   # The notifications in each language, the same as the English

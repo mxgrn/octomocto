@@ -40,7 +40,8 @@ config :mnesiac,
     Octomocto.InkTrail.Store,
     Octomocto.Afterglow.TurnStore,
     Octomocto.Schulte.TableStore,
-    Octomocto.Graze.Store
+    Octomocto.Graze.Store,
+    Octomocto.Whack.Store
   ]
 
 # Configure the endpoint

@@ -10,6 +10,7 @@ defmodule OctomoctoWeb.UserSocket do
   channel "echo:*", OctomoctoWeb.EchoChannel
   channel "ink-trail:*", OctomoctoWeb.InkTrailChannel
   channel "graze:*", OctomoctoWeb.GrazeChannel
+  channel "whack:*", OctomoctoWeb.WhackChannel
   channel "mahjong:*", OctomoctoWeb.MahjongChannel
   channel "memory:*", OctomoctoWeb.MemoryChannel
   channel "overlap:*", OctomoctoWeb.OverlapChannel
