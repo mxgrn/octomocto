@@ -35,7 +35,8 @@ defmodule OctomoctoWeb.EchoLive do
      socket
      |> assign([rules: rules(), match: match] ++ seo())
      |> assign_lobby(Lobby.entries(Game, Store))
-     |> assign(watchers: Lobby.watchers(Game))}
+     |> assign(watchers: Lobby.watchers(Game))
+     |> assign_lobby_title(dgettext("echo", "Echo Chamber"))}
   end
 
   @doc "The title and the description of the Echo pages, for search engines."

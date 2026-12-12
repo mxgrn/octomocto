@@ -33,7 +33,8 @@ defmodule OctomoctoWeb.OverlapLive do
      socket
      |> assign([canonical_url: url(~p"/overlap"), rules: rules(), themes: Themes.list()] ++ seo())
      |> assign_lobby(Lobby.entries(Game, Store))
-     |> assign(watchers: Lobby.watchers(Game))}
+     |> assign(watchers: Lobby.watchers(Game))
+     |> assign_lobby_title("Overlap")}
   end
 
   @doc "The title and the description of the overlap pages, for search engines."

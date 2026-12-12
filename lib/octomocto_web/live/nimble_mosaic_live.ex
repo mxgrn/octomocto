@@ -20,7 +20,8 @@ defmodule OctomoctoWeb.NimbleMosaicLive do
      socket
      |> assign([canonical_url: url(~p"/nimble-mosaic"), rules: rules(), match: match] ++ seo())
      |> assign_lobby(Lobby.entries(Game, Store))
-     |> assign(watchers: Lobby.watchers(Game))}
+     |> assign(watchers: Lobby.watchers(Game))
+     |> assign_lobby_title("Nimble Mosaic")}
   end
 
   @doc "The title and the description of the Nimble Mosaic pages, for search engines."

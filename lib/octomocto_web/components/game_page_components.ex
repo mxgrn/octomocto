@@ -14,6 +14,23 @@ defmodule OctomoctoWeb.GamePageComponents do
   alias OctomoctoWeb.{GameIcons, HomeLive, Locale}
   alias Phoenix.LiveView.JS
 
+  @doc """
+  Gives the Lobby tab a title of its own. Call it in `mount` after the
+  `page_title` of the game is set: the other tabs keep that title. The tabs
+  change with a live patch, so the title changes in `handle_params`.
+  """
+  def assign_lobby_title(socket, game_name) do
+    game_title = socket.assigns.page_title
+
+    lobby_title =
+      gettext("%{game} Lobby: Open and Ongoing Games", game: game_name)
+
+    Phoenix.LiveView.attach_hook(socket, :lobby_title, :handle_params, fn _params, _uri, socket ->
+      title = if socket.assigns.live_action == :lobby, do: lobby_title, else: game_title
+      {:cont, Phoenix.Component.assign(socket, :page_title, title)}
+    end)
+  end
+
   attr :tab, :atom, required: true, doc: ":free, :campaign or :lobby"
   attr :free_path, :string, required: true
   attr :free_label, :string, required: true

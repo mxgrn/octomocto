@@ -7,10 +7,11 @@ defmodule OctomoctoWeb.SitemapControllerTest do
     refute body =~ "/astronaut"
   end
 
-  test "GET /sitemap.xml lists the FAQ page in each language", %{conn: conn} do
+  test "GET /sitemap.xml lists the FAQ and donate pages in each language", %{conn: conn} do
     body = conn |> get(~p"/sitemap.xml") |> response(200)
 
-    for path <- ["/faq" | Enum.map(OctomoctoWeb.Locale.other_locales(), &"/#{&1}/faq")] do
+    for page <- ["/faq", "/donate"],
+        path <- [page | Enum.map(OctomoctoWeb.Locale.other_locales(), &"/#{&1}#{page}")] do
       assert body =~ "<loc>#{OctomoctoWeb.Endpoint.url()}#{path}</loc>"
     end
   end

@@ -22,7 +22,8 @@ defmodule OctomoctoWeb.GrazeLive do
      socket
      |> assign([canonical_url: url(~p"/graze"), rules: rules()] ++ seo())
      |> assign_lobby(Lobby.entries(Game, Store))
-     |> assign(watchers: Lobby.watchers(Game))}
+     |> assign(watchers: Lobby.watchers(Game))
+     |> assign_lobby_title("Graze & Dodge")}
   end
 
   @doc "The title and the description of the Graze pages, for search engines."

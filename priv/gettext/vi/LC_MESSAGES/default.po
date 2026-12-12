@@ -441,3 +441,7 @@ msgstr "Để sau"
 #, elixir-autogen, elixir-format
 msgid "Sign in to invite your friends."
 msgstr "Đăng nhập để mời bạn bè."
+
+#, elixir-autogen, elixir-format
+msgid "%{game} Lobby: Open and Ongoing Games"
+msgstr "Sảnh %{game}: ván đang mở và đang diễn ra"

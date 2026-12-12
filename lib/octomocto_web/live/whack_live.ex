@@ -23,7 +23,8 @@ defmodule OctomoctoWeb.WhackLive do
      socket
      |> assign(page_title: "Whack (alpha)", noindex: true, rules: rules())
      |> assign_lobby(Lobby.entries(Game, Store))
-     |> assign(watchers: Lobby.watchers(Game))}
+     |> assign(watchers: Lobby.watchers(Game))
+     |> assign_lobby_title("Whack")}
   end
 
   @settings_params ["players", "visibility"]

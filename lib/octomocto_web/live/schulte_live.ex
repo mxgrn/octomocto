@@ -25,7 +25,8 @@ defmodule OctomoctoWeb.SchulteLive do
      socket
      |> assign([canonical_url: url(~p"/schulte"), rules: rules(), match: match] ++ seo())
      |> assign_lobby(Lobby.entries(Game, TableStore))
-     |> assign(watchers: Lobby.watchers(Game))}
+     |> assign(watchers: Lobby.watchers(Game))
+     |> assign_lobby_title("Schulte Table")}
   end
 
   @doc "The title and the description of the Schulte pages, for search engines."

@@ -444,3 +444,7 @@ msgstr "Ahora no"
 #, elixir-autogen, elixir-format
 msgid "Sign in to invite your friends."
 msgstr "Inicia sesión para invitar a tus amigos."
+
+#, elixir-autogen, elixir-format
+msgid "%{game} Lobby: Open and Ongoing Games"
+msgstr "Lobby de %{game}: partidas abiertas y en curso"

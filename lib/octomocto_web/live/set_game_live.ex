@@ -34,7 +34,8 @@ defmodule OctomoctoWeb.SetGameLive do
      socket
      |> assign([rules: rules(), match: match] ++ seo())
      |> assign_lobby(Lobby.entries(Game, Store))
-     |> assign(watchers: Lobby.watchers(Game))}
+     |> assign(watchers: Lobby.watchers(Game))
+     |> assign_lobby_title(dgettext("set", "Set"))}
   end
 
   @doc "The title and the description of the Set pages, for search engines."

@@ -447,3 +447,7 @@ msgstr "Не сейчас"
 #, elixir-autogen, elixir-format
 msgid "Sign in to invite your friends."
 msgstr "Войди, чтобы приглашать друзей."
+
+#, elixir-autogen, elixir-format
+msgid "%{game} Lobby: Open and Ongoing Games"
+msgstr "Лобби «%{game}»: открытые и текущие игры"

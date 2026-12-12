@@ -50,7 +50,8 @@ defmodule OctomoctoWeb.MemoryLive do
        ] ++ seo()
      )
      |> assign_lobby(Lobby.entries(Game, Store))
-     |> assign(watchers: Lobby.watchers(Game))}
+     |> assign(watchers: Lobby.watchers(Game))
+     |> assign_lobby_title(dgettext("memory", "Memory"))}
   end
 
   @doc "The title and the description of the Memory pages, for search engines."

@@ -62,7 +62,8 @@ defmodule OctomoctoWeb.AfterglowLive do
        ] ++ seo()
      )
      |> assign_lobby(Lobby.entries(TurnGame, TurnStore))
-     |> assign(watchers: Lobby.watchers(TurnGame))}
+     |> assign(watchers: Lobby.watchers(TurnGame))
+     |> assign_lobby_title("Afterglow Memory")}
   end
 
   @doc "The title and the description of the Afterglow pages, for search engines."

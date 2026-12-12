@@ -41,7 +41,13 @@ defmodule OctomoctoWeb.PageController do
   # The page has all the languages, so the footer link of each page can go
   # to the page in its language
   def donate(conn, _params) do
+    canonical_url =
+      OctomoctoWeb.Endpoint.url() <> OctomoctoWeb.Locale.path(conn.assigns.locale, ~p"/donate")
+
     render(conn, :donate,
+      canonical_url: canonical_url,
+      alternate_urls:
+        OctomoctoWeb.Locale.alternate_urls(current_url(conn), canonical_url, :all, ~p"/donate"),
       page_title: gettext("Support the author"),
       page_description:
         gettext(

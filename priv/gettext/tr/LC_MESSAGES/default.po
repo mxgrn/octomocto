@@ -444,3 +444,7 @@ msgstr "Şimdi değil"
 #, elixir-autogen, elixir-format
 msgid "Sign in to invite your friends."
 msgstr "Arkadaşlarını davet etmek için giriş yap."
+
+#, elixir-autogen, elixir-format
+msgid "%{game} Lobby: Open and Ongoing Games"
+msgstr "%{game} Lobisi: Açık ve Devam Eden Oyunlar"

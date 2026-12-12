@@ -441,3 +441,7 @@ msgstr "あとで"
 #, elixir-autogen, elixir-format
 msgid "Sign in to invite your friends."
 msgstr "ログインして友達を招待しよう。"
+
+#, elixir-autogen, elixir-format
+msgid "%{game} Lobby: Open and Ongoing Games"
+msgstr "%{game}のロビー：参加できるゲームと進行中のゲーム"

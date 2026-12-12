@@ -32,7 +32,8 @@ defmodule OctomoctoWeb.MahjongLive do
      socket
      |> assign([canonical_url: url(~p"/mahjong"), rules: rules()] ++ seo())
      |> assign_lobby(Lobby.entries(Game, Store))
-     |> assign(watchers: Lobby.watchers(Game))}
+     |> assign(watchers: Lobby.watchers(Game))
+     |> assign_lobby_title("Mahjong Race")}
   end
 
   @doc "The title and the description of the mahjong pages, for search engines."
