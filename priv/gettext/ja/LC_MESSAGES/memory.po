@@ -545,3 +545,7 @@ msgstr "定番のカードゲーム：カードをめくって、同じ絵のカ
 msgid "All %{count} level"
 msgid_plural "All %{count} levels"
 msgstr[0] "全%{count}レベル"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 26"
+msgstr "クリスマス 26"

@@ -10,6 +10,7 @@ defmodule Octomocto.Memory.Themes do
   """
 
   @themes [
+    %{name: "christmas_26", title: "Christmas 26", cards: 100, cover: 76, new: true},
     %{name: "sushi", title: "Sushi", cards: 50, cover: 2},
     %{name: "food", title: "Food", cards: 230, cover: 31},
     %{name: "desert", title: "Desert", cards: 50},

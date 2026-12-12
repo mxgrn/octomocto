@@ -545,3 +545,7 @@ msgstr "Trò chơi lật thẻ cổ điển: lật các thẻ và tìm những t
 msgid "All %{count} level"
 msgid_plural "All %{count} levels"
 msgstr[0] "Cả %{count} màn"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 26"
+msgstr "Giáng sinh 26"

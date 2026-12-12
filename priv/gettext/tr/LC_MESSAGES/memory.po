@@ -548,3 +548,7 @@ msgid "All %{count} level"
 msgid_plural "All %{count} levels"
 msgstr[0] "%{count} seviye"
 msgstr[1] "Tüm %{count} seviye"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 26"
+msgstr "Noel 26"

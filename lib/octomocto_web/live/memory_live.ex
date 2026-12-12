@@ -660,7 +660,8 @@ defmodule OctomoctoWeb.MemoryLive do
     dgettext_noop("memory", "Halloween"),
     dgettext_noop("memory", "Flags"),
     dgettext_noop("memory", "Cats"),
-    dgettext_noop("memory", "Space")
+    dgettext_noop("memory", "Space"),
+    dgettext_noop("memory", "Christmas 26")
   ]
 
   @doc "The title of a theme in the language of the page."
@@ -753,9 +754,14 @@ defmodule OctomoctoWeb.MemoryLive do
             <img
               src={~p"/images/memory/#{theme.name}/#{Themes.cover(theme.name)}"}
               alt=""
-              class="aspect-square w-full p-1 transition group-hover:scale-105"
+              class="h-18 w-full object-contain p-1 transition group-hover:scale-105"
             />
-            <span class="w-full truncate text-xs text-base-content/70">{theme_title(theme)}</span>
+            <span
+              id={"theme-#{theme.name}-title"}
+              class="line-clamp-2 w-full hyphens-auto break-words text-xs text-base-content/70"
+            >
+              {theme_title(theme)}
+            </span>
           </.link>
         </div>
       </div>

@@ -560,3 +560,7 @@ msgstr[2] "المستويان كلاهما"
 msgstr[3] "جميع المستويات الـ%{count}"
 msgstr[4] "جميع المستويات الـ%{count}"
 msgstr[5] "جميع المستويات الـ%{count}"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 26"
+msgstr "عيد الميلاد 26"
