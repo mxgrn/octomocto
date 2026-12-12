@@ -38,6 +38,14 @@ defmodule OctomoctoWeb.UserSettingsControllerTest do
                ["/settings"]
     end
 
+    test "tells search engines not to index the page", %{conn: conn} do
+      document = conn |> get(~p"/settings") |> html_response(200) |> LazyHTML.from_document()
+
+      assert document
+             |> LazyHTML.query(~s(meta[name="robots"]))
+             |> LazyHTML.attribute("content") == ["noindex"]
+    end
+
     test "shows the sign-in forms and keeps the page for after sign-in", %{conn: conn} do
       conn = get(conn, ~p"/settings")
       document = conn |> html_response(200) |> LazyHTML.from_document()

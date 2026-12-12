@@ -40,6 +40,10 @@ defmodule OctomoctoWeb.UserSessionControllerTest do
       assert conn |> get(~p"/signin") |> has_element?("#guest-menu")
     end
 
+    test "tells search engines not to index the page", %{conn: conn} do
+      assert conn |> get(~p"/signin") |> has_element?(~s(meta[name="robots"][content="noindex"]))
+    end
+
     test "sends a signed-in user to the front page", %{conn: conn} do
       conn = conn |> log_in_user(user_fixture()) |> get(~p"/signin")
 

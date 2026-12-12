@@ -64,6 +64,8 @@ defmodule OctomoctoWeb.UserSessionController do
   defp render_sign_in(conn, path) do
     render(conn, :new,
       page_title: gettext("Sign in"),
+      # The page has only the sign-in forms, so search engines must not show it
+      noindex: true,
       page_description:
         gettext(
           "Sign in to Octomocto to keep your results on all your devices, choose your name, and add friends."

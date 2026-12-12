@@ -127,6 +127,8 @@ defmodule OctomoctoWeb.UserSettingsController do
   defp put_seo(conn, _opts) do
     merge_assigns(conn,
       page_title: "Settings",
+      # A search engine is a guest and sees only the sign-in forms
+      noindex: true,
       page_description:
         "Change your name, email and Telegram connection on Octomocto, and keep your results on all your devices."
     )
