@@ -61,10 +61,6 @@ msgid "Done!"
 msgstr "Xong!"
 
 #, elixir-autogen, elixir-format
-msgid "Ecology"
-msgstr "Sinh thái"
-
-#, elixir-autogen, elixir-format
 msgid "Eighties"
 msgstr "Thập niên 80"
 
@@ -235,10 +231,6 @@ msgstr "Đang chờ người chơi"
 #, elixir-autogen, elixir-format
 msgid "Whoever has the most points wins. Alone, clear the field as fast as you can."
 msgstr "Ai nhiều điểm nhất sẽ thắng. Khi chơi một mình, hãy lật hết thẻ nhanh nhất có thể."
-
-#, elixir-autogen, elixir-format
-msgid "Workout"
-msgstr "Thể dục"
 
 #, elixir-autogen, elixir-format
 msgid "You are watching this game."

@@ -63,10 +63,6 @@ msgid "Done!"
 msgstr "Готово!"
 
 #, elixir-autogen, elixir-format
-msgid "Ecology"
-msgstr "Экология"
-
-#, elixir-autogen, elixir-format
 msgid "Eighties"
 msgstr "Восьмидесятые"
 
@@ -237,10 +233,6 @@ msgstr "Ждём игроков"
 #, elixir-autogen, elixir-format
 msgid "Whoever has the most points wins. Alone, clear the field as fast as you can."
 msgstr "Побеждает тот, у кого больше очков. В одиночку очисти поле как можно быстрее."
-
-#, elixir-autogen, elixir-format
-msgid "Workout"
-msgstr "Спорт"
 
 #, elixir-autogen, elixir-format
 msgid "You are watching this game."

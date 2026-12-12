@@ -62,10 +62,6 @@ msgid "Done!"
 msgstr ""
 
 #, elixir-autogen, elixir-format
-msgid "Ecology"
-msgstr ""
-
-#, elixir-autogen, elixir-format
 msgid "Eighties"
 msgstr ""
 
@@ -235,10 +231,6 @@ msgstr ""
 
 #, elixir-autogen, elixir-format
 msgid "Whoever has the most points wins. Alone, clear the field as fast as you can."
-msgstr ""
-
-#, elixir-autogen, elixir-format
-msgid "Workout"
 msgstr ""
 
 #, elixir-autogen, elixir-format

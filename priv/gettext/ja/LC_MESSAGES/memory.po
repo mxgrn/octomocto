@@ -61,10 +61,6 @@ msgid "Done!"
 msgstr "クリア！"
 
 #, elixir-autogen, elixir-format
-msgid "Ecology"
-msgstr "エコロジー"
-
-#, elixir-autogen, elixir-format
 msgid "Eighties"
 msgstr "80年代"
 
@@ -235,10 +231,6 @@ msgstr "プレイヤー待ち"
 #, elixir-autogen, elixir-format
 msgid "Whoever has the most points wins. Alone, clear the field as fast as you can."
 msgstr "いちばん点が多い人の勝ち。ひとりなら、できるだけ速く全部のカードを取ろう。"
-
-#, elixir-autogen, elixir-format
-msgid "Workout"
-msgstr "トレーニング"
 
 #, elixir-autogen, elixir-format
 msgid "You are watching this game."

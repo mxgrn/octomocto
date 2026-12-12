@@ -62,10 +62,6 @@ msgid "Done!"
 msgstr "Terminé !"
 
 #, elixir-autogen, elixir-format
-msgid "Ecology"
-msgstr "Écologie"
-
-#, elixir-autogen, elixir-format
 msgid "Eighties"
 msgstr "Années 80"
 
@@ -236,10 +232,6 @@ msgstr "En attente des joueurs"
 #, elixir-autogen, elixir-format
 msgid "Whoever has the most points wins. Alone, clear the field as fast as you can."
 msgstr "Le joueur qui a le plus de points gagne. Seul, vide le plateau le plus vite possible."
-
-#, elixir-autogen, elixir-format
-msgid "Workout"
-msgstr "Sport"
 
 #, elixir-autogen, elixir-format
 msgid "You are watching this game."

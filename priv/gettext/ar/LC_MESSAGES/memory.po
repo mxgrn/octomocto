@@ -66,10 +66,6 @@ msgid "Done!"
 msgstr "انتهيت!"
 
 #, elixir-autogen, elixir-format
-msgid "Ecology"
-msgstr "البيئة"
-
-#, elixir-autogen, elixir-format
 msgid "Eighties"
 msgstr "الثمانينيات"
 
@@ -240,10 +236,6 @@ msgstr "بانتظار اللاعبين"
 #, elixir-autogen, elixir-format
 msgid "Whoever has the most points wins. Alone, clear the field as fast as you can."
 msgstr "يفوز صاحب أكبر عدد من النقاط. وإن كنت وحدك، فطابق كل البطاقات بأسرع ما يمكن."
-
-#, elixir-autogen, elixir-format
-msgid "Workout"
-msgstr "رياضة"
 
 #, elixir-autogen, elixir-format
 msgid "You are watching this game."
