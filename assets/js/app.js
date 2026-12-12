@@ -580,7 +580,15 @@ if (memoryNode) {
   let muted = false
   try { muted = localStorage.getItem("memory-muted") === "true" } catch (_e) {}
 
-  const memory = window.Elm.Memory.init({node: memoryNode, flags: {gameUrl: window.location.href, indexUrl: memoryNode.dataset.indexUrl, settingsUrl: memoryNode.dataset.settingsUrl, changeSettingsUrl: memoryNode.dataset.changeSettingsUrl, nextGame: {name: memoryNode.dataset.nextGameName, path: memoryNode.dataset.nextGamePath}, donateUrl: memoryNode.dataset.donateUrl, guest: !memoryNode.dataset.userToken, muted, texts: JSON.parse(memoryNode.dataset.texts)}})
+  // The names of the players of the local games (all players in this
+  // browser), by the seat of the player. Only the browser keeps them.
+  let localNames = []
+  try {
+    const saved = JSON.parse(localStorage.getItem("memory-local-names"))
+    if (Array.isArray(saved)) localNames = saved.map(name => typeof name === "string" ? name : "")
+  } catch (_e) {}
+
+  const memory = window.Elm.Memory.init({node: memoryNode, flags: {gameUrl: window.location.href, indexUrl: memoryNode.dataset.indexUrl, settingsUrl: memoryNode.dataset.settingsUrl, changeSettingsUrl: memoryNode.dataset.changeSettingsUrl, nextGame: {name: memoryNode.dataset.nextGameName, path: memoryNode.dataset.nextGamePath}, donateUrl: memoryNode.dataset.donateUrl, guest: !memoryNode.dataset.userToken, muted, localNames, texts: JSON.parse(memoryNode.dataset.texts)}})
   const socket = new Socket("/socket", {params: {user_token: memoryNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -644,6 +652,9 @@ if (memoryNode) {
   memory.ports.memoryPlaySound.subscribe(playMemorySound)
   memory.ports.memorySaveMuted.subscribe(value => {
     try { localStorage.setItem("memory-muted", String(value)) } catch (_e) {}
+  })
+  memory.ports.memorySaveLocalNames.subscribe(names => {
+    try { localStorage.setItem("memory-local-names", JSON.stringify(names)) } catch (_e) {}
   })
 }
 

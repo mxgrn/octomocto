@@ -560,3 +560,7 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "The players take turns."
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Change the name"
+msgstr ""

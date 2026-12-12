@@ -560,3 +560,7 @@ msgstr "Yerel"
 #, elixir-autogen, elixir-format
 msgid "The players take turns."
 msgstr "Oyuncular sırayla oynar."
+
+#, elixir-autogen, elixir-format
+msgid "Change the name"
+msgstr "Adı değiştir"

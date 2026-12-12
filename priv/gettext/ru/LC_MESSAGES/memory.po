@@ -563,3 +563,7 @@ msgstr "Локальная"
 #, elixir-autogen, elixir-format
 msgid "The players take turns."
 msgstr "Игроки ходят по очереди."
+
+#, elixir-autogen, elixir-format
+msgid "Change the name"
+msgstr "Изменить имя"

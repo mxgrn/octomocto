@@ -572,3 +572,7 @@ msgstr "محلية"
 #, elixir-autogen, elixir-format
 msgid "The players take turns."
 msgstr "يلعب اللاعبون بالتناوب."
+
+#, elixir-autogen, elixir-format
+msgid "Change the name"
+msgstr "تغيير الاسم"

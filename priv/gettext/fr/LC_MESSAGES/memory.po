@@ -560,3 +560,7 @@ msgstr "Locale"
 #, elixir-autogen, elixir-format
 msgid "The players take turns."
 msgstr "Les joueurs jouent chacun leur tour."
+
+#, elixir-autogen, elixir-format
+msgid "Change the name"
+msgstr "Changer le nom"

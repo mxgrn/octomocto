@@ -18,6 +18,12 @@ The game is for a set number of players. Before all of them are in, nobody
 can turn a card. A browser that joins a full game only watches: it has no
 player id.
 
+In a local game, all players play in this browser, and each player is
+known by its color. A click on a name in the list of the players changes
+the name. The names stay in the browser, by the seat of the player, also
+for the next games. The server does not get them, so a browser that
+watches the game shows the colors.
+
 The port names start with "memory", because Elm does not allow two ports
 with the same name in one bundle.
 
@@ -28,8 +34,8 @@ import Browser.Dom
 import Browser.Events
 import Dict exposing (Dict)
 import Html exposing (Html, a, aside, button, div, h1, img, input, li, ol, p, span, text, ul)
-import Html.Attributes exposing (alt, attribute, class, classList, disabled, href, id, readonly, rel, src, style, target, value)
-import Html.Events exposing (onClick)
+import Html.Attributes exposing (alt, attribute, class, classList, disabled, href, id, maxlength, placeholder, readonly, rel, src, style, target, value)
+import Html.Events exposing (onBlur, onClick, onInput)
 import Json.Decode as Decode exposing (Decoder)
 import Press
 import Process
@@ -79,6 +85,11 @@ port memoryPlaySound : String -> Cmd msg
 
 
 port memorySaveMuted : Bool -> Cmd msg
+
+
+{-| Keeps the names of the players of the local games in the browser
+-}
+port memorySaveLocalNames : List String -> Cmd msg
 
 
 
@@ -236,6 +247,22 @@ type alias Model =
     , muted : Bool
     , watchers : Int
     , texts : Texts
+
+    -- The names that this browser gives to the players of a local game,
+    -- by the seat of the player (from 0). A player with "" has no name.
+    , localNames : List String
+
+    -- The name that the player changes now
+    , nameEdit : Maybe NameEdit
+    }
+
+
+{-| The seat of a player of a local game (from 0), and the new name while
+the player types it.
+-}
+type alias NameEdit =
+    { seat : Int
+    , draft : String
     }
 
 
@@ -265,6 +292,7 @@ type alias Flags =
     , donateUrl : String
     , guest : Bool
     , muted : Bool
+    , localNames : List String
     , texts : Decode.Value
     }
 
@@ -286,6 +314,8 @@ init flags =
       , viewport = ( 1024, 768 )
       , muted = flags.muted
       , watchers = 0
+      , localNames = flags.localNames
+      , nameEdit = Nothing
       , texts = Decode.decodeValue (Decode.dict Decode.string) flags.texts |> Result.withDefault Dict.empty
       }
     , Task.perform (\vp -> Resized vp.viewport.width vp.viewport.height) Browser.Dom.getViewport
@@ -311,6 +341,11 @@ type Msg
     | Tick Time.Posix
     | Resized Float Float
     | ToggleMuted
+    | EditName Int
+    | NameInput String
+    | SaveName
+    | CancelName
+    | NoOp
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -387,6 +422,99 @@ update msg model =
 
         ToggleMuted ->
             ( { model | muted = not model.muted }, memorySaveMuted (not model.muted) )
+
+        EditName seat ->
+            ( { model | nameEdit = Just { seat = seat, draft = localName model.localNames seat |> Maybe.withDefault "" } }
+            , Task.attempt (\_ -> NoOp) (Browser.Dom.focus nameInputId)
+            )
+
+        NameInput draft ->
+            ( { model | nameEdit = Maybe.map (\edit -> { edit | draft = String.left maxNameLength draft }) model.nameEdit }, Cmd.none )
+
+        -- An empty name gives the color name back
+        SaveName ->
+            case model.nameEdit of
+                Just edit ->
+                    let
+                        names =
+                            setLocalName edit.seat (String.trim edit.draft) model.localNames
+                    in
+                    ( { model | nameEdit = Nothing, localNames = names }, memorySaveLocalNames names )
+
+                Nothing ->
+                    ( model, Cmd.none )
+
+        CancelName ->
+            ( { model | nameEdit = Nothing }, Cmd.none )
+
+        NoOp ->
+            ( model, Cmd.none )
+
+
+maxNameLength : Int
+maxNameLength =
+    16
+
+
+nameInputId : String
+nameInputId =
+    "memory-name-input"
+
+
+{-| The name that this browser gives to the player of the seat, if any
+-}
+localName : List String -> Int -> Maybe String
+localName names seat =
+    case List.drop seat names |> List.head of
+        Just "" ->
+            Nothing
+
+        name ->
+            name
+
+
+setLocalName : Int -> String -> List String -> List String
+setLocalName seat name names =
+    (names ++ List.repeat (seat + 1 - List.length names) "")
+        |> List.indexedMap
+            (\index old ->
+                if index == seat then
+                    name
+
+                else
+                    old
+            )
+
+
+{-| True when this browser holds the seats of a local game, so that it
+names the players.
+-}
+namesPlayers : Me -> Game -> Bool
+namesPlayers me game =
+    game.local && me /= Nothing
+
+
+{-| The game with the names that this browser gives to its players
+-}
+withLocalNames : Model -> Me -> Game -> Game
+withLocalNames model me game =
+    if namesPlayers me game then
+        { game
+            | players =
+                List.indexedMap
+                    (\seat player ->
+                        case localName model.localNames seat of
+                            Just name ->
+                                { player | name = Just name }
+
+                            Nothing ->
+                                player
+                    )
+                    game.players
+        }
+
+    else
+        game
 
 
 {-| A field with no face-up and no cleared cards is new, so the old images
@@ -706,7 +834,7 @@ view model =
             p [ id "memory-failed", class "py-24 text-center text-red-600" ] [ text (tf model.texts "Could not join the game: {reason}" [ ( "reason", reason ) ]) ]
 
         Joined me game ->
-            viewGame model me game
+            viewGame model me (withLocalNames model me game)
 
 
 viewGame : Model -> Me -> Game -> Html Msg
@@ -1108,13 +1236,13 @@ formatTime ms =
 
 
 {-| The players in the order of their turns. The player of the turn has a
-ring in the player's color.
+ring in the player's color. In a local game, a click on a name changes it.
 -}
 viewScores : Model -> Me -> Game -> Html Msg
 viewScores model me game =
     ul [ id "memory-scores", class "flex flex-wrap gap-2 lg:order-4 lg:flex-col" ]
-        (List.map
-            (\player ->
+        (List.indexedMap
+            (\seat player ->
                 let
                     current =
                         game.turn == Just player.id && not game.waiting && not game.finished
@@ -1128,7 +1256,7 @@ viewScores model me game =
                     , Html.Attributes.attribute "style" ("--player-color: " ++ player.color)
                     ]
                     [ span [ class "size-3 rounded-full", style "background" player.color ] []
-                    , span [ class "lg:flex-1", classList [ ( "line-through", player.dead ) ] ] [ text (playerName model.texts (you me game) player) ]
+                    , viewName model me game seat player
                     , viewBadges model.texts player
                     , if current then
                         span [ class "text-xs font-medium tracking-wide uppercase", style "color" player.color ]
@@ -1152,6 +1280,69 @@ viewScores model me game =
             )
             game.players
         )
+
+
+{-| The name of a player in the list of the players. In a local game, it
+is a button that changes to a text field. Enter or a click out of the
+field saves the name, and Escape keeps the old one.
+-}
+viewName : Model -> Me -> Game -> Int -> Player -> Html Msg
+viewName model me game seat player =
+    let
+        name =
+            playerName model.texts (you me game) player
+
+        label =
+            t model.texts "Change the name"
+
+        -- Not while the player picks a word of an input method with Enter
+        onKey =
+            Decode.map2 Tuple.pair
+                (Decode.field "key" Decode.string)
+                (Decode.field "isComposing" Decode.bool)
+                |> Decode.andThen
+                    (\( key, composing ) ->
+                        case ( key, composing ) of
+                            ( "Enter", False ) ->
+                                Decode.succeed SaveName
+
+                            ( "Escape", False ) ->
+                                Decode.succeed CancelName
+
+                            _ ->
+                                Decode.fail "another key"
+                    )
+    in
+    if not (namesPlayers me game) then
+        span [ class "lg:flex-1", classList [ ( "line-through", player.dead ) ] ] [ text name ]
+
+    else if Maybe.map .seat model.nameEdit == Just seat then
+        input
+            [ id nameInputId
+            , value (Maybe.map .draft model.nameEdit |> Maybe.withDefault "")
+            , placeholder (t model.texts player.colorName)
+            , maxlength maxNameLength
+            , attribute "aria-label" label
+            , attribute "autocomplete" "off"
+
+            -- The page turns the selection of text off
+            , class "w-28 min-w-0 rounded-md bg-transparent px-1 ring-1 ring-octo-indigo/60 outline-none select-text lg:flex-1"
+            , onInput NameInput
+            , onBlur SaveName
+            , Html.Events.on "keydown" onKey
+            ]
+            []
+
+    else
+        button
+            [ id ("memory-name-" ++ String.fromInt seat)
+            , class "group/name flex min-w-0 cursor-pointer items-center gap-1 text-start transition-colors hover:text-octo-indigo lg:flex-1 dark:hover:text-octo-indigo-light"
+            , Html.Attributes.title label
+            , onClick (EditName seat)
+            ]
+            [ span [ class "max-w-40 truncate", classList [ ( "line-through", player.dead ) ] ] [ text name ]
+            , span [ class "hero-pencil-micro size-3 shrink-0 opacity-40 transition-opacity group-hover/name:opacity-100" ] []
+            ]
 
 
 {-| A shield for a player who demined the field, and a bomb for a player
