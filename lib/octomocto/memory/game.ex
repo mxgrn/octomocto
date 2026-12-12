@@ -49,6 +49,12 @@ defmodule Octomocto.Memory.Game do
   player is in `editing` while the page is open, and the other players
   cannot start a field until the player is back.
 
+  In a local game (`local`), all players play on one device: the first
+  process that joins holds all seats, and each seat is known by its color.
+  A flip from that process is a flip of the player of the turn. The seats
+  leave and come back together. A local game is never public, and it saves
+  no results, because one person can hold all seats.
+
   A field can have bombs (`bombs`): single cards that take the places of 1
   to 3 sets. A bomb is never part of a set. The first player who turns a
   bomb is safe, and the bomb counts as one card of the turn. A player who
@@ -156,6 +162,14 @@ defmodule Octomocto.Memory.Game do
     Process.flag(:trap_exit, true)
     Seats.schedule_idle_check()
 
+    # One player has no use for a local game, and a local game is never public
+    local = Map.get(config, :local, false) and config.players > 1
+
+    config =
+      config
+      |> Map.put_new(:rejoin_grace_ms, @rejoin_grace_ms)
+      |> Map.update!(:public, &(&1 and not local))
+
     state =
       %{
         # With the theme "random", each new field gets a random theme
@@ -170,9 +184,11 @@ defmodule Octomocto.Memory.Game do
         editing: nil,
         # The `:level`, the `:user_id` of the player and the `:theme` choice
         # of a game of the campaign, else nil
-        campaign: Map.get(config, :campaign)
+        campaign: Map.get(config, :campaign),
+        # True when all players play on one device
+        local: local
       }
-      |> Map.merge(Seats.new(id, Map.put_new(config, :rejoin_grace_ms, @rejoin_grace_ms)))
+      |> Map.merge(Seats.new(id, config))
       |> new_field()
 
     store(state)
@@ -215,6 +231,8 @@ defmodule Octomocto.Memory.Game do
       # A state from before the campaign
       |> Map.put_new(:campaign, nil)
       |> Map.put_new(:failed, false)
+      # A state from before the local games
+      |> Map.put_new(:local, false)
       # A state from before the bombs
       |> Map.put_new(:bombs, 0)
       |> Map.put_new(:offer, false)
@@ -233,7 +251,7 @@ defmodule Octomocto.Memory.Game do
 
   def handle_call({:join, pid, _user_id, _name, player_id, _guest_id, _from_lobby}, _from, state)
       when is_map_key(state.players, player_id) do
-    state = Seats.rejoin(state, player_id, pid)
+    state = rejoin(state, player_id, pid)
 
     # The player is back from the settings page
     if state.editing == player_id do
@@ -247,7 +265,11 @@ defmodule Octomocto.Memory.Game do
   end
 
   # The next game for all players, see `OctomoctoWeb.NextGame`. Not while a
-  # player changes the settings.
+  # player changes the settings, and not in a local game: the other games
+  # have no local games.
+  def handle_call({:next_game, _player_id, _page}, _from, %{local: true} = state),
+    do: {:reply, nil, state}
+
   def handle_call({:next_game, player_id, page}, _from, %{editing: nil} = state) do
     {id, state} = Octomocto.GameProcess.next_game(state, player_id, page)
     {:reply, id, state}
@@ -260,7 +282,7 @@ defmodule Octomocto.Memory.Game do
   def handle_call({:edit_settings, pid, player_id}, _from, state)
       when is_map_key(state.players, player_id) and state.needed > 1 and
              state.finished_at != nil and state.editing in [nil, player_id] do
-    state = state |> Seats.rejoin(player_id, pid) |> Map.put(:editing, player_id)
+    state = state |> rejoin(player_id, pid) |> Map.put(:editing, player_id)
 
     publish(state)
     {:reply, {:ok, public(state)}, state}
@@ -333,7 +355,10 @@ defmodule Octomocto.Memory.Game do
       deminer: false
     }
 
-    {player_id, state} = Seats.add(state, pid, user_id, name, guest_id, from_lobby, fields)
+    {player_id, state} =
+      if state.local,
+        do: add_local_seats(state, pid, fields),
+        else: Seats.add(state, pid, user_id, name, guest_id, from_lobby, fields)
 
     state =
       state
@@ -344,7 +369,34 @@ defmodule Octomocto.Memory.Game do
     {:reply, {:ok, player_id, public(state)}, state}
   end
 
+  # All seats of a local game, for one process. Gives the id of the first
+  # player and the new state. The seats have no user, no guest and no name,
+  # because only one of the players can be the user of the device.
+  defp add_local_seats(state, pid, fields) do
+    joined_at = System.system_time()
+
+    {ids, state} =
+      Enum.map_reduce(1..state.needed, state, fn n, state ->
+        # The turns are in the order of the seats
+        fields = Map.put(fields, :joined_at, joined_at + n)
+        Seats.add(state, pid, nil, nil, nil, false, fields)
+      end)
+
+    {hd(ids), state}
+  end
+
+  # Binds the player to the process again. In a local game, all players.
+  defp rejoin(%{local: true} = state, _player_id, pid),
+    do: Enum.reduce(Map.keys(state.players), state, &Seats.rejoin(&2, &1, pid))
+
+  defp rejoin(state, player_id, pid), do: Seats.rejoin(state, player_id, pid)
+
   @impl true
+  # One process holds all seats of a local game, with the id of one player
+  def handle_cast({:flip, player_id, card_id}, %{local: true, turn: turn} = state)
+      when is_map_key(state.players, player_id) and is_binary(turn) and player_id != turn,
+      do: handle_cast({:flip, turn, card_id}, state)
+
   def handle_cast({:flip, player_id, card_id}, %{turn: player_id} = state)
       when is_binary(player_id) and card_id >= 0 and state.ready and state.finished_at == nil do
     # The cards of a missed turn stay face up until the next card
@@ -399,15 +451,16 @@ defmodule Octomocto.Memory.Game do
 
   @impl true
   def handle_info({:DOWN, _ref, :process, pid, _reason}, state) do
-    case Seats.player_id(state, pid) do
-      nil ->
+    # One process holds all seats of a local game
+    case for {id, %{pid: ^pid}} <- state.players, do: id do
+      [] ->
         {:noreply, state}
 
-      player_id ->
-        state = Seats.leave(state, player_id)
+      player_ids ->
+        state = Enum.reduce(player_ids, state, &Seats.leave(&2, &1))
 
         # The other players wait for the player on the settings page
-        if state.editing == player_id do
+        if state.editing in player_ids do
           state = %{state | editing: nil}
           publish(state)
           {:noreply, state}
@@ -423,7 +476,8 @@ defmodule Octomocto.Memory.Game do
     if Seats.remove?(state, player_id, left) do
       state = if state.turn == player_id, do: pass_turn(state), else: state
 
-      state = Seats.remove(state, player_id)
+      # The seats of a local game go together
+      state = if state.local, do: %{state | players: %{}}, else: Seats.remove(state, player_id)
       state = if state.players == %{}, do: %{state | turn: nil}, else: state
       publish(state)
       {:noreply, state}
@@ -722,6 +776,9 @@ defmodule Octomocto.Memory.Game do
 
   defp count_win(state), do: state
 
+  # A local game saves no results: one person can hold all its seats
+  defp save_results(%{local: true} = state), do: state
+
   # A run of the campaign is also a result, also when it stopped at an
   # error: the score is the cleared cards. The level in the settings keeps
   # it out of the lists of the settings page, which look for the exact
@@ -850,6 +907,8 @@ defmodule Octomocto.Memory.Game do
       # The id of the player on the settings page, or nil
       editing: state.editing,
       public: state.public,
+      # A stored state from before the local games has no `:local`
+      local: Map.get(state, :local, false),
       # The level of a game of the campaign, and the number of levels
       campaign: if(state.campaign, do: %{level: state.campaign.level, levels: Campaign.count()}),
       failed: state.failed,

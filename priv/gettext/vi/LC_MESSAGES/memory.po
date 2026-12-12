@@ -549,3 +549,11 @@ msgstr[0] "Cả %{count} màn"
 #, elixir-autogen, elixir-format
 msgid "Christmas 26"
 msgstr "Giáng sinh 26"
+
+#, elixir-autogen, elixir-format
+msgid "Local"
+msgstr "Chung máy"
+
+#, elixir-autogen, elixir-format
+msgid "The players take turns."
+msgstr "Người chơi lần lượt lật thẻ."

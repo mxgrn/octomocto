@@ -445,3 +445,7 @@ msgstr "Đăng nhập để mời bạn bè."
 #, elixir-autogen, elixir-format
 msgid "%{game} Lobby: Open and Ongoing Games"
 msgstr "Sảnh %{game}: ván đang mở và đang diễn ra"
+
+#, elixir-autogen, elixir-format
+msgid "All players play on this device."
+msgstr "Mọi người cùng chơi trên thiết bị này."

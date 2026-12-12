@@ -448,3 +448,7 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "%{game} Lobby: Open and Ongoing Games"
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "All players play on this device."
+msgstr ""

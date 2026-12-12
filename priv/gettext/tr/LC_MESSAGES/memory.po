@@ -552,3 +552,11 @@ msgstr[1] "Tüm %{count} seviye"
 #, elixir-autogen, elixir-format
 msgid "Christmas 26"
 msgstr "Noel 26"
+
+#, elixir-autogen, elixir-format
+msgid "Local"
+msgstr "Yerel"
+
+#, elixir-autogen, elixir-format
+msgid "The players take turns."
+msgstr "Oyuncular sırayla oynar."

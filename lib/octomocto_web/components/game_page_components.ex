@@ -490,8 +490,11 @@ defmodule OctomoctoWeb.GamePageComponents do
   # Green while the player is online, grey during the grace time
   @doc """
   The hint under the Visibility setting. A game for one player has no free
-  seats, so others can only watch it.
+  seats, so others can only watch it. In a local game, all players play on
+  one device.
   """
+  def visibility_hint(%{local: true}), do: gettext("All players play on this device.")
+
   def visibility_hint(%{players: 1, public: true}),
     do: gettext("Other players can watch this game in Ongoing games.")
 

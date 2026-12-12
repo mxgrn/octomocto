@@ -564,3 +564,11 @@ msgstr[5] "جميع المستويات الـ%{count}"
 #, elixir-autogen, elixir-format
 msgid "Christmas 26"
 msgstr "عيد الميلاد 26"
+
+#, elixir-autogen, elixir-format
+msgid "Local"
+msgstr "محلية"
+
+#, elixir-autogen, elixir-format
+msgid "The players take turns."
+msgstr "يلعب اللاعبون بالتناوب."

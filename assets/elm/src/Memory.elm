@@ -182,6 +182,10 @@ type alias Game =
 
     -- True when the players can demine a field with bombs (off for now)
     , deminingEnabled : Bool
+
+    -- True when all players play on this device: the browser holds all
+    -- seats, and `Me` is the first player
+    , local : Bool
     }
 
 
@@ -431,9 +435,11 @@ canFlip me game maybeCard =
             False
 
 
+{-| In a local game, each turn is a turn of this browser.
+-}
 myTurn : Me -> Game -> Bool
 myTurn me game =
-    me /= Nothing && me == game.turn
+    me /= Nothing && (me == game.turn || (game.local && game.turn /= Nothing))
 
 
 playSounds : Model -> List String -> Cmd Msg
@@ -480,8 +486,13 @@ stateSounds me old new =
         exploded =
             dead new > dead old
 
+        -- In a local game, the turn of each player starts with the sound
         myNewTurn =
-            List.length new.players > 1 && myTurn me new && not (myTurn me old) && not new.finished
+            List.length new.players
+                > 1
+                && myTurn me new
+                && (not (myTurn me old) || (new.local && new.turn /= old.turn))
+                && not new.finished
 
         endSound =
             if new.failed && not old.failed then
@@ -490,7 +501,7 @@ stateSounds me old new =
             else if new.finished && not old.finished then
                 case winners new.players of
                     [ winner ] ->
-                        if isMe me winner || List.length new.players == 1 then
+                        if isMe me winner || List.length new.players == 1 || (new.local && me /= Nothing) then
                             [ "win" ]
 
                         else
@@ -531,6 +542,18 @@ stateSounds me old new =
 isMe : Me -> Player -> Bool
 isMe me player =
     me == Just player.id
+
+
+{-| The player of this browser in the texts ("you"). In a local game, no
+player is "you", because the browser holds all seats.
+-}
+you : Me -> Game -> Me
+you me game =
+    if game.local then
+        Nothing
+
+    else
+        me
 
 
 winners : List Player -> List Player
@@ -581,6 +604,8 @@ gameDecoder =
         |> andMap (Decode.field "offer" Decode.bool)
         |> andMap (Decode.field "demining" Decode.bool)
         |> andMap (Decode.field "demining_enabled" Decode.bool)
+        -- A game on a node with older code has no "local"
+        |> andMap (Decode.oneOf [ Decode.field "local" Decode.bool, Decode.succeed False ])
 
 
 campaignDecoder : Decoder Campaign
@@ -751,7 +776,7 @@ viewGame model me game =
 
               else
                 text ""
-            , if game.playersNeeded > 1 then
+            , if game.playersNeeded > 1 && not game.local then
                 viewShareLink model
 
               else
@@ -881,7 +906,7 @@ reservedHeight model me game =
         in
         16
             + row True 40
-            + row (game.playersNeeded > 1) 40
+            + row (game.playersNeeded > 1 && not game.local) 40
             + row (List.length game.players > 1) 30
             + row (me == Nothing) 44
 
@@ -1103,7 +1128,7 @@ viewScores model me game =
                     , Html.Attributes.attribute "style" ("--player-color: " ++ player.color)
                     ]
                     [ span [ class "size-3 rounded-full", style "background" player.color ] []
-                    , span [ class "lg:flex-1", classList [ ( "line-through", player.dead ) ] ] [ text (playerName model.texts me player) ]
+                    , span [ class "lg:flex-1", classList [ ( "line-through", player.dead ) ] ] [ text (playerName model.texts (you me game) player) ]
                     , viewBadges model.texts player
                     , if current then
                         span [ class "text-xs font-medium tracking-wide uppercase", style "color" player.color ]
@@ -1381,7 +1406,7 @@ viewResult model me game =
                         t texts "Done!"
 
                 ( False, [ winner ] ) ->
-                    if isMe me winner then
+                    if isMe (you me game) winner then
                         t texts "You win!"
 
                     else
@@ -1455,7 +1480,7 @@ viewResult model me game =
                     (\player ->
                         li [ class "flex items-center gap-2" ]
                             [ span [ class "size-3 rounded-full", style "background" player.color ] []
-                            , span [ class "flex-1" ] [ text (playerName texts me player) ]
+                            , span [ class "flex-1" ] [ text (playerName texts (you me game) player) ]
                             , viewBadges texts player
                             , span [ class "pl-6 font-semibold tabular-nums" ] [ text (String.fromInt player.score) ]
                             , span [ class "w-10 text-end tabular-nums opacity-70", Html.Attributes.title (t texts "Accuracy") ] [ text (formatAccuracy player.accuracy) ]
@@ -1508,9 +1533,11 @@ viewResult model me game =
                 ]
         , viewRating me
         , let
-            -- In a game with other players, a player starts the next game for all of them
+            -- In a game with other players, a player starts the next game for
+            -- all of them. Not in a local game: the other games have no
+            -- local games.
             ( element, action ) =
-                if me /= Nothing && List.length game.players > 1 then
+                if me /= Nothing && List.length game.players > 1 && not game.local then
                     ( button, onClick StartNextGame )
 
                 else
@@ -1529,8 +1556,9 @@ viewResult model me game =
             , span [ class "inline-block transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" ] [ text "→" ]
             ]
 
-        -- Only a guest who played gets the call to sign in, not a spectator
-        , if model.guest && me /= Nothing then
+        -- Only a guest who played gets the call to sign in, not a spectator.
+        -- A local game saves no scores.
+        , if model.guest && me /= Nothing && not game.local then
             let
                 -- The text around the link, which can be at any place of the text
                 ( before, after ) =

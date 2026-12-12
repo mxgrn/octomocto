@@ -552,3 +552,11 @@ msgstr[1] "Alle %{count} Level"
 #, elixir-autogen, elixir-format
 msgid "Christmas 26"
 msgstr "Weihnachten 26"
+
+#, elixir-autogen, elixir-format
+msgid "Local"
+msgstr "Lokal"
+
+#, elixir-autogen, elixir-format
+msgid "The players take turns."
+msgstr "Die Spieler sind abwechselnd dran."

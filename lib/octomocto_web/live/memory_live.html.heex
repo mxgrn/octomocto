@@ -196,7 +196,7 @@
             :if={@match}
             players={@match.state.players}
             ties={@match.state.ties}
-            me={@match.player_id}
+            me={if(!@settings.local, do: @match.player_id)}
             back={Locale.path(@locale, ~p"/memory/#{@match.id}")}
           />
           <.setting
@@ -205,14 +205,19 @@
             label={dgettext("memory", "Players")}
             icon="hero-users"
             hint={
-              if(@settings.players > 1,
-                do:
+              cond do
+                @settings.local ->
+                  dgettext("memory", "The players take turns.")
+
+                @settings.players > 1 ->
                   dgettext(
                     "memory",
                     "The players take turns. The game starts when all players are in."
-                  ),
-                else: dgettext("memory", "Clear the board as fast as you can.")
-              )
+                  )
+
+                true ->
+                  dgettext("memory", "Clear the board as fast as you can.")
+              end
             }
           >
             <.option
@@ -345,21 +350,26 @@
           >
             <.option
               :for={
-                {value, public, label} <- [
-                  {"public", true, dgettext("memory", "Public")},
-                  {"private", false, dgettext("memory", "Private")}
+                {value, label} <- [
+                  {"public", dgettext("memory", "Public")},
+                  {"private", dgettext("memory", "Private")},
+                  {"local", dgettext("memory", "Local")}
                 ]
               }
               id={"visibility-#{value}"}
-              selected={@settings.public == public}
-              patch={settings_path(@locale, @settings, public: public)}
+              selected={visibility(@settings) == value}
+              patch={settings_path(@locale, @settings, visibility_changes(value, @settings))}
             >
               {label}
             </.option>
           </.setting>
         </div>
 
-        <.start_bar multiplayer={@settings.players > 1} match={@match != nil} />
+        <%!-- A local game starts at once, with no link to share --%>
+        <.start_bar
+          multiplayer={@settings.players > 1 and not @settings.local}
+          match={@match != nil}
+        />
       </div>
 
       <div

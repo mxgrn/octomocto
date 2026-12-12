@@ -365,7 +365,8 @@ defmodule OctomoctoWeb.MemoryLive do
   # A random theme, pairs, no bombs, one player and a public game, when
   # the params do not say otherwise. A number of cards that is not possible
   # changes to the nearest possible one, and a number of bombs to the
-  # nearest smaller possible one.
+  # nearest smaller possible one. A local game (all players on one device)
+  # needs 2 or more players: with one player, it is a private game.
   defp settings(params) do
     theme = if Themes.visible?(params["theme"]), do: params["theme"], else: "random"
 
@@ -389,15 +390,14 @@ defmodule OctomoctoWeb.MemoryLive do
         _ -> 1
       end
 
-    public = params["visibility"] != "private"
-
     %{
       theme: theme,
       set: set,
       cards: cards,
       bombs: bombs,
       players: players,
-      public: public,
+      public: params["visibility"] not in ["private", "local"],
+      local: params["visibility"] == "local" and players > 1,
       match: nil
     }
   end
@@ -451,7 +451,14 @@ defmodule OctomoctoWeb.MemoryLive do
   defp match_settings(settings, nil), do: settings
 
   defp match_settings(settings, %{id: id, state: state}),
-    do: %{settings | players: state.players_needed, public: state.public, match: id}
+    do: %{
+      settings
+      | players: state.players_needed,
+        public: state.public,
+        # A game on a node with older code has no `:local`
+        local: Map.get(state, :local, false),
+        match: id
+    }
 
   defp assign_lobby(socket, entries) do
     assign(socket, lobby: entries, lobby_games: Lobby.games(entries))
@@ -564,6 +571,8 @@ defmodule OctomoctoWeb.MemoryLive do
       bombs: Map.get(state, :bombs, 0),
       players: state.needed,
       public: state.public,
+      # A state from before the local games has no `:local`
+      local: Map.get(state, :local, false),
       match: nil
     }
   end
@@ -588,9 +597,27 @@ defmodule OctomoctoWeb.MemoryLive do
     query = if settings.bombs > 0, do: query ++ [bombs: settings.bombs], else: query
 
     # A public game has no param, so that most links stay short
-    query = if settings.public, do: query, else: query ++ [visibility: "private"]
+    query =
+      case visibility(settings) do
+        "public" -> query
+        visibility -> query ++ [visibility: visibility]
+      end
+
     if settings.match, do: query ++ [match: settings.match], else: query
   end
+
+  # The selected option of the Visibility setting. A game of one player is
+  # never local.
+  defp visibility(%{local: true, players: players}) when players > 1, do: "local"
+  defp visibility(%{public: true}), do: "public"
+  defp visibility(_settings), do: "private"
+
+  # The changes of the settings for an option of the Visibility setting. A
+  # local game has 2 or more players.
+  defp visibility_changes("local", settings),
+    do: [public: false, local: true, players: max(settings.players, 2)]
+
+  defp visibility_changes(value, _settings), do: [public: value == "public", local: false]
 
   # The theme choice of the game in the state: "random" when each new
   # field gets a random theme

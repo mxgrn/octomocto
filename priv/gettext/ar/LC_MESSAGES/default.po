@@ -460,3 +460,7 @@ msgstr "سجّل الدخول لدعوة أصدقائك."
 #, elixir-autogen, elixir-format
 msgid "%{game} Lobby: Open and Ongoing Games"
 msgstr "ردهة %{game}: ألعاب مفتوحة وجارية"
+
+#, elixir-autogen, elixir-format
+msgid "All players play on this device."
+msgstr "يلعب جميع اللاعبين على هذا الجهاز."

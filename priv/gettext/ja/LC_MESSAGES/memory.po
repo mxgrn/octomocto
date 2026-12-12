@@ -549,3 +549,11 @@ msgstr[0] "全%{count}レベル"
 #, elixir-autogen, elixir-format
 msgid "Christmas 26"
 msgstr "クリスマス 26"
+
+#, elixir-autogen, elixir-format
+msgid "Local"
+msgstr "ローカル"
+
+#, elixir-autogen, elixir-format
+msgid "The players take turns."
+msgstr "プレイヤーは順番にめくる。"
