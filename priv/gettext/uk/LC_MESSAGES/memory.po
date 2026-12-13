@@ -559,3 +559,7 @@ msgstr "Гравці ходять по черзі."
 #, elixir-autogen, elixir-format
 msgid "Change the name"
 msgstr "Змінити ім'я"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 27"
+msgstr "Різдво 27"

@@ -556,3 +556,7 @@ msgstr "Oyuncular sırayla oynar."
 #, elixir-autogen, elixir-format
 msgid "Change the name"
 msgstr "Adı değiştir"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 27"
+msgstr "Noel 27"

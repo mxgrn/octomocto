@@ -556,3 +556,7 @@ msgstr "Les joueurs jouent chacun leur tour."
 #, elixir-autogen, elixir-format
 msgid "Change the name"
 msgstr "Changer le nom"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 27"
+msgstr "Noël 27"

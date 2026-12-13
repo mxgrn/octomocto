@@ -568,3 +568,7 @@ msgstr "يلعب اللاعبون بالتناوب."
 #, elixir-autogen, elixir-format
 msgid "Change the name"
 msgstr "تغيير الاسم"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 27"
+msgstr "عيد الميلاد 27"

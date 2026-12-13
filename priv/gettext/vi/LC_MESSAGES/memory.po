@@ -553,3 +553,7 @@ msgstr "Người chơi lần lượt lật thẻ."
 #, elixir-autogen, elixir-format
 msgid "Change the name"
 msgstr "Đổi tên"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 27"
+msgstr "Giáng sinh 27"

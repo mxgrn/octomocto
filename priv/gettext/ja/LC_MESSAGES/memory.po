@@ -553,3 +553,7 @@ msgstr "プレイヤーは順番にめくる。"
 #, elixir-autogen, elixir-format
 msgid "Change the name"
 msgstr "名前を変更"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 27"
+msgstr "クリスマス 27"

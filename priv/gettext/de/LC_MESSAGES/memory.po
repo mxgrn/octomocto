@@ -556,3 +556,7 @@ msgstr "Die Spieler sind abwechselnd dran."
 #, elixir-autogen, elixir-format
 msgid "Change the name"
 msgstr "Namen ändern"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 27"
+msgstr "Weihnachten 27"

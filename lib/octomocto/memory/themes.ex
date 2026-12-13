@@ -7,10 +7,33 @@ defmodule Octomocto.Memory.Themes do
   marks a theme with `new: true` as new. A theme with `hidden: true` is
   not in the theme picker and no new game gets it. It stays here for the
   games and the results that have it.
+
+  A theme with a `season` shows only in that season. The season is
+  `{first, last}`, and the two days are in the season. The dates are in
+  UTC. Out of its season, a theme is the same as a hidden theme.
+
+  When each day is a `{month, day}`, the season is each year, and it can
+  go into the next year. A day can also be a `{year, month, day}`. Then
+  the season is only one time. A day without a year is then the nearest
+  such day: after the first day, or before the last day.
   """
 
   @themes [
-    %{name: "christmas_26", title: "Christmas 26", cards: 100, cover: 76, new: true},
+    %{
+      name: "christmas_26",
+      title: "Christmas 26",
+      cards: 100,
+      cover: 76,
+      new: true,
+      season: {{12, 1}, {2027, 1, 14}}
+    },
+    %{
+      name: "christmas_27",
+      title: "Christmas 27",
+      cards: 70,
+      cover: 3,
+      season: {{2027, 12, 1}, {1, 14}}
+    },
     %{name: "sushi", title: "Sushi", cards: 50, cover: 2},
     %{name: "food", title: "Food", cards: 230, cover: 31},
     %{name: "desert", title: "Desert", cards: 50},
@@ -31,26 +54,65 @@ defmodule Octomocto.Memory.Themes do
     %{name: "space", title: "Space", cards: 50}
   ]
 
-  @doc "The themes that a new game can get, in the order of the theme picker."
-  def list, do: Enum.reject(@themes, & &1[:hidden])
+  @doc """
+  The themes that a new game can get on the `date`, in the order of the
+  theme picker.
+  """
+  def list(date \\ Date.utc_today()), do: Enum.filter(@themes, &shown?(&1, date))
+
+  defp shown?(theme, date), do: !theme[:hidden] and in_season?(theme[:season], date)
 
   @doc """
-  The themes of `list/0` in the order of the theme picker for a player
+  True when the `date` is in the `season` of a theme (see the module
+  documentation). A theme without a season is always in season.
+  """
+  def in_season?(nil, _date), do: true
+
+  def in_season?({{_, _} = first, {_, _} = last}, date) do
+    day = {date.month, date.day}
+
+    if first <= last,
+      do: first <= day and day <= last,
+      else: first <= day or day <= last
+  end
+
+  def in_season?({first, last}, date) do
+    {first, last} = dates(first, last)
+    Date.compare(date, first) != :lt and Date.compare(date, last) != :gt
+  end
+
+  # The dates of a season that has a year in one or two of its days.
+  defp dates({year, month, day}, {last_month, last_day}) do
+    last_year = if {last_month, last_day} < {month, day}, do: year + 1, else: year
+    {Date.new!(year, month, day), Date.new!(last_year, last_month, last_day)}
+  end
+
+  defp dates({month, day}, {last_year, last_month, last_day}) do
+    year = if {month, day} > {last_month, last_day}, do: last_year - 1, else: last_year
+    {Date.new!(year, month, day), Date.new!(last_year, last_month, last_day)}
+  end
+
+  defp dates({year, month, day}, {last_year, last_month, last_day}),
+    do: {Date.new!(year, month, day), Date.new!(last_year, last_month, last_day)}
+
+  @doc """
+  The themes of `list/1` in the order of the theme picker for a player
   with the `counts` of results for each theme name (see
   `Octomocto.Memory.theme_counts/2`). The new themes are first, so that
   the player sees them. Then the most used themes. The themes with the
-  same count keep the order of `list/0`.
+  same count keep the order of `list/1`.
   """
-  def by_use(counts) do
-    {new, others} = Enum.split_with(list(), & &1[:new])
+  def by_use(counts, date \\ Date.utc_today()) do
+    {new, others} = Enum.split_with(list(date), & &1[:new])
     new ++ Enum.sort_by(others, &(-Map.get(counts, &1.name, 0)))
   end
 
-  @doc "Gives the theme with the name, also a hidden theme, or nil."
+  @doc "Gives the theme with the name, also a theme that does not show, or nil."
   def get(name), do: Enum.find(@themes, &(&1.name == name))
 
-  @doc "True when a new game can get the theme with the name."
-  def visible?(name), do: Enum.any?(list(), &(&1.name == name))
+  @doc "True when a new game can get the theme with the name on the `date`."
+  def visible?(name, date \\ Date.utc_today()),
+    do: Enum.any?(list(date), &(&1.name == name))
 
   @doc """
   The themes that have enough images for a field of `cards` cards in sets

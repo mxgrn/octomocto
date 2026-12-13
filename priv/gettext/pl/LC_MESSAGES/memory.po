@@ -559,3 +559,7 @@ msgstr "Gracze grają po kolei."
 #, elixir-autogen, elixir-format
 msgid "Change the name"
 msgstr "Zmień imię"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 27"
+msgstr "Święta 27"
