@@ -564,3 +564,7 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Children's Day"
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Valentine's Day"
+msgstr ""

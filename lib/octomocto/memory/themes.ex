@@ -42,6 +42,14 @@ defmodule Octomocto.Memory.Themes do
       new: true,
       season: {{5, 25}, {6, 7}}
     },
+    %{
+      name: "valentines_day",
+      title: "Valentine's Day",
+      cards: 50,
+      cover: 14,
+      new: true,
+      season: {{2, 1}, {2, 14}}
+    },
     %{name: "sushi", title: "Sushi", cards: 50, cover: 2},
     %{name: "food", title: "Food", cards: 230, cover: 31},
     %{name: "desert", title: "Desert", cards: 50},

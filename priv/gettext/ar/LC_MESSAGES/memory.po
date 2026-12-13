@@ -576,3 +576,7 @@ msgstr "عيد الميلاد 27"
 #, elixir-autogen, elixir-format
 msgid "Children's Day"
 msgstr "يوم الطفل"
+
+#, elixir-autogen, elixir-format
+msgid "Valentine's Day"
+msgstr "عيد الحب"

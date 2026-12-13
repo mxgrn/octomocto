@@ -561,3 +561,7 @@ msgstr "Giáng sinh 27"
 #, elixir-autogen, elixir-format
 msgid "Children's Day"
 msgstr "Ngày Thiếu nhi"
+
+#, elixir-autogen, elixir-format
+msgid "Valentine's Day"
+msgstr "Lễ Tình nhân"
