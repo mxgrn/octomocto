@@ -557,3 +557,7 @@ msgstr "Đổi tên"
 #, elixir-autogen, elixir-format
 msgid "Christmas 27"
 msgstr "Giáng sinh 27"
+
+#, elixir-autogen, elixir-format
+msgid "Children's Day"
+msgstr "Ngày Thiếu nhi"

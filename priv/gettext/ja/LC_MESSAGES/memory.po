@@ -557,3 +557,7 @@ msgstr "名前を変更"
 #, elixir-autogen, elixir-format
 msgid "Christmas 27"
 msgstr "クリスマス 27"
+
+#, elixir-autogen, elixir-format
+msgid "Children's Day"
+msgstr "こどもの日"

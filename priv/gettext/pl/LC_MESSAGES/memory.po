@@ -563,3 +563,7 @@ msgstr "Zmień imię"
 #, elixir-autogen, elixir-format
 msgid "Christmas 27"
 msgstr "Święta 27"
+
+#, elixir-autogen, elixir-format
+msgid "Children's Day"
+msgstr "Dzień Dziecka"

@@ -11,6 +11,12 @@ defmodule Octomocto.Memory.ThemesTest do
     assert names(~D[2027-12-25]) |> Enum.filter(&(&1 =~ "christmas")) == ["christmas_27"]
   end
 
+  test "list/1 has a theme with a season without a year each year" do
+    assert "childrens_day" in names(~D[2027-05-25])
+    refute "childrens_day" in names(~D[2027-06-08])
+    assert "childrens_day" in names(~D[2028-06-01])
+  end
+
   test "in_season?/2 without a year: each year, also into the next year" do
     season = {{12, 1}, {1, 14}}
 
