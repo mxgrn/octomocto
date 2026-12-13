@@ -5,10 +5,12 @@ defmodule Octomocto.Memory.Result do
   which results can be compared, for example
   `%{"set" => 2, "cards" => 16, "players" => 1}`. A run of the campaign
   also has its `"campaign"` level, and it can stop at an error: then the
-  score is the cards that the player cleared. The theme is not in the
-  settings: it does not change how hard the game is. It is in `theme`, to
-  see which themes are popular. It is nil in the results from before the
-  theme.
+  score is the cards that the player cleared. A field of a local game (all
+  players on one device) has `"local" => true`, and its rows have no user
+  and no guest: they are only for the count of the games. The theme is not
+  in the settings: it does not change how hard the game is. It is in
+  `theme`, to see which themes are popular. It is nil in the results from
+  before the theme.
 
   The `correct` and `errors` flips give the accuracy of the player (see
   `Octomocto.Memory.accuracy/1`). They are nil in the results from before

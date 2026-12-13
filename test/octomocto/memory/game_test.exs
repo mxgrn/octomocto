@@ -133,13 +133,23 @@ defmodule Octomocto.Memory.GameTest do
     end
 
     @tag players: 2, config: [local: true]
-    test "a finished field of a local game counts a win and saves no results",
-         %{id: id, pid: pid} do
+    test "a finished field of a local game counts a win", %{id: id, pid: pid} do
       {:ok, first, _} = Memory.join(id)
       clear_field(id, pid, first)
 
       assert {:ok, nil, %{finished: true, players: [%{wins: 1}, _]}} = Memory.watch(id)
-      assert Repo.aggregate(Memory.Result, :count) == 0
+    end
+
+    @tag players: 2, config: [local: true]
+    test "the results of a local game have a mark and no user", %{id: id, pid: pid} do
+      {:ok, first, _} = Memory.join(id, user_fixture().id)
+      clear_field(id, pid, first)
+      _ = :sys.get_state(pid)
+
+      settings = %{"set" => 2, "cards" => 16, "players" => 2, "local" => true}
+
+      assert [%{settings: ^settings, user_id: nil}, %{settings: ^settings, user_id: nil}] =
+               Repo.all(Memory.Result)
     end
 
     @tag players: 2, config: [local: true]

@@ -52,8 +52,11 @@ defmodule Octomocto.Memory.Game do
   In a local game (`local`), all players play on one device: the first
   process that joins holds all seats, and each seat is known by its color.
   A flip from that process is a flip of the player of the turn. The seats
-  leave and come back together. A local game is never public, and it saves
-  no results, because one person can hold all seats.
+  leave and come back together. A local game is never public. One person
+  can hold all its seats, so its results are only for the count of the
+  games (see `Octomocto.Stats`): they have no user and no guest, and
+  `"local"` in their settings keeps them out of the lists of the settings
+  page.
 
   A field can have bombs (`bombs`): single cards that take the places of 1
   to 3 sets. A bomb is never part of a set. The first player who turns a
@@ -776,7 +779,19 @@ defmodule Octomocto.Memory.Game do
 
   defp count_win(state), do: state
 
-  # A local game saves no results: one person can hold all its seats
+  # The results of a local game are only for the count of the games: its
+  # seats have no user and no guest, and "local" in the settings keeps the
+  # results out of the lists of the settings page, which look for the exact
+  # settings. A local game makes no friends.
+  defp save_results(%{local: true} = state)
+       when state.finished_at != nil and map_size(state.players) == state.needed do
+    settings = state |> result_settings() |> Map.put("local", true)
+    elapsed_ms = state.finished_at - state.started_at
+    players = Map.values(state.players)
+    Memory.save_results(state.field_id, settings, state.theme, elapsed_ms, players)
+    state
+  end
+
   defp save_results(%{local: true} = state), do: state
 
   # A run of the campaign is also a result, also when it stopped at an
@@ -807,20 +822,23 @@ defmodule Octomocto.Memory.Game do
     state
   end
 
-  # A field with bombs has them in the settings, so that its results are
-  # not in the lists of the fields with no bombs
   defp save_results(state)
        when state.finished_at != nil and map_size(state.players) == state.needed and
               not state.failed do
-    settings = %{"set" => state.set, "cards" => state.size, "players" => state.needed}
-    settings = if state.bombs > 0, do: Map.put(settings, "bombs", state.bombs), else: settings
     players = Map.values(state.players)
     elapsed_ms = state.finished_at - state.started_at
-    Memory.save_results(state.field_id, settings, state.theme, elapsed_ms, players)
+    Memory.save_results(state.field_id, result_settings(state), state.theme, elapsed_ms, players)
     GameEnd.finished(state)
   end
 
   defp save_results(state), do: state
+
+  # A field with bombs has them in the settings, so that its results are
+  # not in the lists of the fields with no bombs
+  defp result_settings(state) do
+    settings = %{"set" => state.set, "cards" => state.size, "players" => state.needed}
+    if state.bombs > 0, do: Map.put(settings, "bombs", state.bombs), else: settings
+  end
 
   defp now, do: Seats.now()
 
