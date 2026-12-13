@@ -685,11 +685,11 @@ defmodule OctomoctoWeb.MemoryLive do
     dgettext_noop("memory", "Halloween"),
     dgettext_noop("memory", "Flags"),
     dgettext_noop("memory", "Cats"),
-    dgettext_noop("memory", "Space"),
     dgettext_noop("memory", "Christmas 26"),
     dgettext_noop("memory", "Christmas 27"),
     dgettext_noop("memory", "Children's Day"),
-    dgettext_noop("memory", "Valentine's Day")
+    dgettext_noop("memory", "Valentine's Day"),
+    dgettext_noop("memory", "Snowflakes")
   ]
 
   @doc "The title of a theme in the language of the page."
@@ -757,7 +757,7 @@ defmodule OctomoctoWeb.MemoryLive do
         {dgettext("memory", "A new theme for each game.")}
       </p>
       <div :if={@theme != "random"} class="memory-themes-box">
-        <div id="memory-themes" class="memory-themes grid gap-3">
+        <div id="memory-themes" class="memory-themes grid">
           <.link
             :for={theme <- @themes}
             id={"theme-#{theme.name}"}
@@ -772,12 +772,22 @@ defmodule OctomoctoWeb.MemoryLive do
               )
             ]}
           >
-            <span
-              :if={theme[:new]}
-              id={"theme-#{theme.name}-new"}
-              class="absolute -top-1.5 -end-1.5 z-10 rounded-full bg-octo-orange px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-none tracking-wide text-white shadow-sm"
-            >
-              New
+            <%!-- The badges are one below the other at the top end corner --%>
+            <span class="absolute -top-1.5 -end-1.5 z-10 flex flex-col items-end gap-0.5">
+              <span
+                :if={theme[:new]}
+                id={"theme-#{theme.name}-new"}
+                class="rounded-full bg-octo-orange px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-none tracking-wide text-white shadow-sm"
+              >
+                New
+              </span>
+              <span
+                :if={theme[:hard]}
+                id={"theme-#{theme.name}-hard"}
+                class="rounded-full bg-slate-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase leading-none text-white shadow-sm dark:bg-slate-500"
+              >
+                {dgettext("memory", "Hard")}
+              </span>
             </span>
             <img
               src={~p"/images/memory/#{theme.name}/#{Themes.cover(theme.name)}"}

@@ -305,10 +305,6 @@ msgid "Cats"
 msgstr "Mèo"
 
 #, elixir-autogen, elixir-format
-msgid "Space"
-msgstr "Vũ trụ"
-
-#, elixir-autogen, elixir-format
 msgid "Change settings"
 msgstr "Đổi cài đặt"
 
@@ -565,3 +561,11 @@ msgstr "Ngày Thiếu nhi"
 #, elixir-autogen, elixir-format
 msgid "Valentine's Day"
 msgstr "Lễ Tình nhân"
+
+#, elixir-autogen, elixir-format
+msgid "Snowflakes"
+msgstr "Bông tuyết"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "Khó"

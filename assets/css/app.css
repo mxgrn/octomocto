@@ -593,8 +593,8 @@ html:has(.is-playing) body {
 [data-theme=dark] .memory-card-face { background: #3a4252; }
 /* The dark theme keeps the brand indigo back */
 [data-theme=dark] .memory-card-back { background: url("/images/card-back.svg") center / auto 72% no-repeat, #5e5ec9; }
-/* The Cats and Space images are black line art. They show white on dark faces. */
-[data-theme=dark] :is(img[src*="/images/memory/cats/"], img[src*="/images/memory/space/"]) { filter: invert(1); }
+/* The Cats images are black line art. They show white on dark faces. */
+[data-theme=dark] img[src*="/images/memory/cats/"] { filter: invert(1); }
 
 @media (prefers-reduced-motion: reduce) {
   .memory-card-inner { transition: none; }
@@ -605,18 +605,20 @@ html:has(.is-playing) body {
    it does not catch the vertical scroll of the page. It shows 3.5 to
    7.5 themes, so that the cut theme and the scroll bar show that there
    are more themes. The number of themes follows the width of the box,
-   so that a theme is 5 to 7rem wide: almost a square, with space for
-   its title. The padding keeps the rings and the "New" badges in the
-   scroll box. */
+   so that a theme is 4.5 to 6.5rem wide: almost a square, with space
+   for its title. The padding keeps the rings and the badges in the
+   scroll box. The gap is larger than the two badges that go out of
+   their themes, so that the badges of two themes do not touch. */
 .memory-themes-box { container-type: inline-size; }
 .memory-themes {
   --cols: 3.5;
-  --gap: 0.75rem;
+  --gap: 1.25rem;
   --pad: 0.375rem;
   --bar: 8px;
   /* The box is 2 pads wider than the container (negative margins), and
      the row starts after 1 pad. --cols - 0.5 gaps are in view. */
   --col: calc((100cqw + var(--pad) - (var(--cols) - 0.5) * var(--gap)) / var(--cols));
+  gap: var(--gap);
   grid-auto-flow: column;
   grid-template-rows: auto;
   grid-auto-columns: var(--col);

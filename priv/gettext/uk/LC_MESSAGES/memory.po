@@ -307,10 +307,6 @@ msgid "Cats"
 msgstr "Коти"
 
 #, elixir-autogen, elixir-format
-msgid "Space"
-msgstr "Космос"
-
-#, elixir-autogen, elixir-format
 msgid "Change settings"
 msgstr "Змінити налаштування"
 
@@ -571,3 +567,11 @@ msgstr "День дітей"
 #, elixir-autogen, elixir-format
 msgid "Valentine's Day"
 msgstr "День закоханих"
+
+#, elixir-autogen, elixir-format
+msgid "Snowflakes"
+msgstr "Сніжинки"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "Складна"

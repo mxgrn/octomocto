@@ -4,7 +4,8 @@ defmodule Octomocto.Memory.Themes do
   `priv/static/images/memory/<name>/`, with the names `1.svg` to `<cards>.svg`.
   The cover card shows the theme in the theme picker and the lobby. It is
   card 1, unless the theme sets a different `cover`. The theme picker
-  marks a theme with `new: true` as new. A theme with `hidden: true` is
+  marks a theme with `new: true` as new, and a theme with `hard: true` as
+  hard: its cards are almost the same. A theme with `hidden: true` is
   not in the theme picker and no new game gets it. It stays here for the
   games and the results that have it.
 
@@ -50,6 +51,7 @@ defmodule Octomocto.Memory.Themes do
       new: true,
       season: {{2, 1}, {2, 14}}
     },
+    %{name: "snowflakes", title: "Snowflakes", cards: 50, new: true, hard: true},
     %{name: "sushi", title: "Sushi", cards: 50, cover: 2},
     %{name: "food", title: "Food", cards: 230, cover: 31},
     %{name: "desert", title: "Desert", cards: 50},
@@ -66,8 +68,7 @@ defmodule Octomocto.Memory.Themes do
     %{name: "music", title: "Music", cards: 50},
     %{name: "halloween", title: "Halloween", cards: 48},
     %{name: "flags", title: "Flags", cards: 50, cover: 49},
-    %{name: "cats", title: "Cats", cards: 50},
-    %{name: "space", title: "Space", cards: 50}
+    %{name: "cats", title: "Cats", cards: 50, hard: true}
   ]
 
   @doc """

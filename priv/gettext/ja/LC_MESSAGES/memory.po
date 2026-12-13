@@ -305,10 +305,6 @@ msgid "Cats"
 msgstr "猫"
 
 #, elixir-autogen, elixir-format
-msgid "Space"
-msgstr "宇宙"
-
-#, elixir-autogen, elixir-format
 msgid "Change settings"
 msgstr "設定を変える"
 
@@ -565,3 +561,11 @@ msgstr "こどもの日"
 #, elixir-autogen, elixir-format
 msgid "Valentine's Day"
 msgstr "バレンタイン"
+
+#, elixir-autogen, elixir-format
+msgid "Snowflakes"
+msgstr "雪の結晶"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "難しい"
