@@ -57,7 +57,7 @@ defmodule Octomocto.Memory.Themes do
     %{name: "monsters", title: "Monsters", cards: 100, cover: 4},
     %{name: "insects", title: "Insects", cards: 50},
     %{name: "eighties", title: "Eighties", cards: 40},
-    %{name: "spring", title: "Spring", cards: 38},
+    %{name: "spring", title: "Spring", cards: 50, cover: 17},
     %{name: "flowers", title: "Flowers", cards: 50},
     %{name: "birds", title: "Birds", cards: 49},
     %{name: "pets", title: "Pets", cards: 50},
