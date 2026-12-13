@@ -572,3 +572,7 @@ msgstr "Flocons de neige"
 #, elixir-autogen, elixir-format
 msgid "Hard"
 msgstr "Difficile"
+
+#, elixir-autogen, elixir-format
+msgid "Butterflies"
+msgstr "Papillons"

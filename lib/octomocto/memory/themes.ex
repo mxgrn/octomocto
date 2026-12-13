@@ -16,7 +16,9 @@ defmodule Octomocto.Memory.Themes do
   When each day is a `{month, day}`, the season is each year, and it can
   go into the next year. A day can also be a `{year, month, day}`. Then
   the season is only one time. A day without a year is then the nearest
-  such day: after the first day, or before the last day.
+  such day: after the first day, or before the last day. When the last
+  day is `nil`, the season has no end: the theme shows from the first
+  day, which must have a year.
   """
 
   @themes [
@@ -52,6 +54,14 @@ defmodule Octomocto.Memory.Themes do
       season: {{2, 1}, {2, 14}}
     },
     %{name: "snowflakes", title: "Snowflakes", cards: 50, new: true, hard: true},
+    %{
+      name: "butterflies",
+      title: "Butterflies",
+      cards: 50,
+      cover: 16,
+      new: true,
+      season: {{2027, 3, 1}, nil}
+    },
     %{name: "sushi", title: "Sushi", cards: 50, cover: 2},
     %{name: "food", title: "Food", cards: 230, cover: 31},
     %{name: "desert", title: "Desert", cards: 50},
@@ -92,6 +102,9 @@ defmodule Octomocto.Memory.Themes do
       do: first <= day and day <= last,
       else: first <= day or day <= last
   end
+
+  def in_season?({{year, month, day}, nil}, date),
+    do: Date.compare(date, Date.new!(year, month, day)) != :lt
 
   def in_season?({first, last}, date) do
     {first, last} = dates(first, last)

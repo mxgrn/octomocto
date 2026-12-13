@@ -45,6 +45,14 @@ defmodule Octomocto.Memory.ThemesTest do
     refute Themes.in_season?(season, ~D[2028-12-01])
   end
 
+  test "in_season?/2 with a year in the first day and no last day: from that day, with no end" do
+    season = {{2027, 3, 1}, nil}
+
+    refute Themes.in_season?(season, ~D[2027-02-28])
+    assert Themes.in_season?(season, ~D[2027-03-01])
+    assert Themes.in_season?(season, ~D[2030-01-01])
+  end
+
   test "visible?/2 is false for a theme out of its season" do
     assert Themes.visible?("christmas_26", ~D[2026-12-25])
     refute Themes.visible?("christmas_26", ~D[2027-06-01])

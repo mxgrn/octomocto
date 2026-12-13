@@ -572,3 +572,7 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Hard"
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Butterflies"
+msgstr ""

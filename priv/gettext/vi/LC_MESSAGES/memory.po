@@ -569,3 +569,7 @@ msgstr "Bông tuyết"
 #, elixir-autogen, elixir-format
 msgid "Hard"
 msgstr "Khó"
+
+#, elixir-autogen, elixir-format
+msgid "Butterflies"
+msgstr "Bướm"

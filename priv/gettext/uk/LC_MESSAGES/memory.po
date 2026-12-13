@@ -575,3 +575,7 @@ msgstr "Сніжинки"
 #, elixir-autogen, elixir-format
 msgid "Hard"
 msgstr "Складна"
+
+#, elixir-autogen, elixir-format
+msgid "Butterflies"
+msgstr "Метелики"

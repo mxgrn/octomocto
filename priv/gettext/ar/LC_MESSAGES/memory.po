@@ -584,3 +584,7 @@ msgstr "ندف الثلج"
 #, elixir-autogen, elixir-format
 msgid "Hard"
 msgstr "صعب"
+
+#, elixir-autogen, elixir-format
+msgid "Butterflies"
+msgstr "فراشات"

@@ -572,3 +572,7 @@ msgstr "Schneeflocken"
 #, elixir-autogen, elixir-format
 msgid "Hard"
 msgstr "Schwer"
+
+#, elixir-autogen, elixir-format
+msgid "Butterflies"
+msgstr "Schmetterlinge"

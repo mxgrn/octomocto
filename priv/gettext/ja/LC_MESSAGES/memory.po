@@ -569,3 +569,7 @@ msgstr "雪の結晶"
 #, elixir-autogen, elixir-format
 msgid "Hard"
 msgstr "難しい"
+
+#, elixir-autogen, elixir-format
+msgid "Butterflies"
+msgstr "チョウ"

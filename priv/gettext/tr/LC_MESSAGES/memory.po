@@ -572,3 +572,7 @@ msgstr "Kar taneleri"
 #, elixir-autogen, elixir-format
 msgid "Hard"
 msgstr "Zor"
+
+#, elixir-autogen, elixir-format
+msgid "Butterflies"
+msgstr "Kelebekler"

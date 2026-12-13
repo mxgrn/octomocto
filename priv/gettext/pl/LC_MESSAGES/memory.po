@@ -575,3 +575,7 @@ msgstr "Płatki śniegu"
 #, elixir-autogen, elixir-format
 msgid "Hard"
 msgstr "Trudne"
+
+#, elixir-autogen, elixir-format
+msgid "Butterflies"
+msgstr "Motyle"
