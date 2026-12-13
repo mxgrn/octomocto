@@ -576,3 +576,7 @@ msgstr "Zor"
 #, elixir-autogen, elixir-format
 msgid "Butterflies"
 msgstr "Kelebekler"
+
+#, elixir-autogen, elixir-format
+msgid "Japan"
+msgstr "Japonya"

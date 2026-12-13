@@ -573,3 +573,7 @@ msgstr "難しい"
 #, elixir-autogen, elixir-format
 msgid "Butterflies"
 msgstr "チョウ"
+
+#, elixir-autogen, elixir-format
+msgid "Japan"
+msgstr "日本"

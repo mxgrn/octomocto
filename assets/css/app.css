@@ -593,8 +593,8 @@ html:has(.is-playing) body {
 [data-theme=dark] .memory-card-face { background: #3a4252; }
 /* The dark theme keeps the brand indigo back */
 [data-theme=dark] .memory-card-back { background: url("/images/card-back.svg") center / auto 72% no-repeat, #5e5ec9; }
-/* The Cats images are black line art. They show white on dark faces. */
-[data-theme=dark] img[src*="/images/memory/cats/"] { filter: invert(1); }
+/* The Cats and Japan images are black art. They show white on dark faces. */
+[data-theme=dark] :is(img[src*="/images/memory/cats/"], img[src*="/images/memory/japan/"]) { filter: invert(1); }
 
 @media (prefers-reduced-motion: reduce) {
   .memory-card-inner { transition: none; }

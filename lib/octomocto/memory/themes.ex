@@ -62,6 +62,15 @@ defmodule Octomocto.Memory.Themes do
       new: true,
       season: {{2027, 3, 1}, nil}
     },
+    %{
+      name: "japan",
+      title: "Japan",
+      cards: 168,
+      cover: 76,
+      new: true,
+      hard: true,
+      season: {{2027, 11, 3}, nil}
+    },
     %{name: "sushi", title: "Sushi", cards: 50, cover: 2},
     %{name: "food", title: "Food", cards: 230, cover: 31},
     %{name: "desert", title: "Desert", cards: 50},

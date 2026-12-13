@@ -576,3 +576,7 @@ msgstr "Difficile"
 #, elixir-autogen, elixir-format
 msgid "Butterflies"
 msgstr "Papillons"
+
+#, elixir-autogen, elixir-format
+msgid "Japan"
+msgstr "Japon"

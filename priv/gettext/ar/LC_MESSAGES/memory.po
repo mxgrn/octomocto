@@ -588,3 +588,7 @@ msgstr "صعب"
 #, elixir-autogen, elixir-format
 msgid "Butterflies"
 msgstr "فراشات"
+
+#, elixir-autogen, elixir-format
+msgid "Japan"
+msgstr "اليابان"

@@ -573,3 +573,7 @@ msgstr "Khó"
 #, elixir-autogen, elixir-format
 msgid "Butterflies"
 msgstr "Bướm"
+
+#, elixir-autogen, elixir-format
+msgid "Japan"
+msgstr "Nhật Bản"

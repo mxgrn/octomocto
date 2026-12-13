@@ -579,3 +579,7 @@ msgstr "Trudne"
 #, elixir-autogen, elixir-format
 msgid "Butterflies"
 msgstr "Motyle"
+
+#, elixir-autogen, elixir-format
+msgid "Japan"
+msgstr "Japonia"
