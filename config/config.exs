@@ -35,9 +35,7 @@ config :mnesiac,
     Octomocto.Echo.Store,
     Octomocto.Mahjong.Store,
     Octomocto.Overlap.Store,
-    Octomocto.Snap.Store,
     Octomocto.Afterglow.Store,
-    Octomocto.InkTrail.Store,
     Octomocto.Afterglow.TurnStore,
     Octomocto.Schulte.TableStore,
     Octomocto.Graze.Store,
@@ -94,7 +92,7 @@ config :understudy,
      },
      rules: [
        ~s(Never translate "Octomocto", "Octo" or "Mocto".),
-       "Never translate the game names: Ink Trail, Nimble Mosaic, Schulte Table, Graze & Dodge, Right on Track, Memory, Set, Sudoku Race, Echo Chamber, Mahjong Race, Overlap, Snap, Afterglow Memory.",
+       "Never translate the game names: Nimble Mosaic, Schulte Table, Graze & Dodge, Right on Track, Memory, Set, Sudoku Race, Echo Chamber, Mahjong Race, Overlap, Afterglow Memory.",
        "The text is Markdown. Keep the Markdown syntax, the line breaks and the URLs of the links unchanged.",
        "In French, put a space before ! ? : and ;, but never before a comma or a period, also not after a link."
      ]}

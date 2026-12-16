@@ -145,11 +145,18 @@ defmodule Octomocto.Notifications do
   end
 
   defp unread(user_id) do
-    from n in Notification,
+    from n in shown(),
       join: u in User,
       on: u.id == n.user_id,
       where: n.user_id == ^user_id,
       where: is_nil(u.notifications_seen_at) or n.inserted_at > u.notifications_seen_at
+  end
+
+  # A lost first place in a game that the site no longer has does not show:
+  # the notification stays in the database, but the game has no page
+  defp shown do
+    games = Enum.map(OctomoctoWeb.HomeLive.games(), & &1.id)
+    from n in Notification, where: is_nil(n.game) or n.game in ^games
   end
 
   # The broadcasts after the signup and after the last visit of the page
@@ -176,7 +183,7 @@ defmodule Octomocto.Notifications do
   """
   def list(user_id) do
     newest =
-      from n in Notification,
+      from n in shown(),
         where: n.user_id == ^user_id,
         order_by: [desc: n.inserted_at, desc: n.id],
         limit: ^limit(),

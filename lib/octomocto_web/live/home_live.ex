@@ -19,7 +19,6 @@ defmodule OctomoctoWeb.HomeLive do
     EchoLive,
     GameIcons,
     GrazeLive,
-    InkTrailLive,
     MahjongLive,
     MemoryLive,
     OverlapLive,
@@ -31,20 +30,6 @@ defmodule OctomoctoWeb.HomeLive do
   }
 
   @games [
-    %{
-      id: "ink-trail",
-      tags: ["memory"],
-      name: "Ink Trail",
-      description:
-        dgettext_noop(
-          "home",
-          "Follow the leader octopus from cave to cave, some jets behind it. The better you follow, the further behind you jet (yes, that’s the reward)."
-        ),
-      path: "/ink-trail",
-      icon_class: "bg-cyan-500/10 dark:bg-cyan-400/15",
-      # Not suggested at the end of a multiplayer game, see `OctomoctoWeb.NextGame`
-      single_player: true
-    },
     %{
       id: "nimble-mosaic",
       tags: ["speed", "attention"],
@@ -168,20 +153,6 @@ defmodule OctomoctoWeb.HomeLive do
       icon_class: "bg-pink-500/10 dark:bg-pink-400/15"
     },
     %{
-      id: "snap",
-      tags: ["speed", "memory"],
-      name: "Snap",
-      description:
-        dgettext_noop(
-          "home",
-          "Is the new card the same as the card before it? You have 45 seconds. Make no mistakes to grow the multiplier up to x5."
-        ),
-      path: "/snap",
-      icon_class: "bg-teal-500/10 dark:bg-teal-400/15",
-      # Not suggested at the end of a multiplayer game, see `OctomoctoWeb.NextGame`
-      single_player: true
-    },
-    %{
       id: "afterglow",
       tags: ["memory"],
       name: "Afterglow Memory",
@@ -273,8 +244,6 @@ defmodule OctomoctoWeb.HomeLive do
     "overlap" => {Octomocto.Overlap.Game, Octomocto.Overlap.Store, OverlapLive},
     "schulte" => {Octomocto.Schulte.Game, Octomocto.Schulte.TableStore, SchulteLive},
     "graze" => {Octomocto.Graze.Game, Octomocto.Graze.Store, GrazeLive},
-    # Others can only watch these single-player games
-    "ink-trail" => {Octomocto.InkTrail.Game, Octomocto.InkTrail.Store, InkTrailLive},
     # Only the games with turns: the solo games of Afterglow are never in the lists
     "afterglow" => {Octomocto.Afterglow.TurnGame, Octomocto.Afterglow.TurnStore, AfterglowLive}
   }

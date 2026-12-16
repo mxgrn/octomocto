@@ -6,7 +6,7 @@ defmodule Octomocto.PlayersTest do
 
   alias Octomocto.Friends.Follow
   alias Octomocto.Guests.Guest
-  alias Octomocto.{Players, NimbleMosaic, Snap}
+  alias Octomocto.{Players, NimbleMosaic, Overlap}
 
   @settings %{"type" => "random", "mode" => "easy", "players" => 1}
 
@@ -22,11 +22,11 @@ defmodule Octomocto.PlayersTest do
 
     NimbleMosaic.save_results("a", @settings, 1000, [%{user_id: user.id, score: 90}])
     NimbleMosaic.save_results("b", @settings, 1000, [%{user_id: user.id, score: 90}])
-    Snap.save_results("c", %{}, 0, [%{user_id: user.id, score: 5, correct: 5, wrong: 0}])
+    Overlap.save_results("c", %{}, 1000, [%{user_id: user.id, score: 5}])
 
     assert %{
              guest: false,
-             games: %{"nimble-mosaic" => 2, "snap" => 1},
+             games: %{"nimble-mosaic" => 2, "overlap" => 1},
              followers: 1,
              following: 1
            } =
@@ -61,9 +61,9 @@ defmodule Octomocto.PlayersTest do
   test "profile/1 gives the time of the last finished game in all games" do
     user = user_fixture()
     NimbleMosaic.save_results("a", @settings, 1000, [%{user_id: user.id, score: 90}])
-    Snap.save_results("b", %{}, 0, [%{user_id: user.id, score: 5, correct: 5, wrong: 0}])
+    Overlap.save_results("b", %{}, 1000, [%{user_id: user.id, score: 5}])
 
-    last = Repo.one!(from r in Snap.Result, select: r.inserted_at)
+    last = Repo.one!(from r in Overlap.Result, select: r.inserted_at)
 
     assert %{last_played_at: ^last} = Players.profile(user.public_id)
   end

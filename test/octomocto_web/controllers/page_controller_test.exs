@@ -14,7 +14,6 @@ defmodule OctomoctoWeb.PageControllerTest do
     assert hrefs == [
              "/nimble-mosaic",
              "/memory",
-             "/ink-trail",
              "/schulte",
              "/graze",
              "/trains",
@@ -23,20 +22,8 @@ defmodule OctomoctoWeb.PageControllerTest do
              "/echo",
              "/mahjong",
              "/overlap",
-             "/snap",
              "/afterglow"
            ]
-  end
-
-  test "GET / marks only the single-player games", %{conn: conn} do
-    conn = get(conn, ~p"/")
-
-    ids =
-      LazyHTML.from_document(html_response(conn, 200))
-      |> LazyHTML.query("#games [id^=game-single-player-]")
-      |> LazyHTML.attribute("id")
-
-    assert ids == ["game-single-player-ink-trail", "game-single-player-snap"]
   end
 
   test "the header shows the slogan", %{conn: conn} do

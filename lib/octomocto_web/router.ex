@@ -83,7 +83,6 @@ defmodule OctomoctoWeb.Router do
     get "/astronaut", AstronautController, :index
     post "/astronaut", AstronautController, :create
     get "/astronaut/:id", AstronautController, :show
-    get "/snap/:id", SnapController, :show
     # The bar of banners sends each close, also for guests
     post "/banners/:id/close", BannerCloseController, :create
 
@@ -121,10 +120,8 @@ defmodule OctomoctoWeb.Router do
       live "/mahjong/lobby", MahjongLive, :lobby
       live "/overlap", OverlapLive, :index
       live "/overlap/lobby", OverlapLive, :lobby
-      live "/snap", SnapLive
       live "/afterglow", AfterglowLive, :index
       live "/afterglow/lobby", AfterglowLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/schulte", SchulteLive, :index
       live "/schulte/lobby", SchulteLive, :lobby
       live "/graze", GrazeLive, :index
@@ -151,7 +148,6 @@ defmodule OctomoctoWeb.Router do
     get "/mahjong/:id", MahjongController, :show
     get "/overlap/:id", OverlapController, :show
     get "/afterglow/:id", AfterglowController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/graze/:id", GrazeController, :show
     get "/whack/:id", WhackController, :show
   end
@@ -218,7 +214,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -228,7 +223,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate
@@ -263,7 +257,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -273,7 +266,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate
@@ -308,7 +300,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -318,7 +309,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate
@@ -353,7 +343,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -363,7 +352,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate
@@ -398,7 +386,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -408,7 +395,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate
@@ -443,7 +429,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -453,7 +438,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate
@@ -488,7 +472,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -498,7 +481,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate
@@ -533,7 +515,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -543,7 +524,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate
@@ -578,7 +558,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -588,7 +567,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate
@@ -623,7 +601,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -633,7 +610,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate
@@ -668,7 +644,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -678,7 +653,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate
@@ -713,7 +687,6 @@ defmodule OctomoctoWeb.Router do
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
-      live "/ink-trail", InkTrailLive
       live "/trains", TrainsLive, :index
       live "/trains/campaign", TrainsLive, :campaign
       live "/trains/lobby", TrainsLive, :lobby
@@ -723,7 +696,6 @@ defmodule OctomoctoWeb.Router do
     get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
-    get "/ink-trail/:id", InkTrailController, :show
     get "/trains/:id", TrainsController, :show
 
     get "/donate", PageController, :donate

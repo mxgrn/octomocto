@@ -7,7 +7,6 @@ defmodule OctomoctoWeb.BestResultsTest do
 
   # The settings of the results, as the database gives them back
   @settings [
-    {"snap", %{"back" => 3, "players" => 1}},
     {"echo", %{"pads" => 6, "players" => 2}},
     {"afterglow", %{"players" => 1}},
     {"afterglow", %{"players" => 3, "size" => 7}},

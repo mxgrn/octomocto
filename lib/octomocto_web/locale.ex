@@ -53,18 +53,18 @@ defmodule OctomoctoWeb.Locale do
 
   # The games with translations, by language
   @games %{
-    "pt" => ["memory", "echo", "set", "ink-trail", "trains"],
-    "de" => ["memory", "echo", "set", "ink-trail", "trains"],
-    "ru" => ["memory", "echo", "set", "ink-trail", "trains"],
-    "fr" => ["memory", "echo", "set", "ink-trail", "trains"],
-    "uk" => ["memory", "echo", "set", "ink-trail", "trains"],
-    "pl" => ["memory", "echo", "set", "ink-trail", "trains"],
-    "it" => ["memory", "echo", "set", "ink-trail", "trains"],
-    "es" => ["memory", "echo", "set", "ink-trail", "trains"],
-    "ja" => ["memory", "echo", "set", "ink-trail", "trains"],
-    "vi" => ["memory", "echo", "set", "ink-trail", "trains"],
-    "tr" => ["memory", "echo", "set", "ink-trail", "trains"],
-    "ar" => ["memory", "echo", "set", "ink-trail", "trains"]
+    "pt" => ["memory", "echo", "set", "trains"],
+    "de" => ["memory", "echo", "set", "trains"],
+    "ru" => ["memory", "echo", "set", "trains"],
+    "fr" => ["memory", "echo", "set", "trains"],
+    "uk" => ["memory", "echo", "set", "trains"],
+    "pl" => ["memory", "echo", "set", "trains"],
+    "it" => ["memory", "echo", "set", "trains"],
+    "es" => ["memory", "echo", "set", "trains"],
+    "ja" => ["memory", "echo", "set", "trains"],
+    "vi" => ["memory", "echo", "set", "trains"],
+    "tr" => ["memory", "echo", "set", "trains"],
+    "ar" => ["memory", "echo", "set", "trains"]
   }
 
   def init(locale), do: locale

@@ -60,10 +60,6 @@ msgid "Friends online"
 msgstr "オンラインの友達"
 
 #, elixir-autogen, elixir-format
-msgid "Is the new card the same as the card before it? You have 45 seconds. Make no mistakes to grow the multiplier up to x5."
-msgstr "新しいカードは1つ前のカードと同じ？ 制限時間は45秒。ミスなしで続けると、倍率が最大x5まで上がるよ。"
-
-#, elixir-autogen, elixir-format
 msgid "Logic"
 msgstr "論理"
 
@@ -154,7 +150,3 @@ msgstr "ゲームを最後まで遊ぶと、最近のゲームがここに表示
 #, elixir-autogen, elixir-format
 msgid "to see your recent games here."
 msgstr "すると、最近遊んだゲームがここに表示されるよ。"
-
-#, elixir-autogen, elixir-format
-msgid "Follow the leader octopus from cave to cave, some jets behind it. The better you follow, the further behind you jet (yes, that’s the reward)."
-msgstr "リーダーのタコを追って、ほら穴からほら穴へ。何回か遅れてついていこう。うまくついていくほど、もっと遅れる（そう、それがごほうび）。"

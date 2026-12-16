@@ -5,7 +5,7 @@ defmodule OctomoctoWeb.HomeLiveTest do
   import Octomocto.AccountsFixtures
 
   alias Octomocto.Friends.Follow
-  alias Octomocto.{NimbleMosaic, OnlineUsers, Repo, Snap}
+  alias Octomocto.{NimbleMosaic, OnlineUsers, Overlap, Repo}
 
   defp make_friends(user, friend) do
     Repo.insert_all(Follow, [
@@ -55,8 +55,7 @@ defmodule OctomoctoWeb.HomeLiveTest do
                "/set",
                "/sudoku",
                "/mahjong",
-               "/overlap",
-               "/snap"
+               "/overlap"
              ]
     end
 
@@ -92,11 +91,11 @@ defmodule OctomoctoWeb.HomeLiveTest do
 
     test "sees the played games in the recent list, the last played first",
          %{conn: conn, user: user} do
-      snap = %{user_id: user.id, score: 5, correct: 5, wrong: 0}
+      overlap = %{user_id: user.id, score: 5}
       mosaic_settings = %{"type" => "random", "mode" => "easy", "players" => 1}
-      Snap.save_results("a", %{}, 0, [snap])
+      Overlap.save_results("a", %{}, 1000, [overlap])
       NimbleMosaic.save_results("b", mosaic_settings, 1000, [%{user_id: user.id, score: 90}])
-      Snap.save_results("c", %{}, 0, [snap])
+      Overlap.save_results("c", %{}, 1000, [overlap])
 
       {:ok, view, _html} = live(conn, ~p"/?tag=recent")
 
@@ -107,7 +106,7 @@ defmodule OctomoctoWeb.HomeLiveTest do
         |> LazyHTML.query("#games > li > a")
         |> LazyHTML.attribute("id")
 
-      assert ids == ["game-snap", "game-nimble-mosaic"]
+      assert ids == ["game-overlap", "game-nimble-mosaic"]
     end
 
     test "gets the tag they clicked last when they open the front page", %{conn: conn} do

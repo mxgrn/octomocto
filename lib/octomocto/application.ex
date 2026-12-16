@@ -20,7 +20,7 @@ defmodule Octomocto.Application do
       Octomocto.Repo,
       {Cluster.Supervisor, [topologies, [name: Octomocto.ClusterSupervisor]]},
       # Before the endpoint: a new node gets the Nimble Mosaic, trains, Memory, Set,
-      # sudoku, Echo, Mahjong, Overlap, Snap, Afterglow, Ink Trail, Schulte, Graze and Whack games from the
+      # sudoku, Echo, Mahjong, Overlap, Afterglow, Schulte, Graze and Whack games from the
       # other node before it serves requests.
       {Mnesiac.Supervisor, [hosts, [name: Octomocto.MnesiacSupervisor]]},
       {Phoenix.PubSub, name: Octomocto.PubSub},
@@ -32,7 +32,6 @@ defmodule Octomocto.Application do
       Octomocto.OnlineUsers,
       Octomocto.Visitors,
       {DynamicSupervisor, name: Octomocto.Afterglow.GameSupervisor},
-      {DynamicSupervisor, name: Octomocto.InkTrail.GameSupervisor},
       {DynamicSupervisor, name: Octomocto.Afterglow.TurnSupervisor},
       {DynamicSupervisor, name: Octomocto.Astronaut.GameSupervisor},
       {DynamicSupervisor, name: Octomocto.Echo.GameSupervisor},
@@ -44,7 +43,6 @@ defmodule Octomocto.Application do
       {DynamicSupervisor, name: Octomocto.NimbleMosaic.GameSupervisor},
       {DynamicSupervisor, name: Octomocto.Schulte.GameSupervisor},
       {DynamicSupervisor, name: Octomocto.SetGame.GameSupervisor},
-      {DynamicSupervisor, name: Octomocto.Snap.GameSupervisor},
       {DynamicSupervisor, name: Octomocto.Sudoku.GameSupervisor},
       {DynamicSupervisor, name: Octomocto.Trains.GameSupervisor},
       {Task.Supervisor, name: Octomocto.TaskSupervisor},

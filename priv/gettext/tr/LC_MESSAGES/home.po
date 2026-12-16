@@ -60,10 +60,6 @@ msgid "Friends online"
 msgstr "Çevrimiçi arkadaşlar"
 
 #, elixir-autogen, elixir-format
-msgid "Is the new card the same as the card before it? You have 45 seconds. Make no mistakes to grow the multiplier up to x5."
-msgstr "Yeni kart bir önceki kartla aynı mı? 45 saniyen var. Hiç hata yapmazsan çarpan x5’e kadar çıkar."
-
-#, elixir-autogen, elixir-format
 msgid "Logic"
 msgstr "Mantık"
 
@@ -154,7 +150,3 @@ msgstr "Bir oyunu bitirdiğinde son oyunların burada görünür."
 #, elixir-autogen, elixir-format
 msgid "to see your recent games here."
 msgstr "son oyunlarını burada görmek için."
-
-#, elixir-autogen, elixir-format
-msgid "Follow the leader octopus from cave to cave, some jets behind it. The better you follow, the further behind you jet (yes, that’s the reward)."
-msgstr "Lider ahtapotu mağaradan mağaraya, birkaç hamle geriden takip et. Ne kadar iyi takip edersen o kadar geride kalırsın (evet, ödül bu)."

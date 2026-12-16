@@ -26,9 +26,18 @@ defmodule OctomoctoWeb.Admin.BannersLive do
     {:noreply, stream_delete(socket, :banners, banner)}
   end
 
-  @doc "The name of the pages that show a banner of the `game`."
+  @doc """
+  The name of the pages that show a banner of the `game`. A game that the
+  site no longer has gives its id.
+  """
   def pages_name(nil), do: "All pages"
-  def pages_name(game), do: Enum.find(HomeLive.games(), &(&1.id == game)).name
+
+  def pages_name(id) do
+    case Enum.find(HomeLive.games(), &(&1.id == id)) do
+      nil -> id
+      game -> game.name
+    end
+  end
 
   def render(assigns) do
     ~H"""

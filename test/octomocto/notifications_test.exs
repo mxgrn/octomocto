@@ -64,44 +64,52 @@ defmodule Octomocto.NotificationsTest do
   end
 
   describe "a lost first place" do
-    @back2 %{"back" => 2, "players" => 1}
+    @settings %{"perks" => true, "players" => 1}
 
     test "a new #1 of the Best results notifies the old #1", %{follower: rival, user: user} do
-      snap(user, 10)
+      graze(user, 10)
       Notifications.subscribe(user)
 
-      snap(rival, 20)
+      graze(rival, 20)
 
       assert_receive {:unread_notifications, 1}
 
-      assert [%{kind: :lost_top, actor_id: ^rival, game: "snap", settings: @back2}] =
+      assert [%{kind: :lost_top, actor_id: ^rival, game: "graze", settings: @settings}] =
                Notifications.list(user)
     end
 
     test "a better result of the #1 notifies nobody", %{user: user} do
-      snap(user, 10)
+      graze(user, 10)
 
-      snap(user, 20)
+      graze(user, 20)
 
       assert Notifications.list(user) == []
     end
 
     test "a result below #1 notifies nobody", %{follower: rival, user: user} do
-      snap(user, 20)
+      graze(user, 20)
 
-      snap(rival, 10)
+      graze(rival, 10)
 
       assert Notifications.list(user) == []
     end
 
     test "each new push notifies again", %{follower: rival, user: user} do
-      snap(user, 10)
-      snap(rival, 20)
-      snap(user, 30)
+      graze(user, 10)
+      graze(rival, 20)
+      graze(user, 30)
 
-      snap(rival, 40)
+      graze(rival, 40)
 
       assert [_, _] = Notifications.list(user)
+    end
+
+    test "a first place in a game that the site no longer has does not show",
+         %{follower: rival, user: user} do
+      Notifications.lost_top(user, rival, "removed-game", %{})
+
+      assert Notifications.list(user) == []
+      assert Notifications.unread_count(user) == 0
     end
 
     test "a campaign run notifies nobody", %{follower: rival, user: user} do
@@ -120,9 +128,9 @@ defmodule Octomocto.NotificationsTest do
       assert Notifications.list(user) == []
     end
 
-    defp snap(user_id, score) do
-      Octomocto.Snap.save_results("game", %{"back" => 2, "players" => 1}, 0, [
-        %{user_id: user_id, score: score, correct: score, wrong: 0}
+    defp graze(user_id, score) do
+      Octomocto.Graze.save_results("game", @settings, 0, [
+        %{user_id: user_id, score: score, survived_ms: 1000}
       ])
     end
   end

@@ -60,10 +60,6 @@ msgid "Friends online"
 msgstr "Freunde online"
 
 #, elixir-autogen, elixir-format
-msgid "Is the new card the same as the card before it? You have 45 seconds. Make no mistakes to grow the multiplier up to x5."
-msgstr "Ist die neue Karte dieselbe wie die vorige? Du hast 45 Sekunden. Mach keine Fehler, dann steigt der Multiplikator bis auf x5."
-
-#, elixir-autogen, elixir-format
 msgid "Logic"
 msgstr "Logik"
 
@@ -154,7 +150,3 @@ msgstr "Deine letzten Spiele erscheinen hier, wenn du ein Spiel beendest."
 #, elixir-autogen, elixir-format
 msgid "to see your recent games here."
 msgstr "um deine letzten Spiele hier zu sehen."
-
-#, elixir-autogen, elixir-format
-msgid "Follow the leader octopus from cave to cave, some jets behind it. The better you follow, the further behind you jet (yes, that’s the reward)."
-msgstr "Folge dem Anführer-Oktopus von Höhle zu Höhle, ein paar Sprünge hinter ihm. Je besser du folgst, desto weiter hinten bist du (ja, das ist die Belohnung)."

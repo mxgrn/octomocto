@@ -8,7 +8,6 @@ defmodule OctomoctoWeb.UserSocket do
   channel "astronaut:*", OctomoctoWeb.AstronautChannel
   channel "invites:*", OctomoctoWeb.InviteChannel
   channel "echo:*", OctomoctoWeb.EchoChannel
-  channel "ink-trail:*", OctomoctoWeb.InkTrailChannel
   channel "graze:*", OctomoctoWeb.GrazeChannel
   channel "whack:*", OctomoctoWeb.WhackChannel
   channel "mahjong:*", OctomoctoWeb.MahjongChannel
@@ -18,7 +17,6 @@ defmodule OctomoctoWeb.UserSocket do
   channel "nimble-mosaic:*", OctomoctoWeb.NimbleMosaicChannel
   channel "schulte:*", OctomoctoWeb.SchulteChannel
   channel "set:*", OctomoctoWeb.SetGameChannel
-  channel "snap:*", OctomoctoWeb.SnapChannel
   channel "sudoku:*", OctomoctoWeb.SudokuChannel
   channel "trains:*", OctomoctoWeb.TrainsChannel
 

@@ -18,6 +18,15 @@ defmodule OctomoctoWeb.Admin.BannersLiveTest do
     assert has_element?(view, "#banners-#{banner.id}", "Memory")
   end
 
+  test "lists a banner of a game that the site no longer has", %{conn: conn} do
+    banner =
+      banner_fixture() |> Ecto.Changeset.change(game: "removed") |> Octomocto.Repo.update!()
+
+    {:ok, view, _html} = live(conn, ~p"/admin/banners")
+
+    assert has_element?(view, "#banners-#{banner.id}", "removed")
+  end
+
   test "shows the number of closes", %{conn: conn} do
     banner = banner_fixture()
     Banners.record_close(banner.id, user_scope_fixture(), nil)
