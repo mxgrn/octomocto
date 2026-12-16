@@ -31,4 +31,9 @@ defmodule OctomoctoWeb.LocaleControllerTest do
       assert redirected_to(conn) == "/"
     end
   end
+
+  test "sends a page in Vietnamese, a removed language, to the English page", %{conn: conn} do
+    assert conn |> get("/vi/memory?cards=16") |> redirected_to(301) == "/memory?cards=16"
+    assert conn |> get("/vi") |> redirected_to(301) == "/"
+  end
 end

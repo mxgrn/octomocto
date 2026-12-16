@@ -68,6 +68,15 @@ defmodule OctomoctoWeb.LocaleRedirectTest do
     assert redirected_to(conn) == "/de/memory"
   end
 
+  test "uses the browser language when the language of the user was removed", %{conn: conn} do
+    user = Octomocto.AccountsFixtures.user_fixture()
+    Accounts.update_user_preferred_locale(user, "vi")
+
+    conn = conn |> log_in_user(user) |> browser("pt-BR") |> get(~p"/memory")
+
+    assert redirected_to(conn) == "/pt/memory"
+  end
+
   test "does not redirect a bot", %{conn: conn} do
     conn =
       conn

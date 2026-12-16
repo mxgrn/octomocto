@@ -15,6 +15,13 @@ defmodule OctomoctoWeb.LocaleController do
   end
 
   @doc """
+  Sends a URL with the prefix of a removed language to the English page,
+  with the same query. The redirect is permanent, so that search engines
+  drop the URL.
+  """
+  def removed(conn, params), do: conn |> put_status(:moved_permanently) |> english(params)
+
+  @doc """
   Remembers the language that the visitor picked in the footer, also for
   the user, and opens the page `to` (see `OctomoctoWeb.LocaleRedirect`).
   """

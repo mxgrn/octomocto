@@ -25,7 +25,6 @@ defmodule OctomoctoWeb.Locale do
     "it" => "Italiano",
     "es" => "Español",
     "ja" => "日本語",
-    "vi" => "Tiếng Việt",
     "tr" => "Türkçe",
     "ar" => "العربية"
   }
@@ -43,7 +42,6 @@ defmodule OctomoctoWeb.Locale do
     "it" => "it",
     "es" => "es",
     "ja" => "ja",
-    "vi" => "vi",
     "tr" => "tr",
     "ar" => "ar"
   }
@@ -62,7 +60,6 @@ defmodule OctomoctoWeb.Locale do
     "it" => ["memory", "echo", "set", "trains"],
     "es" => ["memory", "echo", "set", "trains"],
     "ja" => ["memory", "echo", "set", "trains"],
-    "vi" => ["memory", "echo", "set", "trains"],
     "tr" => ["memory", "echo", "set", "trains"],
     "ar" => ["memory", "echo", "set", "trains"]
   }
@@ -178,7 +175,7 @@ defmodule OctomoctoWeb.Locale do
 
   @ar_months ~w(يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر)
 
-  @doc "A short date in the language of the process, for example \"Oct 17\", \"17 de out.\", \"17. Okt.\", \"17 окт.\", \"17 oct.\", \"17 жовт.\", \"17 paź.\", \"17 ott.\", \"17 oct.\", \"10月17日\", \"17 thg 10\", \"17 Eki\" or \"17 أكتوبر\"."
+  @doc "A short date in the language of the process, for example \"Oct 17\", \"17 de out.\", \"17. Okt.\", \"17 окт.\", \"17 oct.\", \"17 жовт.\", \"17 paź.\", \"17 ott.\", \"17 oct.\", \"10月17日\", \"17 Eki\" or \"17 أكتوبر\"."
   def short_date(date) do
     case Gettext.get_locale(OctomoctoWeb.Gettext) do
       "pt" ->
@@ -209,9 +206,6 @@ defmodule OctomoctoWeb.Locale do
 
       "ja" ->
         Calendar.strftime(date, "%-m月%-d日")
-
-      "vi" ->
-        Calendar.strftime(date, "%-d thg %-m")
 
       "tr" ->
         Calendar.strftime(date, "%-d %b", abbreviated_month_names: &Enum.at(@tr_months, &1 - 1))

@@ -2087,9 +2087,6 @@ pluralForm locale n =
         "ja" ->
             0
 
-        "vi" ->
-            0
-
         _ ->
             boolToInt (n /= 1)
 
