@@ -28,10 +28,6 @@ msgid "Attention"
 msgstr "注意力"
 
 #, elixir-autogen, elixir-format
-msgid "Beta"
-msgstr "ベータ"
-
-#, elixir-autogen, elixir-format
 msgid "Click the switches to send each train to the house with its colors."
 msgstr "分岐器をクリックして、それぞれの列車を同じ色の家へ送ろう。"
 

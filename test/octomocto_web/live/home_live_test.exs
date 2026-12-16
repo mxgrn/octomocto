@@ -20,11 +20,10 @@ defmodule OctomoctoWeb.HomeLiveTest do
     assert has_element?(view, "#friends-online-sign-in")
   end
 
-  test "a game can have two badges", %{conn: conn} do
+  test "a game can have a badge", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
 
-    assert has_element?(view, "#game-badges-ink-trail #game-badge-ink-trail-new")
-    assert has_element?(view, "#game-badges-ink-trail #game-badge-ink-trail-beta")
+    assert has_element?(view, "#game-badges-nimble-mosaic #game-badge-nimble-mosaic-trending-now")
     refute has_element?(view, "#game-badges-afterglow")
   end
 
@@ -50,9 +49,9 @@ defmodule OctomoctoWeb.HomeLiveTest do
         |> LazyHTML.attribute("href")
 
       assert hrefs == [
-               "/graze",
                "/nimble-mosaic",
                "/schulte",
+               "/graze",
                "/set",
                "/sudoku",
                "/mahjong",

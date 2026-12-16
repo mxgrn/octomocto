@@ -41,7 +41,6 @@ defmodule OctomoctoWeb.HomeLive do
           "Follow the leader octopus from cave to cave, some jets behind it. The better you follow, the further behind you jet (yes, that’s the reward)."
         ),
       path: "/ink-trail",
-      badges: [{"New", "hero-sparkles-mini"}, {dgettext_noop("home", "Beta"), "hero-beaker-mini"}],
       icon_class: "bg-cyan-500/10 dark:bg-cyan-400/15",
       # Not suggested at the end of a multiplayer game, see `OctomoctoWeb.NextGame`
       single_player: true
@@ -56,6 +55,7 @@ defmodule OctomoctoWeb.HomeLive do
           "Find the numbers in order. The first player to click the next number gets the point."
         ),
       path: "/nimble-mosaic",
+      badges: [{dgettext_noop("home", "Trending now"), "hero-fire-mini"}],
       icon_class: "bg-octo-indigo/10 dark:bg-octo-indigo-light/15"
     },
     %{
@@ -80,7 +80,6 @@ defmodule OctomoctoWeb.HomeLive do
           "Eat the squares but keep away from the red ones, with up to 3 friends in one field."
         ),
       path: "/graze",
-      badges: [{dgettext_noop("home", "Trending now"), "hero-fire-mini"}],
       icon_class: "bg-octo-indigo/10 dark:bg-octo-indigo-light/15"
     },
     %{

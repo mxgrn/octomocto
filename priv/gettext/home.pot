@@ -28,10 +28,6 @@ msgid "Attention"
 msgstr ""
 
 #, elixir-autogen, elixir-format
-msgid "Beta"
-msgstr ""
-
-#, elixir-autogen, elixir-format
 msgid "Click the switches to send each train to the house with its colors."
 msgstr ""
 
