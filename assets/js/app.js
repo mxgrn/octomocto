@@ -597,6 +597,7 @@ if (memoryNode) {
   try { token = sessionStorage.getItem(tokenKey) } catch (_e) {}
   const joined = reply => {
     preload(reply.state)
+    unscrambleBoard(reply.state)
     token = reply.token
     try {
       if (token) sessionStorage.setItem(tokenKey, token)
@@ -624,8 +625,18 @@ if (memoryNode) {
       preloaded.set(url, img)
     }
   }
+  // The images of all cards, so that a flip shows at once. The first half
+  // of the bytes is the key (see scrambled_board in Octomocto.Memory.Game).
+  // A browser that only watches gets no board.
+  const unscrambleBoard = state => {
+    if (!state.board) return
+    const bytes = Uint8Array.from(atob(state.board), c => c.charCodeAt(0))
+    const size = bytes.length / 2
+    state.board = Array.from({length: size}, (_, i) => bytes[i] ^ bytes[size + i])
+  }
   channel.on("state", state => {
     preload(state)
+    unscrambleBoard(state)
     memory.ports.memoryState.send(state)
   })
   channel.on("joined", joined)

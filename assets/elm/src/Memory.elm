@@ -2,8 +2,8 @@ port module Memory exposing (main)
 
 {-| Multiplayer memory game: find the cards with the same image.
 
-The server owns the game: the cards, the turn and the scores. It sends the
-images of the face-up cards only. This module draws the state that comes in
+The server owns the game: the cards, the turn and the scores. This module
+draws the state that comes in
 through ports and sends the player's clicks out. app.js connects the ports
 to a Phoenix channel.
 
@@ -11,8 +11,14 @@ The player of the turn turns the cards face up. A set (2 or 3 cards with
 the same image) goes off the field, and the player turns again. After a
 miss, the cards stay face up until the next player turns a card.
 
-The module compares each new state with the old one and sends the names
-of the sounds to play out through a port. The player can mute the sounds.
+A flip of this browser shows at once, before the server confirms it (see
+`replay`). For this, the browser of a player gets the images of all cards
+(`board`). They go into the page only when a card turns face up, so that
+the player cannot see them in the elements of the page.
+
+The module compares what it shows before and after each change, and sends
+the names of the sounds to play out through a port. The player can mute
+the sounds.
 
 The game is for a set number of players. Before all of them are in, nobody
 can turn a card. A browser that joins a full game only watches: it has no
@@ -168,6 +174,14 @@ type alias Game =
 
     -- True while the player of the turn has turned some cards of a set
     , ongoing : Bool
+
+    -- The number of the flips of the field that the server accepted. A
+    -- game on a node with older code has none.
+    , flips : Maybe Int
+
+    -- The faces of all cards by position. Empty for a watcher, and before
+    -- the game has all its players.
+    , board : Dict Int Face
     , players : List Player
     , playersNeeded : Int
 
@@ -236,6 +250,10 @@ type alias Model =
     -- The last face of each card, by its position. A card that turns face
     -- down keeps its face until it is turned over.
     , images : Dict Int Face
+
+    -- The cards that this browser turned, but the server did not confirm
+    -- yet, the oldest first
+    , pending : List Int
 
     -- The local time (in ms) when the field started, and the local time
     -- now. The clock ticks between the server updates.
@@ -309,6 +327,7 @@ init flags =
       , connection = Connecting
       , copied = False
       , images = Dict.empty
+      , pending = []
       , clockStart = 0
       , now = 0
       , viewport = ( 1024, 768 )
@@ -354,7 +373,7 @@ update msg model =
         GotJoined value ->
             case Decode.decodeValue joinedDecoder value of
                 Ok ( me, game ) ->
-                    ( { model | connection = Joined me game, images = rememberImages game Dict.empty }, syncClock game )
+                    ( { model | connection = Joined me game, images = rememberImages game Dict.empty, pending = [] }, syncClock game )
 
                 Err err ->
                     ( { model | connection = Failed (Decode.errorToString err) }, Cmd.none )
@@ -362,8 +381,16 @@ update msg model =
         GotState value ->
             case ( model.connection, Decode.decodeValue gameDecoder value ) of
                 ( Joined me old, Ok game ) ->
-                    ( { model | connection = Joined me game, images = rememberImages game model.images }
-                    , Cmd.batch [ syncClock game, playSounds model (stateSounds me old game) ]
+                    let
+                        next =
+                            replay me (unconfirmed old game model.pending) game
+
+                        -- The state of a new field forgets the old images
+                        images =
+                            model.images |> rememberImages game |> rememberImages next.shown
+                    in
+                    ( { model | connection = Joined me game, images = images, pending = next.pending }
+                    , Cmd.batch [ syncClock game, playSounds model (stateSounds me (shownGame model me old) next.shown) ]
                     )
 
                 _ ->
@@ -378,8 +405,22 @@ update msg model =
         Flip index ->
             case model.connection of
                 Joined me game ->
-                    if canFlip me game (List.drop index game.cards |> List.head) then
-                        ( model, memoryFlip index )
+                    let
+                        before =
+                            replay me model.pending game
+                    in
+                    -- A card that waits still shows face down, see `replay`
+                    if canFlip me before.shown (cardAt index before.shown) && not (List.member index before.waiting) then
+                        let
+                            pending =
+                                model.pending ++ [ index ]
+
+                            after =
+                                replay me pending game
+                        in
+                        ( { model | pending = pending, images = rememberImages after.shown model.images }
+                        , Cmd.batch [ memoryFlip index, playSounds model (stateSounds me before.shown after.shown) ]
+                        )
 
                     else
                         ( model, Cmd.none )
@@ -563,6 +604,189 @@ canFlip me game maybeCard =
             False
 
 
+cardAt : Int -> Game -> Maybe Card
+cardAt index game =
+    List.drop index game.cards |> List.head
+
+
+{-| The game as this browser shows it: the state of the server with the
+pending flips.
+-}
+shownGame : Model -> Me -> Game -> Game
+shownGame model me game =
+    (replay me model.pending game).shown
+
+
+{-| The pending flips that the server did not confirm with its new state.
+Only the player of the turn can turn cards, so while this browser has
+pending flips, the new flips of the server are the oldest of them. With a
+new field, the count starts again from 0.
+-}
+unconfirmed : Game -> Game -> List Int -> List Int
+unconfirmed old new pending =
+    case ( old.flips, new.flips ) of
+        ( Just before, Just after ) ->
+            if after >= before then
+                List.drop (after - before) pending
+
+            else
+                List.drop after pending
+
+        _ ->
+            []
+
+
+{-| The game to show, the flips that are still pending, and those of them
+that `shown` does not have yet.
+-}
+type alias Replay =
+    { shown : Game
+    , pending : List Int
+    , waiting : List Int
+    }
+
+
+{-| Turns the pending cards on the state of the server. A flip that is not
+possible in this state is dropped, because the server ignores it too. When
+only the server knows the result of a flip, the flips after it wait for the
+next state.
+-}
+replay : Me -> List Int -> Game -> Replay
+replay me pending game =
+    case pending of
+        [] ->
+            { shown = game, pending = [], waiting = [] }
+
+        index :: rest ->
+            if not (canFlip me game (cardAt index game)) then
+                replay me rest game
+
+            else
+                case turnCard index game of
+                    Decided next ->
+                        let
+                            replayed =
+                                replay me rest next
+                        in
+                        { replayed | pending = index :: replayed.pending }
+
+                    Undecided next ->
+                        { shown = next, pending = pending, waiting = rest }
+
+
+{-| The game after a flip. It is `Undecided` when the server must tell what
+happens next. The browser does not know which cards were seen, so it cannot
+tell if a bomb puts the player out, or if a miss ends a level of the
+campaign. Without a `board`, it does not know the image of the card.
+-}
+type Flipped
+    = Decided Game
+    | Undecided Game
+
+
+turnCard : Int -> Game -> Flipped
+turnCard index game =
+    let
+        face =
+            Dict.get index game.board
+
+        turn i card =
+            if i == index then
+                case face of
+                    Just (Picture image) ->
+                        { state = "up", image = Just image, bomb = False }
+
+                    Just Bomb ->
+                        { state = "up", image = Nothing, bomb = True }
+
+                    Nothing ->
+                        { card | state = "up" }
+
+            else if card.state == "up" && not game.ongoing then
+                -- The cards of a miss go face down first
+                { state = "down", image = Nothing, bomb = False }
+
+            else
+                card
+
+        cards =
+            List.indexedMap turn game.cards
+
+        up =
+            List.filter (\card -> card.state == "up") cards
+
+        turned =
+            { game | cards = cards, ongoing = True }
+    in
+    if face == Nothing || face == Just Bomb || game.offer || game.demining then
+        Undecided turned
+
+    else if game.campaign /= Nothing && not (isSet up) then
+        Undecided turned
+
+    else if List.length up < game.set then
+        Decided turned
+
+    else if isSet up then
+        Decided (clearSet turned)
+
+    else
+        Decided { turned | ongoing = False, turn = nextTurn game }
+
+
+{-| The face-up cards go off the field, and the player of the turn gets the
+points.
+-}
+clearSet : Game -> Game
+clearSet game =
+    let
+        clear card =
+            if card.state == "up" then
+                { card | state = "cleared" }
+
+            else
+                card
+
+        addPoints player =
+            if Just player.id == game.turn then
+                { player | score = player.score + game.set }
+
+            else
+                player
+    in
+    { game | ongoing = False, cards = List.map clear game.cards, players = List.map addPoints game.players }
+
+
+{-| The next player who is not out, after the player of the turn
+-}
+nextTurn : Game -> Maybe String
+nextTurn game =
+    let
+        position =
+            List.indexedMap Tuple.pair game.players
+                |> List.filter (\( _, player ) -> Just player.id == game.turn)
+                |> List.map Tuple.first
+                |> List.head
+                |> Maybe.withDefault 0
+    in
+    (List.drop (position + 1) game.players ++ List.take (position + 1) game.players)
+        |> List.filter (not << .dead)
+        |> List.head
+        |> Maybe.map .id
+
+
+{-| True when all cards have the same image. A bomb has no image.
+-}
+isSet : List Card -> Bool
+isSet cards =
+    case List.map .image cards of
+        (Just image) :: rest ->
+            List.all ((==) (Just image)) rest
+
+        _ ->
+            False
+
+
 {-| In a local game, each turn is a turn of this browser.
 -}
 myTurn : Me -> Game -> Bool
@@ -608,6 +832,13 @@ stateSounds me old new =
         found =
             count "cleared" new > count "cleared" old
 
+        -- The last set has the sound of the end only. This browser can show
+        -- the set before the server ends the field.
+        allFound =
+            List.length (List.filter (\card -> card.state == "cleared" && not card.bomb) new.cards)
+                == List.length new.cards
+                - new.bombs
+
         dead game =
             List.length (List.filter .dead game.players)
 
@@ -648,7 +879,7 @@ stateSounds me old new =
 
           else
             []
-        , if found && not new.finished then
+        , if found && not new.finished && not allFound then
             [ "match" ]
 
           else
@@ -722,6 +953,8 @@ gameDecoder =
         |> andMap (Decode.field "elapsed_ms" Decode.int)
         |> andMap (Decode.field "turn" (Decode.nullable Decode.string))
         |> andMap (Decode.field "ongoing" Decode.bool)
+        |> andMap (Decode.maybe (Decode.field "flips" Decode.int))
+        |> andMap (Decode.oneOf [ Decode.field "board" boardDecoder, Decode.succeed Dict.empty ])
         |> andMap (Decode.field "players" (Decode.list playerDecoder))
         |> andMap (Decode.field "players_needed" Decode.int)
         |> andMap (Decode.field "editing" (Decode.nullable Decode.string))
@@ -734,6 +967,22 @@ gameDecoder =
         |> andMap (Decode.field "demining_enabled" Decode.bool)
         -- A game on a node with older code has no "local"
         |> andMap (Decode.oneOf [ Decode.field "local" Decode.bool, Decode.succeed False ])
+
+
+{-| The number of the image of each card, 0 for a bomb
+-}
+boardDecoder : Decoder (Dict Int Face)
+boardDecoder =
+    let
+        toFace image =
+            if image == 0 then
+                Bomb
+
+            else
+                Picture image
+    in
+    Decode.list (Decode.map toFace Decode.int)
+        |> Decode.map (List.indexedMap Tuple.pair >> Dict.fromList)
 
 
 campaignDecoder : Decoder Campaign
@@ -834,7 +1083,7 @@ view model =
             p [ id "memory-failed", class "py-24 text-center text-red-600" ] [ text (tf model.texts "Could not join the game: {reason}" [ ( "reason", reason ) ]) ]
 
         Joined me game ->
-            viewGame model me (withLocalNames model me game)
+            viewGame model me (withLocalNames model me (shownGame model me game))
 
 
 viewGame : Model -> Me -> Game -> Html Msg

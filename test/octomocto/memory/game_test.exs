@@ -104,6 +104,32 @@ defmodule Octomocto.Memory.GameTest do
                [friend.id]
     end
 
+    test "the state counts the accepted flips of the field", %{id: id} do
+      {:ok, player, %{flips: 0}} = Memory.join(id)
+
+      # The card is already face up, so the second flip is ignored
+      Memory.flip(id, player, 0)
+      Memory.flip(id, player, 0)
+      assert {:ok, nil, %{flips: 1}} = Memory.watch(id)
+
+      Memory.restart(id, player)
+      assert {:ok, nil, %{flips: 0}} = Memory.watch(id)
+    end
+
+    @tag config: [bombs: 2]
+    test "the board has a key and the scrambled images, with 0 for a bomb", %{id: id, pid: pid} do
+      {:ok, _, %{board: board}} = Memory.join(id)
+      <<key::binary-size(16), scrambled::binary-size(16)>> = Base.decode64!(board)
+
+      images = for card <- :sys.get_state(pid).cards, do: card.image || 0
+      assert key |> :crypto.exor(scrambled) |> :binary.bin_to_list() == images
+    end
+
+    @tag players: 2
+    test "there is no board before all players are in", %{id: id} do
+      assert {:ok, _, %{waiting: true, board: nil}} = Memory.join(id)
+    end
+
     test "a process that joins a full game only watches", %{id: id} do
       {:ok, _, _} = Memory.join(id)
 

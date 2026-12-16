@@ -54,6 +54,7 @@ defmodule OctomoctoWeb.MemoryChannel do
 
   @impl true
   def handle_info({:memory_state, state}, socket) do
+    state = if socket.assigns.player_id, do: state, else: Memory.Game.for_watcher(state)
     push(socket, "state", state)
     {:noreply, socket}
   end

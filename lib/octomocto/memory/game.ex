@@ -240,6 +240,8 @@ defmodule Octomocto.Memory.Game do
       |> Map.put_new(:bombs, 0)
       |> Map.put_new(:offer, false)
       |> Map.put_new(:demining, false)
+      # A state from before the count of the flips
+      |> Map.put_new(:flips, 0)
       |> Map.update!(:cards, fn cards -> Enum.map(cards, &Map.put_new(&1, :bomb, false)) end)
 
     store(state)
@@ -321,7 +323,7 @@ defmodule Octomocto.Memory.Game do
     do: {:reply, {:error, :not_allowed}, state}
 
   def handle_call(:watch, _from, state) do
-    {:reply, {:ok, nil, public(state)}, state}
+    {:reply, {:ok, nil, state |> public() |> for_watcher()}, state}
   end
 
   def handle_call(
@@ -330,7 +332,7 @@ defmodule Octomocto.Memory.Game do
         state
       )
       when map_size(state.players) >= state.needed do
-    {:reply, {:ok, nil, public(state)}, state}
+    {:reply, {:ok, nil, state |> public() |> for_watcher()}, state}
   end
 
   # Only the user who started a game of the campaign can play it
@@ -340,7 +342,7 @@ defmodule Octomocto.Memory.Game do
         %{campaign: %{} = campaign} = state
       )
       when user_id != campaign.user_id do
-    {:reply, {:ok, nil, public(state)}, state}
+    {:reply, {:ok, nil, state |> public() |> for_watcher()}, state}
   end
 
   def handle_call({:join, pid, user_id, name, _player_id, guest_id, from_lobby}, _from, state) do
@@ -416,6 +418,7 @@ defmodule Octomocto.Memory.Game do
           %{state | cards: List.replace_at(cards, card_id, %{card | state: :up}), ongoing: true}
           |> count_flip(player_id, flip)
           |> Map.update!(:seen, &MapSet.put(&1, card_id))
+          |> Map.update!(:flips, &(&1 + 1))
           |> Map.update!(:started_at, &(&1 || now()))
           |> after_flip(before, card_id, card, flip, known)
           |> count_win()
@@ -556,6 +559,9 @@ defmodule Octomocto.Memory.Game do
       cards: cards,
       # The positions of the cards that were face up at some time
       seen: MapSet.new(),
+      # The number of accepted flips. A browser shows its own flips before
+      # the server confirms them, and this tells it which ones are confirmed.
+      flips: 0,
       # The id of the player whose turn it is
       turn: Map.get(state, :turn),
       # True while the player of the turn has turned some cards of a set
@@ -852,10 +858,11 @@ defmodule Octomocto.Memory.Game do
   end
 
   @doc """
-  The state that clients see, ready to encode as JSON. The images of the
-  face-down cards are not in it, so that nobody can look at them. The
-  `images` are all images of the field in order, so that the browser can
-  load them before the cards turn. They do not show where an image is.
+  The state that the players see, ready to encode as JSON. The images of
+  the face-down cards are only in the `board`, see `scrambled_board/1`. A
+  browser that only watches gets the state without it, see `for_watcher/1`.
+  The `images` are all images of the field in order, so that the browser
+  can load them before the cards turn. They do not show where an image is.
   """
   def public(state) do
     players =
@@ -902,6 +909,8 @@ defmodule Octomocto.Memory.Game do
         |> Enum.reject(&is_nil/1)
         |> Enum.uniq()
         |> Enum.sort(),
+      # Only after all players are in, so that nobody can study it before
+      board: if(state.ready, do: scrambled_board(state.cards)),
       bombs: state.bombs,
       # The bombs that were face up at some time. When all were, a bomb as
       # the first card of a try starts a demining.
@@ -919,6 +928,7 @@ defmodule Octomocto.Memory.Game do
       elapsed_ms: elapsed_ms,
       turn: state.turn,
       ongoing: state.ongoing,
+      flips: state.flips,
       players: players,
       players_needed: state.needed,
       ties: state.ties,
@@ -933,5 +943,19 @@ defmodule Octomocto.Memory.Game do
       # True when the players can demine a field with bombs, see demining?/0
       demining_enabled: demining?()
     }
+  end
+
+  @doc "The state that a browser that only watches sees."
+  def for_watcher(state), do: Map.delete(state, :board)
+
+  # The images of all cards by position (0 for a bomb), so that the browser
+  # of a player can show a flip before the server confirms it. It is a
+  # random key and the images XOR the key, with one byte for each card,
+  # thus a theme can have at most 255 images. This is not secure: it only
+  # hides the board from a look at the messages in the browser.
+  defp scrambled_board(cards) do
+    images = for card <- cards, into: <<>>, do: <<card.image || 0>>
+    key = :crypto.strong_rand_bytes(byte_size(images))
+    Base.encode64(key <> :crypto.exor(key, images))
   end
 end
