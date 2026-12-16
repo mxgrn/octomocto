@@ -3,7 +3,7 @@ defmodule OctomoctoWeb.SetGameLiveTest do
 
   import Phoenix.LiveViewTest
 
-  for locale <- ~w(pt de ru fr uk pl it es ja tr ar) do
+  for locale <- ~w(pt de ru fr uk pl it es ja tr ar zh) do
     test "/#{locale}/set shows Set in the language", %{conn: conn} do
       {:ok, view, _html} = live(conn, "/#{unquote(locale)}/set")
 

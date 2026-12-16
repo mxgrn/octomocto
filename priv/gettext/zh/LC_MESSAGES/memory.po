@@ -1,0 +1,579 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} card"
+msgid_plural "%{count} cards"
+msgstr[0] "%{count} 張牌"
+
+#, elixir-autogen, elixir-format
+msgid "Accuracy"
+msgstr "準確率"
+
+#, elixir-autogen, elixir-format
+msgid "Accuracy {accuracy}"
+msgstr "準確率 {accuracy}"
+
+#, elixir-autogen, elixir-format
+msgid "Animals"
+msgstr "動物"
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "最佳"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "最佳成績"
+
+#, elixir-autogen, elixir-format
+msgid "Birds"
+msgstr "鳥類"
+
+#, elixir-autogen, elixir-format
+msgid "Cards"
+msgstr "牌數"
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "已複製！"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "複製連結"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "無法加入遊戲：{reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Done!"
+msgstr "完成！"
+
+#, elixir-autogen, elixir-format
+msgid "Eighties"
+msgstr "八〇年代"
+
+#, elixir-autogen, elixir-format
+msgid "Fairy Tales"
+msgstr "童話"
+
+#, elixir-autogen, elixir-format
+msgid "Fewer cards"
+msgstr "減少牌數"
+
+#, elixir-autogen, elixir-format
+msgid "Find 2 cards with the same image."
+msgstr "找出 2 張圖案相同的牌。"
+
+#, elixir-autogen, elixir-format
+msgid "Find 3 cards with the same image."
+msgstr "找出 3 張圖案相同的牌。"
+
+#, elixir-autogen, elixir-format
+msgid "Find the pairs of cards with the same image."
+msgstr "找出圖案相同的成對牌。"
+
+#, elixir-autogen, elixir-format
+msgid "Find the triplets of cards with the same image."
+msgstr "找出圖案相同的三張牌。"
+
+#, elixir-autogen, elixir-format
+msgid "Flags"
+msgstr "國旗"
+
+#, elixir-autogen, elixir-format
+msgid "Flowers"
+msgstr "花卉"
+
+#, elixir-autogen, elixir-format
+msgid "Halloween"
+msgstr "萬聖節"
+
+#, elixir-autogen, elixir-format
+msgid "If they match, you get a point for each card, and you go again. If not, the next player goes."
+msgstr "如果圖案相同，每張牌得 1 分，而且可以再翻一次。如果不同，就換下一位玩家。"
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "平手！"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "正在加入遊戲…"
+
+#, elixir-autogen, elixir-format
+msgid "Look for"
+msgstr "配對張數"
+
+#, elixir-autogen, elixir-format
+msgid "Memory"
+msgstr "翻牌記憶"
+
+#, elixir-autogen, elixir-format
+msgid "Multiplayer Memory Card Game"
+msgstr "翻牌記憶遊戲線上玩：和朋友一起的免費配對遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "More cards"
+msgstr "增加牌數"
+
+#, elixir-autogen, elixir-format
+msgid "Music"
+msgstr "音樂"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "還沒有遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "Or try {game}"
+msgstr "或試試 {game}"
+
+#, elixir-autogen, elixir-format
+msgid "Pairs"
+msgstr "兩張"
+
+#, elixir-autogen, elixir-format
+msgid "Pairs One is now Octomocto. Your favorite Memory game (improved!) plus more games to play."
+msgstr "Pairs One 現在改名為 Octomocto。你最愛的翻牌記憶遊戲（還變得更好玩了！），再加上更多遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "Pets"
+msgstr "寵物"
+
+#, elixir-autogen, elixir-format
+msgid "Play multiplayer Memory online with friends, or solo. Free, instant, no sign-up."
+msgstr "線上玩翻牌記憶遊戲，和朋友一起或自己玩。免費、免註冊、馬上就能玩。"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "再玩一次"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "玩家人數"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "私人"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "公開"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "重新開始"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The game starts when all of them are in."
+msgstr "把連結傳給其他玩家。所有人到齊後，遊戲就會開始。"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "登入"
+
+#, elixir-autogen, elixir-format
+msgid "Spring"
+msgstr "春天"
+
+#, elixir-autogen, elixir-format
+msgid "The players take turns. The game starts when all players are in."
+msgstr "玩家輪流翻牌。所有玩家到齊後，遊戲就會開始。"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "{color}玩家獲勝！"
+
+#, elixir-autogen, elixir-format
+msgid "Theme"
+msgstr "主題"
+
+#, elixir-autogen, elixir-format
+msgid "Time {time}"
+msgstr "時間 {time}"
+
+#, elixir-autogen, elixir-format
+msgid "Triplets"
+msgstr "三張"
+
+#, elixir-autogen, elixir-format
+msgid "Turn over 2 cards at a time (3 for triplets) to find the cards with the same image."
+msgstr "每次翻開 2 張牌（三張配對時為 3 張），找出圖案相同的牌。"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "關閉音效"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "開啟音效"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "誰能加入"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "等待玩家加入"
+
+#, elixir-autogen, elixir-format
+msgid "Whoever has the most points wins. Alone, clear the field as fast as you can."
+msgstr "得分最高的人獲勝。自己玩時，盡快清空所有的牌。"
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "你正在觀看這場遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "你贏了！"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "你的成績"
+
+#, elixir-autogen, elixir-format
+msgid "accuracy"
+msgstr "準確率"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "時間"
+
+#, elixir-autogen, elixir-format
+msgid "turn"
+msgstr "輪到"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name}（你）"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "{name} 獲勝！"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "已加入 {players}/{needed} 位玩家"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in}即可保存你的分數。"
+
+#, elixir-autogen, elixir-format
+msgid "Insects"
+msgstr "昆蟲"
+
+#, elixir-autogen, elixir-format
+msgid "Monsters"
+msgstr "怪物"
+
+#, elixir-autogen, elixir-format
+msgid "Ocean"
+msgstr "海洋"
+
+#, elixir-autogen, elixir-format
+msgid "Desert"
+msgstr "沙漠"
+
+#, elixir-autogen, elixir-format
+msgid "Food"
+msgstr "食物"
+
+#, elixir-autogen, elixir-format
+msgid "Sushi"
+msgstr "壽司"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "即可登上排行榜"
+
+#, elixir-autogen, elixir-format
+msgid "Cats"
+msgstr "貓咪"
+
+#, elixir-autogen, elixir-format
+msgid "Change settings"
+msgstr "變更設定"
+
+#, elixir-autogen, elixir-format
+msgid "Choose the settings of the next game."
+msgstr "選擇下一場遊戲的設定。"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player changes the settings…"
+msgstr "{color}玩家正在變更設定…"
+
+#, elixir-autogen, elixir-format
+msgid "{name} changes the settings…"
+msgstr "{name} 正在變更設定…"
+
+#, elixir-autogen, elixir-format
+msgid "Back to the map"
+msgstr "回到關卡地圖"
+
+#, elixir-autogen, elixir-format
+msgid "Campaign"
+msgstr "闖關"
+
+#, elixir-autogen, elixir-format
+msgid "Finish level %{level} with no errors first."
+msgstr "先以零失誤完成第 %{level} 關。"
+
+#, elixir-autogen, elixir-format
+msgid "Free play"
+msgstr "自由模式"
+
+#, elixir-autogen, elixir-format
+msgid "Get 100% accuracy to unlock the next level."
+msgstr "準確率達到 100% 即可解鎖下一關。"
+
+#, elixir-autogen, elixir-format
+msgid "Highest level"
+msgstr "最高關卡"
+
+#, elixir-autogen, elixir-format
+msgid "Highest levels"
+msgstr "最高關卡"
+
+#, elixir-autogen, elixir-format
+msgid "Level %{level}"
+msgstr "第 %{level} 關"
+
+#, elixir-autogen, elixir-format
+msgid "Level {level}"
+msgstr "第 {level} 關"
+
+#, elixir-autogen, elixir-format
+msgid "Level {level} done"
+msgstr "第 {level} 關完成"
+
+#, elixir-autogen, elixir-format
+msgid "Levels"
+msgstr "關卡"
+
+#, elixir-autogen, elixir-format
+msgid "Next level"
+msgstr "下一關"
+
+#, elixir-autogen, elixir-format
+msgid "Nobody has finished a level yet."
+msgstr "還沒有人完成任何關卡。"
+
+#, elixir-autogen, elixir-format
+msgid "Perfect!"
+msgstr "完美！"
+
+#, elixir-autogen, elixir-format
+msgid "Play"
+msgstr "開始玩"
+
+#, elixir-autogen, elixir-format
+msgid "Random"
+msgstr "隨機"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to enable campaigns"
+msgstr "登入即可開啟闖關模式"
+
+#, elixir-autogen, elixir-format
+msgid "Starting..."
+msgstr "正在開始..."
+
+#, elixir-autogen, elixir-format
+msgid "Try again"
+msgstr "再試一次"
+
+#, elixir-autogen, elixir-format
+msgid "Wrong card!"
+msgstr "翻錯牌了！"
+
+#, elixir-autogen, elixir-format
+msgid "You cleared {cleared} of {cards} cards."
+msgstr "你清除了 {cards} 張牌中的 {cleared} 張。"
+
+#, elixir-autogen, elixir-format
+msgid "You finished the campaign!"
+msgstr "你完成了所有關卡！"
+
+#, elixir-autogen, elixir-format
+msgid "Your progress is saved to your account."
+msgstr "你的進度會保存到帳號中。"
+
+#, elixir-autogen, elixir-format
+msgid "best: %{cleared} of %{cards} cleared"
+msgstr "最佳：清除 %{cleared}/%{cards} 張"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "觀眾：{count}"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} bomb"
+msgid_plural "%{count} bombs"
+msgstr[0] "%{count} 顆炸彈"
+
+#, elixir-autogen, elixir-format
+msgid "Bombs"
+msgstr "炸彈"
+
+#, elixir-autogen, elixir-format
+msgid "Boom!"
+msgstr "轟！"
+
+#, elixir-autogen, elixir-format
+msgid "Demine the field now: turn all other bombs. A wrong card puts you out."
+msgstr "現在開始拆彈：翻開其他所有炸彈。翻錯一張牌就出局。"
+
+#, elixir-autogen, elixir-format
+msgid "Deminer"
+msgstr "拆彈專家"
+
+#, elixir-autogen, elixir-format
+msgid "None"
+msgstr "無"
+
+#, elixir-autogen, elixir-format
+msgid "Out"
+msgstr "出局"
+
+#, elixir-autogen, elixir-format
+msgid "The demining failed: the last card was not a bomb."
+msgstr "拆彈失敗：最後一張牌不是炸彈。"
+
+#, elixir-autogen, elixir-format
+msgid "The field wasn't demined."
+msgstr "炸彈沒有被拆除。"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player demines the field…"
+msgstr "{color}玩家正在拆彈…"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player found the last bomb and can demine the field…"
+msgstr "{color}玩家找到了最後一顆炸彈，可以開始拆彈…"
+
+#, elixir-autogen, elixir-format
+msgid "Turn a bomb that was seen, and you are out. Turn all bombs in one go to demine the field."
+msgstr "翻到已經出現過的炸彈就出局。一口氣翻開所有炸彈，就能成功拆彈。"
+
+#, elixir-autogen, elixir-format
+msgid "You demined the field!"
+msgstr "你成功拆彈了！"
+
+#, elixir-autogen, elixir-format
+msgid "You found the last bomb! Turn another bomb now to demine the field, or any other card to play on."
+msgstr "你找到了最後一顆炸彈！現在翻開另一顆炸彈來拆彈，或翻開其他牌繼續玩。"
+
+#, elixir-autogen, elixir-format
+msgid "You turned a bomb that was seen."
+msgstr "你翻到了已經出現過的炸彈。"
+
+#, elixir-autogen, elixir-format
+msgid "bombs"
+msgstr "炸彈"
+
+#, elixir-autogen, elixir-format
+msgid "demining"
+msgstr "拆彈"
+
+#, elixir-autogen, elixir-format
+msgid "{name} demines the field…"
+msgstr "{name} 正在拆彈…"
+
+#, elixir-autogen, elixir-format
+msgid "{name} found the last bomb and can demine the field…"
+msgstr "{name} 找到了最後一顆炸彈，可以開始拆彈…"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "支持作者"
+
+#, elixir-autogen, elixir-format
+msgid "Turn a bomb that was seen, and you are out."
+msgstr "翻到已經出現過的炸彈就出局。"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "大廳"
+
+#, elixir-autogen, elixir-format
+msgid "Add bombs to make the game harder."
+msgstr "加入炸彈，讓遊戲更難。"
+
+#, elixir-autogen, elixir-format
+msgid "Clear the board as fast as you can."
+msgstr "盡快清空所有的牌。"
+
+#, elixir-autogen, elixir-format
+msgid "A new theme for each game."
+msgstr "每場遊戲都有新主題。"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "選單"
+
+#, elixir-autogen, elixir-format
+msgid "The classic card game: turn over the cards and find the ones that match."
+msgstr "經典的紙牌遊戲：翻開牌，找出圖案相同的牌。"
+
+#, elixir-autogen, elixir-format
+msgid "All %{count} level"
+msgid_plural "All %{count} levels"
+msgstr[0] "全部 %{count} 關"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 26"
+msgstr "聖誕節 26"
+
+#, elixir-autogen, elixir-format
+msgid "Local"
+msgstr "本機"
+
+#, elixir-autogen, elixir-format
+msgid "The players take turns."
+msgstr "玩家輪流翻牌。"
+
+#, elixir-autogen, elixir-format
+msgid "Change the name"
+msgstr "變更名稱"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 27"
+msgstr "聖誕節 27"
+
+#, elixir-autogen, elixir-format
+msgid "Children's Day"
+msgstr "兒童節"
+
+#, elixir-autogen, elixir-format
+msgid "Valentine's Day"
+msgstr "情人節"
+
+#, elixir-autogen, elixir-format
+msgid "Snowflakes"
+msgstr "雪花"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "困難"
+
+#, elixir-autogen, elixir-format
+msgid "Butterflies"
+msgstr "蝴蝶"
+
+#, elixir-autogen, elixir-format
+msgid "Japan"
+msgstr "日本"

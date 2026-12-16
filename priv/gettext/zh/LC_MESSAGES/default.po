@@ -1,0 +1,451 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{joined} of %{needed}"
+msgstr "%{joined}/%{needed}"
+
+#, elixir-autogen, elixir-format
+msgid "%{score} pts"
+msgstr "%{score} 分"
+
+#, elixir-autogen, elixir-format
+msgid "Actions"
+msgstr "操作"
+
+#, elixir-autogen, elixir-format
+msgid "Attempting to reconnect"
+msgstr "正在重新連線"
+
+#, elixir-autogen, elixir-format
+msgid "Brain Games to Play Solo or with Friends"
+msgstr "可以自己玩，也可以和朋友一起玩的腦力遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "Close"
+msgstr "關閉"
+
+#, elixir-autogen, elixir-format
+msgid "Dark theme"
+msgstr "深色主題"
+
+#, elixir-autogen, elixir-format
+msgid "Email me a sign-in link"
+msgstr "把登入連結寄給我"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "支持作者"
+
+#, elixir-autogen, elixir-format
+msgid "Paused"
+msgstr "已暫停"
+
+#, elixir-autogen, elixir-format
+msgid "Guest"
+msgstr "訪客"
+
+#, elixir-autogen, elixir-format
+msgid "How to play"
+msgstr "玩法"
+
+#, elixir-autogen, elixir-format
+msgid "Join"
+msgstr "加入"
+
+#, elixir-autogen, elixir-format
+msgid "Language"
+msgstr "語言"
+
+#, elixir-autogen, elixir-format
+msgid "Light theme"
+msgstr "淺色主題"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet — be the first."
+msgstr "還沒有遊戲，來當第一個吧。"
+
+#, elixir-autogen, elixir-format
+msgid "Octomocto: Use your heads. Play solo or with friends."
+msgstr "Octomocto：動動你們的腦。自己玩，或和朋友一起玩。"
+
+#, elixir-autogen, elixir-format
+msgid "Only players with the link can join."
+msgstr "只有拿到連結的玩家才能加入。"
+
+#, elixir-autogen, elixir-format
+msgid "Only players with the link can watch."
+msgstr "只有拿到連結的玩家才能觀戰。"
+
+#, elixir-autogen, elixir-format
+msgid "Other players can watch this game in Ongoing games."
+msgstr "其他玩家可以在「進行中的遊戲」觀看這場遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "Other players see this game in Ongoing games."
+msgstr "其他玩家會在「進行中的遊戲」看到這場遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "隱私權政策"
+
+#, elixir-autogen, elixir-format
+msgid "Ongoing games"
+msgstr "進行中的遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "Quick brain games for memory, logic and speed. Play solo or go head to head with friends."
+msgstr "訓練記憶力、邏輯和速度的輕快腦力遊戲。自己玩，或和朋友一較高下。"
+
+#, elixir-autogen, elixir-format
+msgid "Settings"
+msgstr "設定"
+
+#, elixir-autogen, elixir-format
+msgid "Sign out"
+msgstr "登出"
+
+#, elixir-autogen, elixir-format
+msgid "Something went wrong!"
+msgstr "出了點問題！"
+
+#, elixir-autogen, elixir-format
+msgid "Start game"
+msgstr "開始遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "Starting..."
+msgstr "正在開始..."
+
+#, elixir-autogen, elixir-format
+msgid "System theme"
+msgstr "系統主題"
+
+#, elixir-autogen, elixir-format
+msgid "Terms of Service"
+msgstr "服務條款"
+
+#, elixir-autogen, elixir-format
+msgid "Theme"
+msgstr "主題"
+
+#, elixir-autogen, elixir-format
+msgid "This game does not exist (any more). Start a new one."
+msgstr "這場遊戲不存在（或已經結束）。開始一場新的吧。"
+
+#, elixir-autogen, elixir-format
+msgid "Use your heads"
+msgstr "動動你們的腦"
+
+#, elixir-autogen, elixir-format
+msgid "Watch"
+msgstr "觀戰"
+
+#, elixir-autogen, elixir-format
+msgid "We can't find the internet"
+msgstr "無法連上網路"
+
+#, elixir-autogen, elixir-format
+msgid "You get a link to share with other players."
+msgstr "你會得到一個連結，可以分享給其他玩家。"
+
+#, elixir-autogen, elixir-format
+msgid "amber"
+msgstr "琥珀色"
+
+#, elixir-autogen, elixir-format
+msgid "close"
+msgstr "關閉"
+
+#, elixir-autogen, elixir-format
+msgid "indigo"
+msgstr "靛藍色"
+
+#, elixir-autogen, elixir-format
+msgid "lime"
+msgstr "萊姆綠"
+
+#, elixir-autogen, elixir-format
+msgid "or"
+msgstr "或"
+
+#, elixir-autogen, elixir-format
+msgid "pink"
+msgstr "粉紅色"
+
+#, elixir-autogen, elixir-format
+msgid "red"
+msgstr "紅色"
+
+#, elixir-autogen, elixir-format
+msgid "sky"
+msgstr "天藍色"
+
+#, elixir-autogen, elixir-format
+msgid "teal"
+msgstr "藍綠色"
+
+#, elixir-autogen, elixir-format
+msgid "violet"
+msgstr "紫色"
+
+#, elixir-autogen, elixir-format
+msgid "you@example.com"
+msgstr "you@example.com"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "選單"
+
+#, elixir-autogen, elixir-format
+msgid "Create game"
+msgstr "建立遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "Creating..."
+msgstr "正在建立..."
+
+#, elixir-autogen, elixir-format
+msgid "Suggest a game"
+msgstr "推薦遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} tie"
+msgid_plural "%{count} ties"
+msgstr[0] "%{count} 次平手"
+
+#, elixir-autogen, elixir-format
+msgid "Back to the game"
+msgstr "回到遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "Match"
+msgstr "對戰"
+
+#, elixir-autogen, elixir-format
+msgid "Start next game"
+msgstr "開始下一場"
+
+#, elixir-autogen, elixir-format
+msgid "The other players wait until you start the next game."
+msgstr "其他玩家正在等你開始下一場遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "Wins"
+msgstr "勝場"
+
+#, elixir-autogen, elixir-format
+msgid "you"
+msgstr "你"
+
+#, elixir-autogen, elixir-format
+msgid "Make a public one."
+msgstr "建立一場公開遊戲吧。"
+
+#, elixir-autogen, elixir-format
+msgid "No games now."
+msgstr "目前沒有遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "Invite sound"
+msgstr "邀請音效"
+
+#, elixir-autogen, elixir-format
+msgid "All other sounds"
+msgstr "其他所有音效"
+
+#, elixir-autogen, elixir-format
+msgid "Profile"
+msgstr "個人檔案"
+
+#, elixir-autogen, elixir-format
+msgid "Hi! I'm Max, an indie developer, and I make Octomocto on my own. It has no ads, and your support pays for the servers and the time to make new games."
+msgstr "嗨！我是 Max，一位獨立開發者，Octomocto 是我一個人做的。這裡沒有廣告，你的支持會用來支付伺服器費用，以及製作新遊戲的時間。"
+
+#, elixir-autogen, elixir-format
+msgid "Support on Patreon"
+msgstr "在 Patreon 上支持"
+
+#, elixir-autogen, elixir-format
+msgid "Feed Octo & Mocto now!"
+msgstr "現在就餵飽 Octo 和 Mocto！"
+
+#, elixir-autogen, elixir-format
+msgid "All sounds"
+msgstr "所有音效"
+
+#, elixir-autogen, elixir-format
+msgid "All"
+msgstr "全部"
+
+#, elixir-autogen, elixir-format
+msgid "Following"
+msgstr "追蹤中"
+
+#, elixir-autogen, elixir-format
+msgid "No results of you and the players you follow."
+msgstr "你和你追蹤的玩家還沒有成績。"
+
+#, elixir-autogen, elixir-format
+msgid "Notifications"
+msgstr "通知"
+
+#, elixir-autogen, elixir-format
+msgid "Enter a valid email."
+msgstr "請輸入有效的電子郵件地址。"
+
+#, elixir-autogen, elixir-format
+msgid "Please confirm that you are not a robot."
+msgstr "請確認你不是機器人。"
+
+#, elixir-autogen, elixir-format
+msgid "Please sign in again before you change your account."
+msgstr "變更帳號之前，請再次登入。"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "登入"
+
+#, elixir-autogen, elixir-format
+msgid "We sent a sign-in link to %{email}. If you do not see it, look in your spam folder."
+msgstr "我們已將登入連結寄到 %{email}。如果沒有看到，請檢查垃圾郵件匣。"
+
+#, elixir-autogen, elixir-format
+msgid "online"
+msgstr "人在線上"
+
+#, elixir-autogen, elixir-format
+msgid "game played"
+msgid_plural "games played"
+msgstr[0] "場遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "Go to the home page"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Page not found"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "The link is incorrect, or the page does not exist any more."
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "We cannot find this page"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "FAQ"
+msgstr "常見問題"
+
+#, elixir-autogen, elixir-format
+msgid "Continue with Google"
+msgstr "使用 Google 繼續"
+
+#, elixir-autogen, elixir-format
+msgid "How Telegram sign-in works"
+msgstr "Telegram 登入的運作方式"
+
+#, elixir-autogen, elixir-format
+msgid "No SMS required"
+msgstr "不需要簡訊"
+
+#, elixir-autogen, elixir-format
+msgid "Telegram sends no code. You only confirm the sign-in in the Telegram app, on a device where you are already signed in."
+msgstr "Telegram 不會傳送驗證碼。你只需要在已登入 Telegram 的裝置上，用 Telegram 應用程式確認登入。"
+
+#, elixir-autogen, elixir-format
+msgid "Octomocto is free and has no ads. Support the indie developer on Patreon to pay for the servers and new games."
+msgstr "Octomocto 免費且沒有廣告。在 Patreon 上支持這位獨立開發者，幫忙支付伺服器和新遊戲的費用。"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to Octomocto to keep your results on all your devices, choose your name, and add friends."
+msgstr "登入 Octomocto，在所有裝置上保留成績、選擇自己的名字，並加朋友。"
+
+#, elixir-autogen, elixir-format
+msgid "More games that train your memory"
+msgstr "更多訓練記憶力的遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to see your progress"
+msgstr "登入即可查看你的進步"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} star"
+msgid_plural "%{count} stars"
+msgstr[0] "%{count} 顆星"
+
+#, elixir-autogen, elixir-format
+msgid "How do you like this game?"
+msgstr "你喜歡這款遊戲嗎？"
+
+#, elixir-autogen, elixir-format
+msgid "Optional"
+msgstr "選填"
+
+#, elixir-autogen, elixir-format
+msgid "Send"
+msgstr "送出"
+
+#, elixir-autogen, elixir-format
+msgid "Thank you!"
+msgstr "謝謝你！"
+
+#, elixir-autogen, elixir-format
+msgid "Thank you! We're happy that you like it!"
+msgstr "謝謝你！很高興你喜歡！"
+
+#, elixir-autogen, elixir-format
+msgid "What can we do better?"
+msgstr "我們哪裡可以做得更好？"
+
+#, elixir-autogen, elixir-format
+msgid "%{name} invites you to %{game}"
+msgstr "%{name} 邀請你玩 %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "Declined"
+msgstr "已拒絕"
+
+#, elixir-autogen, elixir-format
+msgid "Invite"
+msgstr "邀請"
+
+#, elixir-autogen, elixir-format
+msgid "Invite a friend"
+msgstr "邀請朋友"
+
+#, elixir-autogen, elixir-format
+msgid "Invited"
+msgstr "已邀請"
+
+#, elixir-autogen, elixir-format
+msgid "No friends online."
+msgstr "目前沒有朋友在線上。"
+
+#, elixir-autogen, elixir-format
+msgid "Not now"
+msgstr "暫時不要"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to invite your friends."
+msgstr "登入即可邀請朋友。"
+
+#, elixir-autogen, elixir-format
+msgid "%{game} Lobby: Open and Ongoing Games"
+msgstr "%{game} 大廳：開放中和進行中的遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "All players play on this device."
+msgstr "所有玩家都在這台裝置上玩。"

@@ -1,0 +1,403 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} error"
+msgid_plural "%{count} errors"
+msgstr[0] "%{count} 次失誤"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} house."
+msgid_plural "%{count} houses."
+msgstr[0] "%{count} 間房子。"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} per house"
+msgstr "每間 %{count} 列"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} switch"
+msgid_plural "%{count} switches"
+msgstr[0] "%{count} 個轉轍器"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} train"
+msgid_plural "%{count} trains"
+msgstr[0] "%{count} 列火車"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} train."
+msgid_plural "%{count} trains."
+msgstr[0] "%{count} 列火車。"
+
+#, elixir-autogen, elixir-format
+msgid "A train switching game: click the switches to send each train to the house with its colors."
+msgstr "火車調度遊戲：點擊轉轍器，把每列火車送到相同顏色的房子。"
+
+#, elixir-autogen, elixir-format
+msgid "Back to the map"
+msgstr "回到關卡地圖"
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "最佳"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "最佳成績"
+
+#, elixir-autogen, elixir-format
+msgid "Best: %{correct} of %{trains} home · %{pass} to pass"
+msgstr "最佳：%{correct}/%{trains} 列到家 · %{pass} 列過關"
+
+#, elixir-autogen, elixir-format
+msgid "Campaign"
+msgstr "闖關"
+
+#, elixir-autogen, elixir-format
+msgid "Change settings"
+msgstr "變更設定"
+
+#, elixir-autogen, elixir-format
+msgid "Choose the settings of the next game."
+msgstr "選擇下一場遊戲的設定。"
+
+#, elixir-autogen, elixir-format
+msgid "Click the switches to send each train to the house with its colors."
+msgstr "點擊轉轍器，把每列火車送到相同顏色的房子。"
+
+#, elixir-autogen, elixir-format
+msgid "Click the switches to send each train to the house with its colors. Similar to Train of Thought on Lumosity, alone or with up to 3 friends. Free, in your browser."
+msgstr "點擊轉轍器，把每列火車送到相同顏色的房子。鍛鍊專注力和反應力的免費瀏覽器遊戲，可以自己玩，或和最多 3 位朋友一起玩。"
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "已複製！"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "複製連結"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "無法加入遊戲：{reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Each player owns %{count} switch."
+msgid_plural "Each player owns %{count} switches."
+msgstr[0] "每位玩家負責 %{count} 個轉轍器。"
+
+#, elixir-autogen, elixir-format
+msgid "Easy"
+msgstr "簡單"
+
+#, elixir-autogen, elixir-format
+msgid "Expert"
+msgstr "專家"
+
+#, elixir-autogen, elixir-format
+msgid "Free play"
+msgstr "自由模式"
+
+#, elixir-autogen, elixir-format
+msgid "From 4 down to 2 seconds apart. The trains get very fast very early in the game."
+msgstr "火車間隔從 4 秒縮短到 2 秒。遊戲一開始沒多久，火車就會變得非常快。"
+
+#, elixir-autogen, elixir-format
+msgid "From 5 down to 3 seconds apart. The trains get fast early in the game."
+msgstr "火車間隔從 5 秒縮短到 3 秒。遊戲前段火車就會變快。"
+
+#, elixir-autogen, elixir-format
+msgid "Get %{pass} of %{trains} trains home to pass."
+msgstr "把 %{trains} 列火車中的 %{pass} 列送到家即可過關。"
+
+#, elixir-autogen, elixir-format
+msgid "Get 90% of the trains home to unlock the next level."
+msgstr "把 90% 的火車送到家，就能解鎖下一關。"
+
+#, elixir-autogen, elixir-format
+msgid "Good work."
+msgstr "做得好。"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "困難"
+
+#, elixir-autogen, elixir-format
+msgid "Highest level"
+msgstr "最高關卡"
+
+#, elixir-autogen, elixir-format
+msgid "Highest levels"
+msgstr "最高關卡"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "正在加入遊戲…"
+
+#, elixir-autogen, elixir-format
+msgid "Level %{level}"
+msgstr "第 %{level} 關"
+
+#, elixir-autogen, elixir-format
+msgid "Level {level}"
+msgstr "第 {level} 關"
+
+#, elixir-autogen, elixir-format
+msgid "Level {level} done · {correct} of {total} trains got home."
+msgstr "第 {level} 關完成 · {correct}/{total} 列火車到家。"
+
+#, elixir-autogen, elixir-format
+msgid "Levels"
+msgstr "關卡"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "大廳"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "選單"
+
+#, elixir-autogen, elixir-format
+msgid "New board"
+msgstr "新路線"
+
+#, elixir-autogen, elixir-format
+msgid "Next level"
+msgstr "下一關"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "還沒有遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "Nobody has passed a level yet."
+msgstr "還沒有人通過任何關卡。"
+
+#, elixir-autogen, elixir-format
+msgid "Normal"
+msgstr "普通"
+
+#, elixir-autogen, elixir-format
+msgid "Not enough trains got home"
+msgstr "到家的火車不夠多"
+
+#, elixir-autogen, elixir-format
+msgid "Or try {game}"
+msgstr "或試試 {game}"
+
+#, elixir-autogen, elixir-format
+msgid "Pace"
+msgstr "節奏"
+
+#, elixir-autogen, elixir-format
+msgid "Perfect!"
+msgstr "完美！"
+
+#, elixir-autogen, elixir-format
+msgid "Play"
+msgstr "開始玩"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "再玩一次"
+
+#, elixir-autogen, elixir-format
+msgid "Play together. Each player owns some of the switches."
+msgstr "一起合作。每位玩家負責一部分轉轍器。"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "玩家人數"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "私人"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "公開"
+
+#, elixir-autogen, elixir-format
+msgid "Right on Track"
+msgstr "Right on Track"
+
+#, elixir-autogen, elixir-format
+msgid "Right on Track is a Train of Thought-like game. Lumosity and Train of Thought are trademarks of Lumos Labs. Octomocto is not affiliated with Lumos Labs."
+msgstr "Right on Track 是類似 Train of Thought 的遊戲。Lumosity 和 Train of Thought 是 Lumos Labs 的商標。Octomocto 與 Lumos Labs 沒有任何關係。"
+
+#, elixir-autogen, elixir-format
+msgid "Right on Track: a Train of Thought-Like Game"
+msgstr "Right on Track：鍛鍊專注力和反應力的火車遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "Send each train to the house with its colors."
+msgstr "把每列火車送到相同顏色的房子。"
+
+#, elixir-autogen, elixir-format
+msgid "Send each train to the house with its colors. You can flip only the switches in your color."
+msgstr "把每列火車送到相同顏色的房子。你只能切換自己顏色的轉轍器。"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players."
+msgstr "把連結傳給其他玩家。"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "登入"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to enable campaigns"
+msgstr "登入即可開啟闖關模式"
+
+#, elixir-autogen, elixir-format
+msgid "Starting..."
+msgstr "正在開始..."
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "支持作者"
+
+#, elixir-autogen, elixir-format
+msgid "Switches"
+msgstr "轉轍器"
+
+#, elixir-autogen, elixir-format
+msgid "The pace tells how fast the trains come one after another."
+msgstr "節奏決定火車一列接一列出發的速度。"
+
+#, elixir-autogen, elixir-format
+msgid "The round ends when all trains have arrived. The score is the number of trains that got to the correct house."
+msgstr "所有火車都抵達後，這一回合就結束。得分是抵達正確房子的火車數量。"
+
+#, elixir-autogen, elixir-format
+msgid "The tracks split at the switches. Click a switch to change its direction. A train follows the direction of each switch on its way."
+msgstr "鐵軌會在轉轍器處分岔。點擊轉轍器可以改變方向。火車會依照沿途每個轉轍器的方向前進。"
+
+#, elixir-autogen, elixir-format
+msgid "The trains come a bit faster and faster: from 8 down to 6 seconds apart."
+msgstr "火車會來得稍微越來越快：間隔從 8 秒縮短到 6 秒。"
+
+#, elixir-autogen, elixir-format
+msgid "The trains come faster and faster: from 6 down to 4 seconds apart."
+msgstr "火車會來得越來越快：間隔從 6 秒縮短到 4 秒。"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player changes the settings…"
+msgstr "{color}玩家正在變更設定…"
+
+#, elixir-autogen, elixir-format
+msgid "Trains leave the station one at a time. Each train has the colors of one of the houses."
+msgstr "火車會一列一列離開車站。每列火車的顏色都和其中一間房子相同。"
+
+#, elixir-autogen, elixir-format
+msgid "Trains per house"
+msgstr "每間房子的火車數"
+
+#, elixir-autogen, elixir-format
+msgid "Try again"
+msgstr "再試一次"
+
+#, elixir-autogen, elixir-format
+msgid "Try again with a new layout."
+msgstr "用新的路線再試一次。"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "關閉音效"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "開啟音效"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "誰能加入"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "等待玩家加入"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "觀眾：{count}"
+
+#, elixir-autogen, elixir-format
+msgid "With more players, each player owns some of the switches and can change only those."
+msgstr "有多位玩家時，每位玩家負責一部分轉轍器，而且只能切換自己的轉轍器。"
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "你正在觀看這場遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "You finished the campaign!"
+msgstr "你完成了所有關卡！"
+
+#, elixir-autogen, elixir-format
+msgid "You own all the switches."
+msgstr "所有轉轍器都由你控制。"
+
+#, elixir-autogen, elixir-format
+msgid "Your progress is saved to your account."
+msgstr "你的進度會保存到帳號中。"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "你的成績"
+
+#, elixir-autogen, elixir-format
+msgid "correct"
+msgstr "正確"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "即可登上排行榜"
+
+#, elixir-autogen, elixir-format
+msgid "train"
+msgstr "火車"
+
+#, elixir-autogen, elixir-format
+msgid "{correct} of {total} trains got home"
+msgstr "{correct}/{total} 列火車到家"
+
+#, elixir-autogen, elixir-format
+msgid "{correct} of {total} trains got home."
+msgstr "{correct}/{total} 列火車到家。"
+
+#, elixir-autogen, elixir-format
+msgid "{correct} of {total} trains got home. {pass} are needed."
+msgstr "{correct}/{total} 列火車到家。需要 {pass} 列。"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name}（你）"
+
+#, elixir-autogen, elixir-format
+msgid "{name} changes the settings…"
+msgstr "{name} 正在變更設定…"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "已加入 {players}/{needed} 位玩家"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in}即可保存你的分數。"
+
+#, elixir-autogen, elixir-format
+msgid "All %{count} level"
+msgid_plural "All %{count} levels"
+msgstr[0] "全部 %{count} 關"

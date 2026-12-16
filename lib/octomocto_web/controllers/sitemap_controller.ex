@@ -17,6 +17,7 @@ defmodule OctomoctoWeb.SitemapController do
       url(~p"/ja"),
       url(~p"/tr"),
       url(~p"/ar"),
+      url(~p"/zh"),
       url(~p"/trains"),
       url(~p"/pt/trains"),
       url(~p"/de/trains"),
@@ -29,6 +30,7 @@ defmodule OctomoctoWeb.SitemapController do
       url(~p"/ja/trains"),
       url(~p"/tr/trains"),
       url(~p"/ar/trains"),
+      url(~p"/zh/trains"),
       url(~p"/nimble-mosaic"),
       url(~p"/schulte"),
       url(~p"/memory"),
@@ -43,6 +45,7 @@ defmodule OctomoctoWeb.SitemapController do
       url(~p"/ja/memory"),
       url(~p"/tr/memory"),
       url(~p"/ar/memory"),
+      url(~p"/zh/memory"),
       url(~p"/set"),
       url(~p"/pt/set"),
       url(~p"/de/set"),
@@ -55,6 +58,7 @@ defmodule OctomoctoWeb.SitemapController do
       url(~p"/ja/set"),
       url(~p"/tr/set"),
       url(~p"/ar/set"),
+      url(~p"/zh/set"),
       url(~p"/sudoku"),
       url(~p"/echo"),
       url(~p"/pt/echo"),
@@ -68,6 +72,7 @@ defmodule OctomoctoWeb.SitemapController do
       url(~p"/ja/echo"),
       url(~p"/tr/echo"),
       url(~p"/ar/echo"),
+      url(~p"/zh/echo"),
       url(~p"/mahjong"),
       url(~p"/overlap"),
       url(~p"/afterglow"),
@@ -86,6 +91,7 @@ defmodule OctomoctoWeb.SitemapController do
       url(~p"/ja/donate"),
       url(~p"/tr/donate"),
       url(~p"/ar/donate"),
+      url(~p"/zh/donate"),
       url(~p"/faq"),
       url(~p"/pt/faq"),
       url(~p"/de/faq"),
@@ -97,7 +103,8 @@ defmodule OctomoctoWeb.SitemapController do
       url(~p"/es/faq"),
       url(~p"/ja/faq"),
       url(~p"/tr/faq"),
-      url(~p"/ar/faq")
+      url(~p"/ar/faq"),
+      url(~p"/zh/faq")
     ]
   end
 

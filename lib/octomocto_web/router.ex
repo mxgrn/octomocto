@@ -63,6 +63,10 @@ defmodule OctomoctoWeb.Router do
     plug OctomoctoWeb.Locale, "ar"
   end
 
+  pipeline :chinese do
+    plug OctomoctoWeb.Locale, "zh"
+  end
+
   pipeline :api do
     plug :accepts, ["json"]
   end
@@ -162,7 +166,8 @@ defmodule OctomoctoWeb.Router do
         es: :spanish,
         ja: :japanese,
         tr: :turkish,
-        ar: :arabic
+        ar: :arabic,
+        zh: :chinese
       ] do
     scope "/#{locale}", OctomoctoWeb do
       pipe_through [:browser, language, :store_return_to_for_guest, :mark_guest_seen]
@@ -630,6 +635,49 @@ defmodule OctomoctoWeb.Router do
         OctomoctoWeb.Notices,
         OctomoctoWeb.UnreadNotifications,
         {OctomoctoWeb.Locale, "ar"}
+      ] do
+      live "/", HomeLive
+      live "/memory", MemoryLive, :index
+      live "/memory/campaign", MemoryLive, :campaign
+      live "/memory/lobby", MemoryLive, :lobby
+      live "/echo", EchoLive, :index
+      live "/echo/lobby", EchoLive, :lobby
+      live "/set", SetGameLive, :index
+      live "/set/lobby", SetGameLive, :lobby
+      live "/trains", TrainsLive, :index
+      live "/trains/campaign", TrainsLive, :campaign
+      live "/trains/lobby", TrainsLive, :lobby
+    end
+
+    # After the live routes, so that "campaign" and "lobby" are not game ids
+    get "/memory/:id", MemoryController, :show
+    get "/echo/:id", EchoController, :show
+    get "/set/:id", SetGameController, :show
+    get "/trains/:id", TrainsController, :show
+
+    get "/donate", PageController, :donate
+    get "/faq", PageController, :faq
+    get "/signin", UserSessionController, :new
+    get "/reauth", UserSessionController, :reauth
+    post "/signin", UserSessionController, :create
+
+    get "/*path", LocaleController, :english
+  end
+
+  # The pages in Chinese, the same as the pages in Portuguese
+  scope "/zh", OctomoctoWeb do
+    pipe_through [:browser, :chinese]
+
+    live_session :chinese,
+      on_mount: [
+        {OctomoctoWeb.UserAuth, :mount_current_scope},
+        OctomoctoWeb.GamesPlayed,
+        OctomoctoWeb.GuestName,
+        OctomoctoWeb.Visitors,
+        OctomoctoWeb.OnlineUsers,
+        OctomoctoWeb.Notices,
+        OctomoctoWeb.UnreadNotifications,
+        {OctomoctoWeb.Locale, "zh"}
       ] do
       live "/", HomeLive
       live "/memory", MemoryLive, :index

@@ -1,0 +1,148 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "A Dobble-like game: any two cards have exactly one symbol in common. Spot it first."
+msgstr "類似 Dobble 的遊戲：任意兩張牌都剛好有一個相同的圖案。搶先找出來吧。"
+
+#, elixir-autogen, elixir-format
+msgid "A Simon-like game: repeat the sequence of colored pads. With friends, each player adds a pad."
+msgstr "類似 Simon 的遊戲：重複彩色按鈕亮起的順序。和朋友一起玩時，每位玩家輪流加一個按鈕。"
+
+#, elixir-autogen, elixir-format
+msgid "All games"
+msgstr "所有遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "Attention"
+msgstr "專注力"
+
+#, elixir-autogen, elixir-format
+msgid "Click the switches to send each train to the house with its colors."
+msgstr "點擊轉轍器，把每列火車送到相同顏色的房子。"
+
+#, elixir-autogen, elixir-format
+msgid "Eat the squares but keep away from the red ones, with up to 3 friends in one field."
+msgstr "吃掉方塊，但要避開紅色方塊。最多可和 3 位朋友在同一個場地玩。"
+
+#, elixir-autogen, elixir-format
+msgid "Fill the same sudoku with your friends. The first player to put the correct digit gets the point."
+msgstr "和朋友一起填同一個數獨。最先填對數字的玩家得分。"
+
+#, elixir-autogen, elixir-format
+msgid "Filter games"
+msgstr "篩選遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "Find 3 cards where each feature is all the same or all different. Race your friends."
+msgstr "找出 3 張牌，每項特徵都要全部相同或全部不同。和朋友比比看誰更快。"
+
+#, elixir-autogen, elixir-format
+msgid "Find the cards with the same image. Play alone against the clock, or take turns."
+msgstr "找出圖案相同的牌。可以獨自挑戰時間，也可以和朋友輪流翻牌。"
+
+#, elixir-autogen, elixir-format
+msgid "Find the numbers in order. The first player to click the next number gets the point."
+msgstr "依序找出數字。最先點到下一個數字的玩家得分。"
+
+#, elixir-autogen, elixir-format
+msgid "Friends online"
+msgstr "在線上的朋友"
+
+#, elixir-autogen, elixir-format
+msgid "Logic"
+msgstr "邏輯"
+
+#, elixir-autogen, elixir-format
+msgid "Memory"
+msgstr "記憶力"
+
+#, elixir-autogen, elixir-format
+msgid "Most popular"
+msgstr "最受歡迎"
+
+#, elixir-autogen, elixir-format
+msgid "No friends online. You become friends when you finish a game from a link that one of you shared."
+msgstr "目前沒有朋友在線上。透過你們其中一人分享的連結玩完一場遊戲，就會成為朋友。"
+
+#, elixir-autogen, elixir-format
+msgid "On the %{game} page"
+msgstr "正在看 %{game} 頁面"
+
+#, elixir-autogen, elixir-format
+msgid "Online"
+msgstr "在線上"
+
+#, elixir-autogen, elixir-format
+msgid "Playing %{game}"
+msgstr "正在玩 %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "Remove pairs of free tiles from the Turtle. With friends, the first to take a pair gets the point."
+msgstr "從「烏龜」牌陣中移除成對的自由牌。和朋友一起玩時，最先拿到一對的人得分。"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "登入"
+
+#, elixir-autogen, elixir-format
+msgid "Sound for new games"
+msgstr "新遊戲提示音"
+
+#, elixir-autogen, elixir-format
+msgid "Speed"
+msgstr "速度"
+
+#, elixir-autogen, elixir-format
+msgid "The classic Schulte table: find the numbers in order on a square grid, with your eyes on the center."
+msgstr "經典的舒爾特方格：眼睛看著中央，在方格中依序找出數字。"
+
+#, elixir-autogen, elixir-format
+msgid "Tiles light up for a moment. Click the tiles that were lit. With friends, make one pattern in turns."
+msgstr "方塊會亮起一下子。點擊剛才亮過的方塊。和朋友一起玩時，輪流拼出同一個圖案。"
+
+#, elixir-autogen, elixir-format
+msgid "Trending now"
+msgstr "現正熱門"
+
+#, elixir-autogen, elixir-format
+msgid "Watching %{game}"
+msgstr "正在觀看 %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "What are we playing today?"
+msgstr "今天要玩什麼？"
+
+#, elixir-autogen, elixir-format
+msgid "to see when your friends are online. You become friends when you finish a game from a link that one of you shared."
+msgstr "即可看到朋友何時在線上。透過你們其中一人分享的連結玩完一場遊戲，就會成為朋友。"
+
+#, elixir-autogen, elixir-format
+msgid "Multiplayer brain games: play with friends or solo"
+msgstr "多人益智腦力遊戲：和朋友一起玩或自己玩"
+
+#, elixir-autogen, elixir-format
+msgid "Free online brain games for memory, logic and speed. Play every game alone or with up to 3 friends: no sign-up, nothing to install."
+msgstr "免費線上腦力遊戲，訓練記憶力、邏輯和速度。每款遊戲都可以自己玩，或和最多 3 位朋友一起玩：免註冊、免安裝。"
+
+#, elixir-autogen, elixir-format
+msgid "Recent"
+msgstr "最近玩過"
+
+#, elixir-autogen, elixir-format
+msgid "Your recent games show here after you finish a game."
+msgstr "玩完一場遊戲後，你最近玩過的遊戲會顯示在這裡。"
+
+#, elixir-autogen, elixir-format
+msgid "to see your recent games here."
+msgstr "即可在這裡看到你最近玩過的遊戲。"

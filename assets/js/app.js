@@ -1101,7 +1101,7 @@ function showTelegramLogin(node) {
   // Telegram shows a checkbox that lets the bot send messages to the user
   script.dataset.requestAccess = "write"
   // The text of the button is in the language of the page. Telegram has the
-  // same codes as our locales; for ja it shows English.
+  // same codes as our locales; for ja and zh it shows English.
   if (node.dataset.lang) script.dataset.lang = node.dataset.lang
   script.dataset.authUrl = new URL(node.dataset.authPath, window.location.href).href
   node.appendChild(script)

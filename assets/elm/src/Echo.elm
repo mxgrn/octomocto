@@ -1410,6 +1410,9 @@ pluralForm locale n =
         "ja" ->
             0
 
+        "zh" ->
+            0
+
         _ ->
             boolToInt (n /= 1)
 

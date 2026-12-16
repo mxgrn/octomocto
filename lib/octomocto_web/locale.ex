@@ -26,11 +26,13 @@ defmodule OctomoctoWeb.Locale do
     "es" => "Español",
     "ja" => "日本語",
     "tr" => "Türkçe",
-    "ar" => "العربية"
+    "ar" => "العربية",
+    "zh" => "繁體中文"
   }
 
   # The value of the `lang` and `hreflang` attributes. The Portuguese
-  # translations are Brazilian.
+  # translations are Brazilian. The Chinese translations are in Traditional
+  # Chinese, as in Taiwan.
   @html_langs %{
     "en" => "en",
     "pt" => "pt-BR",
@@ -43,7 +45,8 @@ defmodule OctomoctoWeb.Locale do
     "es" => "es",
     "ja" => "ja",
     "tr" => "tr",
-    "ar" => "ar"
+    "ar" => "ar",
+    "zh" => "zh-Hant"
   }
 
   # The languages that are written from right to left
@@ -61,7 +64,8 @@ defmodule OctomoctoWeb.Locale do
     "es" => ["memory", "echo", "set", "trains"],
     "ja" => ["memory", "echo", "set", "trains"],
     "tr" => ["memory", "echo", "set", "trains"],
-    "ar" => ["memory", "echo", "set", "trains"]
+    "ar" => ["memory", "echo", "set", "trains"],
+    "zh" => ["memory", "echo", "set", "trains"]
   }
 
   def init(locale), do: locale
@@ -204,7 +208,7 @@ defmodule OctomoctoWeb.Locale do
       "es" ->
         Calendar.strftime(date, "%-d %b", abbreviated_month_names: &Enum.at(@es_months, &1 - 1))
 
-      "ja" ->
+      locale when locale in ["ja", "zh"] ->
         Calendar.strftime(date, "%-m月%-d日")
 
       "tr" ->

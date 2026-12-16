@@ -1,0 +1,64 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count}d"
+msgstr "%{count} 天"
+
+#, elixir-autogen, elixir-format
+msgid "%{count}h"
+msgstr "%{count} 小時"
+
+#, elixir-autogen, elixir-format
+msgid "%{count}m"
+msgstr "%{count} 分鐘"
+
+#, elixir-autogen, elixir-format
+msgid "Follow back"
+msgstr "回追"
+
+#, elixir-autogen, elixir-format
+msgid "Following"
+msgstr "追蹤中"
+
+#, elixir-autogen, elixir-format
+msgid "No notifications yet. News about the site and new games show here."
+msgstr "還沒有通知。網站消息和新遊戲會顯示在這裡。"
+
+#, elixir-autogen, elixir-format
+msgid "No notifications yet. When someone follows you, you see it here."
+msgstr "還沒有通知。有人追蹤你時，會顯示在這裡。"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to see who follows you, and to get your notifications on all your devices."
+msgstr "登入即可查看誰追蹤了你，並在所有裝置上收到通知。"
+
+#, elixir-autogen, elixir-format
+msgid "Someone"
+msgstr "有人"
+
+#, elixir-autogen, elixir-format
+msgid "followed you"
+msgstr "追蹤了你"
+
+#, elixir-autogen, elixir-format
+msgid "now"
+msgstr "剛剛"
+
+#, elixir-autogen, elixir-format
+msgid "Win it back"
+msgstr "搶回來"
+
+#, elixir-autogen, elixir-format
+msgid "took your #1 place in %{game}"
+msgstr "搶走了你在 %{game} 的第 1 名"
