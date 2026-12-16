@@ -1,8 +1,9 @@
 defmodule OctomoctoWeb.StatsLive do
   @moduledoc """
   The page with the number of games played in each of the last days. A
-  LiveView, so that a click on a game in the legend of the chart adds or
-  removes its line, and the chart fits the lines that stay.
+  LiveView, so that a click on a game in the selector at the top
+  (`games_selector/1`) adds the game to all stats of the page or removes it.
+  The selector is also the legend of the chart.
 
   All stats pages show the 30 days before today, because the counts of today
   are not complete. The day tabs (`days_tabs/1`) add `?days=7`, and then the
@@ -32,7 +33,7 @@ defmodule OctomoctoWeb.StatsLive do
   @colors 10
 
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, noindex: true, hidden: MapSet.new())}
+    {:ok, assign(socket, noindex: true, hidden: MapSet.new(), total_line?: true)}
   end
 
   def handle_params(params, _uri, socket) do
@@ -42,16 +43,16 @@ defmodule OctomoctoWeb.StatsLive do
     days = Stats.games_per_day(count, last)
 
     {:noreply,
-     assign(socket,
+     socket
+     |> assign(
        page_title: "#{days_count}-day stats",
        today?: today?,
        days_count: days_count,
-       days: days,
-       total: days |> Enum.map(& &1.total) |> Enum.sum(),
-       today_total: if(today?, do: List.last(days), else: hd(Stats.games_per_day(1))).total,
-       by_game: games_by_count(days),
-       by_language: Stats.games_by_language(count, last)
-     )}
+       all_days: days,
+       today: if(today?, do: List.last(days), else: hd(Stats.games_per_day(1))),
+       all_games: games_by_count(days)
+     )
+     |> assign_selected()}
   end
 
   def handle_event("toggle_game", %{"id" => id}, socket) do
@@ -60,7 +61,27 @@ defmodule OctomoctoWeb.StatsLive do
     hidden =
       if MapSet.member?(hidden, id), do: MapSet.delete(hidden, id), else: MapSet.put(hidden, id)
 
-    {:noreply, assign(socket, hidden: hidden)}
+    {:noreply, socket |> assign(hidden: hidden) |> assign_selected()}
+  end
+
+  def handle_event("toggle_total_line", _params, socket) do
+    {:noreply, update(socket, :total_line?, &not/1)}
+  end
+
+  # The stats of the games that are selected at the top of the page
+  defp assign_selected(socket) do
+    %{all_days: all_days, all_games: all_games, today: today, hidden: hidden} = socket.assigns
+    {count, last} = period(socket.assigns.today?, socket.assigns.days_count)
+    games = Enum.reject(all_games, &MapSet.member?(hidden, &1.id))
+    days = Enum.map(all_days, &Map.put(&1, :total, games_total(&1, games)))
+
+    assign(socket,
+      games: games,
+      days: days,
+      total: Enum.sum_by(days, & &1.total),
+      today_total: games_total(today, games),
+      by_language: Stats.games_by_language(count, last, Enum.map(games, & &1.id))
+    )
   end
 
   @doc "True when the URL `params` of a stats page include today."
@@ -173,8 +194,9 @@ defmodule OctomoctoWeb.StatsLive do
   end
 
   # The games of the front page with their counts in each day, their totals
-  # for all days, and the part of the total with more than one player, the
-  # most played first
+  # for all days, the part of the total with more than one player, and their
+  # places `n` in the list (from 1), the most played first. The place gives
+  # the color of the game, so it does not change with the selected games.
   defp games_by_count(days) do
     HomeLive.games()
     |> Enum.map(fn game ->
@@ -187,6 +209,55 @@ defmodule OctomoctoWeb.StatsLive do
       })
     end)
     |> Enum.sort_by(& &1.count, :desc)
+    |> Enum.with_index(1)
+    |> Enum.map(fn {game, n} -> Map.put(game, :n, n) end)
+  end
+
+  @doc """
+  Renders the selector of the games of the page, which is also the legend of
+  the chart (`games_chart/1`). A click on a game sends `toggle_game` with the
+  id of the game. A pointer on a selected game (or the keyboard focus) makes
+  the lines of the other games in the chart pale (see `[data-legend]` in
+  `app.css`).
+  """
+  attr :games, :list, required: true, doc: "all games of the front page, the most played first"
+  attr :hidden, :any, required: true, doc: "the ids of the games that are not selected, a MapSet"
+
+  def games_selector(assigns) do
+    ~H"""
+    <ul id="games-selector" aria-label="Games" class="-ml-2 flex flex-wrap gap-1 text-xs">
+      <li :for={game <- @games}>
+        <button
+          id={"legend-#{game.id}"}
+          type="button"
+          phx-click="toggle_game"
+          phx-value-id={game.id}
+          data-legend={game.n}
+          aria-pressed={to_string(not MapSet.member?(@hidden, game.id))}
+          class={legend_class()}
+        >
+          <span
+            class="h-0.5 w-3 rounded-full transition"
+            style={
+              if MapSet.member?(@hidden, game.id),
+                do: "background-color: currentColor",
+                else: "background-color: #{series_color(game.n)}"
+            }
+          ></span>
+          {game.name}
+        </button>
+      </li>
+    </ul>
+    """
+  end
+
+  # The classes of a button that shows or hides a line of the chart
+  defp legend_class do
+    [
+      "flex items-center gap-1.5 rounded-full px-2 py-1 transition",
+      "text-base-content/70 hover:bg-base-content/5 hover:text-base-content active:scale-95",
+      "aria-[pressed=false]:text-base-content/35 aria-[pressed=false]:line-through"
+    ]
   end
 
   @doc """
@@ -196,41 +267,31 @@ defmodule OctomoctoWeb.StatsLive do
   Each game has a fixed color (see `--series-1` to `--series-10` in
   `app.css`), in the order of the games, the most played first. After the
   tenth game the colors start again, so the games with the same color are
-  far apart in the number of games. A click on a
-  game in the legend sends `toggle_game` with the id of the game. The
-  hidden games have no line, and the y-axis fits the other games. A pointer
-  on a shown game in the legend (or the keyboard focus) makes the lines of
-  the other games pale (see `#games-chart` in `app.css`). The first item of
-  the legend is the total: a line with the sum of the shown games in each
-  day. A click on it sends `toggle_game` with the id `"total"`. When the
-  total line is shown, the y-axis fits it.
+  far apart in the number of games. The legend is `games_selector/1`. The
+  total is a line with the sum of the games in each day. A click on the
+  "Total" button sends `toggle_total_line`. When the total line is shown,
+  the y-axis fits it.
   """
-  attr :days, :list, required: true, doc: "the days of `Octomocto.Stats.games_per_day/2`"
-  attr :games, :list, required: true, doc: "the games of the front page, the most played first"
-
-  attr :hidden, :any,
+  attr :days, :list,
     required: true,
-    doc: ~s|the ids of the games without a line, and "total" without the total line, a MapSet|
+    doc: "the days of `Octomocto.Stats.games_per_day/2`, with the totals of the `games`"
+
+  attr :games, :list, required: true, doc: "the selected games, the most played first"
+  attr :total?, :boolean, required: true, doc: "true to show the total line"
 
   def games_chart(assigns) do
-    visible = Enum.reject(assigns.games, &MapSet.member?(assigns.hidden, &1.id))
-    total? = not MapSet.member?(assigns.hidden, "total")
-    totals = Enum.map(assigns.days, fn day -> Enum.sum_by(visible, &games_in(day, &1)) end)
+    totals = Enum.map(assigns.days, & &1.total)
 
     counts =
-      for(day <- assigns.days, game <- visible, do: games_in(day, game)) ++
-        if total?, do: totals, else: []
+      for(day <- assigns.days, game <- assigns.games, do: games_in(day, game)) ++
+        if assigns.total?, do: totals, else: []
 
     step = days_step(counts)
     max = step * @ticks
     count = length(assigns.days)
 
-    # The color of a game does not change when other games are hidden
     series =
-      assigns.games
-      |> Enum.with_index(1)
-      |> Enum.reject(fn {game, _n} -> MapSet.member?(assigns.hidden, game.id) end)
-      |> Enum.map(fn {game, n} ->
+      Enum.map(assigns.games, fn game ->
         points =
           assigns.days
           |> Enum.with_index()
@@ -238,11 +299,11 @@ defmodule OctomoctoWeb.StatsLive do
             {(i + 0.5) * @width / count, @height - games_in(day, game) / max * @height}
           end)
 
-        %{game: game, n: n, color: series_color(n), line: line_path(points)}
+        %{game: game, color: series_color(game.n), line: line_path(points)}
       end)
 
     total_line =
-      if total? do
+      if assigns.total? do
         totals
         |> Enum.with_index()
         |> Enum.map(fn {total, i} ->
@@ -257,58 +318,22 @@ defmodule OctomoctoWeb.StatsLive do
         ticks: Enum.map(0..@ticks, &(&1 * step)),
         count: count,
         series: series,
-        total?: total?,
         total_line: total_line,
-        colors: Enum.with_index(assigns.games, 1),
         view_box: "0 0 #{@width} #{@height}"
       )
 
     ~H"""
     <div id="games-chart" class="select-none">
-      <ul id="games-legend" class="mt-6 -ml-2 flex flex-wrap gap-1 text-xs">
-        <li>
-          <button
-            id="legend-total"
-            type="button"
-            phx-click="toggle_game"
-            phx-value-id="total"
-            data-legend="total"
-            aria-pressed={to_string(@total?)}
-            class={[
-              "flex items-center gap-1.5 rounded-full px-2 py-1 font-medium transition",
-              "text-base-content/70 hover:bg-base-200 hover:text-base-content active:scale-95",
-              "aria-[pressed=false]:text-base-content/35 aria-[pressed=false]:line-through"
-            ]}
-          >
-            <span class="h-0.5 w-3 rounded-full bg-current transition"></span> Total
-          </button>
-        </li>
-        <li :for={{game, n} <- @colors}>
-          <button
-            id={"legend-#{game.id}"}
-            type="button"
-            phx-click="toggle_game"
-            phx-value-id={game.id}
-            data-legend={n}
-            aria-pressed={to_string(not MapSet.member?(@hidden, game.id))}
-            class={[
-              "flex items-center gap-1.5 rounded-full px-2 py-1 transition",
-              "text-base-content/70 hover:bg-base-200 hover:text-base-content active:scale-95",
-              "aria-[pressed=false]:text-base-content/35 aria-[pressed=false]:line-through"
-            ]}
-          >
-            <span
-              class="h-0.5 w-3 rounded-full transition"
-              style={
-                if MapSet.member?(@hidden, game.id),
-                  do: "background-color: currentColor",
-                  else: "background-color: #{series_color(n)}"
-              }
-            ></span>
-            {game.name}
-          </button>
-        </li>
-      </ul>
+      <button
+        id="legend-total"
+        type="button"
+        phx-click="toggle_total_line"
+        data-legend="total"
+        aria-pressed={to_string(@total?)}
+        class={["mt-6 -ml-2 text-xs font-medium", legend_class()]}
+      >
+        <span class="h-0.5 w-3 rounded-full bg-current transition"></span> Total
+      </button>
 
       <div class="relative mt-6 ml-10 h-56 sm:h-64">
         <div
@@ -330,7 +355,7 @@ defmodule OctomoctoWeb.StatsLive do
           <path
             :for={s <- @series}
             d={s.line}
-            data-series={s.n}
+            data-series={s.game.n}
             fill="none"
             stroke={s.color}
             stroke-width="2"
@@ -360,15 +385,15 @@ defmodule OctomoctoWeb.StatsLive do
             id={"day-#{day.date}"}
             tabindex="0"
             role="img"
-            aria-label={"#{long_date(day.date)}: #{games_label(series_total(day, @series))}"}
+            aria-label={"#{long_date(day.date)}: #{games_label(day.total)}"}
             class="group relative h-full flex-1 outline-none"
           >
             <div class="absolute inset-y-0 left-1/2 w-px bg-base-content/25 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
             </div>
             <div
-              :if={@total? and series_total(day, @series) > 0}
+              :if={@total? and day.total > 0}
               class="absolute left-1/2 size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-octo-navy opacity-0 ring-2 ring-base-100 transition group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-base-content"
-              style={"bottom: #{percent(series_total(day, @series), @max)}%"}
+              style={"bottom: #{percent(day.total, @max)}%"}
             >
             </div>
             <div
@@ -385,7 +410,7 @@ defmodule OctomoctoWeb.StatsLive do
             ]}>
               <p class="text-xs text-base-content/60">{long_date(day.date)}</p>
               <p class="text-lg font-semibold text-octo-navy dark:text-base-content">
-                {games_label(series_total(day, @series))}
+                {games_label(day.total)}
               </p>
               <ul :if={@series != []} class="mt-1 space-y-0.5 text-xs">
                 <li
@@ -424,8 +449,8 @@ defmodule OctomoctoWeb.StatsLive do
   # The color of the line of the game `n` of the legend
   defp series_color(n), do: "var(--series-#{rem(n - 1, @colors) + 1})"
 
-  # The number of the games in a day of the games with a line
-  defp series_total(day, series), do: series |> Enum.map(&games_in(day, &1.game)) |> Enum.sum()
+  # The number of the games in a day of all `games`
+  defp games_total(day, games), do: Enum.sum_by(games, &games_in(day, &1))
 
   # The number of the games of one kind in a day
   defp games_in(day, game), do: Map.get(day.by_game, game.id, 0)

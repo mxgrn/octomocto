@@ -10,7 +10,7 @@
   guest_unread_notifications={@guest_unread_notifications}
 >
   <% busiest = Enum.max_by(@days, & &1.total) %>
-  <% most = @by_game |> Enum.map(& &1.count) |> Enum.max(fn -> 0 end) %>
+  <% most = @games |> Enum.map(& &1.count) |> Enum.max(fn -> 0 end) %>
 
   <div id="stats" class="flex flex-col gap-6 pt-2 pb-4">
     <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
@@ -27,6 +27,8 @@
         <.today_toggle on={@today?} days={@days_count} path={~p"/stats"} />
       </div>
     </div>
+
+    <.games_selector games={@all_games} hidden={@hidden} />
 
     <section
       id="games-per-day"
@@ -67,7 +69,7 @@
         </dl>
       </div>
 
-      <.games_chart days={@days} games={@by_game} hidden={@hidden} />
+      <.games_chart days={@days} games={@games} total?={@total_line?} />
     </section>
 
     <section
@@ -90,8 +92,11 @@
           <span>{period_label(@today?, @days_count)}</span>
         </div>
       </div>
-      <ul class="flex flex-col gap-3">
-        <li :for={game <- @by_game} id={"stats-#{game.id}"} class="flex items-center gap-3">
+      <p :if={@games == []} id="no-games-selected" class="text-sm text-base-content/60">
+        No games selected.
+      </p>
+      <ul :if={@games != []} class="flex flex-col gap-3">
+        <li :for={game <- @games} id={"stats-#{game.id}"} class="flex items-center gap-3">
           <div class={[
             "flex size-9 shrink-0 items-center justify-center rounded-xl",
             game.icon_class

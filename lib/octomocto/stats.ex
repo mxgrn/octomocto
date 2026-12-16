@@ -119,19 +119,22 @@ defmodule Octomocto.Stats do
 
   @doc """
   Gives the games played in the `days` days that end on `today`, for each
-  language of the players, the most played first. The language is the first
+  language of the players, the most played first. Only the games with their
+  id in `games` are counted. The language is the first
   part of the browser locale, for example "pt" for "pt-BR". Each item is
   `%{language: language, count: n, days: counts}`, with the counts in each
   day, oldest first. A game with players of two languages
   counts once for each language. The players without a known locale are not
   counted.
   """
-  def games_by_language(days, today \\ Date.utc_today()) do
+  def games_by_language(days, today, games)
+  def games_by_language(_days, _today, []), do: []
+
+  def games_by_language(days, today, games) do
     first = Date.add(today, 1 - days)
 
-    @results
-    |> Map.values()
-    |> Enum.map(&language_counts(&1, first, today))
+    games
+    |> Enum.map(&language_counts(Map.fetch!(@results, &1), first, today))
     |> Enum.reduce(fn query, acc -> union_all(acc, ^query) end)
     |> Repo.all()
     # One row for each language and day, with the counts of all games added
@@ -168,7 +171,7 @@ defmodule Octomocto.Stats do
   @doc """
   The number of games in each of the `days` days that end on `today`,
   oldest first, in each game with players of the `language`, by the game
-  id of the front page. The language is as in `games_by_language/2`, for
+  id of the front page. The language is as in `games_by_language/3`, for
   example "pt". A game with no games in the language is not in the map.
   """
   def games_in_language(language, days, today \\ Date.utc_today()) do

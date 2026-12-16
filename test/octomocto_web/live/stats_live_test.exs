@@ -157,4 +157,47 @@ defmodule OctomoctoWeb.StatsLiveTest do
              ~s|#stats-language-activity-pt[aria-label="1 game in the last 30 days"]|
            )
   end
+
+  test "leaves a game out of all stats after a click on it in the selector", %{conn: conn} do
+    user = user_fixture()
+    Locales.put(user.id, nil, "pt-BR")
+    NimbleMosaic.save_results("a", @settings, 1000, [%{user_id: user.id, score: 90}])
+
+    {:ok, view, _html} = live(conn, ~p"/stats?today=1")
+
+    view |> element("#games-selector #legend-nimble-mosaic") |> render_click()
+
+    assert has_element?(view, ~s|#legend-nimble-mosaic[aria-pressed="false"]|)
+    assert view |> element("#games-total") |> render() =~ ~r/>\s*0\s*</
+    assert view |> element("#games-today") |> render() =~ ~r/>\s*0\s*</
+    refute has_element?(view, "#stats-nimble-mosaic")
+    assert has_element?(view, "#stats-memory")
+    refute has_element?(view, "#stats-language-pt")
+
+    view |> element("#legend-nimble-mosaic") |> render_click()
+
+    assert view |> element("#games-total") |> render() =~ ~r/>\s*1\s*</
+    assert has_element?(view, "#stats-nimble-mosaic")
+    assert has_element?(view, "#stats-language-pt")
+  end
+
+  test "keeps the selected games when the number of days changes", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/stats")
+
+    view |> element("#legend-memory") |> render_click()
+    view |> element("#days-7") |> render_click()
+
+    assert has_element?(view, ~s|#legend-memory[aria-pressed="false"]|)
+    refute has_element?(view, "#stats-memory")
+  end
+
+  test "shows empty stats when no game is selected", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/stats")
+
+    for game <- OctomoctoWeb.HomeLive.games() do
+      view |> element("#legend-#{game.id}") |> render_click()
+    end
+
+    assert has_element?(view, "#no-games-selected")
+  end
 end
