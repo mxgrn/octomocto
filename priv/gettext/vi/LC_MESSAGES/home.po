@@ -96,10 +96,6 @@ msgid "Sign in"
 msgstr "Đăng nhập"
 
 #, elixir-autogen, elixir-format
-msgid "Single-player only"
-msgstr "Chỉ chơi một mình"
-
-#, elixir-autogen, elixir-format
 msgid "Sound for new games"
 msgstr "Âm báo ván mới"
 
@@ -132,12 +128,12 @@ msgid "to see when your friends are online. You become friends when you finish a
 msgstr "để biết khi nào bạn bè của bạn online. Các bạn trở thành bạn bè khi chơi xong một ván từ đường link mà một trong các bạn đã chia sẻ."
 
 #, elixir-autogen, elixir-format
-msgid "Brain games: solo or multiplayer"
-msgstr "Trò chơi trí tuệ: chơi đơn hoặc nhiều người"
+msgid "Multiplayer brain games: play with friends or solo"
+msgstr "Trò chơi trí tuệ nhiều người chơi: cùng bạn bè hoặc một mình"
 
 #, elixir-autogen, elixir-format
-msgid "Free online brain games for memory, logic and speed. Play solo or multiplayer: no sign-up, nothing to install."
-msgstr "Trò chơi trí tuệ trực tuyến miễn phí cho trí nhớ, logic và tốc độ. Chơi một mình hoặc nhiều người: không cần đăng ký, không cần cài đặt."
+msgid "Free online brain games for memory, logic and speed. Play every game alone or with up to 3 friends: no sign-up, nothing to install."
+msgstr "Trò chơi trí tuệ trực tuyến miễn phí cho trí nhớ, logic và tốc độ. Chơi mọi trò một mình hoặc với tối đa 3 người bạn: không cần đăng ký, không cần cài đặt."
 
 #, elixir-autogen, elixir-format
 msgid "Recent"

@@ -48,7 +48,7 @@ defmodule OctomoctoWeb.TrainsLive do
       page_description:
         dgettext(
           "trains",
-          "Click the switches to send each train to the house with its colors. Similar to Train of Thought on Lumosity. Free, in your browser."
+          "Click the switches to send each train to the house with its colors. Similar to Train of Thought on Lumosity, alone or with up to 3 friends. Free, in your browser."
         )
     ]
   end

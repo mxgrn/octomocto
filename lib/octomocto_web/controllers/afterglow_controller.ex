@@ -15,7 +15,7 @@ defmodule OctomoctoWeb.AfterglowController do
           settings_path: ~p"/afterglow",
           user_token: user_token(conn.assigns.current_scope),
           # The end screen invites the player to try this game
-          next_game: NextGame.pick("afterglow", id, false),
+          next_game: NextGame.pick("afterglow", id),
           noindex: true
         )
 
@@ -25,7 +25,7 @@ defmodule OctomoctoWeb.AfterglowController do
           settings_path: AfterglowLive.settings_path(state),
           change_settings_path: AfterglowLive.match_path(state),
           user_token: user_token(conn.assigns.current_scope),
-          next_game: NextGame.pick("afterglow", id, true),
+          next_game: NextGame.pick("afterglow", id),
           noindex: true
         )
 

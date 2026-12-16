@@ -17,7 +17,7 @@ defmodule OctomoctoWeb.EchoController do
         change_settings_path: EchoLive.match_path(locale, state),
         user_token: user_token(conn.assigns.current_scope),
         # The end screen invites the player to try this game
-        next_game: NextGame.pick("echo", id, state.needed > 1),
+        next_game: NextGame.pick("echo", id),
         noindex: true
       )
     else

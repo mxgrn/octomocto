@@ -96,10 +96,6 @@ msgid "Sign in"
 msgstr "Entre"
 
 #, elixir-autogen, elixir-format
-msgid "Single-player only"
-msgstr "Só para um jogador"
-
-#, elixir-autogen, elixir-format
 msgid "Sound for new games"
 msgstr "Som para novos jogos"
 
@@ -132,12 +128,12 @@ msgid "to see when your friends are online. You become friends when you finish a
 msgstr "para ver quando seus amigos estão online. Vocês viram amigos quando terminam um jogo a partir de um link que um de vocês compartilhou."
 
 #, elixir-autogen, elixir-format
-msgid "Brain games: solo or multiplayer"
-msgstr "Jogos de raciocínio: sozinho ou multijogador"
+msgid "Multiplayer brain games: play with friends or solo"
+msgstr "Jogos de raciocínio multijogador: com amigos ou sozinho"
 
 #, elixir-autogen, elixir-format
-msgid "Free online brain games for memory, logic and speed. Play solo or multiplayer: no sign-up, nothing to install."
-msgstr "Jogos de raciocínio online e grátis para memória, lógica e velocidade. Jogue sozinho ou no multijogador: sem cadastro, sem instalar nada."
+msgid "Free online brain games for memory, logic and speed. Play every game alone or with up to 3 friends: no sign-up, nothing to install."
+msgstr "Jogos de raciocínio online e grátis para memória, lógica e velocidade. Jogue todos os jogos sozinho ou com até 3 amigos: sem cadastro, sem instalar nada."
 
 #, elixir-autogen, elixir-format
 msgid "Recent"

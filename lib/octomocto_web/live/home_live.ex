@@ -281,11 +281,12 @@ defmodule OctomoctoWeb.HomeLive do
     {:ok,
      socket
      |> assign(
-       page_title: dgettext("home", "Brain games: solo or multiplayer") <> " · Octomocto",
+       page_title:
+         dgettext("home", "Multiplayer brain games: play with friends or solo") <> " · Octomocto",
        page_description:
          dgettext(
            "home",
-           "Free online brain games for memory, logic and speed. Play solo or multiplayer: no sign-up, nothing to install."
+           "Free online brain games for memory, logic and speed. Play every game alone or with up to 3 friends: no sign-up, nothing to install."
          ),
        canonical_url: OctomoctoWeb.Endpoint.url() <> Locale.path(socket.assigns.locale, ~p"/"),
        filters: @filters,

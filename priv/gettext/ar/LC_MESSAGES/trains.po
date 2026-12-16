@@ -102,7 +102,7 @@ msgid "Click the switches to send each train to the house with its colors."
 msgstr "انقر على المحوّلات لترسل كل قطار إلى البيت الذي يحمل ألوانه."
 
 #, elixir-autogen, elixir-format
-msgid "Click the switches to send each train to the house with its colors. Similar to Train of Thought on Lumosity. Free, in your browser."
+msgid "Click the switches to send each train to the house with its colors. Similar to Train of Thought on Lumosity, alone or with up to 3 friends. Free, in your browser."
 msgstr "انقر على المحوّلات لترسل كل قطار إلى البيت الذي يحمل ألوانه. لعبة تركيز وسرعة بديهة مجانية في المتصفح، وحدك أو مع أصدقائك."
 
 #, elixir-autogen, elixir-format
