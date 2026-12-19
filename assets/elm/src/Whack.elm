@@ -1067,7 +1067,6 @@ bombSvg =
         , Svg.rect [ SA.x "52", SA.y "26", SA.width "16", SA.height "12", SA.rx "3", SA.fill "#374151", SA.transform "rotate(30 60 32)" ] []
         , Svg.circle [ SA.cx "50", SA.cy "64", SA.r "34", SA.fill "#1f2933" ] []
         , Svg.ellipse [ SA.cx "38", SA.cy "50", SA.rx "8", SA.ry "5", SA.fill "#ffffff", SA.opacity "0.35", SA.transform "rotate(-35 38 50)" ] []
-        , Svg.text_ [ SA.x "50", SA.y "74", SA.textAnchor "middle", SA.fontSize "28", SA.fontWeight "800", SA.fill "#ef4444" ] [ Svg.text "!" ]
         ]
 
 
