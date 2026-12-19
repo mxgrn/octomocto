@@ -79,7 +79,7 @@ defmodule OctomoctoWeb.WhackLive do
 
   defp rules do
     [
-      "For 60 seconds, octopi come up from the holes. Tap an octopus before it goes down again. A fast tap gives more points: 3, 2 or 1.",
+      "For 45 seconds, octopi come up from the holes. Tap an octopus before it goes down again. A fast tap gives more points: 3, 2 or 1.",
       "Some of them hold a bomb. Do not tap these: a bomb takes 3 points.",
       "A tap on an empty hole takes 1 point.",
       "You always have 3 octopi on the board. When one goes away, a new one comes up. Thus the faster you tap, the more octopi you get.",
@@ -112,5 +112,5 @@ defmodule OctomoctoWeb.WhackLive do
   defp same_settings?(game, settings), do: game.players_needed == settings.players
 
   @doc "The settings of a game in the list of public games."
-  def game_summary(_game), do: "60 seconds"
+  def game_summary(_game), do: "45 seconds"
 end

@@ -49,7 +49,7 @@ defmodule Octomocto.Whack.Game do
   alias Octomocto.RaceServer
 
   @holes 12
-  @duration_ms 60_000
+  @duration_ms 45_000
   @tick_ms 50
   # Before the start, the tick only waits for the countdown
   @idle_tick_ms 250

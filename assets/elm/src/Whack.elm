@@ -1,6 +1,6 @@
 port module Whack exposing (main)
 
-{-| Whack (alpha): octopi come up from the holes of one shared board for 60
+{-| Whack (alpha): octopi come up from the holes of one shared board for 45
 seconds, and the players tap them. A fast tap gives more points (see
 `molePoints`). Some of them are bombs. A tap on a bomb takes 3 points, a
 tap on an empty hole takes 1 point.

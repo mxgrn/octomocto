@@ -1,7 +1,7 @@
 defmodule Octomocto.Whack do
   @moduledoc """
   Games of Whack (alpha): moles come up from the holes of one shared
-  board for 60 seconds, and the players whack them. Each game is a
+  board for 45 seconds, and the players whack them. Each game is a
   `Octomocto.Whack.Game` process on one node of the cluster, found by its
   id. A copy of its state is in `Octomocto.Whack.Store`, so the game
   continues on another node when its node stops. Finished fields are saved
