@@ -148,6 +148,10 @@ type alias Game =
 
     -- How long after `until` the server still accepts a whack
     , lagMs : Float
+
+    -- The time of the pop-up animation of an octopus. The time for the
+    -- points counts from its end.
+    , popupMs : Float
     }
 
 
@@ -447,7 +451,7 @@ whack model me game hole =
 
                         Octopus ->
                             if mine me game mole then
-                                ( "+" ++ String.fromInt (molePoints mole at), True, "hit" )
+                                ( "+" ++ String.fromInt (molePoints game mole at), True, "hit" )
 
                             else
                                 ( "✗", False, "miss" )
@@ -510,20 +514,24 @@ mine me game mole =
             True
 
 
-{-| The points of an octopus for a tap at the time `at` of the server: 3, 2
-or 1, by the third of its lifetime. The server calculates the same, see
-Octomocto.Whack.Game.
+{-| The points of an octopus for a tap at the time `at` of the server. The
+time counts from the end of the pop-up animation: 3 points in the first
+third of the lifetime after it, 2 points in the second third, and 1 point
+later. The server calculates the same, see Octomocto.Whack.Game.
 -}
-molePoints : Mole -> Float -> Int
-molePoints mole at =
+molePoints : Game -> Mole -> Float -> Int
+molePoints game mole at =
     let
         third =
             (mole.until - mole.from) / 3
+
+        counted =
+            at - mole.from - game.popupMs
     in
-    if at < mole.from + third then
+    if counted < third then
         3
 
-    else if at < mole.from + 2 * third then
+    else if counted < 2 * third then
         2
 
     else
@@ -695,6 +703,7 @@ gameDecoder =
         |> andMap (Decode.field "duration_ms" Decode.int)
         |> andMap (Decode.field "holes" Decode.int)
         |> andMap (Decode.field "lag_ms" Decode.float)
+        |> andMap (Decode.oneOf [ Decode.field "popup_ms" Decode.float, Decode.succeed 120 ])
 
 
 andMap : Decoder a -> Decoder (a -> b) -> Decoder b

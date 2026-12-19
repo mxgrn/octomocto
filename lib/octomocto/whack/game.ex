@@ -13,9 +13,13 @@ defmodule Octomocto.Whack.Game do
   `@lifetime_ms`. The bombs have no owner: one comes up each `@bomb_ms`,
   more or less.
 
-  A mole gives 3, 2 or 1 points, by the third of its lifetime in which the
-  tap comes. A player who whacks the mole of the other player takes it
-  down, and the owner gets the points that the mole gives at that time.
+  A mole gives 3, 2 or 1 points, by the time of the tap. The time counts
+  from the end of the pop-up animation of the mole in the browser
+  (`@popup_ms`), because a player cannot see the mole well before that. A
+  tap in the first third of `@lifetime_ms` after it gives 3 points, a tap
+  in the second third gives 2 points, and a later tap gives 1 point. A
+  player who whacks the mole of the other player takes it down, and the
+  owner gets the points that the mole gives at that time.
 
   The game process ticks every `@tick_ms` while the field runs. The tick
   brings new moles up, and takes the old moles away.
@@ -57,6 +61,8 @@ defmodule Octomocto.Whack.Game do
   # The moles of each player on the board
   @heads 3
   @lifetime_ms 900
+  # The time of the pop-up animation of a mole (`whack-up` in app.css)
+  @popup_ms 120
   # The time between two bombs, changed by a random factor
   @bomb_ms 2000
   @bomb_penalty 3
@@ -153,11 +159,12 @@ defmodule Octomocto.Whack.Game do
 
   # The points of a mole for a tap at the time `at`
   defp mole_points(mole, at) do
-    third = (mole.until - mole.from) / 3
+    third = @lifetime_ms / 3
+    counted = at - mole.from - @popup_ms
 
     cond do
-      at < mole.from + third -> 3
-      at < mole.from + 2 * third -> 2
+      counted < third -> 3
+      counted < 2 * third -> 2
       true -> 1
     end
   end
@@ -297,6 +304,7 @@ defmodule Octomocto.Whack.Game do
       duration_ms: @duration_ms,
       holes: @holes,
       lag_ms: @lag_ms,
+      popup_ms: @popup_ms,
       moles:
         Enum.map(state.moles, fn mole ->
           Map.take(mole, [:id, :hole, :kind, :owner, :from, :until, :hit_by, :points])
