@@ -4,7 +4,7 @@ defmodule OctomoctoWeb.MatchPageTest do
   import Phoenix.LiveViewTest
   import Octomocto.GameHelpers
 
-  alias Octomocto.{Echo, Schulte}
+  alias Octomocto.{Echo, Memory, Schulte}
 
   # The live view of the match page with the token of the player
   defp live_match(conn, path, salt, id, player_id) do
@@ -48,5 +48,24 @@ defmodule OctomoctoWeb.MatchPageTest do
 
     assert to == ~p"/echo/#{id}"
     assert {:ok, nil, %{pads: 6, finished: false}} = Echo.watch(id)
+  end
+
+  test "the match page of Memory stays when the players go to the next game", %{conn: conn} do
+    id = "game-#{System.unique_integer([:positive])}"
+    pid = start_supervised!(memory_game(id, players: 2))
+    {:ok, first, _} = Memory.join(id)
+    {:ok, _, _} = Memory.join(id)
+
+    # The first player turns all pairs, so the turn does not change
+    for {_image, pair} <-
+          Enum.group_by(Enum.with_index(:sys.get_state(pid).cards), &elem(&1, 0).image),
+        {_card, i} <- pair,
+        do: Memory.flip(id, first, i)
+
+    {:ok, view, _html} = live_match(conn, ~p"/memory?match=#{id}", "memory player", id, first)
+
+    Phoenix.PubSub.broadcast(Octomocto.PubSub, Memory.Game.topic(id), {:next_game, "next"})
+
+    assert has_element?(view, "#match-score")
   end
 end

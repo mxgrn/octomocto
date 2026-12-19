@@ -100,6 +100,10 @@ defmodule OctomoctoWeb.SetGameLive do
     {:noreply, update(socket, :match, &%{&1 | state: state})}
   end
 
+  # The players of the match go to the next game (see `OctomoctoWeb.NextGame`).
+  # The settings page stays.
+  def handle_info({:next_game, _id}, socket), do: {:noreply, socket}
+
   def handle_info({:lobby_changed, _game, id, entry}, socket) do
     {:noreply, assign_lobby(socket, Lobby.put_entry(socket.assigns.lobby, id, entry))}
   end

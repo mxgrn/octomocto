@@ -109,6 +109,10 @@ defmodule OctomoctoWeb.AfterglowLive do
     {:noreply, update(socket, :match, &%{&1 | state: state})}
   end
 
+  # The players of the match go to the next game (see `OctomoctoWeb.NextGame`).
+  # The settings page stays.
+  def handle_info({:next_game, _id}, socket), do: {:noreply, socket}
+
   # The flash of the pattern on the game page
   def handle_info({:afterglow_turns_flash, _pattern}, socket), do: {:noreply, socket}
 

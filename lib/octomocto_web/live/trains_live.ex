@@ -221,6 +221,10 @@ defmodule OctomoctoWeb.TrainsLive do
     {:noreply, update(socket, :match, &%{&1 | state: state})}
   end
 
+  # The players of the match go to the next game (see `OctomoctoWeb.NextGame`).
+  # The settings page stays.
+  def handle_info({:next_game, _id}, socket), do: {:noreply, socket}
+
   def handle_info({:trains_flip, _flip}, socket), do: {:noreply, socket}
   def handle_info({:trains_decision, _decision}, socket), do: {:noreply, socket}
 
