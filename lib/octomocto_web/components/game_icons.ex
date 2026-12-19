@@ -183,23 +183,38 @@ defmodule OctomoctoWeb.GameIcons do
     """
   end
 
-  # A squid that peeks out of a hole, and a mallet above it. The squid has
-  # the shape of the squid in the game: a pointed head with two round fins.
+  # A squid that comes up from a hole and looks at the mallet above it. The
+  # squid has the shape and the color of the squid in the game: a pointed
+  # head with two round fins. The bottom of its body is the front edge of
+  # the hole.
   def game_icon(%{game: "whack"} = assigns) do
     ~H"""
     <svg viewBox="0 0 48 48" class={@class} aria-hidden="true">
-      <ellipse cx="22" cy="38" rx="16" ry="5" fill="#374151" />
+      <ellipse cx="21" cy="38.5" rx="17" ry="5" fill="#374151" />
       <path
-        d="M22 13 C25.2 15 29.7 17.5 32.9 21.4 C35.4 24.6 34.2 27.8 31 27.1 C30.3 27.1 30 26.8 29.7 26.5 L30.5 38 H13.5 L14.3 26.5 C14 26.8 13.7 27.1 13 27.1 C9.8 27.8 8.6 24.6 11.1 21.4 C14.3 17.5 18.8 15 22 13 Z"
-        fill="#5E5EC9"
+        d="M21 16 C24.3 18 28.9 20.6 32.2 24.6 C34.9 27.9 33.5 31.2 30.2 30.5 C29.6 30.5 29.2 30.2 28.9 29.9 C29.6 34 29.5 38.5 29 42.9 A17 5 0 0 1 13 42.9 C12.5 38.5 12.4 34 13.1 29.9 C12.8 30.2 12.4 30.5 11.8 30.5 C8.5 31.2 7.1 27.9 9.8 24.6 C13.1 20.6 17.7 18 21 16 Z"
+        fill="#1A9FCB"
       />
-      <circle cx="18.4" cy="32" r="2.6" fill="#ffffff" />
-      <circle cx="25.6" cy="32" r="2.6" fill="#ffffff" />
-      <circle cx="18.4" cy="32.8" r="1.2" fill="#1f2933" />
-      <circle cx="25.6" cy="32.8" r="1.2" fill="#1f2933" />
-      <ellipse cx="22" cy="40" rx="16" ry="3" fill="#374151" />
-      <rect x="30" y="4" width="14" height="8" rx="2" fill="#F97316" transform="rotate(30 37 8)" />
-      <rect x="34" y="10" width="3" height="14" rx="1.5" fill="#92400E" transform="rotate(30 37 8)" />
+      <circle cx="17.2" cy="36.3" r="3.1" fill="#ffffff" />
+      <circle cx="24.8" cy="36.3" r="3.1" fill="#ffffff" />
+      <circle cx="18" cy="35.4" r="1.5" fill="#171532" />
+      <circle cx="25.6" cy="35.4" r="1.5" fill="#171532" />
+      <path
+        d="M39.3 12.7 L45.2 25.4"
+        fill="none"
+        stroke="#92400E"
+        stroke-width="3.2"
+        stroke-linecap="round"
+      />
+      <rect
+        x="30.5"
+        y="5.25"
+        width="15"
+        height="9.5"
+        rx="2.6"
+        fill="#F26A1B"
+        transform="rotate(-25 38 10)"
+      />
     </svg>
     """
   end
