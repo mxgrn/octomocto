@@ -9,14 +9,13 @@ defmodule Octomocto.Whack.Game do
   `:owner`, the player who must whack it. Each player always has `@heads`
   moles on the board. When a mole of a player goes away (a player whacked
   it, or its time is over), a new mole of this player comes up at once, in
-  a free hole. Thus a faster player gets more moles. All moles stay up for `@lifetime_ms`. The bombs have no owner:
-  one comes up each `@bomb_ms`, more or less.
+  a free hole. Thus a faster player gets more moles. All moles stay up for
+  `@lifetime_ms`. The bombs have no owner: one comes up each `@bomb_ms`,
+  more or less.
 
-  In a game of 2 players, a mole gives 3, 2 or 1 points, by the third of
-  its lifetime in which the tap comes. A player who whacks the mole of the
-  other player takes it down, and the owner gets the points that the mole
-  gives at that time. In a game of 1 player, each mole gives `@mole_points`
-  point.
+  A mole gives 3, 2 or 1 points, by the third of its lifetime in which the
+  tap comes. A player who whacks the mole of the other player takes it
+  down, and the owner gets the points that the mole gives at that time.
 
   The game process ticks every `@tick_ms` while the field runs. The tick
   brings new moles up, and takes the old moles away.
@@ -60,7 +59,6 @@ defmodule Octomocto.Whack.Game do
   @lifetime_ms 900
   # The time between two bombs, changed by a random factor
   @bomb_ms 2000
-  @mole_points 1
   @bomb_penalty 3
   @miss_penalty 1
 
@@ -135,7 +133,7 @@ defmodule Octomocto.Whack.Game do
         |> then(&{:publish, :ok, &1})
 
       mole ->
-        points = mole_points(state, mole, at)
+        points = mole_points(mole, at)
         # The owner gets the next mole at once
         state = state |> hit(mole, player_id, points, now) |> add_moles(now)
 
@@ -154,11 +152,10 @@ defmodule Octomocto.Whack.Game do
   end
 
   # The points of a mole for a tap at the time `at`
-  defp mole_points(state, mole, at) do
+  defp mole_points(mole, at) do
     third = (mole.until - mole.from) / 3
 
     cond do
-      state.needed == 1 -> @mole_points
       at < mole.from + third -> 3
       at < mole.from + 2 * third -> 2
       true -> 1

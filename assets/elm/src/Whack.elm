@@ -1,15 +1,15 @@
 port module Whack exposing (main)
 
 {-| Whack (alpha): octopi come up from the holes of one shared board for 60
-seconds, and the players tap them. Some of them are bombs. A tap on a bomb
-takes 3 points, a tap on an empty hole takes 1 point.
+seconds, and the players tap them. A fast tap gives more points (see
+`molePoints`). Some of them are bombs. A tap on a bomb takes 3 points, a
+tap on an empty hole takes 1 point.
 
 A game is for 1 or 2 players. In a game of 2 players, each octopus is for
 one of them (its `owner`). This browser shows the octopi of its player as
 octopi (indigo), and the octopi of the other player as squids (orange).
-Thus "my" shape and color are the same in all games. A fast tap gives more
-points (see `molePoints`). A tap on a squid takes it down, and gives its
-points to the other player.
+Thus "my" shape and color are the same in all games. A tap on a squid
+takes it down, and gives its points to the other player.
 
 The server owns the game: it brings the octopi up and takes them down,
 and it counts the points. Each octopus has the times of the server when it
@@ -447,7 +447,7 @@ whack model me game hole =
 
                         Octopus ->
                             if mine me game mole then
-                                ( "+" ++ String.fromInt (molePoints game mole at), True, "hit" )
+                                ( "+" ++ String.fromInt (molePoints mole at), True, "hit" )
 
                             else
                                 ( "✗", False, "miss" )
@@ -510,20 +510,17 @@ mine me game mole =
             True
 
 
-{-| The points of an octopus for a tap at the time `at` of the server. In a
-game of 2 players: 3, 2 or 1, by the third of its lifetime. The server
-calculates the same, see Octomocto.Whack.Game.
+{-| The points of an octopus for a tap at the time `at` of the server: 3, 2
+or 1, by the third of its lifetime. The server calculates the same, see
+Octomocto.Whack.Game.
 -}
-molePoints : Game -> Mole -> Float -> Int
-molePoints game mole at =
+molePoints : Mole -> Float -> Int
+molePoints mole at =
     let
         third =
             (mole.until - mole.from) / 3
     in
-    if not (versus game) then
-        1
-
-    else if at < mole.from + third then
+    if at < mole.from + third then
         3
 
     else if at < mole.from + 2 * third then
