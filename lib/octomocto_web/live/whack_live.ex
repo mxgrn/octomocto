@@ -88,13 +88,11 @@ defmodule OctomoctoWeb.WhackLive do
   defp rules do
     [
       "For 45 seconds, squids come up from the holes. Tap a squid before it goes down again. A fast tap gives more points: 3, 2 or 1.",
-      "Some of them hold a bomb. Do not tap these: a bomb takes 3 points.",
-      "A tap on an empty hole takes 1 point.",
-      "You always have 3 squids on the board. When one goes away, a new one comes up. Thus the faster you tap, the more squids you get.",
+      "Bombs come up from the holes too. Do not tap a bomb: you lose 3 points.",
+      "If you tap an empty hole, you lose 1 point.",
       "With another player, you play on the same board. The squids are yours, and the octopi are for the other player.",
       "Do not tap an octopus: it goes down, and the other player gets its points.",
-      "The highest score wins.",
-      "The game starts after a countdown, when all players are in."
+      "The highest score wins."
     ]
   end
 
