@@ -518,8 +518,8 @@ if (grazeNode) {
 }
 
 // Start Whack (alpha) and connect its ports to the game channel. It works
-// as Graze above. The page has no menu channel (setGameMenu), because Whack
-// is not in the games of the front page yet.
+// as Graze above. Whack is not in the games of the front page yet, but its
+// menu has the invites (see @hidden_games in OctomoctoWeb.InviteChannel).
 const whackNode = document.getElementById("whack-main")
 if (whackNode) {
   if (navigator.userActivation?.hasBeenActive) unlockAudio()
@@ -544,6 +544,8 @@ if (whackNode) {
     whack.ports.whackWatchers.send(reply.watchers ?? 0)
   }
   const watch = new URLSearchParams(window.location.search).has("watch")
+  // The menu of the game page joins its channel on this socket
+  setGameMenu({kind: "whack", id: whackNode.dataset.gameId, socket})
   const channel = socket.channel(`whack:${whackNode.dataset.gameId}`, () => token ? {token} : (watch ? {watch} : lobbyParams))
   channel.on("state", state => whack.ports.whackState.send(state))
   channel.on("joined", joined)

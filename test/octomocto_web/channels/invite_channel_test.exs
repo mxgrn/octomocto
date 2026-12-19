@@ -109,6 +109,27 @@ defmodule OctomoctoWeb.InviteChannelTest do
                     %{text: ^text, actions: [%{label: "Mitspielen"}, %{label: "Später"}]}}
   end
 
+  test "a player of Whack, which is not on the front page, invites a friend" do
+    id = "game-#{System.unique_integer([:positive])}"
+    start_supervised!(whack_game(id, players: 2))
+    [user, friend] = for _ <- 1..2, do: user_fixture()
+    make_friends(user, friend)
+    online(friend)
+    {:ok, _, _} = Octomocto.Whack.join(id, user.id)
+    Notices.subscribe({:user, friend.id})
+
+    {:ok, %{can_invite: true}, socket} =
+      UserSocket
+      |> socket(nil, %{user_id: user.id})
+      |> subscribe_and_join(InviteChannel, "invites:whack:" <> id, %{"locale" => "en"})
+
+    push(socket, "invite", %{"friend_id" => friend.id})
+
+    text = "#{user.display_name} invites you to Whack"
+    path = "/whack/#{id}"
+    assert_receive {:notice, %{text: ^text, actions: [%{id: "join", href: ^path} | _]}}
+  end
+
   test "a guest cannot invite", %{id: id} do
     assert {:ok, %{guest: true, can_invite: false, friends: []}, _socket} = join_menu(nil, id)
   end

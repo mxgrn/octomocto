@@ -19,6 +19,9 @@ defmodule Octomocto.GameHelpers do
   @doc "A Graze game without perks."
   def graze_game(id, config \\ []), do: game(Octomocto.Graze.Game, id, %{perks: false}, config)
 
+  @doc "A Whack game."
+  def whack_game(id, config \\ []), do: game(Octomocto.Whack.Game, id, %{}, config)
+
   @doc "A sudoku game with an easy puzzle."
   def sudoku_game(id, config \\ []),
     do: game(Octomocto.Sudoku.Game, id, %{difficulty: "easy"}, config)
