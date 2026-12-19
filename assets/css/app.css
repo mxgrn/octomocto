@@ -267,7 +267,15 @@
 .whack-mole { animation: whack-up 120ms ease-out; transform-origin: 50% 100%; transition: transform 140ms ease-in, opacity 140ms; }
 .whack-mole.is-down { transform: translateY(105%); }
 .whack-mole.is-hit { transform: translateY(105%) scale(1.15, 0.6); transition: transform 260ms ease-in; }
-.whack-mole.is-hit-other { opacity: 0.5; }
+/* A head that the other player whacked flashes for a moment, then
+   squashes down. The flash and the squash together must stay shorter than
+   `@whacked_ms` in Octomocto.Whack.Game: after that time the head is gone. */
+@keyframes whack-flash {
+  0%, 40% { filter: contrast(0.6) brightness(1.4); }
+  100% { filter: contrast(1) brightness(1); }
+}
+
+.whack-mole.is-hit-other { animation: whack-flash 160ms ease-out; transition: transform 200ms ease-in 60ms; }
 
 @keyframes whack-spark {
   50% { opacity: 0.3; transform: scale(0.7); }
@@ -302,6 +310,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .whack-mole, .whack-spark { animation: none; }
+  .whack-mole.is-hit-other { animation: none; opacity: 0.5; }
   .whack-holes.is-ended { animation: none; opacity: 0.15; }
 }
 
