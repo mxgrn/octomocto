@@ -148,5 +148,5 @@ msgid "to see your recent games here."
 msgstr "son oyunlarını burada görmek için."
 
 #, elixir-autogen, elixir-format
-msgid "Tap the squids before they hide, but keep away from the bombs. Alone or against a friend on one board."
-msgstr "Kalamarlara saklanmadan önce dokun ama bombalardan uzak dur. Tek başına ya da aynı tahtada bir arkadaşına karşı."
+msgid "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
+msgstr "Her kalamara olabildiğince hızlı dokun — ama hata yapma! Tek başına ya da aynı tahtada bir arkadaşına karşı."

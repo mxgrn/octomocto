@@ -38,7 +38,7 @@ defmodule OctomoctoWeb.HomeLive do
       description:
         dgettext_noop(
           "home",
-          "Tap the squids before they hide, but keep away from the bombs. Alone or against a friend on one board."
+          "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
         ),
       path: "/whack",
       badges: [{"New", "hero-sparkles-mini"}],

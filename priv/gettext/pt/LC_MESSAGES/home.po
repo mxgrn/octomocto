@@ -148,5 +148,5 @@ msgid "to see your recent games here."
 msgstr "para ver seus jogos recentes aqui."
 
 #, elixir-autogen, elixir-format
-msgid "Tap the squids before they hide, but keep away from the bombs. Alone or against a friend on one board."
-msgstr "Toque nas lulas antes que elas se escondam, mas fique longe das bombas. Sozinho ou contra um amigo no mesmo tabuleiro."
+msgid "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
+msgstr "Toque em cada lula o mais rápido que puder — mas não erre! Sozinho ou contra um amigo no mesmo tabuleiro."

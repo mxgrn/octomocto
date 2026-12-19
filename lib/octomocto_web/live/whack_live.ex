@@ -29,9 +29,9 @@ defmodule OctomoctoWeb.WhackLive do
   @doc "The title and the description of the Whack-a-Squid pages, for search engines."
   def seo do
     [
-      page_title: "Whack-a-Squid: Tap the Squids, Keep Away From the Bombs",
+      page_title: "Whack-a-Squid: Tap Each Squid as Fast as You Can",
       page_description:
-        "A fast whack-a-mole game in your browser: tap the squids before they hide, but keep away from the bombs. Play alone or against a friend on one board. Free."
+        "A whack-a-mole game in your browser: tap each squid as fast as you can — but don't make mistakes! Play alone or against a friend on one board. Free."
     ]
   end
 
