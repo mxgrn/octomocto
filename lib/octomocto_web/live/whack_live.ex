@@ -82,7 +82,7 @@ defmodule OctomoctoWeb.WhackLive do
       "For 60 seconds, octopi come up from the holes. Tap an octopus before it goes down again. Each octopus is one point.",
       "Some of them hold a bomb. Do not tap these: a bomb takes 3 points.",
       "A tap on an empty hole takes 1 point.",
-      "You always have 2 octopi on the board. When one goes away, a new one comes up. Thus the faster you tap, the more octopi you get.",
+      "You always have 3 octopi on the board. When one goes away, a new one comes up. Thus the faster you tap, the more octopi you get.",
       "With another player, you play on the same board. The octopi are yours, and the squids are for the other player.",
       "In a game of 2 players, a fast tap gives more points: 3, 2 or 1.",
       "Do not tap a squid: it goes down, and the other player gets its points.",

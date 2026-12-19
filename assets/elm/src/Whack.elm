@@ -843,7 +843,7 @@ viewBoard model me game =
         , class "whack-board relative mx-auto rounded-2xl p-2 shadow-sm ring-1 sm:p-4"
         , style "width" (fieldWidth model me game)
         ]
-        [ div [ id "whack-holes", class "grid grid-cols-3 gap-1 sm:gap-3" ]
+        [ div [ id "whack-holes", class "grid grid-cols-4 gap-1 max-lg:portrait:grid-cols-3 sm:gap-3" ]
             (List.map (viewHole model me game) (List.range 0 (game.holes - 1)))
         , if game.waiting then
             viewWaiting game
@@ -1019,12 +1019,41 @@ reservedHeight model me game =
               )
 
 
-{-| The board is square. Make it as wide as possible, but small enough that
-it is all on the screen.
+{-| True when the board is 3 holes wide and 4 holes high: on a small screen
+in portrait, such as a phone. On the other screens, the board is 4 holes
+wide and 3 holes high. The classes of the grid (see `viewBoard`) have the
+same rule.
+-}
+vertical : Model -> Bool
+vertical model =
+    let
+        ( width, height ) =
+            model.viewport
+    in
+    width < largeScreen && height >= width
+
+
+{-| Make the board as wide as possible, but small enough that it is all on
+the screen. Its height comes from its width, by the number of its rows and
+columns.
 -}
 fieldWidth : Model -> Me -> Game -> String
 fieldWidth model me game =
-    "min(100%, 40rem, calc(100dvh - " ++ String.fromFloat (reservedHeight model me game) ++ "px))"
+    let
+        ( maxWidth, ratio ) =
+            if vertical model then
+                ( "30rem", "3 / 4" )
+
+            else
+                ( "53rem", "4 / 3" )
+    in
+    "min(100%, "
+        ++ maxWidth
+        ++ ", calc((100dvh - "
+        ++ String.fromFloat (reservedHeight model me game)
+        ++ "px) * "
+        ++ ratio
+        ++ "))"
 
 
 viewWatchers : Bool -> Int -> Html Msg

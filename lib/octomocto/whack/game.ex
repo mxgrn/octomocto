@@ -45,20 +45,21 @@ defmodule Octomocto.Whack.Game do
 
   alias Octomocto.RaceServer
 
-  @holes 9
+  @holes 12
   @duration_ms 60_000
   @tick_ms 50
   # Before the start, the tick only waits for the countdown
   @idle_tick_ms 250
   @lag_ms 250
   # A whacked mole stays in the state for this time, so that all players
-  # see who whacked it
-  @whacked_ms 500
+  # see who whacked it. It keeps its hole for this time, so a long time
+  # leaves too few free holes for the new moles.
+  @whacked_ms 300
   # The moles of each player on the board
-  @heads 2
+  @heads 3
   @lifetime_ms 900
   # The time between two bombs, changed by a random factor
-  @bomb_ms 2500
+  @bomb_ms 2000
   @mole_points 1
   @bomb_penalty 3
   @miss_penalty 1

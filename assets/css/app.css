@@ -247,7 +247,7 @@
 .schulte-flash { animation: nimble-mosaic-flash 1s ease-out; }
 .schulte-next { animation: nimble-mosaic-next-in 200ms ease-out; }
 
-/* Whack (alpha): a board with 9 holes. An octopus (or a bomb) comes up
+/* Whack (alpha): a board with 12 holes. An octopus (or a bomb) comes up
    from a hole: only the part above the middle of the hole shows. It pops
    up, goes down when its time is over, and squashes down when whacked. */
 .whack-board { background: #ffffff; --tw-ring-color: #e2e8f0; }
