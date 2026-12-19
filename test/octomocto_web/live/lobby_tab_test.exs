@@ -4,7 +4,7 @@ defmodule OctomoctoWeb.LobbyTabTest do
   import Phoenix.LiveViewTest
 
   # The games without a campaign: the New game and Lobby tabs
-  @paths ~w(/afterglow /echo /graze /mahjong /nimble-mosaic /overlap /schulte /set /sudoku /pt/echo)
+  @paths ~w(/afterglow /echo /graze /mahjong /nimble-mosaic /overlap /schulte /set /sudoku /whack /pt/echo)
 
   for path <- @paths do
     test "#{path} shows the settings on the New game tab only", %{conn: conn} do

@@ -4,10 +4,11 @@ defmodule OctomoctoWeb.WhackController do
   alias Octomocto.Whack.Store
   alias OctomoctoWeb.{NextGame, WhackLive}
 
+  plug :put_seo
+
   def show(conn, %{"id" => id}) do
     if state = Store.read(id) do
       render(conn, :show,
-        page_title: "Whack (alpha)",
         id: id,
         settings_path: WhackLive.settings_path(state),
         user_token: user_token(conn.assigns.current_scope),
@@ -21,6 +22,8 @@ defmodule OctomoctoWeb.WhackController do
       |> redirect(to: ~p"/whack")
     end
   end
+
+  defp put_seo(conn, _opts), do: merge_assigns(conn, WhackLive.seo())
 
   defp user_token(%{user: user}), do: OctomoctoWeb.UserSocket.user_token(user.id)
   defp user_token(nil), do: nil

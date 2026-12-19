@@ -109,7 +109,7 @@ defmodule OctomoctoWeb.InviteChannelTest do
                     %{text: ^text, actions: [%{label: "Mitspielen"}, %{label: "Später"}]}}
   end
 
-  test "a player of Whack, which is not on the front page, invites a friend" do
+  test "a player of Whack-a-Squid invites a friend" do
     id = "game-#{System.unique_integer([:positive])}"
     start_supervised!(whack_game(id, players: 2))
     [user, friend] = for _ <- 1..2, do: user_fixture()
@@ -125,7 +125,7 @@ defmodule OctomoctoWeb.InviteChannelTest do
 
     push(socket, "invite", %{"friend_id" => friend.id})
 
-    text = "#{user.display_name} invites you to Whack"
+    text = "#{user.display_name} invites you to Whack-a-Squid"
     path = "/whack/#{id}"
     assert_receive {:notice, %{text: ^text, actions: [%{id: "join", href: ^path} | _]}}
   end

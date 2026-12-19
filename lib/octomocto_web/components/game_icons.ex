@@ -183,16 +183,20 @@ defmodule OctomoctoWeb.GameIcons do
     """
   end
 
-  # An octopus that peeks out of a hole, and a mallet above it
+  # A squid that peeks out of a hole, and a mallet above it. The squid has
+  # the shape of the squid in the game: a pointed head with two round fins.
   def game_icon(%{game: "whack"} = assigns) do
     ~H"""
     <svg viewBox="0 0 48 48" class={@class} aria-hidden="true">
       <ellipse cx="22" cy="38" rx="16" ry="5" fill="#374151" />
-      <path d="M10 38 V28 a12 12 0 0 1 24 0 V38 Z" fill="#5E5EC9" />
-      <circle cx="17.5" cy="28" r="2.2" fill="#ffffff" />
-      <circle cx="26.5" cy="28" r="2.2" fill="#ffffff" />
-      <circle cx="17.5" cy="28.5" r="1" fill="#1f2933" />
-      <circle cx="26.5" cy="28.5" r="1" fill="#1f2933" />
+      <path
+        d="M22 13 C25.2 15 29.7 17.5 32.9 21.4 C35.4 24.6 34.2 27.8 31 27.1 C30.3 27.1 30 26.8 29.7 26.5 L30.5 38 H13.5 L14.3 26.5 C14 26.8 13.7 27.1 13 27.1 C9.8 27.8 8.6 24.6 11.1 21.4 C14.3 17.5 18.8 15 22 13 Z"
+        fill="#5E5EC9"
+      />
+      <circle cx="18.4" cy="32" r="2.6" fill="#ffffff" />
+      <circle cx="25.6" cy="32" r="2.6" fill="#ffffff" />
+      <circle cx="18.4" cy="32.8" r="1.2" fill="#1f2933" />
+      <circle cx="25.6" cy="32.8" r="1.2" fill="#1f2933" />
       <ellipse cx="22" cy="40" rx="16" ry="3" fill="#374151" />
       <rect x="30" y="4" width="14" height="8" rx="2" fill="#F97316" transform="rotate(30 37 8)" />
       <rect x="34" y="10" width="3" height="14" rx="1.5" fill="#92400E" transform="rotate(30 37 8)" />

@@ -1,25 +1,25 @@
 port module Whack exposing (main)
 
-{-| Whack (alpha): octopi come up from the holes of one shared board for 45
+{-| Whack-a-Squid: squids come up from the holes of one shared board for 45
 seconds, and the players tap them. A fast tap gives more points (see
 `molePoints`). Some of them are bombs. A tap on a bomb takes 3 points, a
 tap on an empty hole takes 1 point.
 
-A game is for 1 or 2 players. In a game of 2 players, each octopus is for
-one of them (its `owner`). This browser shows the octopi of its player as
-octopi (indigo), and the octopi of the other player as squids (orange).
-Thus "my" shape and color are the same in all games. A tap on a squid
+A game is for 1 or 2 players. In a game of 2 players, each squid is for
+one of them (its `owner`). This browser shows the squids of its player as
+squids (indigo), and the squids of the other player as octopi (orange).
+Thus "my" shape and color are the same in all games. A tap on an octopus
 takes it down, and gives its points to the other player.
 
-The server owns the game: it brings the octopi up and takes them down,
-and it counts the points. Each octopus has the times of the server when it
+The server owns the game: it brings the squids up and takes them down,
+and it counts the points. Each squid has the times of the server when it
 comes up (`from`) and goes down (`until`). This module draws them at the
 time of the server, as well as this browser knows it (see `offset`, as in
 Graze).
 
-A tap shows its result at once, without a wait for the server: the octopus
+A tap shows its result at once, without a wait for the server: the squid
 goes down, and its points, "−1" or "−3" float up from the hole ("✗" for a
-squid). The score comes from the server, so a tap on an octopus that the
+octopus). The score comes from the server, so a tap on a squid that the
 other player whacked a moment before gives no point.
 
 The port names start with "whack", because Elm does not allow two ports
@@ -97,14 +97,14 @@ type alias Player =
 
 
 type Kind
-    = Octopus
+    = Squid
     | Bomb
 
 
-{-| An octopus (or a bomb) is up in the `hole` from the time `from` until
+{-| A squid (or a bomb) is up in the `hole` from the time `from` until
 the time `until` of the server, or until a player whacks it (`hitBy`).
 Then the `points` are the points that the whack gave: to the `owner` for an
-octopus, and to the `hitBy` player (below zero) for a bomb. A bomb has no
+squid, and to the `hitBy` player (below zero) for a bomb. A bomb has no
 `owner`.
 -}
 type alias Mole =
@@ -125,7 +125,7 @@ type alias Counts =
     , misses : Int
     , bombs : Int
 
-    -- The octopi of the other player that the player whacked
+    -- The squids of the other player that the player whacked
     , gifts : Int
     }
 
@@ -149,7 +149,7 @@ type alias Game =
     -- How long after `until` the server still accepts a whack
     , lagMs : Float
 
-    -- The time of the pop-up animation of an octopus. The time for the
+    -- The time of the pop-up animation of a squid. The time for the
     -- points counts from its end.
     , popupMs : Float
     }
@@ -208,7 +208,7 @@ type alias Model =
     -- must not hit a control of the result screen.
     , ending : Bool
 
-    -- The octopi that this player whacked in this browser: the id and the
+    -- The squids that this player whacked in this browser: the id and the
     -- local time. They go down at once.
     , tapped : Dict Int Float
     , popups : List Popup
@@ -262,7 +262,7 @@ popupMs =
 -}
 endingMs : Float
 endingMs =
-    2000
+    2500
 
 
 
@@ -341,8 +341,8 @@ update msg model =
                         Nothing ->
                             False
 
-                -- The final state from the server has no octopi. The last
-                -- octopi stay on the board, to fade away with it.
+                -- The final state from the server has no squids. The last
+                -- squids stay on the board, to fade away with it.
                 shown =
                     case ( justFinished, previous ) of
                         ( True, Just old ) ->
@@ -370,14 +370,14 @@ update msg model =
                         _ ->
                             False
 
-                -- The other player whacked these octopi of this player,
+                -- The other player whacked these squids of this player,
                 -- so this player got their points
                 gifts =
                     case model.connection of
                         Joined _ old ->
                             List.filter
                                 (\m ->
-                                    (m.kind == Octopus)
+                                    (m.kind == Squid)
                                         && (m.owner /= Nothing && m.owner == me)
                                         && (m.hitBy /= Nothing && m.hitBy /= me)
                                         && not (Dict.member m.id model.tapped)
@@ -518,7 +518,7 @@ whack model me game hole =
                         Bomb ->
                             ( "−3", False, "boom" )
 
-                        Octopus ->
+                        Squid ->
                             if mine me game mole then
                                 ( "+" ++ String.fromInt (molePoints game mole at), True, "hit" )
 
@@ -554,7 +554,7 @@ versus game =
     game.playersNeeded > 1
 
 
-{-| The player whose octopi this browser shows as octopi: this player, or
+{-| The player whose squids this browser shows as squids: this player, or
 the first player for a watcher.
 -}
 home : Me -> Game -> Maybe String
@@ -567,8 +567,8 @@ home me game =
             List.head game.players |> Maybe.map .id
 
 
-{-| True for an octopus that this browser shows as an octopus, and that its
-player must tap. The octopus of a player who left the game is for all
+{-| True for a squid that this browser shows as a squid, and that its
+player must tap. The squid of a player who left the game is for all
 players.
 -}
 mine : Me -> Game -> Mole -> Bool
@@ -583,7 +583,7 @@ mine me game mole =
             True
 
 
-{-| The points of an octopus for a tap at the time `at` of the server. The
+{-| The points of a squid for a tap at the time `at` of the server. The
 time counts from the end of the pop-up animation: 3 points in the first
 third of the lifetime after it, 2 points in the second third, and 1 point
 later. The server calculates the same, see Octomocto.Whack.Game.
@@ -607,7 +607,7 @@ molePoints game mole at =
         1
 
 
-{-| An octopus that this player can whack now: nobody whacked it, and it is
+{-| A squid that this player can whack now: nobody whacked it, and it is
 up, or it went down a moment ago (the server accepts that, see `lagMs`).
 -}
 tappable : Model -> Game -> Mole -> Bool
@@ -689,7 +689,7 @@ playSounds model names =
 
 
 {-| The sounds for the change from the old state to the new one: the start
-of a game with more players, an octopus that another player whacked, and
+of a game with more players, a squid that another player whacked, and
 the end. The sounds of my own taps play at the tap, and the sound of the
 end plays with the result screen (see `endSounds`).
 -}
@@ -709,7 +709,7 @@ stateSounds me old new =
         otherHit =
             if
                 List.any
-                    (\m -> m.hitBy /= Nothing && m.hitBy /= me && m.kind == Octopus && not (hitBefore m.id))
+                    (\m -> m.hitBy /= Nothing && m.hitBy /= me && m.kind == Squid && not (hitBefore m.id))
                     new.moles
             then
                 [ "other_hit" ]
@@ -807,7 +807,7 @@ moleDecoder =
                         Bomb
 
                     else
-                        Octopus
+                        Squid
                 )
         )
         (Decode.maybe (Decode.field "owner" Decode.string))
@@ -885,17 +885,16 @@ viewGame model me game =
                             , img [ src "/images/mark-on-dark.svg", alt "octomocto", class "hidden h-8 w-auto dark:block lg:h-9" ] []
                             ]
                         , h1 [ class "truncate text-xl font-semibold tracking-tight lg:text-2xl" ]
-                            [ a [ id "whack-title-link", href model.settingsUrl, class "transition hover:text-octo-indigo dark:hover:text-octo-indigo-light" ] [ text "Whack" ] ]
-                        , span [ class "rounded-full bg-octo-orange/15 px-2 py-0.5 text-[0.625rem] font-semibold tracking-wide text-octo-orange uppercase" ] [ text "alpha" ]
+                            [ a [ id "whack-title-link", href model.settingsUrl, class "transition hover:text-octo-indigo dark:hover:text-octo-indigo-light" ] [ text "Whack-a-Squid" ] ]
                         , viewWatchers (me == Nothing) model.watchers
                         ]
                     , p [ class "hidden text-sm opacity-60 lg:block" ]
                         [ text
                             (if versus game && me /= Nothing then
-                                "Tap your octopi, but not the squids or the bombs."
+                                "Tap your squids, but not the octopi or the bombs."
 
                              else
-                                "Tap the octopi, but not the bombs."
+                                "Tap the squids, but not the bombs."
                             )
                         ]
                     ]
@@ -948,7 +947,7 @@ viewBoard model me game =
         ]
 
 
-{-| A hole with the octopi in it. Only the part of an octopus above the
+{-| A hole with the squids in it. Only the part of a squid above the
 middle of the hole shows, so it comes up from the hole and goes down into
 it (see the CSS).
 -}
@@ -973,7 +972,6 @@ viewHole model me game hole =
         , Html.Keyed.node "div"
             [ class "pointer-events-none absolute inset-x-0 top-0 bottom-[26%] overflow-hidden" ]
             (List.map (\mole -> ( String.fromInt mole.id, viewMole model me game mole )) moles)
-        , div [ class "whack-lip pointer-events-none absolute inset-x-[10%] bottom-[14%] h-[12%] rounded-b-[50%]" ] []
         , Html.Keyed.node "div"
             [ class "pointer-events-none absolute inset-0" ]
             (List.map
@@ -1004,7 +1002,7 @@ viewMole model me game mole =
             serverNow model > mole.until
     in
     div
-        [ class "whack-mole absolute inset-x-[16%] bottom-0 h-[85%]"
+        [ class "whack-mole absolute inset-x-[16%] bottom-0 h-[76%]"
         , classList
             [ ( "is-hit", hit )
             , ( "is-hit-other", hit && not byMe )
@@ -1012,50 +1010,68 @@ viewMole model me game mole =
             ]
         ]
         [ case mole.kind of
-            Octopus ->
+            Squid ->
                 if mine me game mole then
-                    octopusSvg
+                    squidSvg
 
                 else
-                    squidSvg
+                    octopusSvg
 
             Bomb ->
                 bombSvg
         ]
 
 
+{-| The squid of the other player, an octopus: the octopus of the site mark,
+with a round head and two arms on each side.
+The arms go out of the 100 x 100 box, so the SVG shows its overflow. In a
+hole, the box of the hole clips them.
+-}
 octopusSvg : Html Msg
 octopusSvg =
-    Svg.svg [ SA.viewBox "0 0 100 100", SA.class "size-full" ]
-        [ Svg.path [ SA.class "whack-octopus", SA.d "M12 100 V52 a38 38 0 0 1 76 0 V100 Z" ] []
-        , Svg.circle [ SA.cx "37", SA.cy "52", SA.r "10", SA.fill "#ffffff" ] []
-        , Svg.circle [ SA.cx "63", SA.cy "52", SA.r "10", SA.fill "#ffffff" ] []
-        , Svg.circle [ SA.cx "38", SA.cy "54", SA.r "4.5", SA.fill "#1f2933" ] []
-        , Svg.circle [ SA.cx "64", SA.cy "54", SA.r "4.5", SA.fill "#1f2933" ] []
-        , Svg.ellipse [ SA.cx "26", SA.cy "70", SA.rx "6", SA.ry "3.5", SA.fill "#f9a8d4", SA.opacity "0.7" ] []
-        , Svg.ellipse [ SA.cx "74", SA.cy "70", SA.rx "6", SA.ry "3.5", SA.fill "#f9a8d4", SA.opacity "0.7" ] []
-        , Svg.path [ SA.d "M43 72 q7 6 14 0", SA.fill "none", SA.stroke "#1f2933", SA.strokeWidth "3", SA.strokeLinecap "round" ] []
+    Svg.svg [ SA.viewBox "0 0 100 100", SA.class "size-full overflow-visible" ]
+        [ Svg.g [ SA.transform "translate(50 72) scale(0.62) translate(-120 -88)" ]
+            [ Svg.g [ SA.class "whack-octopus-arms", SA.fill "none", SA.strokeWidth "18", SA.strokeLinecap "round" ]
+                [ Svg.path [ SA.d "M78 120C52 128 34 112 30 86" ] []
+                , Svg.path [ SA.d "M92 134C64 142 30 140 10 118" ] []
+                , Svg.path [ SA.d "M162 120C188 128 206 112 210 86" ] []
+                , Svg.path [ SA.d "M148 134C176 142 210 140 230 118" ] []
+                ]
+            , Svg.circle [ SA.class "whack-octopus", SA.cx "120", SA.cy "88", SA.r "62" ] []
+            , Svg.circle [ SA.cx "98", SA.cy "84", SA.r "15", SA.fill "#ffffff" ] []
+            , Svg.circle [ SA.cx "142", SA.cy "84", SA.r "15", SA.fill "#ffffff" ] []
+            , Svg.circle [ SA.cx "98", SA.cy "90", SA.r "7", SA.fill "#171532" ] []
+            , Svg.circle [ SA.cx "142", SA.cy "90", SA.r "7", SA.fill "#171532" ] []
+            , Svg.path [ SA.d "M110 112Q120 120 130 112", SA.fill "none", SA.stroke "#171532", SA.strokeWidth "5", SA.strokeLinecap "round" ] []
+            ]
         ]
 
 
-{-| The octopus of the other player. Its head is pointed, with two fins, so
-that its shape is different from the round octopus and from the round bomb
-as soon as its top comes out of the hole. Thus a player who cannot tell the
-colors apart can play.
+{-| The squid of this player. Its head is pointed, with two round fins, so
+that its shape is different from the round octopus and from the round
+bomb as soon as its top comes out of the hole. Thus a player who
+cannot tell the colors apart can play. Its arms are thin and come out of
+the hole. They go out of the 100 x 100 box, as the arms of the octopus.
 -}
 squidSvg : Html Msg
 squidSvg =
-    Svg.svg [ SA.viewBox "0 0 100 100", SA.class "size-full" ]
-        [ Svg.path
+    Svg.svg [ SA.viewBox "0 0 100 100", SA.class "size-full overflow-visible" ]
+        [ Svg.g [ SA.class "whack-squid-arms", SA.fill "none", SA.strokeWidth "7", SA.strokeLinecap "round" ]
+            [ Svg.path [ SA.d "M31 102 C18 102 8 94 6 80" ] []
+            , Svg.path [ SA.d "M28 106 C12 108 -4 100 -12 88" ] []
+            , Svg.path [ SA.d "M69 102 C82 102 92 94 94 80" ] []
+            , Svg.path [ SA.d "M72 106 C88 108 104 100 112 88" ] []
+            ]
+        , Svg.path
             [ SA.class "whack-squid"
-            , SA.d "M50 4 C60 22 80 40 80 60 V100 H20 V60 C20 40 40 22 50 4 Z M30 40 Q24 50 6 52 Q8 28 38 22 Z M62 22 Q92 28 94 52 Q76 50 70 40 Z"
+            , SA.d "M50 2 C60 8 74 16 84 28 C92 38 88 48 78 46 C76 46 75 45 74 44 C78 60 77 84 73 104 H27 C23 84 22 60 26 44 C25 45 24 46 22 46 C12 48 8 38 16 28 C26 16 40 8 50 2 Z"
             ]
             []
-        , Svg.circle [ SA.cx "38", SA.cy "62", SA.r "9", SA.fill "#ffffff" ] []
-        , Svg.circle [ SA.cx "62", SA.cy "62", SA.r "9", SA.fill "#ffffff" ] []
-        , Svg.circle [ SA.cx "39", SA.cy "64", SA.r "4", SA.fill "#1f2933" ] []
-        , Svg.circle [ SA.cx "63", SA.cy "64", SA.r "4", SA.fill "#1f2933" ] []
-        , Svg.path [ SA.d "M44 82 q6 5 12 0", SA.fill "none", SA.stroke "#1f2933", SA.strokeWidth "3", SA.strokeLinecap "round" ] []
+        , Svg.circle [ SA.cx "39", SA.cy "64", SA.r "9.5", SA.fill "#ffffff" ] []
+        , Svg.circle [ SA.cx "61", SA.cy "64", SA.r "9.5", SA.fill "#ffffff" ] []
+        , Svg.circle [ SA.cx "39", SA.cy "67.8", SA.r "4.5", SA.fill "#171532" ] []
+        , Svg.circle [ SA.cx "61", SA.cy "67.8", SA.r "4.5", SA.fill "#171532" ] []
+        , Svg.path [ SA.d "M44 82 Q50 87 56 82", SA.fill "none", SA.stroke "#171532", SA.strokeWidth "3.2", SA.strokeLinecap "round" ] []
         ]
 
 
@@ -1211,8 +1227,15 @@ viewShareLink model =
         ]
 
 
+{-| The scores of the players. The row of this player (the first player
+for a watcher) is always first, so the squid row is first on all screens.
+-}
 viewScores : Me -> Game -> Html Msg
 viewScores me game =
+    let
+        ( own, others ) =
+            List.partition (\player -> Just player.id == home me game) game.players
+    in
     ul [ id "whack-scores", class "flex flex-wrap gap-2 max-lg:landscape:flex-col lg:order-4 lg:flex-col" ]
         (List.map
             (\player ->
@@ -1223,16 +1246,16 @@ viewScores me game =
                     ]
                     [ span [ class "size-5 shrink-0" ]
                         [ if Just player.id == home me game then
-                            octopusSvg
+                            squidSvg
 
                           else
-                            squidSvg
+                            octopusSvg
                         ]
                     , span [ class "max-lg:landscape:flex-1 lg:flex-1" ] [ text (playerName me player) ]
                     , span [ class "font-semibold tabular-nums" ] [ text (String.fromInt player.score) ]
                     ]
             )
-            game.players
+            (own ++ others)
         )
 
 

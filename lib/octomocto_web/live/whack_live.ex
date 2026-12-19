@@ -1,8 +1,7 @@
 defmodule OctomoctoWeb.WhackLive do
   @moduledoc """
-  The settings page of Whack (alpha): the players and the visibility, with
-  the public games and the results of the selected settings. The page is
-  not on the front page and not in the sitemap.
+  The settings page of Whack-a-Squid: the players and the visibility, with the
+  public games and the results of the selected settings.
   """
   use OctomoctoWeb, :live_view
 
@@ -21,10 +20,19 @@ defmodule OctomoctoWeb.WhackLive do
 
     {:ok,
      socket
-     |> assign(page_title: "Whack (alpha)", noindex: true, rules: rules())
+     |> assign([canonical_url: url(~p"/whack"), rules: rules()] ++ seo())
      |> assign_lobby(Lobby.entries(Game, Store))
      |> assign(watchers: Lobby.watchers(Game))
-     |> assign_lobby_title("Whack")}
+     |> assign_lobby_title("Whack-a-Squid")}
+  end
+
+  @doc "The title and the description of the Whack-a-Squid pages, for search engines."
+  def seo do
+    [
+      page_title: "Whack-a-Squid: Tap the Squids, Keep Away From the Bombs",
+      page_description:
+        "A fast whack-a-mole game in your browser: tap the squids before they hide, but keep away from the bombs. Play alone or against a friend on one board. Free."
+    ]
   end
 
   @settings_params ["players", "visibility"]
@@ -79,12 +87,12 @@ defmodule OctomoctoWeb.WhackLive do
 
   defp rules do
     [
-      "For 45 seconds, octopi come up from the holes. Tap an octopus before it goes down again. A fast tap gives more points: 3, 2 or 1.",
+      "For 45 seconds, squids come up from the holes. Tap a squid before it goes down again. A fast tap gives more points: 3, 2 or 1.",
       "Some of them hold a bomb. Do not tap these: a bomb takes 3 points.",
       "A tap on an empty hole takes 1 point.",
-      "You always have 3 octopi on the board. When one goes away, a new one comes up. Thus the faster you tap, the more octopi you get.",
-      "With another player, you play on the same board. The octopi are yours, and the squids are for the other player.",
-      "Do not tap a squid: it goes down, and the other player gets its points.",
+      "You always have 3 squids on the board. When one goes away, a new one comes up. Thus the faster you tap, the more squids you get.",
+      "With another player, you play on the same board. The squids are yours, and the octopi are for the other player.",
+      "Do not tap an octopus: it goes down, and the other player gets its points.",
       "The highest score wins.",
       "The game starts after a countdown, when all players are in."
     ]

@@ -146,3 +146,7 @@ msgstr "Twoje ostatnie gry pojawią się tutaj, gdy skończysz rozgrywkę."
 #, elixir-autogen, elixir-format
 msgid "to see your recent games here."
 msgstr "aby zobaczyć tutaj swoje ostatnie gry."
+
+#, elixir-autogen, elixir-format
+msgid "Tap the squids before they hide, but keep away from the bombs. Alone or against a friend on one board."
+msgstr "Stukaj w kałamarnice, zanim się schowają, ale trzymaj się z dala od bomb. Solo lub przeciwko znajomemu na jednej planszy."

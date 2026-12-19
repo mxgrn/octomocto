@@ -26,10 +26,24 @@ defmodule OctomoctoWeb.HomeLive do
     SchulteLive,
     SetGameLive,
     SudokuLive,
-    TrainsLive
+    TrainsLive,
+    WhackLive
   }
 
   @games [
+    %{
+      id: "whack",
+      tags: ["speed", "attention"],
+      name: "Whack-a-Squid",
+      description:
+        dgettext_noop(
+          "home",
+          "Tap the squids before they hide, but keep away from the bombs. Alone or against a friend on one board."
+        ),
+      path: "/whack",
+      badges: [{"New", "hero-sparkles-mini"}],
+      icon_class: "bg-octo-indigo/10 dark:bg-octo-indigo-light/15"
+    },
     %{
       id: "nimble-mosaic",
       tags: ["speed", "attention"],
@@ -244,6 +258,7 @@ defmodule OctomoctoWeb.HomeLive do
     "overlap" => {Octomocto.Overlap.Game, Octomocto.Overlap.Store, OverlapLive},
     "schulte" => {Octomocto.Schulte.Game, Octomocto.Schulte.TableStore, SchulteLive},
     "graze" => {Octomocto.Graze.Game, Octomocto.Graze.Store, GrazeLive},
+    "whack" => {Octomocto.Whack.Game, Octomocto.Whack.Store, WhackLive},
     # Only the games with turns: the solo games of Afterglow are never in the lists
     "afterglow" => {Octomocto.Afterglow.TurnGame, Octomocto.Afterglow.TurnStore, AfterglowLive}
   }

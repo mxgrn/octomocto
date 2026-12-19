@@ -146,3 +146,7 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "to see your recent games here."
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Tap the squids before they hide, but keep away from the bombs. Alone or against a friend on one board."
+msgstr ""

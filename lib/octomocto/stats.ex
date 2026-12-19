@@ -23,7 +23,8 @@ defmodule Octomocto.Stats do
     "overlap" => Octomocto.Overlap.Result,
     "afterglow" => Octomocto.Afterglow.Result,
     "schulte" => Octomocto.Schulte.Result,
-    "graze" => Octomocto.Graze.Result
+    "graze" => Octomocto.Graze.Result,
+    "whack" => Octomocto.Whack.Result
   }
 
   @topic "stats"

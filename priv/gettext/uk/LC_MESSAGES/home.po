@@ -146,3 +146,7 @@ msgstr "Тут з'являться твої нещодавні ігри, кол�
 #, elixir-autogen, elixir-format
 msgid "to see your recent games here."
 msgstr "— і тут з'являться твої нещодавні ігри."
+
+#, elixir-autogen, elixir-format
+msgid "Tap the squids before they hide, but keep away from the bombs. Alone or against a friend on one board."
+msgstr "Тисни на кальмарів, поки вони не сховалися, але тримайся подалі від бомб. Наодинці або проти друга на одному полі."

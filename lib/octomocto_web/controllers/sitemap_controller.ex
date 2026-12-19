@@ -77,6 +77,7 @@ defmodule OctomoctoWeb.SitemapController do
       url(~p"/overlap"),
       url(~p"/afterglow"),
       url(~p"/graze"),
+      url(~p"/whack"),
       url(~p"/privacy"),
       url(~p"/terms"),
       url(~p"/donate"),

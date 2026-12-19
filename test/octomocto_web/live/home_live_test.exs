@@ -27,6 +27,12 @@ defmodule OctomoctoWeb.HomeLiveTest do
     refute has_element?(view, "#game-badges-afterglow")
   end
 
+  test "Whack-a-Squid has the New badge", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/")
+
+    assert has_element?(view, "#game-badge-whack-new")
+  end
+
   describe "the tag filter" do
     test "shows only the games with the tag", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/")
@@ -49,6 +55,7 @@ defmodule OctomoctoWeb.HomeLiveTest do
         |> LazyHTML.attribute("href")
 
       assert hrefs == [
+               "/whack",
                "/nimble-mosaic",
                "/schulte",
                "/graze",

@@ -2,9 +2,9 @@ defmodule OctomoctoWeb.InviteChannel do
   @moduledoc """
   The invites of the menu of a game page (`octo-game-menu` in
   `game_menu.js`). The topic is `"invites:<kind>:<game id>"`, with the
-  kind of the game (an id in `OctomoctoWeb.HomeLive.games/0`, or a game in
-  `@hidden_games`), and the `"locale"` of the page in the join params: its
-  `lang` attribute (see `OctomoctoWeb.Locale.from_html_lang/1`).
+  kind of the game (an id in `OctomoctoWeb.HomeLive.games/0`), and the
+  `"locale"` of the page in the join params: its `lang` attribute (see
+  `OctomoctoWeb.Locale.from_html_lang/1`).
 
   The join reply, and each `"update"` push after a change, has:
 
@@ -36,14 +36,10 @@ defmodule OctomoctoWeb.InviteChannel do
   # How long an invite stays in the bar of the friend
   @invite_ms :timer.minutes(2)
 
-  # The games with invites that are not on the front page (yet), by their
-  # kind: the game module, its store and the name of the game
-  @hidden_games %{"whack" => {Octomocto.Whack.Game, Octomocto.Whack.Store, "Whack"}}
-
   @impl true
   def join("invites:" <> topic, params, socket) do
     with [kind, id] <- String.split(topic, ":", parts: 2),
-         {game, store, _} <- HomeLive.lobby_modules(kind) || @hidden_games[kind] do
+         {game, store, _page} <- HomeLive.lobby_modules(kind) do
       Gettext.put_locale(
         OctomoctoWeb.Gettext,
         OctomoctoWeb.Locale.from_html_lang(params["locale"])
@@ -164,12 +160,7 @@ defmodule OctomoctoWeb.InviteChannel do
     })
   end
 
-  defp game_name(kind) do
-    case Enum.find(HomeLive.games(), &(&1.id == kind)) do
-      nil -> @hidden_games |> Map.fetch!(kind) |> elem(2)
-      game -> game.name
-    end
-  end
+  defp game_name(kind), do: Enum.find(HomeLive.games(), &(&1.id == kind)).name
 
   defp texts do
     %{

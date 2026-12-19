@@ -126,7 +126,6 @@ defmodule OctomoctoWeb.Router do
       live "/schulte/lobby", SchulteLive, :lobby
       live "/graze", GrazeLive, :index
       live "/graze/lobby", GrazeLive, :lobby
-      # Alpha: not on the front page
       live "/whack", WhackLive, :index
       live "/whack/lobby", WhackLive, :lobby
       live "/stats", StatsLive

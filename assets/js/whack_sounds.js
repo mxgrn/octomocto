@@ -1,4 +1,4 @@
-// Sounds for Whack (alpha).
+// Sounds for Whack-a-Squid.
 
 import {audioReady, countdownBeep, gameStart, goBeep, noise, tone} from "./sounds"
 
@@ -10,13 +10,13 @@ const sounds = {
   countdown: countdownBeep,
   go: goBeep,
 
-  // A short thump with a bright pop when you whack an octopus
+  // A short thump with a bright pop when you whack a squid
   hit() {
     noise({duration: 0.05, gain: 0.08, filter: 1800, filterEnd: 400})
     tone({freq: 700, freqEnd: 1200, duration: 0.09, gain: 0.12})
   },
 
-  // A soft low tick when another player whacks an octopus
+  // A soft low tick when another player whacks a squid
   other_hit() {
     tone({type: "triangle", freq: 320, freqEnd: 220, duration: 0.08, gain: 0.07})
   },

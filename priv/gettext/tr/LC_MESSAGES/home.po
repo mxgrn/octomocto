@@ -146,3 +146,7 @@ msgstr "Bir oyunu bitirdiğinde son oyunların burada görünür."
 #, elixir-autogen, elixir-format
 msgid "to see your recent games here."
 msgstr "son oyunlarını burada görmek için."
+
+#, elixir-autogen, elixir-format
+msgid "Tap the squids before they hide, but keep away from the bombs. Alone or against a friend on one board."
+msgstr "Kalamarlara saklanmadan önce dokun ama bombalardan uzak dur. Tek başına ya da aynı tahtada bir arkadaşına karşı."

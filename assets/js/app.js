@@ -520,9 +520,8 @@ if (grazeNode) {
   })
 }
 
-// Start Whack (alpha) and connect its ports to the game channel. It works
-// as Graze above. Whack is not in the games of the front page yet, but its
-// menu has the invites (see @hidden_games in OctomoctoWeb.InviteChannel).
+// Start Whack and connect its ports to the game channel. It works as Graze
+// above.
 const whackNode = document.getElementById("whack-main")
 if (whackNode) {
   if (navigator.userActivation?.hasBeenActive) unlockAudio()

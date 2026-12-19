@@ -12,6 +12,7 @@ defmodule OctomoctoWeb.PageControllerTest do
       |> LazyHTML.attribute("href")
 
     assert hrefs == [
+             "/whack",
              "/nimble-mosaic",
              "/memory",
              "/schulte",

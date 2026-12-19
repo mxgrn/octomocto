@@ -13,6 +13,7 @@ defmodule OctomoctoWeb.BestResultsTest do
     {"mahjong", %{"layout" => "turtle", "players" => 2}},
     {"overlap", %{"symbols" => 8, "players" => 3}},
     {"graze", %{"players" => 2, "perks" => true}},
+    {"whack", %{"players" => 2}},
     {"nimble-mosaic", %{"type" => "random", "mode" => "normal", "players" => 2}},
     {"schulte", %{"size" => 7, "marks" => true, "players" => 2}},
     {"set", %{"mode" => "easy", "players" => 2}},

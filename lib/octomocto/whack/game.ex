@@ -1,6 +1,6 @@
 defmodule Octomocto.Whack.Game do
   @moduledoc """
-  One game of Whack (alpha): moles come up from the holes of one shared
+  One game of Whack: moles come up from the holes of one shared
   board for `@duration_ms`. Some moles are bombs: a whacked bomb takes
   `@bomb_penalty` points. A tap on an empty hole takes `@miss_penalty`
   point. The highest score wins.

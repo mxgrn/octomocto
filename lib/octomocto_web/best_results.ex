@@ -96,6 +96,7 @@ defmodule OctomoctoWeb.BestResults do
 
   defp params("mahjong", %{"players" => players}), do: [players: players]
   defp params("overlap", %{"players" => players}), do: [players: players]
+  defp params("whack", %{"players" => players}), do: [players: players]
 
   defp params("graze", s),
     do: [perks: if(s["perks"], do: "on", else: "off"), players: s["players"]]

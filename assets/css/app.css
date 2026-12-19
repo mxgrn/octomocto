@@ -247,17 +247,18 @@
 .schulte-flash { animation: nimble-mosaic-flash 1s ease-out; }
 .schulte-next { animation: nimble-mosaic-next-in 200ms ease-out; }
 
-/* Whack (alpha): a board with 12 holes. An octopus (or a bomb) comes up
+/* Whack-a-Squid (alpha): a board with 12 holes. A squid (or a bomb) comes up
    from a hole: only the part above the middle of the hole shows. It pops
    up, goes down when its time is over, and squashes down when whacked. */
 .whack-board { background: #ffffff; --tw-ring-color: #e2e8f0; }
 .whack-dirt { background: #3f3a36; box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.45); }
-.whack-lip { border-bottom: 4px solid #6b5e55; }
 .whack-hole { cursor: default; border-radius: 1rem; transition: background-color 150ms; }
 .whack-hole.is-clickable { cursor: pointer; }
 .whack-hole.is-clickable:hover { background: rgba(94, 94, 201, 0.06); }
-.whack-octopus { fill: var(--color-octo-indigo); }
-.whack-squid { fill: var(--color-octo-orange); }
+.whack-squid { fill: var(--color-octo-indigo); }
+.whack-squid-arms { stroke: var(--color-octo-indigo); }
+.whack-octopus { fill: var(--color-octo-orange); }
+.whack-octopus-arms { stroke: var(--color-octo-orange); }
 
 @keyframes whack-up {
   from { transform: translateY(100%); }
@@ -292,10 +293,10 @@
 /* The end of a game: the last state of the board fades away under the
    "Time's up!" text. The Elm code sets the duration. */
 @keyframes whack-fade {
-  to { opacity: 0.15; }
+  to { opacity: 0; }
 }
 
-.whack-holes.is-ended { animation: whack-fade 2s ease-in forwards; }
+.whack-holes.is-ended { animation: whack-fade 2.5s linear forwards; }
 
 .whack-popup { animation: whack-popup 700ms ease-out forwards; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
 .whack-popup.is-good { color: var(--color-octo-indigo); }
@@ -303,15 +304,16 @@
 
 [data-theme=dark] .whack-board { background: rgba(255, 255, 255, 0.05); --tw-ring-color: rgba(255, 255, 255, 0.1); }
 [data-theme=dark] .whack-dirt { background: #0f0d0c; }
-[data-theme=dark] .whack-lip { border-bottom-color: #3f3a36; }
-[data-theme=dark] .whack-octopus { fill: var(--color-octo-indigo-light); }
-[data-theme=dark] .whack-squid { fill: var(--color-octo-orange-light); }
+[data-theme=dark] .whack-squid { fill: var(--color-octo-indigo-light); }
+[data-theme=dark] .whack-squid-arms { stroke: var(--color-octo-indigo-light); }
+[data-theme=dark] .whack-octopus { fill: var(--color-octo-orange-light); }
+[data-theme=dark] .whack-octopus-arms { stroke: var(--color-octo-orange-light); }
 [data-theme=dark] .whack-popup.is-good { color: var(--color-octo-indigo-light); }
 
 @media (prefers-reduced-motion: reduce) {
   .whack-mole, .whack-spark { animation: none; }
   .whack-mole.is-hit-other { animation: none; opacity: 0.5; }
-  .whack-holes.is-ended { animation: none; opacity: 0.15; }
+  .whack-holes.is-ended { animation: none; opacity: 0; }
 }
 
 /* Graze: a white field with black food squares and red danger squares.
