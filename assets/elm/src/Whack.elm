@@ -202,6 +202,12 @@ type alias Model =
     , clockStart : Float
     , now : Float
 
+    -- True from the end of a game until the result screen shows. During
+    -- this time, the board fades under the "Time's up!" text and has no
+    -- controls. A player taps quickly during the game, and a late tap
+    -- must not hit a control of the result screen.
+    , ending : Bool
+
     -- The octopi that this player whacked in this browser: the id and the
     -- local time. They go down at once.
     , tapped : Dict Int Float
@@ -234,6 +240,7 @@ init flags =
       , offset = Nothing
       , clockStart = 0
       , now = 0
+      , ending = False
       , tapped = Dict.empty
       , popups = []
       , nextPopup = 0
@@ -251,6 +258,13 @@ popupMs =
     700
 
 
+{-| The time from the end of a game to the result screen.
+-}
+endingMs : Float
+endingMs =
+    2000
+
+
 
 -- UPDATE
 
@@ -263,6 +277,7 @@ type Msg
     | GotWatchers Int
     | Whack Int
     | Frame Time.Posix
+    | ShowResult
     | Restart
     | StartNextGame
     | CopyLink
@@ -308,8 +323,36 @@ update msg model =
                         Nothing ->
                             candidate
 
+                previous =
+                    case model.connection of
+                        Joined _ old ->
+                            Just old
+
+                        _ ->
+                            Nothing
+
+                -- The game ended in front of this browser. A page that
+                -- opens on a finished game shows the result at once.
+                justFinished =
+                    case previous of
+                        Just old ->
+                            not old.finished && game.finished
+
+                        Nothing ->
+                            False
+
+                -- The final state from the server has no octopi. The last
+                -- octopi stay on the board, to fade away with it.
+                shown =
+                    case ( justFinished, previous ) of
+                        ( True, Just old ) ->
+                            { game | moles = old.moles }
+
+                        _ ->
+                            game
+
                 moleIds =
-                    List.map .id game.moles
+                    List.map .id shown.moles
 
                 sounds =
                     case model.connection of
@@ -359,10 +402,11 @@ update msg model =
 
                 received =
                     { model
-                        | connection = Joined me game
+                        | connection = Joined me shown
                         , offset = Just offset
                         , clockStart = local - toFloat game.elapsedMs
                         , now = local
+                        , ending = justFinished || model.ending && not newField
                         , tapped = Dict.filter (\id _ -> List.member id moleIds) model.tapped
                         , popups =
                             if newField then
@@ -373,7 +417,19 @@ update msg model =
                         , nextPopup = model.nextPopup + List.length giftPopups
                     }
             in
-            beepCountdown received |> Tuple.mapSecond (\cmd -> Cmd.batch [ cmd, playSounds model sounds ])
+            beepCountdown received
+                |> Tuple.mapSecond
+                    (\cmd ->
+                        Cmd.batch
+                            [ cmd
+                            , playSounds model sounds
+                            , if justFinished then
+                                Process.sleep endingMs |> Task.perform (\_ -> ShowResult)
+
+                              else
+                                Cmd.none
+                            ]
+                    )
 
         GotJoinFailed reason ->
             ( { model | connection = Failed reason }, Cmd.none )
@@ -403,6 +459,19 @@ update msg model =
                     | now = local
                     , popups = List.filter (\popup -> local - popup.at < popupMs) model.popups
                 }
+
+        ShowResult ->
+            case model.connection of
+                Joined me game ->
+                    -- A new game can start before this message comes
+                    if model.ending && game.finished then
+                        ( { model | ending = False }, playSounds model (endSounds me game) )
+
+                    else
+                        ( model, Cmd.none )
+
+                _ ->
+                    ( model, Cmd.none )
 
         Restart ->
             ( model, whackRestart () )
@@ -621,7 +690,8 @@ playSounds model names =
 
 {-| The sounds for the change from the old state to the new one: the start
 of a game with more players, an octopus that another player whacked, and
-the end. The sounds of my own taps play at the tap.
+the end. The sounds of my own taps play at the tap, and the sound of the
+end plays with the result screen (see `endSounds`).
 -}
 stateSounds : Me -> Game -> Game -> List String
 stateSounds me old new =
@@ -646,27 +716,32 @@ stateSounds me old new =
 
             else
                 []
-
-        endSound =
-            if new.finished && not old.finished && me /= Nothing then
-                case ( List.length new.players, winners new.players ) of
-                    ( 1, _ ) ->
-                        [ "win" ]
-
-                    ( _, [ winner ] ) ->
-                        if Just winner.id == me then
-                            [ "win" ]
-
-                        else
-                            [ "lose" ]
-
-                    _ ->
-                        [ "lose" ]
-
-            else
-                []
     in
-    startSound ++ otherHit ++ endSound
+    startSound ++ otherHit
+
+
+{-| The sound of the result for a player. It plays when the result screen
+shows, so that it does not give the result during the "Time's up!" text.
+-}
+endSounds : Me -> Game -> List String
+endSounds me game =
+    if me == Nothing then
+        []
+
+    else
+        case ( List.length game.players, winners game.players ) of
+            ( 1, _ ) ->
+                [ "win" ]
+
+            ( _, [ winner ] ) ->
+                if Just winner.id == me then
+                    [ "win" ]
+
+                else
+                    [ "lose" ]
+
+            _ ->
+                [ "lose" ]
 
 
 winners : List Player -> List Player
@@ -849,13 +924,21 @@ viewBoard model me game =
         , class "whack-board relative mx-auto rounded-2xl p-2 shadow-sm ring-1 sm:p-4"
         , style "width" (fieldWidth model me game)
         ]
-        [ div [ id "whack-holes", class "grid grid-cols-4 gap-1 max-lg:portrait:grid-cols-3 sm:gap-3" ]
+        [ div
+            [ id "whack-holes"
+            , class "whack-holes grid grid-cols-4 gap-1 max-lg:portrait:grid-cols-3 sm:gap-3"
+            , classList [ ( "is-ended", game.finished ) ]
+            , style "animation-duration" (String.fromFloat endingMs ++ "ms")
+            ]
             (List.map (viewHole model me game) (List.range 0 (game.holes - 1)))
         , if game.waiting then
             viewWaiting game
 
           else if Maybe.withDefault 0 (countdownStep model) > 0 then
             viewCountdown (Maybe.withDefault 0 (countdownStep model))
+
+          else if game.finished && model.ending then
+            viewTimeUp
 
           else if game.finished then
             viewResult model me game
@@ -1264,6 +1347,17 @@ viewCountdown seconds =
         ]
 
 
+{-| The text between the end of a game and the result screen.
+-}
+viewTimeUp : Html Msg
+viewTimeUp =
+    div
+        [ id "whack-time-up"
+        , class "absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-octo-navy/40 p-4"
+        ]
+        [ p [ class "countdown-pop text-center text-5xl font-bold text-white drop-shadow-lg sm:text-7xl" ] [ text "Time's up!" ] ]
+
+
 pointsText : Int -> String
 pointsText score =
     if score == 1 || score == -1 then
@@ -1303,25 +1397,27 @@ viewResult model me game =
         solo =
             List.length players == 1
 
+        -- A solo game has no message: the "Time's up!" text was on the
+        -- screen before the result, and the score is the first line.
         message =
             case ( solo, winners players ) of
                 ( True, _ ) ->
-                    "Time's up!"
+                    Nothing
 
                 ( False, [ winner ] ) ->
                     if Just winner.id == me then
-                        "You win!"
+                        Just "You win!"
 
                     else
                         case winner.name of
                             Just name ->
-                                name ++ " wins!"
+                                Just (name ++ " wins!")
 
                             Nothing ->
-                                "The " ++ winner.colorName ++ " player wins!"
+                                Just ("The " ++ winner.colorName ++ " player wins!")
 
                 ( False, _ ) ->
-                    "It's a tie!"
+                    Just "It's a tie!"
 
         ranked =
             List.reverse (List.sortBy .score players)
@@ -1330,13 +1426,18 @@ viewResult model me game =
         [ id "whack-result"
         , class "absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-2xl bg-octo-navy/75 p-4 text-white backdrop-blur-sm"
         ]
-        [ p [ class "text-3xl font-semibold" ] [ text message ]
+        [ case message of
+            Just line ->
+                p [ class "text-3xl font-semibold" ] [ text line ]
+
+            Nothing ->
+                text ""
         , if solo then
             div [ id "whack-final-score", class "flex flex-col items-center gap-1" ]
                 (List.head players
                     |> Maybe.map
                         (\player ->
-                            [ p [ class "text-2xl font-bold tabular-nums" ] [ text (pointsText player.score) ]
+                            [ p [ class "text-4xl font-bold tabular-nums" ] [ text (pointsText player.score) ]
                             , p [ class "text-sm tabular-nums opacity-70" ] [ text (countsText game player.id) ]
                             ]
                         )
