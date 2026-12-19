@@ -24,10 +24,6 @@ msgid "Actions"
 msgstr "Actions"
 
 #, elixir-autogen, elixir-format
-msgid "Attempting to reconnect"
-msgstr "Tentative de reconnexion"
-
-#, elixir-autogen, elixir-format
 msgid "Brain Games to Play Solo or with Friends"
 msgstr "Jeux de réflexion, seul ou entre amis"
 
@@ -116,10 +112,6 @@ msgid "Sign out"
 msgstr "Se déconnecter"
 
 #, elixir-autogen, elixir-format
-msgid "Something went wrong!"
-msgstr "Une erreur s’est produite !"
-
-#, elixir-autogen, elixir-format
 msgid "Start game"
 msgstr "Lancer la partie"
 
@@ -150,10 +142,6 @@ msgstr "Faites marcher vos têtes"
 #, elixir-autogen, elixir-format
 msgid "Watch"
 msgstr "Regarder"
-
-#, elixir-autogen, elixir-format
-msgid "We can't find the internet"
-msgstr "Pas de connexion Internet"
 
 #, elixir-autogen, elixir-format
 msgid "You get a link to share with other players."
@@ -452,3 +440,7 @@ msgstr "Salon %{game} : parties ouvertes et en cours"
 #, elixir-autogen, elixir-format
 msgid "All players play on this device."
 msgstr "Tout le monde joue sur cet appareil."
+
+#, elixir-autogen, elixir-format
+msgid "Reconnecting…"
+msgstr "Reconnexion…"

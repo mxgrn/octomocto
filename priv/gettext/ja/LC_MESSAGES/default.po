@@ -24,10 +24,6 @@ msgid "Actions"
 msgstr "操作"
 
 #, elixir-autogen, elixir-format
-msgid "Attempting to reconnect"
-msgstr "再接続中"
-
-#, elixir-autogen, elixir-format
 msgid "Brain Games to Play Solo or with Friends"
 msgstr "ひとりでも友達とでも遊べる脳トレゲーム"
 
@@ -116,10 +112,6 @@ msgid "Sign out"
 msgstr "ログアウト"
 
 #, elixir-autogen, elixir-format
-msgid "Something went wrong!"
-msgstr "問題が起きた！"
-
-#, elixir-autogen, elixir-format
 msgid "Start game"
 msgstr "ゲーム開始"
 
@@ -150,10 +142,6 @@ msgstr "頭を使おう"
 #, elixir-autogen, elixir-format
 msgid "Watch"
 msgstr "観戦"
-
-#, elixir-autogen, elixir-format
-msgid "We can't find the internet"
-msgstr "インターネットに接続できない"
 
 #, elixir-autogen, elixir-format
 msgid "You get a link to share with other players."
@@ -449,3 +437,7 @@ msgstr "%{game}のロビー：参加できるゲームと進行中のゲーム"
 #, elixir-autogen, elixir-format
 msgid "All players play on this device."
 msgstr "全員がこの端末でプレイする。"
+
+#, elixir-autogen, elixir-format
+msgid "Reconnecting…"
+msgstr "再接続中…"

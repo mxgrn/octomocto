@@ -877,35 +877,20 @@ defmodule OctomoctoWeb.Layouts do
       <.flash kind={:info} flash={@flash} />
       <.flash kind={:error} flash={@flash} />
 
-      <.flash
-        id="client-error"
-        kind={:error}
-        title={gettext("We can't find the internet")}
-        phx-disconnected={
-          show(".phx-client-error #client-error")
-          |> JS.remove_attribute("hidden", to: ".phx-client-error #client-error")
-        }
-        phx-connected={hide("#client-error") |> JS.set_attribute({"hidden", ""})}
+      <%!-- Shows only when the page stays disconnected for some seconds (see disconnectedTimeout in app.js) --%>
+      <div
+        id="reconnecting"
+        role="status"
+        class="toast toast-bottom toast-end z-50"
+        phx-disconnected={show("#reconnecting") |> JS.remove_attribute("hidden", to: "#reconnecting")}
+        phx-connected={hide("#reconnecting") |> JS.set_attribute({"hidden", ""})}
         hidden
       >
-        {gettext("Attempting to reconnect")}
-        <.icon name="hero-arrow-path" class="ms-1 size-3 motion-safe:animate-spin" />
-      </.flash>
-
-      <.flash
-        id="server-error"
-        kind={:error}
-        title={gettext("Something went wrong!")}
-        phx-disconnected={
-          show(".phx-server-error #server-error")
-          |> JS.remove_attribute("hidden", to: ".phx-server-error #server-error")
-        }
-        phx-connected={hide("#server-error") |> JS.set_attribute({"hidden", ""})}
-        hidden
-      >
-        {gettext("Attempting to reconnect")}
-        <.icon name="hero-arrow-path" class="ms-1 size-3 motion-safe:animate-spin" />
-      </.flash>
+        <div class="alert flash-in w-auto gap-2 text-base-content/80 shadow-sm">
+          <.icon name="hero-arrow-path" class="size-4 shrink-0 motion-safe:animate-spin" />
+          <p>{gettext("Reconnecting…")}</p>
+        </div>
+      </div>
     </div>
     """
   end

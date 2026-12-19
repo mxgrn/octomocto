@@ -110,12 +110,15 @@ const matchToken = () => {
 
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
+  // A reconnect usually takes 1 to 2 seconds, and the progress bar shows it.
+  // The "Reconnecting…" toast shows only when the reconnect takes longer.
+  disconnectedTimeout: 5000,
   params: () => ({_csrf_token: csrfToken, ...matchToken()}),
   hooks: {...colocatedHooks, TelegramLogin, Turnstile, LobbySound, SiteBanners},
 })
 
-// The socket often drops while the tab is in the background, and the error
-// toast then shows before the user returns. Thus the toast stays hidden
+// The socket often drops while the tab is in the background, and the
+// reconnect toast then shows before the user returns. Thus the toast stays hidden
 // (see app.css) while the tab is hidden, and for some time after the tab is
 // visible again, which is when the socket reconnects.
 const RESUME_GRACE_MS = 5000

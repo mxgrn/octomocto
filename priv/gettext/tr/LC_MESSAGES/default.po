@@ -24,10 +24,6 @@ msgid "Actions"
 msgstr "İşlemler"
 
 #, elixir-autogen, elixir-format
-msgid "Attempting to reconnect"
-msgstr "Yeniden bağlanılıyor"
-
-#, elixir-autogen, elixir-format
 msgid "Brain Games to Play Solo or with Friends"
 msgstr "Tek başına veya arkadaşlarınla oynayabileceğin zekâ oyunları"
 
@@ -116,10 +112,6 @@ msgid "Sign out"
 msgstr "Çıkış yap"
 
 #, elixir-autogen, elixir-format
-msgid "Something went wrong!"
-msgstr "Bir şeyler ters gitti!"
-
-#, elixir-autogen, elixir-format
 msgid "Start game"
 msgstr "Oyunu başlat"
 
@@ -150,10 +142,6 @@ msgstr "Kafanızı çalıştırın"
 #, elixir-autogen, elixir-format
 msgid "Watch"
 msgstr "İzle"
-
-#, elixir-autogen, elixir-format
-msgid "We can't find the internet"
-msgstr "İnternet bağlantısı bulunamadı"
 
 #, elixir-autogen, elixir-format
 msgid "You get a link to share with other players."
@@ -452,3 +440,7 @@ msgstr "%{game} Lobisi: Açık ve Devam Eden Oyunlar"
 #, elixir-autogen, elixir-format
 msgid "All players play on this device."
 msgstr "Tüm oyuncular bu cihazda oynar."
+
+#, elixir-autogen, elixir-format
+msgid "Reconnecting…"
+msgstr "Yeniden bağlanılıyor…"

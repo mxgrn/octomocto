@@ -24,10 +24,6 @@ msgid "Actions"
 msgstr "操作"
 
 #, elixir-autogen, elixir-format
-msgid "Attempting to reconnect"
-msgstr "正在重新連線"
-
-#, elixir-autogen, elixir-format
 msgid "Brain Games to Play Solo or with Friends"
 msgstr "可以自己玩，也可以和朋友一起玩的腦力遊戲"
 
@@ -116,10 +112,6 @@ msgid "Sign out"
 msgstr "登出"
 
 #, elixir-autogen, elixir-format
-msgid "Something went wrong!"
-msgstr "出了點問題！"
-
-#, elixir-autogen, elixir-format
 msgid "Start game"
 msgstr "開始遊戲"
 
@@ -150,10 +142,6 @@ msgstr "動動你們的腦"
 #, elixir-autogen, elixir-format
 msgid "Watch"
 msgstr "觀戰"
-
-#, elixir-autogen, elixir-format
-msgid "We can't find the internet"
-msgstr "無法連上網路"
 
 #, elixir-autogen, elixir-format
 msgid "You get a link to share with other players."
@@ -449,3 +437,7 @@ msgstr "%{game} 大廳：開放中和進行中的遊戲"
 #, elixir-autogen, elixir-format
 msgid "All players play on this device."
 msgstr "所有玩家都在這台裝置上玩。"
+
+#, elixir-autogen, elixir-format
+msgid "Reconnecting…"
+msgstr "正在重新連線…"

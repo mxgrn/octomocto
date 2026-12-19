@@ -24,10 +24,6 @@ msgid "Actions"
 msgstr "إجراءات"
 
 #, elixir-autogen, elixir-format
-msgid "Attempting to reconnect"
-msgstr "جارٍ إعادة الاتصال"
-
-#, elixir-autogen, elixir-format
 msgid "Brain Games to Play Solo or with Friends"
 msgstr "ألعاب ذكاء تلعبها وحدك أو مع أصدقائك"
 
@@ -116,10 +112,6 @@ msgid "Sign out"
 msgstr "تسجيل الخروج"
 
 #, elixir-autogen, elixir-format
-msgid "Something went wrong!"
-msgstr "حدث خطأ ما!"
-
-#, elixir-autogen, elixir-format
 msgid "Start game"
 msgstr "ابدأ اللعبة"
 
@@ -150,10 +142,6 @@ msgstr "شغّلوا عقولكم"
 #, elixir-autogen, elixir-format
 msgid "Watch"
 msgstr "شاهد"
-
-#, elixir-autogen, elixir-format
-msgid "We can't find the internet"
-msgstr "لا يوجد اتصال بالإنترنت"
 
 #, elixir-autogen, elixir-format
 msgid "You get a link to share with other players."
@@ -464,3 +452,7 @@ msgstr "ردهة %{game}: ألعاب مفتوحة وجارية"
 #, elixir-autogen, elixir-format
 msgid "All players play on this device."
 msgstr "يلعب جميع اللاعبين على هذا الجهاز."
+
+#, elixir-autogen, elixir-format
+msgid "Reconnecting…"
+msgstr "جارٍ إعادة الاتصال…"

@@ -24,10 +24,6 @@ msgid "Actions"
 msgstr "Дії"
 
 #, elixir-autogen, elixir-format
-msgid "Attempting to reconnect"
-msgstr "Пробуємо підключитися знову"
-
-#, elixir-autogen, elixir-format
 msgid "Brain Games to Play Solo or with Friends"
 msgstr "Ігри для розуму — самому або з друзями"
 
@@ -116,10 +112,6 @@ msgid "Sign out"
 msgstr "Вийти"
 
 #, elixir-autogen, elixir-format
-msgid "Something went wrong!"
-msgstr "Щось пішло не так!"
-
-#, elixir-autogen, elixir-format
 msgid "Start game"
 msgstr "Почати гру"
 
@@ -150,10 +142,6 @@ msgstr "Вмикайте голови"
 #, elixir-autogen, elixir-format
 msgid "Watch"
 msgstr "Дивитися"
-
-#, elixir-autogen, elixir-format
-msgid "We can't find the internet"
-msgstr "Немає підключення до інтернету"
 
 #, elixir-autogen, elixir-format
 msgid "You get a link to share with other players."
@@ -455,3 +443,7 @@ msgstr "Лобі «%{game}»: відкриті та поточні ігри"
 #, elixir-autogen, elixir-format
 msgid "All players play on this device."
 msgstr "Усі грають на цьому пристрої."
+
+#, elixir-autogen, elixir-format
+msgid "Reconnecting…"
+msgstr "Повторне підключення…"

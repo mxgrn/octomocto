@@ -24,10 +24,6 @@ msgid "Actions"
 msgstr ""
 
 #, elixir-autogen, elixir-format
-msgid "Attempting to reconnect"
-msgstr ""
-
-#, elixir-autogen, elixir-format
 msgid "Brain Games to Play Solo or with Friends"
 msgstr ""
 
@@ -116,10 +112,6 @@ msgid "Sign out"
 msgstr ""
 
 #, elixir-autogen, elixir-format
-msgid "Something went wrong!"
-msgstr ""
-
-#, elixir-autogen, elixir-format
 msgid "Start game"
 msgstr ""
 
@@ -149,10 +141,6 @@ msgstr ""
 
 #, elixir-autogen, elixir-format
 msgid "Watch"
-msgstr ""
-
-#, elixir-autogen, elixir-format
-msgid "We can't find the internet"
 msgstr ""
 
 #, elixir-autogen, elixir-format
@@ -451,4 +439,8 @@ msgstr ""
 
 #, elixir-autogen, elixir-format
 msgid "All players play on this device."
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Reconnecting…"
 msgstr ""
