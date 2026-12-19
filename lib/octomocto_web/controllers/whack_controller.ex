@@ -2,15 +2,17 @@ defmodule OctomoctoWeb.WhackController do
   use OctomoctoWeb, :controller
 
   alias Octomocto.Whack.Store
-  alias OctomoctoWeb.{NextGame, WhackLive}
+  alias OctomoctoWeb.{Locale, NextGame, WhackLive}
 
   plug :put_seo
 
   def show(conn, %{"id" => id}) do
+    locale = conn.assigns.locale
+
     if state = Store.read(id) do
       render(conn, :show,
         id: id,
-        settings_path: WhackLive.settings_path(state),
+        settings_path: WhackLive.settings_path(locale, state),
         user_token: user_token(conn.assigns.current_scope),
         # The end screen invites the player to try this game
         next_game: NextGame.pick("whack", id),
@@ -18,8 +20,8 @@ defmodule OctomoctoWeb.WhackController do
       )
     else
       conn
-      |> put_flash(:error, "This game does not exist (any more). Start a new one.")
-      |> redirect(to: ~p"/whack")
+      |> put_flash(:error, gettext("This game does not exist (any more). Start a new one."))
+      |> redirect(to: Locale.path(locale, ~p"/whack"))
     end
   end
 

@@ -1,0 +1,259 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100 != 11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10||n%100>=20) ? 1 : 2);\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} bomb"
+msgid_plural "%{count} bombs"
+msgstr[0] "%{count} бомба"
+msgstr[1] "%{count} бомбы"
+msgstr[2] "%{count} бомб"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} gift"
+msgid_plural "%{count} gifts"
+msgstr[0] "%{count} подарок"
+msgstr[1] "%{count} подарка"
+msgstr[2] "%{count} подарков"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} hit"
+msgid_plural "%{count} hits"
+msgstr[0] "%{count} попадание"
+msgstr[1] "%{count} попадания"
+msgstr[2] "%{count} попаданий"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} miss"
+msgid_plural "%{count} misses"
+msgstr[0] "%{count} промах"
+msgstr[1] "%{count} промаха"
+msgstr[2] "%{count} промахов"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} point"
+msgid_plural "%{count} points"
+msgstr[0] "%{count} очко"
+msgstr[1] "%{count} очка"
+msgstr[2] "%{count} очков"
+
+#, elixir-autogen, elixir-format
+msgid "45 seconds"
+msgstr "45 секунд"
+
+#, elixir-autogen, elixir-format
+msgid "A whack-a-mole game in your browser: tap each squid as fast as you can — but don't make mistakes! Play alone or against a friend on one board."
+msgstr "Игра на реакцию в духе «Ударь крота» (whack-a-mole): жми на каждого кальмара как можно быстрее — но не ошибайся! В одиночку или на двоих с другом."
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "Рекорд"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "Лучшие результаты"
+
+#, elixir-autogen, elixir-format
+msgid "Bombs come up from the holes too. Do not tap a bomb: you lose 3 points."
+msgstr "Из лунок выскакивают и бомбы. Не жми на бомбу: потеряешь 3 очка."
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "Скопировано!"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "Копировать ссылку"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "Не удалось войти в игру: {reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Do not tap an octopus: it goes down, and the other player gets its points."
+msgstr "Не жми на осьминога: он спрячется, а его очки достанутся другому игроку."
+
+#, elixir-autogen, elixir-format
+msgid "For 45 seconds, squids come up from the holes. Tap a squid before it goes down again. A fast tap gives more points: 3, 2 or 1."
+msgstr "45 секунд из лунок выскакивают кальмары. Жми на кальмара, пока он не спрятался. Чем быстрее нажмёшь, тем больше очков: 3, 2 или 1."
+
+#, elixir-autogen, elixir-format
+msgid "Hole {number}"
+msgstr "Лунка {number}"
+
+#, elixir-autogen, elixir-format
+msgid "If you tap an empty hole, you lose 1 point."
+msgstr "Нажмёшь на пустую лунку — потеряешь 1 очко."
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "Ничья!"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "Входим в игру…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "Лобби"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "Меню"
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "Новая игра"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "Игр пока нет."
+
+#, elixir-autogen, elixir-format
+msgid "Or try {game}"
+msgstr "Или попробуй {game}"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "Сыграть ещё"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "Игроки"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "Закрытая"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "Открытая"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "Начать заново"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other player. The game starts when both of you are in."
+msgstr "Отправь ссылку другому игроку. Игра начнётся, когда вы оба войдёте."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Войди"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "Поддержи автора"
+
+#, elixir-autogen, elixir-format
+msgid "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
+msgstr "Игра на реакцию: жми на каждого кальмара как можно быстрее — но не ошибайся! В одиночку или против друга на одном поле."
+
+#, elixir-autogen, elixir-format
+msgid "Tap the squids, but not the bombs."
+msgstr "Жми на кальмаров, но не на бомбы."
+
+#, elixir-autogen, elixir-format
+msgid "Tap your squids, but not the octopi or the bombs."
+msgstr "Жми на своих кальмаров, но не на осьминогов и не на бомбы."
+
+#, elixir-autogen, elixir-format
+msgid "The game is best on a phone or a tablet: there you can tap with more than one finger at the same time."
+msgstr "Лучше всего играть на телефоне или планшете: там можно нажимать несколькими пальцами сразу."
+
+#, elixir-autogen, elixir-format
+msgid "The game starts when all players are in."
+msgstr "Игра начнётся, когда все войдут."
+
+#, elixir-autogen, elixir-format
+msgid "The highest score wins."
+msgstr "Побеждает тот, у кого больше очков."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "Побеждает {color}!"
+
+#, elixir-autogen, elixir-format
+msgid "Time's up!"
+msgstr "Время вышло!"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "Выключить звук"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "Включить звук"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "Доступ"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "Ждём игроков"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "Зрители: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "Whack-a-Squid"
+msgstr "Whack-a-Squid"
+
+#, elixir-autogen, elixir-format
+msgid "Whack-a-Squid: Tap Each Squid as Fast as You Can"
+msgstr "Whack-a-Squid: игра на реакцию на двоих, как «Ударь крота»"
+
+#, elixir-autogen, elixir-format
+msgid "With another player, you play on the same board. The squids are yours, and the octopi are for the other player."
+msgstr "С другим игроком вы играете на одном поле. Кальмары — твои, а осьминоги — другого игрока."
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "Вы наблюдаете за этой игрой."
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "Победа!"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "Твои результаты"
+
+#, elixir-autogen, elixir-format
+msgid "score"
+msgstr "очки"
+
+#, elixir-autogen, elixir-format
+msgid "time left"
+msgstr "осталось"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "и попади в список"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name} (ты)"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "Побеждает {name}!"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "Игроков в игре: {players} из {needed}"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in} и сохраняй свои результаты."

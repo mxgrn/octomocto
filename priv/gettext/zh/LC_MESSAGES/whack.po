@@ -1,0 +1,249 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} bomb"
+msgid_plural "%{count} bombs"
+msgstr[0] "%{count} 顆炸彈"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} gift"
+msgid_plural "%{count} gifts"
+msgstr[0] "送分 %{count} 次"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} hit"
+msgid_plural "%{count} hits"
+msgstr[0] "命中 %{count} 次"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} miss"
+msgid_plural "%{count} misses"
+msgstr[0] "失誤 %{count} 次"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} point"
+msgid_plural "%{count} points"
+msgstr[0] "%{count} 分"
+
+#, elixir-autogen, elixir-format
+msgid "45 seconds"
+msgstr "45 秒"
+
+#, elixir-autogen, elixir-format
+msgid "A whack-a-mole game in your browser: tap each squid as fast as you can — but don't make mistakes! Play alone or against a friend on one board."
+msgstr "瀏覽器就能玩的打地鼠遊戲：盡快點擊每隻魷魚——但別出錯！可以單人測試反應力，或和朋友雙人對戰。"
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "最佳"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "最佳成績"
+
+#, elixir-autogen, elixir-format
+msgid "Bombs come up from the holes too. Do not tap a bomb: you lose 3 points."
+msgstr "洞裡也會冒出炸彈。不要點炸彈：會扣 3 分。"
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "已複製！"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "複製連結"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "無法加入遊戲：{reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Do not tap an octopus: it goes down, and the other player gets its points."
+msgstr "不要點章魚：牠會縮回去，分數會給對手。"
+
+#, elixir-autogen, elixir-format
+msgid "For 45 seconds, squids come up from the holes. Tap a squid before it goes down again. A fast tap gives more points: 3, 2 or 1."
+msgstr "在 45 秒內，魷魚會從洞裡冒出來。趁牠縮回去之前點擊牠。點得越快，分數越高：3 分、2 分或 1 分。"
+
+#, elixir-autogen, elixir-format
+msgid "Hole {number}"
+msgstr "第 {number} 個洞"
+
+#, elixir-autogen, elixir-format
+msgid "If you tap an empty hole, you lose 1 point."
+msgstr "點到空洞會扣 1 分。"
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "平手！"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "正在加入遊戲…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "大廳"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "選單"
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "新遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "還沒有遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "Or try {game}"
+msgstr "或試試 {game}"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "再玩一次"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "玩家人數"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "私人"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "公開"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "重新開始"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other player. The game starts when both of you are in."
+msgstr "把連結傳給另一位玩家。兩人到齊後，遊戲就會開始。"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "登入"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "支持作者"
+
+#, elixir-autogen, elixir-format
+msgid "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
+msgstr "魷魚版打地鼠：盡快點擊每隻魷魚——但別出錯！可以單人玩，或和朋友在同一個棋盤上對戰。"
+
+#, elixir-autogen, elixir-format
+msgid "Tap the squids, but not the bombs."
+msgstr "點擊魷魚，但不要點炸彈。"
+
+#, elixir-autogen, elixir-format
+msgid "Tap your squids, but not the octopi or the bombs."
+msgstr "點擊你的魷魚，但不要點章魚和炸彈。"
+
+#, elixir-autogen, elixir-format
+msgid "The game is best on a phone or a tablet: there you can tap with more than one finger at the same time."
+msgstr "這個遊戲最適合在手機或平板上玩：可以同時用好幾根手指點擊。"
+
+#, elixir-autogen, elixir-format
+msgid "The game starts when all players are in."
+msgstr "所有玩家到齊後，遊戲就會開始。"
+
+#, elixir-autogen, elixir-format
+msgid "The highest score wins."
+msgstr "得分最高的人獲勝。"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "{color}玩家獲勝！"
+
+#, elixir-autogen, elixir-format
+msgid "Time's up!"
+msgstr "時間到！"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "關閉音效"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "開啟音效"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "誰能加入"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "等待玩家加入"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "觀眾：{count}"
+
+#, elixir-autogen, elixir-format
+msgid "Whack-a-Squid"
+msgstr "Whack-a-Squid"
+
+#, elixir-autogen, elixir-format
+msgid "Whack-a-Squid: Tap Each Squid as Fast as You Can"
+msgstr "Whack-a-Squid：打地鼠遊戲線上玩｜考驗反應的雙人遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "With another player, you play on the same board. The squids are yours, and the octopi are for the other player."
+msgstr "和另一位玩家一起玩時，你們在同一個棋盤上對戰。魷魚是你的，章魚是對手的。"
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "你正在觀看這場遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "你贏了！"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "你的成績"
+
+#, elixir-autogen, elixir-format
+msgid "score"
+msgstr "分數"
+
+#, elixir-autogen, elixir-format
+msgid "time left"
+msgstr "剩餘時間"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "即可登上排行榜"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name}（你）"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "{name} 獲勝！"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "已加入 {players}/{needed} 位玩家"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in}即可保存你的分數。"

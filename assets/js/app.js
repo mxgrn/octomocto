@@ -529,7 +529,7 @@ if (whackNode) {
   let muted = false
   try { muted = localStorage.getItem("whack-muted") === "true" } catch (_e) {}
 
-  const whack = window.Elm.Whack.init({node: whackNode, flags: {gameUrl: window.location.href, settingsUrl: whackNode.dataset.settingsUrl, nextGame: {name: whackNode.dataset.nextGameName, path: whackNode.dataset.nextGamePath}, guest: !whackNode.dataset.userToken, muted}})
+  const whack = window.Elm.Whack.init({node: whackNode, flags: {gameUrl: window.location.href, settingsUrl: whackNode.dataset.settingsUrl, nextGame: {name: whackNode.dataset.nextGameName, path: whackNode.dataset.nextGamePath}, donateUrl: whackNode.dataset.donateUrl, guest: !whackNode.dataset.userToken, muted, texts: JSON.parse(whackNode.dataset.texts), plurals: JSON.parse(whackNode.dataset.plurals), locale: whackNode.dataset.locale}})
   const socket = new Socket("/socket", {params: {user_token: whackNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 

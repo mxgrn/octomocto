@@ -20,31 +20,48 @@ defmodule OctomoctoWeb.WhackLive do
 
     {:ok,
      socket
-     |> assign([canonical_url: url(~p"/whack"), rules: rules()] ++ seo())
+     |> assign([rules: rules()] ++ seo())
      |> assign_lobby(Lobby.entries(Game, Store))
      |> assign(watchers: Lobby.watchers(Game))
-     |> assign_lobby_title("Whack-a-Squid")}
+     |> assign_lobby_title(dgettext("whack", "Whack-a-Squid"))}
   end
 
   @doc "The title and the description of the Whack-a-Squid pages, for search engines."
   def seo do
     [
-      page_title: "Whack-a-Squid: Tap Each Squid as Fast as You Can",
+      page_title: dgettext("whack", "Whack-a-Squid: Tap Each Squid as Fast as You Can"),
       page_description:
-        "A whack-a-mole game in your browser: tap each squid as fast as you can — but don't make mistakes! Play alone or against a friend on one board. Free."
+        dgettext(
+          "whack",
+          "A whack-a-mole game in your browser: tap each squid as fast as you can — but don't make mistakes! Play alone or against a friend on one board."
+        )
     ]
   end
 
   @settings_params ["players", "visibility"]
 
-  def handle_params(params, _uri, socket) do
+  def handle_params(params, uri, socket) do
     settings = SavedSettings.params(socket, "whack", params, @settings_params) |> settings()
     SavedSettings.save_change(socket, "whack", settings, query(settings, []))
     filter = %{"players" => settings.players}
 
+    locale = socket.assigns.locale
+    lobby? = socket.assigns.live_action == :lobby
+    canonical_url = OctomoctoWeb.Endpoint.url() <> Locale.path(locale, ~p"/whack")
+
     {:noreply,
      assign(socket,
        settings: settings,
+       # The lobby is a tab of the game page, so search engines get the game page
+       canonical_url: canonical_url,
+       alternate_urls: Locale.alternate_urls(uri, canonical_url, "whack", ~p"/whack"),
+       # The other language keeps the settings of the New game tab
+       languages:
+         Locale.languages(
+           "whack",
+           locale,
+           if(lobby?, do: ~p"/whack/lobby", else: ~p"/whack?#{query(settings, [])}")
+         ),
        user_results: user_results(socket.assigns.current_scope, filter)
      )
      |> OctomoctoWeb.BestResults.assign_best(Whack, filter)
@@ -63,7 +80,7 @@ defmodule OctomoctoWeb.WhackLive do
   def handle_event("new_game", _params, socket) do
     %{players: players, public: public} = socket.assigns.settings
     id = Whack.create_game(players, public)
-    {:noreply, redirect(socket, to: ~p"/whack/#{id}")}
+    {:noreply, redirect(socket, to: Locale.path(socket.assigns.locale, ~p"/whack/#{id}"))}
   end
 
   # One player and a public game, when the params do not say otherwise
@@ -87,12 +104,28 @@ defmodule OctomoctoWeb.WhackLive do
 
   defp rules do
     [
-      "For 45 seconds, squids come up from the holes. Tap a squid before it goes down again. A fast tap gives more points: 3, 2 or 1.",
-      "Bombs come up from the holes too. Do not tap a bomb: you lose 3 points.",
-      "If you tap an empty hole, you lose 1 point.",
-      "With another player, you play on the same board. The squids are yours, and the octopi are for the other player.",
-      "Do not tap an octopus: it goes down, and the other player gets its points.",
-      "The highest score wins."
+      dgettext(
+        "whack",
+        "For 45 seconds, squids come up from the holes. Tap a squid before it goes down again. A fast tap gives more points: 3, 2 or 1."
+      ),
+      dgettext(
+        "whack",
+        "Bombs come up from the holes too. Do not tap a bomb: you lose 3 points."
+      ),
+      dgettext("whack", "If you tap an empty hole, you lose 1 point."),
+      dgettext(
+        "whack",
+        "With another player, you play on the same board. The squids are yours, and the octopi are for the other player."
+      ),
+      dgettext(
+        "whack",
+        "Do not tap an octopus: it goes down, and the other player gets its points."
+      ),
+      dgettext("whack", "The highest score wins."),
+      dgettext(
+        "whack",
+        "The game is best on a phone or a tablet: there you can tap with more than one finger at the same time."
+      )
     ]
   end
 
@@ -104,10 +137,18 @@ defmodule OctomoctoWeb.WhackLive do
     """
   end
 
-  @doc "The path of this page with the settings of the game in the given state."
-  def settings_path(state) do
-    ~p"/whack?#{query(%{players: state.needed, public: state.public}, [])}"
+  @doc "The path of this page in the language with the settings of the game in the given state."
+  def settings_path(locale, state) do
+    settings_path(locale, %{players: state.needed, public: state.public}, [])
   end
+
+  # The path of this page in the language for the settings, with some of them changed
+  defp settings_path(locale, settings, changes) do
+    Locale.path(locale, ~p"/whack?#{query(settings, changes)}")
+  end
+
+  defp players_hint(1), do: nil
+  defp players_hint(_players), do: dgettext("whack", "The game starts when all players are in.")
 
   defp query(settings, changes) do
     settings = Map.merge(settings, Map.new(changes))
@@ -118,5 +159,5 @@ defmodule OctomoctoWeb.WhackLive do
   defp same_settings?(game, settings), do: game.players_needed == settings.players
 
   @doc "The settings of a game in the list of public games."
-  def game_summary(_game), do: "45 seconds"
+  def game_summary(_game), do: dgettext("whack", "45 seconds")
 end

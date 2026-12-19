@@ -11,7 +11,7 @@ defmodule OctomoctoWeb.HreflangTest do
     |> LazyHTML.attribute("hreflang")
   end
 
-  for path <- ["/", "/pt", "/echo", "/memory", "/set", "/faq"] do
+  for path <- ["/", "/pt", "/echo", "/memory", "/set", "/whack", "/de/whack", "/faq"] do
     test "#{path} has the hreflang links", %{conn: conn} do
       assert "x-default" in hreflangs(conn, unquote(path))
     end
@@ -27,6 +27,8 @@ defmodule OctomoctoWeb.HreflangTest do
         "/memory/campaign",
         "/set?players=1",
         "/set/lobby",
+        "/whack?players=2",
+        "/whack/lobby",
         "/faq?utm_source=x"
       ] do
     test "#{path} has no hreflang links", %{conn: conn} do
