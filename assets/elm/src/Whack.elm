@@ -4,6 +4,13 @@ port module Whack exposing (main)
 seconds, and the players tap them. Some of them are bombs. A tap on a bomb
 takes 3 points, a tap on an empty hole takes 1 point.
 
+A game is for 1 or 2 players. In a game of 2 players, each octopus is for
+one of them (its `owner`). This browser shows the octopi of its player as
+octopi (indigo), and the octopi of the other player as squids (orange).
+Thus "my" shape and color are the same in all games. A fast tap gives more
+points (see `molePoints`). A tap on a squid takes it down, and gives its
+points to the other player.
+
 The server owns the game: it brings the octopi up and takes them down,
 and it counts the points. Each octopus has the times of the server when it
 comes up (`from`) and goes down (`until`). This module draws them at the
@@ -11,9 +18,9 @@ time of the server, as well as this browser knows it (see `offset`, as in
 Graze).
 
 A tap shows its result at once, without a wait for the server: the octopus
-goes down, and "+1", "−1" or "−3" floats up from the hole. The score comes
-from the server, so a tap on an octopus that another player whacked a
-moment before gives no point.
+goes down, and its points, "−1" or "−3" float up from the hole ("✗" for a
+squid). The score comes from the server, so a tap on an octopus that the
+other player whacked a moment before gives no point.
 
 The port names start with "whack", because Elm does not allow two ports
 with the same name in one bundle.
@@ -96,14 +103,19 @@ type Kind
 
 {-| An octopus (or a bomb) is up in the `hole` from the time `from` until
 the time `until` of the server, or until a player whacks it (`hitBy`).
+Then the `points` are the points that the whack gave: to the `owner` for an
+octopus, and to the `hitBy` player (below zero) for a bomb. A bomb has no
+`owner`.
 -}
 type alias Mole =
     { id : Int
     , hole : Int
     , kind : Kind
+    , owner : Maybe String
     , from : Float
     , until : Float
     , hitBy : Maybe String
+    , points : Maybe Int
     }
 
 
@@ -112,6 +124,9 @@ type alias Counts =
     , hits : Int
     , misses : Int
     , bombs : Int
+
+    -- The octopi of the other player that the player whacked
+    , gifts : Int
     }
 
 
@@ -308,6 +323,36 @@ update msg model =
                         _ ->
                             False
 
+                -- The other player whacked these octopi of this player,
+                -- so this player got their points
+                gifts =
+                    case model.connection of
+                        Joined _ old ->
+                            List.filter
+                                (\m ->
+                                    (m.kind == Octopus)
+                                        && (m.owner /= Nothing && m.owner == me)
+                                        && (m.hitBy /= Nothing && m.hitBy /= me)
+                                        && not (Dict.member m.id model.tapped)
+                                        && not (List.any (\o -> o.id == m.id && o.hitBy /= Nothing) old.moles)
+                                )
+                                game.moles
+
+                        _ ->
+                            []
+
+                giftPopups =
+                    List.indexedMap
+                        (\index m ->
+                            { id = model.nextPopup + index
+                            , hole = m.hole
+                            , label = "+" ++ String.fromInt (Maybe.withDefault 0 m.points)
+                            , good = True
+                            , at = local
+                            }
+                        )
+                        gifts
+
                 received =
                     { model
                         | connection = Joined me game
@@ -320,7 +365,8 @@ update msg model =
                                 []
 
                             else
-                                model.popups
+                                model.popups ++ giftPopups
+                        , nextPopup = model.nextPopup + List.length giftPopups
                     }
             in
             beepCountdown received |> Tuple.mapSecond (\cmd -> Cmd.batch [ cmd, playSounds model sounds ])
@@ -333,9 +379,9 @@ update msg model =
 
         Whack hole ->
             case model.connection of
-                Joined (Just _) game ->
+                Joined ((Just _) as me) game ->
                     if running model game then
-                        whack model game hole
+                        whack model me game hole
 
                     else
                         ( model, Cmd.none )
@@ -381,21 +427,30 @@ update msg model =
 {-| A tap of this player on the hole. The result shows at once, and the tap
 goes to the server.
 -}
-whack : Model -> Game -> Int -> ( Model, Cmd Msg )
-whack model game hole =
+whack : Model -> Me -> Game -> Int -> ( Model, Cmd Msg )
+whack model me game hole =
     let
+        at =
+            serverNow model
+
         target =
             game.moles
                 |> List.filter (\mole -> mole.hole == hole && tappable model game mole)
                 |> List.head
 
         ( label, good, sound ) =
-            case Maybe.map .kind target of
-                Just Octopus ->
-                    ( "+1", True, "hit" )
+            case target of
+                Just mole ->
+                    case mole.kind of
+                        Bomb ->
+                            ( "−3", False, "boom" )
 
-                Just Bomb ->
-                    ( "−3", False, "boom" )
+                        Octopus ->
+                            if mine me game mole then
+                                ( "+" ++ String.fromInt (molePoints game mole at), True, "hit" )
+
+                            else
+                                ( "✗", False, "miss" )
 
                 Nothing ->
                     ( "−1", False, "miss" )
@@ -413,10 +468,69 @@ whack model game hole =
     in
     ( { model | tapped = tapped, popups = model.popups ++ [ popup ], nextPopup = model.nextPopup + 1 }
     , Cmd.batch
-        [ whackHit (Encode.object [ ( "hole", Encode.int hole ) ])
+        [ whackHit (Encode.object [ ( "hole", Encode.int hole ), ( "at", Encode.float at ) ])
         , playSounds model [ sound ]
         ]
     )
+
+
+{-| True in a game of 2 players.
+-}
+versus : Game -> Bool
+versus game =
+    game.playersNeeded > 1
+
+
+{-| The player whose octopi this browser shows as octopi: this player, or
+the first player for a watcher.
+-}
+home : Me -> Game -> Maybe String
+home me game =
+    case me of
+        Just _ ->
+            me
+
+        Nothing ->
+            List.head game.players |> Maybe.map .id
+
+
+{-| True for an octopus that this browser shows as an octopus, and that its
+player must tap. The octopus of a player who left the game is for all
+players.
+-}
+mine : Me -> Game -> Mole -> Bool
+mine me game mole =
+    case mole.owner of
+        Just owner ->
+            not (versus game)
+                || (Just owner == home me game)
+                || not (List.any (\player -> player.id == owner) game.players)
+
+        Nothing ->
+            True
+
+
+{-| The points of an octopus for a tap at the time `at` of the server. In a
+game of 2 players: 3, 2 or 1, by the third of its lifetime. The server
+calculates the same, see Octomocto.Whack.Game.
+-}
+molePoints : Game -> Mole -> Float -> Int
+molePoints game mole at =
+    let
+        third =
+            (mole.until - mole.from) / 3
+    in
+    if not (versus game) then
+        1
+
+    else if at < mole.from + third then
+        3
+
+    else if at < mole.from + 2 * third then
+        2
+
+    else
+        1
 
 
 {-| An octopus that this player can whack now: nobody whacked it, and it is
@@ -602,7 +716,7 @@ playerDecoder =
 
 moleDecoder : Decoder Mole
 moleDecoder =
-    Decode.map6 Mole
+    Decode.map8 Mole
         (Decode.field "id" Decode.int)
         (Decode.field "hole" Decode.int)
         (Decode.field "kind" Decode.string
@@ -615,18 +729,21 @@ moleDecoder =
                         Octopus
                 )
         )
+        (Decode.maybe (Decode.field "owner" Decode.string))
         (Decode.field "from" Decode.float)
         (Decode.field "until" Decode.float)
         (Decode.field "hit_by" (Decode.nullable Decode.string))
+        (Decode.maybe (Decode.field "points" Decode.int))
 
 
 countsDecoder : Decoder Counts
 countsDecoder =
-    Decode.map4 Counts
+    Decode.map5 Counts
         (Decode.field "id" Decode.string)
         (Decode.field "hits" Decode.int)
         (Decode.field "misses" Decode.int)
         (Decode.field "bombs" Decode.int)
+        (Decode.oneOf [ Decode.field "gifts" Decode.int, Decode.succeed 0 ])
 
 
 
@@ -691,7 +808,15 @@ viewGame model me game =
                         , span [ class "rounded-full bg-octo-orange/15 px-2 py-0.5 text-[0.625rem] font-semibold tracking-wide text-octo-orange uppercase" ] [ text "alpha" ]
                         , viewWatchers (me == Nothing) model.watchers
                         ]
-                    , p [ class "hidden text-sm opacity-60 lg:block" ] [ text "Tap the octopi, but not the bombs." ]
+                    , p [ class "hidden text-sm opacity-60 lg:block" ]
+                        [ text
+                            (if versus game && me /= Nothing then
+                                "Tap your octopi, but not the squids or the bombs."
+
+                             else
+                                "Tap the octopi, but not the bombs."
+                            )
+                        ]
                     ]
                 , viewClock model me game
                 , viewMenu model.muted (me /= Nothing)
@@ -758,7 +883,7 @@ viewHole model me game hole =
         [ div [ class "whack-dirt absolute inset-x-[10%] bottom-[14%] h-[24%] rounded-[50%]" ] []
         , Html.Keyed.node "div"
             [ class "pointer-events-none absolute inset-x-0 top-0 bottom-[26%] overflow-hidden" ]
-            (List.map (\mole -> ( String.fromInt mole.id, viewMole model me mole )) moles)
+            (List.map (\mole -> ( String.fromInt mole.id, viewMole model me game mole )) moles)
         , div [ class "whack-lip pointer-events-none absolute inset-x-[10%] bottom-[14%] h-[12%] rounded-b-[50%]" ] []
         , Html.Keyed.node "div"
             [ class "pointer-events-none absolute inset-0" ]
@@ -777,14 +902,14 @@ viewHole model me game hole =
         ]
 
 
-viewMole : Model -> Me -> Mole -> Html Msg
-viewMole model me mole =
+viewMole : Model -> Me -> Game -> Mole -> Html Msg
+viewMole model me game mole =
     let
-        mine =
+        byMe =
             Dict.member mole.id model.tapped || (mole.hitBy /= Nothing && mole.hitBy == me)
 
         hit =
-            mine || mole.hitBy /= Nothing
+            byMe || mole.hitBy /= Nothing
 
         down =
             serverNow model > mole.until
@@ -793,13 +918,17 @@ viewMole model me mole =
         [ class "whack-mole absolute inset-x-[16%] bottom-0 h-[85%]"
         , classList
             [ ( "is-hit", hit )
-            , ( "is-hit-other", hit && not mine )
+            , ( "is-hit-other", hit && not byMe )
             , ( "is-down", down && not hit )
             ]
         ]
         [ case mole.kind of
             Octopus ->
-                octopusSvg
+                if mine me game mole then
+                    octopusSvg
+
+                else
+                    squidSvg
 
             Bomb ->
                 bombSvg
@@ -817,6 +946,27 @@ octopusSvg =
         , Svg.ellipse [ SA.cx "26", SA.cy "70", SA.rx "6", SA.ry "3.5", SA.fill "#f9a8d4", SA.opacity "0.7" ] []
         , Svg.ellipse [ SA.cx "74", SA.cy "70", SA.rx "6", SA.ry "3.5", SA.fill "#f9a8d4", SA.opacity "0.7" ] []
         , Svg.path [ SA.d "M43 72 q7 6 14 0", SA.fill "none", SA.stroke "#1f2933", SA.strokeWidth "3", SA.strokeLinecap "round" ] []
+        ]
+
+
+{-| The octopus of the other player. Its head is pointed, with two fins, so
+that its shape is different from the round octopus and from the round bomb
+as soon as its top comes out of the hole. Thus a player who cannot tell the
+colors apart can play.
+-}
+squidSvg : Html Msg
+squidSvg =
+    Svg.svg [ SA.viewBox "0 0 100 100", SA.class "size-full" ]
+        [ Svg.path
+            [ SA.class "whack-squid"
+            , SA.d "M50 4 C60 22 80 40 80 60 V100 H20 V60 C20 40 40 22 50 4 Z M30 40 Q24 50 6 52 Q8 28 38 22 Z M62 22 Q92 28 94 52 Q76 50 70 40 Z"
+            ]
+            []
+        , Svg.circle [ SA.cx "38", SA.cy "62", SA.r "9", SA.fill "#ffffff" ] []
+        , Svg.circle [ SA.cx "62", SA.cy "62", SA.r "9", SA.fill "#ffffff" ] []
+        , Svg.circle [ SA.cx "39", SA.cy "64", SA.r "4", SA.fill "#1f2933" ] []
+        , Svg.circle [ SA.cx "63", SA.cy "64", SA.r "4", SA.fill "#1f2933" ] []
+        , Svg.path [ SA.d "M44 82 q6 5 12 0", SA.fill "none", SA.stroke "#1f2933", SA.strokeWidth "3", SA.strokeLinecap "round" ] []
         ]
 
 
@@ -954,7 +1104,14 @@ viewScores me game =
                     , class "flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm text-slate-800 shadow-sm ring-1 ring-slate-200 dark:bg-white/5 dark:text-slate-100 dark:shadow-none dark:ring-white/10"
                     , classList [ ( "ring-2 ring-octo-indigo dark:ring-octo-indigo-light", Just player.id == me ) ]
                     ]
-                    [ span [ class "max-lg:landscape:flex-1 lg:flex-1" ] [ text (playerName me player) ]
+                    [ span [ class "size-5 shrink-0" ]
+                        [ if Just player.id == home me game then
+                            octopusSvg
+
+                          else
+                            squidSvg
+                        ]
+                    , span [ class "max-lg:landscape:flex-1 lg:flex-1" ] [ text (playerName me player) ]
                     , span [ class "font-semibold tabular-nums" ] [ text (String.fromInt player.score) ]
                     ]
             )
@@ -1053,7 +1210,7 @@ viewWaiting game =
                     ++ " players are in"
                 )
             ]
-        , p [ class "text-sm opacity-60" ] [ text "Send the link to the other players. The game starts when all of them are in." ]
+        , p [ class "text-sm opacity-60" ] [ text "Send the link to the other player. The game starts when both of you are in." ]
         ]
 
 
@@ -1085,7 +1242,18 @@ countsText : Game -> String -> String
 countsText game playerId =
     case List.filter (\c -> c.id == playerId) game.counts of
         c :: _ ->
-            String.fromInt c.hits ++ " hits · " ++ String.fromInt c.misses ++ " misses · " ++ String.fromInt c.bombs ++ " bombs"
+            String.fromInt c.hits
+                ++ " hits · "
+                ++ String.fromInt c.misses
+                ++ " misses · "
+                ++ String.fromInt c.bombs
+                ++ " bombs"
+                ++ (if versus game then
+                        " · " ++ String.fromInt c.gifts ++ " gifts"
+
+                    else
+                        ""
+                   )
 
         [] ->
             ""

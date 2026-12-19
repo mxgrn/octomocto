@@ -17,12 +17,12 @@ defmodule Octomocto.Whack do
   @list_size 5
 
   @doc """
-  Starts a new game for the given number of players and returns its id. A
+  Starts a new game for 1 or 2 players and returns its id. A
   `public` game is in the lists of the settings page (see
   `Octomocto.Lobby`). A game with `creator` false has no creator (see
   `Octomocto.Seats`).
   """
-  def create_game(players, public, creator \\ true) do
+  def create_game(players, public, creator \\ true) when players in 1..2 do
     id = :crypto.strong_rand_bytes(6) |> Base.url_encode64(padding: false)
 
     {:ok, _pid} =
@@ -64,8 +64,12 @@ defmodule Octomocto.Whack do
   @doc "Gives the state of the game to a process that only watches. See `join/6`."
   def watch(id), do: GameProcess.watch(Game, Store, Octomocto.Whack.GameSupervisor, id)
 
-  @doc "The player whacks the hole. See `Octomocto.Whack.Game`."
-  def whack(id, player_id, hole), do: GenServer.cast(Game.via(id), {:whack, player_id, hole})
+  @doc """
+  The player whacks the hole. The `at` is the time of the tap from the
+  browser, or nil. See `Octomocto.Whack.Game`.
+  """
+  def whack(id, player_id, hole, at \\ nil),
+    do: GenServer.cast(Game.via(id), {:whack, player_id, hole, at})
 
   @doc "Starts a new field with zero scores. Only a player can."
   def restart(id, player_id), do: GenServer.cast(Game.via(id), {:restart, player_id})

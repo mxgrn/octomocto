@@ -257,6 +257,7 @@
 .whack-hole.is-clickable { cursor: pointer; }
 .whack-hole.is-clickable:hover { background: rgba(94, 94, 201, 0.06); }
 .whack-octopus { fill: var(--color-octo-indigo); }
+.whack-squid { fill: var(--color-octo-orange); }
 
 @keyframes whack-up {
   from { transform: translateY(100%); }
@@ -288,6 +289,7 @@
 [data-theme=dark] .whack-dirt { background: #0f0d0c; }
 [data-theme=dark] .whack-lip { border-bottom-color: #3f3a36; }
 [data-theme=dark] .whack-octopus { fill: var(--color-octo-indigo-light); }
+[data-theme=dark] .whack-squid { fill: var(--color-octo-orange-light); }
 [data-theme=dark] .whack-popup.is-good { color: var(--color-octo-indigo-light); }
 
 @media (prefers-reduced-motion: reduce) {

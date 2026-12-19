@@ -62,7 +62,7 @@ defmodule OctomoctoWeb.WhackLive do
   defp settings(params) do
     players =
       case Integer.parse(params["players"] || "") do
-        {n, ""} when n in 1..4 -> n
+        {n, ""} when n in 1..2 -> n
         _ -> 1
       end
 
@@ -82,8 +82,11 @@ defmodule OctomoctoWeb.WhackLive do
       "For 60 seconds, octopi come up from the holes. Tap an octopus before it goes down again. Each octopus is one point.",
       "Some of them hold a bomb. Do not tap these: a bomb takes 3 points.",
       "A tap on an empty hole takes 1 point.",
-      "The octopi come more and more often, and they stay up for less time.",
-      "With other players, all players see the same holes. The first player to tap an octopus gets it. The highest score wins.",
+      "You always have 2 octopi on the board. When one goes away, a new one comes up. Thus the faster you tap, the more octopi you get.",
+      "With another player, you play on the same board. The octopi are yours, and the squids are for the other player.",
+      "In a game of 2 players, a fast tap gives more points: 3, 2 or 1.",
+      "Do not tap a squid: it goes down, and the other player gets its points.",
+      "The highest score wins.",
       "The game starts after a countdown, when all players are in."
     ]
   end

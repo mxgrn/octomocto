@@ -3,7 +3,7 @@ defmodule OctomoctoWeb.WhackChannel do
   Connects one browser to a Whack game (see `OctomoctoWeb.GameChannel` for
   the join and the rejoin). Each change of the game is pushed as a
   `"state"` event. The browser of a player sends its taps as `"whack"`
-  events with the `"hole"`.
+  events with the `"hole"` and the time of the tap (`"at"`).
   """
   use Phoenix.Channel
 
@@ -21,9 +21,9 @@ defmodule OctomoctoWeb.WhackChannel do
   end
 
   @impl true
-  def handle_in("whack", %{"hole" => hole}, socket) when is_integer(hole) do
+  def handle_in("whack", %{"hole" => hole} = params, socket) when is_integer(hole) do
     if socket.assigns.player_id,
-      do: Whack.whack(socket.assigns.game_id, socket.assigns.player_id, hole)
+      do: Whack.whack(socket.assigns.game_id, socket.assigns.player_id, hole, params["at"])
 
     {:noreply, socket}
   end

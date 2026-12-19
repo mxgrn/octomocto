@@ -34,7 +34,7 @@
       </div>
       <p class="text-base-content/70">
         Tap the octopi before they hide, but keep away from the bombs.
-        Alone or with up to 3 friends on one board.
+        Alone or against a friend on one board.
       </p>
       <.how_to_play />
       <div class="pt-2">
@@ -80,7 +80,7 @@
           hint={if(@settings.players > 1, do: "The game starts when all players are in.")}
         >
           <.option
-            :for={n <- 1..4}
+            :for={n <- 1..2}
             id={"players-#{n}"}
             selected={@settings.players == n}
             patch={~p"/whack?#{query(@settings, players: n)}"}

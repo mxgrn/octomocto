@@ -1,20 +1,35 @@
 defmodule Octomocto.Whack.Game do
   @moduledoc """
   One game of Whack (alpha): moles come up from the holes of one shared
-  board for `@duration_ms`. All players see the same moles. The first
-  player who whacks a mole gets its point, and the mole goes down for all.
-  Some moles are bombs: a whacked bomb takes `@bomb_penalty` points. A tap
-  on an empty hole takes `@miss_penalty` point. The highest score wins.
+  board for `@duration_ms`. Some moles are bombs: a whacked bomb takes
+  `@bomb_penalty` points. A tap on an empty hole takes `@miss_penalty`
+  point. The highest score wins.
+
+  A game is for 1 or 2 players. Each mole that is not a bomb has an
+  `:owner`, the player who must whack it. Each player always has `@heads`
+  moles on the board. When a mole of a player goes away (a player whacked
+  it, or its time is over), a new mole of this player comes up at once, in
+  a free hole. Thus a faster player gets more moles. All moles stay up for `@lifetime_ms`. The bombs have no owner:
+  one comes up each `@bomb_ms`, more or less.
+
+  In a game of 2 players, a mole gives 3, 2 or 1 points, by the third of
+  its lifetime in which the tap comes. A player who whacks the mole of the
+  other player takes it down, and the owner gets the points that the mole
+  gives at that time. In a game of 1 player, each mole gives `@mole_points`
+  point.
 
   The game process ticks every `@tick_ms` while the field runs. The tick
-  brings new moles up, more and more often, and takes the old moles away.
+  brings new moles up, and takes the old moles away.
   Each such change is only broadcast (see `Octomocto.RaceServer`). A
   whack changes the scores, so it is published.
 
   The players see a mole a bit later than the server brings it up, because
   of the network delay. Thus a mole can be whacked until `@lag_ms` after
   it went down. A tap on a hole whose mole another player whacked less
-  than `@lag_ms` ago counts for nothing.
+  than `@lag_ms` ago counts for nothing. For the same reason, the browser
+  sends the time of the tap (as well as it knows the time of the server),
+  and the points come from this time. The game does not accept a time more
+  than `@lag_ms` before the tap came.
 
   The players, the clock, the lists of the settings page and the copy in
   `Octomocto.Whack.Store` are the same as in the other games, see
@@ -39,12 +54,14 @@ defmodule Octomocto.Whack.Game do
   # A whacked mole stays in the state for this time, so that all players
   # see who whacked it
   @whacked_ms 500
-  @bomb_chance 0.2
+  # The moles of each player on the board
+  @heads 2
+  @lifetime_ms 900
+  # The time between two bombs, changed by a random factor
+  @bomb_ms 2500
   @mole_points 1
   @bomb_penalty 3
   @miss_penalty 1
-  # The first mole comes up after this time
-  @first_mole_ms 500
 
   @impl true
   def init_settings(_config), do: %{}
@@ -52,7 +69,7 @@ defmodule Octomocto.Whack.Game do
   @impl true
   def new_field(state) do
     schedule_tick(state.field_id, @idle_tick_ms)
-    Map.merge(state, %{moles: [], next_mole_id: 1, next_mole_at: nil})
+    Map.merge(state, %{moles: [], next_mole_id: 1, next_bomb_at: nil})
   end
 
   @impl true
@@ -61,31 +78,45 @@ defmodule Octomocto.Whack.Game do
   @impl true
   def reset_player(player), do: Map.merge(player, counts())
 
-  defp counts, do: %{hits: 0, misses: 0, bombs: 0}
+  # The `:gifts` are the moles of the other player that the player whacked
+  defp counts, do: %{hits: 0, misses: 0, bombs: 0, gifts: 0}
 
-  # The game starts again on another node: its ticks were on the old node
+  # The game starts again on another node: its ticks were on the old node.
+  # A mole from older code has no owner and no points, and its state has
+  # no `:next_bomb_at`.
   @impl true
   def restore(state) do
     schedule_tick(state.field_id, @tick_ms)
+
     state
+    |> Map.put(:moles, Enum.map(state.moles, &Map.merge(%{owner: nil, points: nil}, &1)))
+    |> Map.put_new(:next_bomb_at, nil)
   end
 
+  # The `at` is the time of the tap from the browser, or nil
   @impl true
-  def handle_move({:whack, player_id, hole}, state)
+  def handle_move({:whack, player_id, hole, at}, state)
       when is_map_key(state.players, player_id) and is_integer(hole) and hole >= 0 and
              hole < @holes do
     now = RaceServer.now()
 
     if running?(state, now) do
-      whack(state, player_id, hole, now)
+      whack(state, player_id, hole, tap_time(at, now), now)
     else
       {:ignore, :ok, state}
     end
   end
 
+  # A tap from older code
+  def handle_move({:whack, player_id, hole}, state),
+    do: handle_move({:whack, player_id, hole, nil}, state)
+
   def handle_move(_move, state), do: {:ignore, :ok, state}
 
-  defp whack(state, player_id, hole, now) do
+  defp tap_time(at, now) when is_number(at), do: at |> max(now - @lag_ms) |> min(now)
+  defp tap_time(_at, now), do: now
+
+  defp whack(state, player_id, hole, at, now) do
     case Enum.find(state.moles, &(&1.hole == hole and up?(&1, now - @lag_ms))) do
       nil ->
         if Enum.any?(state.moles, &(&1.hole == hole and whacked_since?(&1, now - @lag_ms))) do
@@ -96,23 +127,58 @@ defmodule Octomocto.Whack.Game do
           {:publish, :ok, state}
         end
 
+      %{kind: :bomb} = mole ->
+        state
+        |> hit(mole, player_id, -@bomb_penalty, now)
+        |> update_player(player_id, -@bomb_penalty, :bombs)
+        |> then(&{:publish, :ok, &1})
+
       mole ->
-        {points, count} =
-          if mole.kind == :bomb, do: {-@bomb_penalty, :bombs}, else: {@mole_points, :hits}
+        points = mole_points(state, mole, at)
+        # The owner gets the next mole at once
+        state = state |> hit(mole, player_id, points, now) |> add_moles(now)
 
-        moles =
-          Enum.map(state.moles, fn m ->
-            if m.id == mole.id, do: %{m | hit_by: player_id, hit_at: now}, else: m
-          end)
+        # The mole of a player who left the game is for all players
+        state =
+          if mole.owner == player_id or not is_map_key(state.players, mole.owner) do
+            update_player(state, player_id, points, :hits)
+          else
+            state
+            |> update_player(mole.owner, points, nil)
+            |> update_player(player_id, 0, :gifts)
+          end
 
-        state = %{state | moles: moles} |> update_player(player_id, points, count)
         {:publish, :ok, state}
     end
   end
 
+  # The points of a mole for a tap at the time `at`
+  defp mole_points(state, mole, at) do
+    third = (mole.until - mole.from) / 3
+
+    cond do
+      state.needed == 1 -> @mole_points
+      at < mole.from + third -> 3
+      at < mole.from + 2 * third -> 2
+      true -> 1
+    end
+  end
+
+  # The `points` are the points that the whack gave or took
+  defp hit(state, mole, player_id, points, now) do
+    moles =
+      Enum.map(state.moles, fn m ->
+        if m.id == mole.id, do: %{m | hit_by: player_id, hit_at: now, points: points}, else: m
+      end)
+
+    %{state | moles: moles}
+  end
+
+  # A player from older code has no `:gifts`
   defp update_player(state, player_id, points, count) do
     update_in(state.players[player_id], fn p ->
-      p |> Map.update!(:score, &(&1 + points)) |> Map.update!(count, &(&1 + 1))
+      p = Map.update!(p, :score, &(&1 + points))
+      if count, do: Map.update(p, count, 1, &(&1 + 1)), else: p
     end)
   end
 
@@ -156,12 +222,11 @@ defmodule Octomocto.Whack.Game do
 
   # Takes the old moles away, and brings the new ones up
   defp tick(state, now) do
-    state = %{state | next_mole_at: state.next_mole_at || state.started_at + @first_mole_ms}
     kept = Enum.reject(state.moles, &gone?(&1, now))
-    removed = length(kept) != length(state.moles)
-    {state, added} = add_moles(%{state | moles: kept}, now, false)
 
-    if added or removed, do: {:broadcast, state}, else: {:ignore, state}
+    new_state = %{state | moles: kept} |> add_moles(now) |> add_bomb(now)
+
+    if new_state.moles != state.moles, do: {:broadcast, new_state}, else: {:ignore, new_state}
   end
 
   defp gone?(mole, now) do
@@ -170,40 +235,56 @@ defmodule Octomocto.Whack.Game do
       else: mole.until + @lag_ms < now
   end
 
-  defp add_moles(state, now, added) do
-    if state.next_mole_at <= now do
-      progress = (now - state.started_at) / @duration_ms
-      free = Enum.to_list(0..(@holes - 1)) -- Enum.map(state.moles, & &1.hole)
+  # Brings up a new mole for each mole that a player has less than
+  # `@heads`. A mole waits for the next tick when no hole is free.
+  defp add_moles(state, now) do
+    missing =
+      for id <- Map.keys(state.players),
+          have = Enum.count(state.moles, &(&1.owner == id and up?(&1, now))),
+          _ <- 1..(@heads - have)//1,
+          do: id
 
-      state =
-        case free do
-          [] ->
-            state
+    Enum.reduce(missing, state, fn id, state ->
+      if hole = free_hole(state), do: add_mole(state, :mole, id, hole, now), else: state
+    end)
+  end
 
-          holes ->
-            mole = %{
-              id: state.next_mole_id,
-              hole: Enum.random(holes),
-              kind: if(:rand.uniform() < @bomb_chance, do: :bomb, else: :mole),
-              from: now,
-              until: now + round(lerp(1300, 750, progress)),
-              hit_by: nil,
-              hit_at: nil
-            }
+  defp add_bomb(state, now) do
+    next_bomb_at = state.next_bomb_at || bomb_time(state.started_at)
+    state = %{state | next_bomb_at: next_bomb_at}
 
-            %{state | moles: state.moles ++ [mole], next_mole_id: state.next_mole_id + 1}
-        end
-
-      interval = lerp(850, 380, progress) / (1 + 0.35 * (map_size(state.players) - 1))
-      jitter = 0.75 + :rand.uniform() * 0.5
-      state = %{state | next_mole_at: state.next_mole_at + round(interval * jitter)}
-      add_moles(state, now, added or free != [])
+    if next_bomb_at <= now do
+      state = %{state | next_bomb_at: bomb_time(now)}
+      if hole = free_hole(state), do: add_mole(state, :bomb, nil, hole, now), else: state
     else
-      {state, added}
+      state
     end
   end
 
-  defp lerp(from, to, progress), do: from + (to - from) * min(max(progress, 0), 1)
+  defp bomb_time(from), do: from + round(@bomb_ms * (0.75 + :rand.uniform() * 0.5))
+
+  defp free_hole(state) do
+    case Enum.to_list(0..(@holes - 1)) -- Enum.map(state.moles, & &1.hole) do
+      [] -> nil
+      holes -> Enum.random(holes)
+    end
+  end
+
+  defp add_mole(state, kind, owner, hole, now) do
+    mole = %{
+      id: state.next_mole_id,
+      hole: hole,
+      kind: kind,
+      owner: owner,
+      from: now,
+      until: now + @lifetime_ms,
+      hit_by: nil,
+      hit_at: nil,
+      points: nil
+    }
+
+    %{state | moles: state.moles ++ [mole], next_mole_id: state.next_mole_id + 1}
+  end
 
   @impl true
   def lobby_settings(_state), do: %{}
@@ -220,11 +301,11 @@ defmodule Octomocto.Whack.Game do
       lag_ms: @lag_ms,
       moles:
         Enum.map(state.moles, fn mole ->
-          Map.take(mole, [:id, :hole, :kind, :from, :until, :hit_by])
+          Map.take(mole, [:id, :hole, :kind, :owner, :from, :until, :hit_by, :points])
         end),
       counts:
         for {id, p} <- state.players do
-          %{id: id, hits: p.hits, misses: p.misses, bombs: p.bombs}
+          %{id: id, hits: p.hits, misses: p.misses, bombs: p.bombs, gifts: Map.get(p, :gifts, 0)}
         end
     }
   end
