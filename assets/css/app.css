@@ -1118,22 +1118,38 @@ three times */
 .group[data-blink="orange"]:hover .octo-top .octo-eyes,
 .group[data-blink="blue"]:hover .octo-bottom .octo-eyes { animation: octo-blink 250ms ease-in-out; }
 
-/* Home page. The two octopi move apart and then come back together. In the
-   mark the heads touch, so at their closest point the octopi keep a small gap
-   of 6 units of the viewBox (3 for each octopus). The values are in viewBox
-   units, not in screen pixels. */
-@keyframes octo-top {
-  0%, 100% { transform: translateY(-3px); }
-  50% { transform: translateY(-7px); }
+/* Header. The two octopi move apart and come back together as mirror images:
+   --octo-dir gives the direction. The movement is one sine wave between 3
+   and 7 units from the center. In the mark the heads touch, so at their
+   closest point the octopi keep a small gap of 6 units of the viewBox (3 for
+   each octopus). The values are in viewBox units, not in screen pixels.
+
+   The speed of the wave is not constant. --octo-phase is the position in
+   the wave: it goes through one full wave each 3.2 s at a constant speed.
+   --octo-wobble moves this position back and forward by 75 degrees each
+   7.9 s. Thus the wave slows down (to one wave in approximately 6.8 s) and
+   speeds up (to one wave in approximately 2.1 s) smoothly, and it never
+   goes backward. The two properties are registered as angles, because a
+   browser cannot animate a custom property that is not registered. */
+@property --octo-phase { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --octo-wobble { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes octo-phase {
+  to { --octo-phase: 360deg; }
 }
-@keyframes octo-bottom {
-  0%, 100% { transform: translateY(3px); }
-  50% { transform: translateY(7px); }
+@keyframes octo-wobble {
+  from { --octo-wobble: -75deg; }
+  to { --octo-wobble: 75deg; }
 }
-.octo-top { animation: octo-top 1.2s ease-in-out infinite; }
-.octo-bottom { animation: octo-bottom 1.2s ease-in-out infinite; }
+.octo-top, .octo-bottom {
+  transform: translateY(calc(var(--octo-dir) * (5px - 2px * cos(var(--octo-phase) + var(--octo-wobble)))));
+  animation:
+    octo-phase 3.2s linear infinite,
+    octo-wobble 3.95s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+.octo-top { --octo-dir: -1; }
+.octo-bottom { --octo-dir: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .octo-top, .octo-bottom { animation: none; }
+  .octo-top, .octo-bottom { animation: none; transform: none; }
 }
 
 /* Donate page. The two octopi stand side by side and float around the same
