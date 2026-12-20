@@ -2097,18 +2097,26 @@ viewResult model me game =
             text ""
 
           else
-            ol [ class "flex flex-col gap-1 text-sm" ]
-                (List.map
-                    (\player ->
-                        li [ class "flex items-center gap-2" ]
-                            [ span [ class "size-3 rounded-full", style "background" player.color ] []
-                            , span [ class "flex-1" ] [ text (playerName texts (you me game) player) ]
-                            , viewBadges texts player
-                            , span [ class "pl-6 font-semibold tabular-nums" ] [ text (String.fromInt player.score) ]
-                            , span [ class "w-10 text-end tabular-nums opacity-70", Html.Attributes.title (t texts "Accuracy") ] [ text (formatAccuracy player.accuracy) ]
-                            ]
-                    )
-                    ranked
+            -- A grid, not a row for each player: a column must be as wide
+            -- as its heading, which changes with the language.
+            ol [ class "grid grid-cols-[auto_1fr_auto_auto] items-center gap-x-2 gap-y-1 text-sm" ]
+                (li [ id "memory-result-cards-heading", class "col-start-3 ps-6 text-end text-xs opacity-60" ]
+                    [ text (t texts "Cards") ]
+                    :: li [ id "memory-result-accuracy-heading", class "ps-2 text-end text-xs opacity-60" ]
+                        [ text (t texts "Accuracy") ]
+                    :: List.map
+                        (\player ->
+                            li [ class "contents" ]
+                                [ span [ class "size-3 rounded-full", style "background" player.color ] []
+                                , span [ class "flex items-center gap-2" ]
+                                    [ text (playerName texts (you me game) player)
+                                    , viewBadges texts player
+                                    ]
+                                , span [ class "ps-6 text-end font-semibold tabular-nums" ] [ text (String.fromInt player.score) ]
+                                , span [ class "text-end tabular-nums opacity-70" ] [ text (formatAccuracy player.accuracy) ]
+                                ]
+                        )
+                        ranked
                 )
         , case editor of
             Just player ->

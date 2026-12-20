@@ -32,6 +32,7 @@ defmodule OctomoctoWeb.MemoryHTML do
       "time" => dgettext("memory", "time"),
       "accuracy" => dgettext("memory", "accuracy"),
       "Accuracy" => dgettext("memory", "Accuracy"),
+      "Cards" => dgettext("memory", "Cards"),
       "turn" => dgettext("memory", "turn"),
       "{name} (you)" => dgettext("memory", "{name} (you)"),
       "Change the name" => dgettext("memory", "Change the name"),
