@@ -3,7 +3,8 @@ defmodule OctomoctoWeb.GameStatsLive do
   The stats page of one game, at `/stats/:game`: the 10 players, users and
   guests, with the most games in the game in the days of `StatsLive` (see
   `Octomocto.Stats.top_players/3`), each with a graph of their games per
-  day. The names link to the profiles.
+  day. The names link to the profiles. Below them are the languages of the
+  players of the game (see `StatsLive.languages_section/1`).
   """
   use OctomoctoWeb, :live_view
 
@@ -30,7 +31,8 @@ defmodule OctomoctoWeb.GameStatsLive do
      assign(socket,
        today?: today?,
        days: days,
-       players: Stats.top_players(socket.assigns.game.id, count, last)
+       players: Stats.top_players(socket.assigns.game.id, count, last),
+       by_language: Stats.games_by_language(count, last, [socket.assigns.game.id])
      )}
   end
 

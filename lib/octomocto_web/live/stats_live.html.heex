@@ -139,48 +139,6 @@
       </ul>
     </section>
 
-    <section
-      id="games-by-language"
-      class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-base-content/10 dark:bg-base-100 sm:p-6"
-    >
-      <% most_language = @by_language |> Enum.map(& &1.count) |> Enum.max(fn -> 0 end) %>
-      <div class="flex items-baseline justify-between gap-4">
-        <h2 class="font-semibold text-octo-navy dark:text-base-content">By language</h2>
-        <span class="text-xs text-base-content/50">{period_label(@today?, @days_count)}</span>
-      </div>
-      <p class="mt-1 mb-4 text-sm text-base-content/60">
-        The browser language of the players. A game with players of two languages counts for each.
-      </p>
-      <p :if={@by_language == []} class="text-sm text-base-content/60">No games yet.</p>
-      <ul :if={@by_language != []} class="flex flex-col gap-3">
-        <li :for={item <- @by_language} id={"stats-language-#{item.language}"} class="text-sm">
-          <div class="flex items-center justify-between gap-4">
-            <.link
-              navigate={stats_path(~p"/stats/languages/#{item.language}", @today?, @days_count)}
-              class="font-medium text-octo-navy transition hover:text-octo-indigo dark:text-base-content dark:hover:text-octo-indigo-light"
-            >
-              {item.language}
-            </.link>
-            <span class="flex items-center gap-3">
-              <PlayerLive.sparkline
-                id={"stats-language-activity-#{item.language}"}
-                days={item.days}
-              />
-              <%!-- 5ch: the counts of the languages have up to five digits --%>
-              <span class="min-w-[5ch] text-right font-semibold text-octo-navy tabular-nums dark:text-base-content">
-                {item.count}
-              </span>
-            </span>
-          </div>
-          <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-base-content/5">
-            <div
-              class="h-full rounded-full bg-octo-indigo dark:bg-octo-indigo-light"
-              style={"width: #{if most_language > 0, do: item.count / most_language * 100, else: 0}%"}
-            >
-            </div>
-          </div>
-        </li>
-      </ul>
-    </section>
+    <.languages_section languages={@by_language} today?={@today?} days={@days_count} />
   </div>
 </Layouts.app>

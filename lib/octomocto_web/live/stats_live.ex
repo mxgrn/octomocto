@@ -193,6 +193,65 @@ defmodule OctomoctoWeb.StatsLive do
     """
   end
 
+  @doc """
+  Renders the "By language" section of the stats pages: the languages of
+  `Octomocto.Stats.games_by_language/3`, each with a graph of its games per
+  day. The languages link to their stats pages.
+  """
+  attr :languages, :list, required: true, doc: "the languages, the most played first"
+  attr :today?, :boolean, required: true, doc: "true when the page includes today"
+  attr :days, :integer, required: true, doc: "the number of days of the page"
+
+  def languages_section(assigns) do
+    most = assigns.languages |> Enum.map(& &1.count) |> Enum.max(fn -> 0 end)
+    assigns = assign(assigns, :most, most)
+
+    ~H"""
+    <section
+      id="games-by-language"
+      class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-base-content/10 dark:bg-base-100 sm:p-6"
+    >
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 class="font-semibold text-octo-navy dark:text-base-content">By language</h2>
+        <span class="text-xs text-base-content/50">{period_label(@today?, @days)}</span>
+      </div>
+      <p class="mt-1 mb-4 text-sm text-base-content/60">
+        The browser language of the players. A game with players of two languages counts for each.
+      </p>
+      <p :if={@languages == []} class="text-sm text-base-content/60">No games yet.</p>
+      <ul :if={@languages != []} class="flex flex-col gap-3">
+        <li :for={item <- @languages} id={"stats-language-#{item.language}"} class="text-sm">
+          <div class="flex items-center justify-between gap-4">
+            <.link
+              navigate={stats_path(~p"/stats/languages/#{item.language}", @today?, @days)}
+              class="font-medium text-octo-navy transition hover:text-octo-indigo dark:text-base-content dark:hover:text-octo-indigo-light"
+            >
+              {item.language}
+            </.link>
+            <span class="flex items-center gap-3">
+              <PlayerLive.sparkline
+                id={"stats-language-activity-#{item.language}"}
+                days={item.days}
+              />
+              <%!-- 5ch: the counts of the languages have up to five digits --%>
+              <span class="min-w-[5ch] text-right font-semibold text-octo-navy tabular-nums dark:text-base-content">
+                {item.count}
+              </span>
+            </span>
+          </div>
+          <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-base-content/5">
+            <div
+              class="h-full rounded-full bg-octo-indigo dark:bg-octo-indigo-light"
+              style={"width: #{if @most > 0, do: item.count / @most * 100, else: 0}%"}
+            >
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    """
+  end
+
   # The games of the front page with their counts in each day, their totals
   # for all days, the part of the total with more than one player, and their
   # places `n` in the list (from 1), the most played first. The place gives

@@ -5,7 +5,7 @@ defmodule OctomoctoWeb.GameStatsLiveTest do
   import Octomocto.AccountsFixtures
 
   alias Octomocto.Guests.Guest
-  alias Octomocto.{Repo, NimbleMosaic}
+  alias Octomocto.{Locales, Repo, NimbleMosaic}
   alias Octomocto.NimbleMosaic.Result
 
   @settings %{"type" => "random", "mode" => "easy", "players" => 1}
@@ -37,6 +37,25 @@ defmodule OctomoctoWeb.GameStatsLiveTest do
              view,
              ~s|#top-player-activity-1[aria-label="1 game in the last 30 days"]|
            )
+  end
+
+  test "shows the languages of the players of this game only", %{conn: conn} do
+    user = user_fixture()
+    Locales.put(user.id, nil, "pt-BR")
+    NimbleMosaic.save_results("a", @settings, 1000, [%{user_id: user.id, score: 90}])
+
+    {:ok, view, _html} = live(conn, ~p"/stats/nimble-mosaic?today=1")
+
+    assert has_element?(view, ~s|#stats-language-pt a[href="/stats/languages/pt?today=1"]|)
+
+    assert has_element?(
+             view,
+             ~s|#stats-language-activity-pt[aria-label="1 game in the last 30 days"]|
+           )
+
+    {:ok, view, _html} = live(conn, ~p"/stats/memory?today=1")
+
+    refute has_element?(view, "#stats-language-pt")
   end
 
   test "does not count the games from before the 30 days before today", %{conn: conn} do
