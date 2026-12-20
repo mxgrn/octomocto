@@ -30,7 +30,7 @@ defmodule Octomocto.Afterglow.TurnGame do
     lobby_topic: "afterglow_turns_lobby",
     store: Octomocto.Afterglow.TurnStore
 
-  alias Octomocto.{Afterglow, GameEnd, TurnServer}
+  alias Octomocto.{Afterglow, GameEnd, NextPick, TurnServer}
 
   @sizes 4..10
 
@@ -224,7 +224,7 @@ defmodule Octomocto.Afterglow.TurnGame do
           do: Map.merge(p, %{best_level: p.score, last_level: nil, perfect: 0})
 
     Afterglow.save_results(state.field_id, settings, nil, players)
-    GameEnd.finished(state)
+    state |> GameEnd.finished() |> NextPick.put("afterglow")
   end
 
   defp save_results(state), do: state

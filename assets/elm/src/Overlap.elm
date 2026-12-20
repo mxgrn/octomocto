@@ -60,6 +60,12 @@ port overlapRestart : () -> Cmd msg
 port overlapNextGame : () -> Cmd msg
 
 
+{-| The game for the result screen, when the game picked it (see
+Octomocto.NextPick)
+-}
+port overlapNextGamePick : (NextGame -> msg) -> Sub msg
+
+
 port overlapCopyText : String -> Cmd msg
 
 
@@ -177,6 +183,10 @@ type alias NextGame =
 
     -- The image of the game, as a `data:` URL
     , icon : String
+
+    -- True when the game is new for the player: the result says "Or try".
+    -- If not, it says "Or play".
+    , isNew : Bool
     }
 
 
@@ -263,6 +273,7 @@ init flags =
 
 type Msg
     = GotJoined Decode.Value
+    | GotNextGame NextGame
     | GotState Decode.Value
     | GotJoinFailed String
     | GotWatchers Int
@@ -289,6 +300,9 @@ freezeMs =
 update : Msg -> Model -> ( Model, Cmd Msg )
 update msg model =
     case msg of
+        GotNextGame picked ->
+            ( { model | nextGame = picked }, Cmd.none )
+
         GotJoined value ->
             case Decode.decodeValue joinedDecoder value of
                 Ok ( me, game ) ->
@@ -642,6 +656,7 @@ subscriptions : Model -> Sub Msg
 subscriptions model =
     Sub.batch
         [ overlapJoined GotJoined
+        , overlapNextGamePick GotNextGame
         , overlapState GotState
         , overlapJoinFailed GotJoinFailed
         , overlapWatchers GotWatchers
@@ -1347,7 +1362,7 @@ viewResult settingsUrl nextGame guest me game =
             , attribute "data-ga-to" nextGame.name
             , class "group flex flex-col items-center gap-1.5 text-white"
             ]
-            [ span [ class "text-sm text-white/70" ] [ text "Or try" ]
+            [ span [ class "text-sm text-white/70" ] [ text (orLabel nextGame) ]
             , span [ class "flex items-center gap-2.5 text-lg font-semibold" ]
                 -- The images are for a light background, so the image is
                 -- on a white tile
@@ -1359,6 +1374,17 @@ viewResult settingsUrl nextGame guest me game =
             ]
         , viewFeed
         ]
+
+
+{-| The English text above the next game of a result
+-}
+orLabel : NextGame -> String
+orLabel nextGame =
+    if nextGame.isNew then
+        "Or try"
+
+    else
+        "Or play"
 
 
 {-| The link to the page to support Octomocto, at the bottom of a result.

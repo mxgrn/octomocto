@@ -158,6 +158,14 @@ defmodule Octomocto.Memory.GameTest do
       assert {:ok, nil, %{turn: ^second, ongoing: true}} = Memory.watch(id)
     end
 
+    test "a finished field has the next game for the result screen", %{id: id, pid: pid} do
+      {:ok, player, _} = Memory.join(id)
+      clear_field(id, pid, player)
+
+      assert {:ok, nil, %{finished: true, next_pick: %{game: game, new: true}}} = Memory.watch(id)
+      assert game != "memory"
+    end
+
     @tag players: 2, config: [local: true]
     test "a finished field of a local game counts a win", %{id: id, pid: pid} do
       {:ok, first, _} = Memory.join(id)

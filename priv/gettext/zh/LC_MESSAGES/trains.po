@@ -401,3 +401,7 @@ msgstr[0] "全部 %{count} 關"
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "或試試"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "或來玩"

@@ -16,7 +16,8 @@ defmodule Octomocto.Mahjong.Game do
     state_message: :mahjong_state,
     lobby_topic: "mahjong_lobby",
     store: Octomocto.Mahjong.Store,
-    context: Octomocto.Mahjong
+    context: Octomocto.Mahjong,
+    kind: "mahjong"
 
   alias Octomocto.RaceServer
   alias Octomocto.Mahjong.Board

@@ -32,6 +32,18 @@ defmodule Octomocto.SchulteTest do
     assert length(state.cells) == 81
   end
 
+  test "a finished table has the next game for the result screen, and a new table has none",
+       %{id: id} do
+    {:ok, player_id, _} = Schulte.join(id)
+
+    for n <- 1..25, do: Schulte.pick(id, player_id, n)
+    assert_receive {:schulte_state, %{finished: true, next_pick: %{game: game, new: true}}}
+    assert game != "schulte"
+
+    Schulte.restart(id, player_id)
+    assert_receive {:schulte_state, %{finished: false, next_pick: nil}}
+  end
+
   test "pick/3 counts only the next number", %{id: id} do
     {:ok, player_id, _} = Schulte.join(id)
 

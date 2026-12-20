@@ -612,3 +612,7 @@ msgstr "{sign_in} und noch mal spielen, um in die Liste des Tages zu kommen."
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Oder probier"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Oder spiel"

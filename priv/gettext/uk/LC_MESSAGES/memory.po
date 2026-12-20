@@ -615,3 +615,7 @@ msgstr "{sign_in} і зіграй ще раз, щоб потрапити до с
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Або спробуй"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Або зіграй у"

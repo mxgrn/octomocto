@@ -408,3 +408,7 @@ msgstr[1] "Alle %{count} Level"
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Oder probier"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Oder spiel"

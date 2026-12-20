@@ -67,7 +67,7 @@ defmodule Octomocto.Trains.Game do
   """
   use GenServer, restart: :temporary
 
-  alias Octomocto.{GameEnd, Lobby, Seats, Trains}
+  alias Octomocto.{GameEnd, Lobby, NextPick, Seats, Trains}
   alias Octomocto.Trains.{Campaign, Store}
 
   # Test config turns the countdown off.
@@ -280,7 +280,7 @@ defmodule Octomocto.Trains.Game do
          pace in Trains.paces() do
       state =
         %{state | switch_count: switches, trains_per_house: trains, pace: pace, editing: nil}
-        |> Map.delete(:next_game)
+        |> Map.drop([:next_game, :next_pick])
         |> new_round()
         |> start_round()
 
@@ -375,7 +375,7 @@ defmodule Octomocto.Trains.Game do
   # Not while a player changes the settings
   def handle_cast({:restart, player_id}, %{editing: nil} = state)
       when is_map_key(state.players, player_id) do
-    state = state |> Map.delete(:next_game) |> new_round() |> start_round()
+    state = state |> Map.drop([:next_game, :next_pick]) |> new_round() |> start_round()
     publish(state)
     {:noreply, state}
   end
@@ -450,10 +450,17 @@ defmodule Octomocto.Trains.Game do
   # The round starts after the countdown, when the game has all its players
   defp start_round(%{started_at: nil} = state) when map_size(state.players) == state.needed do
     Process.send_after(self(), :countdown_over, @countdown_ms)
-    %{state | started_at: now() + @countdown_ms, opened: false}
+    pick_next(%{state | started_at: now() + @countdown_ms, opened: false})
   end
 
   defp start_round(state), do: state
+
+  # The game for the result screen, see `Octomocto.NextPick`. The clients
+  # end a round on their own and get no state at its end, so they get the
+  # pick at the start of the round. A result of the campaign shows no next
+  # game.
+  defp pick_next(%{campaign: %{}} = state), do: state
+  defp pick_next(state), do: NextPick.put(state, "trains")
 
   # A round of the campaign is a run of the level, and also a result. The
   # level in the settings keeps it out of the lists of the settings page,
@@ -545,6 +552,7 @@ defmodule Octomocto.Trains.Game do
       end)
 
     %{
+      next_pick: NextPick.public(state),
       seed: state.seed,
       switch_count: state.switch_count,
       trains_per_house: state.trains_per_house,

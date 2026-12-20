@@ -44,7 +44,8 @@ defmodule Octomocto.Whack.Game do
     state_message: :whack_state,
     lobby_topic: "whack_lobby",
     store: Octomocto.Whack.Store,
-    context: Octomocto.Whack
+    context: Octomocto.Whack,
+    kind: "whack"
 
   alias Octomocto.RaceServer
 

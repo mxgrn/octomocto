@@ -82,6 +82,12 @@ port trainsRestart : () -> Cmd msg
 port trainsNextGame : () -> Cmd msg
 
 
+{-| The game for the result screen, when the game picked it (see
+Octomocto.NextPick)
+-}
+port trainsNextGamePick : (NextGame -> msg) -> Sub msg
+
+
 {-| Starts the next level of the campaign, see OctomoctoWeb.TrainsChannel
 -}
 port trainsNextLevel : () -> Cmd msg
@@ -380,6 +386,10 @@ type alias NextGame =
 
     -- The image of the game, as a `data:` URL
     , icon : String
+
+    -- True when the game is new for the player: the result says "Or try".
+    -- If not, it says "Or play".
+    , isNew : Bool
     }
 
 
@@ -518,6 +528,7 @@ over round =
 
 type Msg
     = GotJoined Decode.Value
+    | GotNextGame NextGame
     | GotState Decode.Value
     | GotFlip Decode.Value
     | GotDecision Decode.Value
@@ -537,6 +548,9 @@ type Msg
 update : Msg -> Model -> ( Model, Cmd Msg )
 update msg model =
     case msg of
+        GotNextGame picked ->
+            ( { model | nextGame = picked }, Cmd.none )
+
         GotJoined value ->
             case Decode.decodeValue joinedDecoder value of
                 Ok ( me, state ) ->
@@ -1909,6 +1923,7 @@ subscriptions : Model -> Sub Msg
 subscriptions model =
     Sub.batch
         [ trainsJoined GotJoined
+        , trainsNextGamePick GotNextGame
         , trainsState GotState
         , trainsFlipped GotFlip
         , trainsDecided GotDecision
@@ -2676,7 +2691,7 @@ viewResult model me game =
             , attribute "data-ga-to" model.nextGame.name
             , class "group mt-2 flex flex-col items-center gap-1.5 text-white disabled:cursor-not-allowed disabled:opacity-50"
             ]
-            [ span [ class "text-sm text-white/70" ] [ text (tr texts "Or try") ]
+            [ span [ class "text-sm text-white/70" ] [ text (tr texts (orLabel model.nextGame)) ]
             , span [ class "flex items-center gap-2.5 text-lg font-semibold" ]
                 -- The images are for a light background, so the image is
                 -- on a white tile
@@ -2730,6 +2745,17 @@ viewResultErrors texts me game =
             )
             game.players
         )
+
+
+{-| The English text above the next game of a result
+-}
+orLabel : NextGame -> String
+orLabel nextGame =
+    if nextGame.isNew then
+        "Or try"
+
+    else
+        "Or play"
 
 
 {-| The link to the page to support Octomocto, at the bottom of a result.

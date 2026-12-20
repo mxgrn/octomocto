@@ -23,7 +23,8 @@ defmodule Octomocto.SetGame.Game do
     state_message: :set_state,
     lobby_topic: "set_lobby",
     store: Octomocto.SetGame.Store,
-    context: Octomocto.SetGame
+    context: Octomocto.SetGame,
+    kind: "set"
 
   alias Octomocto.RaceServer
   alias Octomocto.SetGame.Deck

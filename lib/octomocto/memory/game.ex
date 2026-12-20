@@ -94,7 +94,7 @@ defmodule Octomocto.Memory.Game do
   """
   use GenServer, restart: :temporary
 
-  alias Octomocto.{DailyChallenge, GameEnd, Lobby, Memory, Seats}
+  alias Octomocto.{DailyChallenge, GameEnd, Lobby, Memory, NextPick, Seats}
   alias Octomocto.Memory.{Board, Campaign, Daily, Store, Themes}
 
   # How long a player stays after its process stops, when the config of
@@ -441,6 +441,7 @@ defmodule Octomocto.Memory.Game do
           |> after_flip(before, card_id, card, flip, known)
           |> count_win()
           |> save_results()
+          |> pick_next(before)
 
         publish(state)
         {:noreply, state}
@@ -559,7 +560,7 @@ defmodule Octomocto.Memory.Game do
       end)
 
     %{state | players: players}
-    |> Map.delete(:next_game)
+    |> Map.drop([:next_game, :next_pick])
     |> new_field()
     |> Map.put(:turn, turn)
     |> make_ready()
@@ -906,6 +907,20 @@ defmodule Octomocto.Memory.Game do
 
   defp save_results(state), do: state
 
+  # The flip finished the field with all players still in the game: the
+  # result screen invites the players to the next game. Not in a local
+  # game, whose players have no results, and not in the campaign and the
+  # daily challenge, whose result screens show no next game.
+  defp pick_next(%{local: true} = state, _before), do: state
+  defp pick_next(%{campaign: %{}} = state, _before), do: state
+  defp pick_next(%{daily: %{}} = state, _before), do: state
+
+  defp pick_next(%{finished_at: finished_at} = state, %{finished_at: nil})
+       when finished_at != nil and map_size(state.players) == state.needed,
+       do: NextPick.put(state, "memory")
+
+  defp pick_next(state, _before), do: state
+
   # A field with bombs has them in the settings, so that its results are
   # not in the lists of the fields with no bombs
   defp result_settings(state) do
@@ -964,6 +979,8 @@ defmodule Octomocto.Memory.Game do
       if state.started_at, do: (state.finished_at || now()) - state.started_at, else: 0
 
     %{
+      # The game for the result screen, see `Octomocto.NextPick`
+      next_pick: NextPick.public(state),
       theme: state.theme,
       # True when each new field gets a random theme. A state from before
       # the random theme has no `:random_theme`.

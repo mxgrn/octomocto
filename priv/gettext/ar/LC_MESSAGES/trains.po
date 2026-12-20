@@ -436,3 +436,7 @@ msgstr[5] "جميع المستويات الـ%{count}"
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "أو جرّب"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "أو العب"

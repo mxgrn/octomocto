@@ -57,6 +57,7 @@ defmodule OctomoctoWeb.MemoryHTML do
       "The {color} player changes the settings…" =>
         dgettext("memory", "The {color} player changes the settings…"),
       "Or try" => dgettext("memory", "Or try"),
+      "Or play" => dgettext("memory", "Or play"),
       "Sign in" => dgettext("memory", "Sign in"),
       "{sign_in} to keep your scores." => dgettext("memory", "{sign_in} to keep your scores."),
       "Support the author" => dgettext("memory", "Support the author"),

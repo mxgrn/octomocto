@@ -408,3 +408,7 @@ msgstr[1] "Les %{count} niveaux"
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Ou essaie"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Ou joue à"

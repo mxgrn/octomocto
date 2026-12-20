@@ -22,7 +22,8 @@ defmodule Octomocto.Schulte.Game do
     state_message: :schulte_state,
     lobby_topic: "schulte_table_lobby",
     store: Octomocto.Schulte.TableStore,
-    context: Octomocto.Schulte
+    context: Octomocto.Schulte,
+    kind: "schulte"
 
   alias Octomocto.RaceServer
 

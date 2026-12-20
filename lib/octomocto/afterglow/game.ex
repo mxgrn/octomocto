@@ -26,7 +26,8 @@ defmodule Octomocto.Afterglow.Game do
     state_message: :afterglow_state,
     lobby_topic: "afterglow_lobby",
     store: Octomocto.Afterglow.Store,
-    context: Octomocto.Afterglow
+    context: Octomocto.Afterglow,
+    kind: "afterglow"
 
   alias Octomocto.RaceServer
 

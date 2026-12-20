@@ -394,3 +394,7 @@ msgstr[1] "%{count} toques"
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Ou experimente"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Ou jogue"

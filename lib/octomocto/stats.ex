@@ -29,6 +29,9 @@ defmodule Octomocto.Stats do
 
   @topic "stats"
 
+  @doc "The result schema of each game, by the game id of the front page."
+  def result_schemas, do: @results
+
   @doc """
   Gives the number of all games played since the first results.
   """

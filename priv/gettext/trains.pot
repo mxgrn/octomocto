@@ -408,3 +408,7 @@ msgstr[1] ""
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr ""

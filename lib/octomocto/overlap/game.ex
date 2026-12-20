@@ -21,7 +21,8 @@ defmodule Octomocto.Overlap.Game do
     state_message: :overlap_state,
     lobby_topic: "overlap_lobby",
     store: Octomocto.Overlap.Store,
-    context: Octomocto.Overlap
+    context: Octomocto.Overlap,
+    kind: "overlap"
 
   alias Octomocto.RaceServer
   alias Octomocto.Overlap.{Deck, Themes}

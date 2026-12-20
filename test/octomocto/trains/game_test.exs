@@ -22,6 +22,11 @@ defmodule Octomocto.Trains.GameTest do
     %{id: id, pid: pid}
   end
 
+  test "a started round has the next game for the result screen", %{id: id} do
+    assert {:ok, _player_id, %{next_pick: %{game: game, new: true}}} = Trains.join(id)
+    assert game != "trains"
+  end
+
   test "join/5 with the id of a player gives the same player back", %{id: id} do
     {:ok, player_id, _} = Trains.join(id)
 

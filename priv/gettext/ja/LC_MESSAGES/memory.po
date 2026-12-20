@@ -609,3 +609,7 @@ msgstr "{sign_in}してもう一度遊ぶと、今日のランキングに載る
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "これも遊んでみよう"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "次はこれで遊ぼう"

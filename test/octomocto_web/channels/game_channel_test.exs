@@ -104,6 +104,22 @@ defmodule OctomoctoWeb.GameChannelTest do
     refute_push "next_game", _
   end
 
+  test "next_game starts the game that the finished game picked", %{id: id, pid: pid} do
+    {:ok, _reply, socket} = join_game(id)
+    pick = %{game: "sudoku", new: false}
+
+    # As after the end of a field: the game has the pick, also in its store
+    {_game, state} =
+      :sys.replace_state(pid, fn {game, state} -> {game, Map.put(state, :next_pick, pick)} end)
+
+    Octomocto.NimbleMosaic.Store.write(state)
+
+    push(socket, "next_game", %{})
+
+    assert_push "next_game", %{id: next_id}
+    assert Octomocto.Sudoku.Store.read(next_id)
+  end
+
   test "the channel joins again when the game process stops", %{id: id, pid: pid} do
     {:ok, _reply, _socket} = join_game(id)
 

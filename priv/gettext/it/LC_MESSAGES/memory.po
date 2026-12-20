@@ -612,3 +612,7 @@ msgstr "{sign_in} e gioca ancora per entrare nella classifica del giorno."
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Oppure prova"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Oppure gioca a"

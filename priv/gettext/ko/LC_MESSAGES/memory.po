@@ -609,3 +609,7 @@ msgstr "{sign_in}하고 다시 플레이하면 오늘의 순위에 올라요."
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "이것도 해 보세요"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "다음은 이 게임 어때요?"

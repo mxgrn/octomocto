@@ -392,3 +392,7 @@ msgstr[0] "%{count}번"
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "이것도 해 보세요"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "다음은 이 게임 어때요?"

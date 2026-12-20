@@ -392,3 +392,7 @@ msgstr[0] "%{count}回"
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "これも遊んでみよう"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "次はこれで遊ぼう"

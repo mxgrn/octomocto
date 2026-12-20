@@ -484,3 +484,7 @@ msgstr "{sign_in} لتحفظ نتائجك."
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "أو جرّب"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "أو العب"

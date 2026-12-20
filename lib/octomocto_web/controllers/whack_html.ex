@@ -50,6 +50,7 @@ defmodule OctomoctoWeb.WhackHTML do
       "Play again" => dgettext("whack", "Play again"),
       "Best results" => dgettext("whack", "Best results"),
       "Or try" => dgettext("whack", "Or try"),
+      "Or play" => dgettext("whack", "Or play"),
       "Sign in" => dgettext("whack", "Sign in"),
       "{sign_in} to keep your scores." => dgettext("whack", "{sign_in} to keep your scores."),
       "Support the author" => dgettext("whack", "Support the author")

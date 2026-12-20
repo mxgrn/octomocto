@@ -20,7 +20,8 @@ defmodule Octomocto.NimbleMosaic.Game do
     state_message: :nimble_mosaic_state,
     lobby_topic: "nimble_mosaic_lobby",
     store: Octomocto.NimbleMosaic.Store,
-    context: Octomocto.NimbleMosaic
+    context: Octomocto.NimbleMosaic,
+    kind: "nimble-mosaic"
 
   alias Octomocto.RaceServer
   alias Octomocto.NimbleMosaic.{Classic, Layout}

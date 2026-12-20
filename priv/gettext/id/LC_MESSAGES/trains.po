@@ -401,3 +401,7 @@ msgstr[0] "Semua %{count} level"
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Atau coba"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Atau main"

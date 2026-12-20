@@ -37,6 +37,17 @@ defmodule Octomocto.EchoTest do
       assert %{sequence: [^pad, _], players: [%{score: 1}]} = watch(id)
     end
 
+    test "a finished game has the next game for the result screen", %{id: id} do
+      {:ok, player_id, _} = Echo.join(id)
+      Echo.start(id, player_id)
+      %{sequence: [pad]} = watch(id)
+
+      Echo.press(id, player_id, wrong(pad))
+
+      assert %{finished: true, next_pick: %{game: game, new: true}} = watch(id)
+      assert game != "echo"
+    end
+
     test "a wrong pad ends the game and saves the result", %{id: id} do
       {:ok, player_id, _} = Echo.join(id)
       Echo.start(id, player_id)

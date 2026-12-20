@@ -396,3 +396,7 @@ msgstr[2] "%{count} натискань"
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Або спробуй"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Або зіграй у"

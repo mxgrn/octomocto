@@ -252,3 +252,7 @@ msgstr "{sign_in} ve skorların kaydedilsin."
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Ya da şunu dene:"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Ya da şunu oyna:"

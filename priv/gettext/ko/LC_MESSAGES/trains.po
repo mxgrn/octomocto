@@ -401,3 +401,7 @@ msgstr[0] "전체 %{count}레벨"
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "이것도 해 보세요"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "다음은 이 게임 어때요?"

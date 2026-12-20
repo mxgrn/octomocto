@@ -51,7 +51,7 @@ defmodule Octomocto.TurnServer do
   """
   use GenServer
 
-  alias Octomocto.{GameProcess, Lobby, Match, Seats}
+  alias Octomocto.{GameProcess, Lobby, Match, NextPick, Seats}
 
   @turn_timeout_ms :timer.seconds(15)
 
@@ -425,7 +425,7 @@ defmodule Octomocto.TurnServer do
       end)
 
     %{state | players: players}
-    |> Map.delete(:next_game)
+    |> Map.drop([:next_game, :next_pick])
     |> then(&new_field(game, &1))
     |> then(&%{&1 | turn: List.first(Seats.order(&1))})
     |> make_ready()
@@ -504,7 +504,8 @@ defmodule Octomocto.TurnServer do
         players_needed: state.needed,
         public: state.public,
         editing: state.editing,
-        ties: state.ties
+        ties: state.ties,
+        next_pick: NextPick.public(state)
       },
       game.public_field(state)
     )

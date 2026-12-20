@@ -257,3 +257,7 @@ msgstr "{sign_in} і зберігай свої результати."
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Або спробуй"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Або зіграй у"

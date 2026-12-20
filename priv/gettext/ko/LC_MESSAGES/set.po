@@ -469,3 +469,7 @@ msgstr "{sign_in}하고 점수를 저장하세요."
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "이것도 해 보세요"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "다음은 이 게임 어때요?"

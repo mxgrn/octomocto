@@ -273,12 +273,41 @@ if (astronautNode) {
   astronaut.ports.playAstronautSound.subscribe(playAstronautSound)
 }
 
-// A player of a finished game can start the next game for all players (see
-// OctomoctoWeb.NextGame). The port of the game sends the request, and the
-// browsers of the players get the id of the new game.
-const connectNextGame = (port, channel, node) => {
-  port.subscribe(() => channel.push("next_game", {}))
-  channel.on("next_game", ({id}) => window.location.assign(`${node.dataset.nextGamePath}/${id}`))
+// The game that the result screen of a game invites the players to play
+// next (see OctomoctoWeb.NextGame). The page has all games by id (name,
+// path and image), and the id of the game for a result with no pick. A
+// finished game has its pick in its state (`next_pick`, see
+// Octomocto.NextPick): `watch` gives each pick to a port of the Elm game.
+// `isNew` is true when the game is new for the player ("Or try").
+const nextGame = dataset => {
+  const games = JSON.parse(dataset.nextGames)
+  let current = {...games[dataset.nextGame], isNew: false}
+  const pick = (port, state) => {
+    const next = state && state.next_pick
+    if (!next || !games[next.game]) return
+    current = {...games[next.game], isNew: next.new}
+    port.send(current)
+  }
+
+  return {
+    flags: current,
+    path: () => current.path,
+    watch: (port, channel) => {
+      channel.on("state", state => pick(port, state))
+      channel.on("joined", reply => pick(port, reply.state))
+      // The reply to each join, also after a reconnect
+      channel.joinPush.receive("ok", reply => pick(port, reply.state))
+    }
+  }
+}
+
+// A player of a finished game can start the next game for all players. The
+// start port of the game sends the request, and the browsers of the
+// players get the id of the new game.
+const connectNextGame = (startPort, pickPort, channel, nextPick) => {
+  startPort.subscribe(() => channel.push("next_game", {}))
+  channel.on("next_game", ({id}) => window.location.assign(`${nextPick.path()}/${id}`))
+  nextPick.watch(pickPort, channel)
 }
 
 // Start the trains game and connect its ports to the game channel. The
@@ -293,7 +322,8 @@ if (trainsNode) {
   let muted = false
   try { muted = localStorage.getItem("trains-muted") === "true" } catch (_e) {}
 
-  const trains = window.Elm.Trains.init({node: trainsNode, flags: {gameUrl: window.location.href, indexUrl: trainsNode.dataset.indexUrl, settingsUrl: trainsNode.dataset.settingsUrl, changeSettingsUrl: trainsNode.dataset.changeSettingsUrl || null, nextGame: {name: trainsNode.dataset.nextGameName, path: trainsNode.dataset.nextGamePath, icon: trainsNode.dataset.nextGameIcon}, donateUrl: trainsNode.dataset.donateUrl, guest: !trainsNode.dataset.userToken, muted, texts: JSON.parse(trainsNode.dataset.texts), plurals: JSON.parse(trainsNode.dataset.plurals), locale: trainsNode.dataset.locale}})
+  const nextPick = nextGame(trainsNode.dataset)
+  const trains = window.Elm.Trains.init({node: trainsNode, flags: {gameUrl: window.location.href, indexUrl: trainsNode.dataset.indexUrl, settingsUrl: trainsNode.dataset.settingsUrl, changeSettingsUrl: trainsNode.dataset.changeSettingsUrl || null, nextGame: nextPick.flags, donateUrl: trainsNode.dataset.donateUrl, guest: !trainsNode.dataset.userToken, muted, texts: JSON.parse(trainsNode.dataset.texts), plurals: JSON.parse(trainsNode.dataset.plurals), locale: trainsNode.dataset.locale}})
   const socket = new Socket("/socket", {params: {user_token: trainsNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -333,7 +363,7 @@ if (trainsNode) {
   trains.ports.trainsFlip.subscribe(flip => channel.push("flip", flip))
   trains.ports.trainsDecision.subscribe(decision => channel.push("decision", decision))
   trains.ports.trainsRestart.subscribe(() => channel.push("restart", {}))
-  connectNextGame(trains.ports.trainsNextGame, channel, trainsNode)
+  connectNextGame(trains.ports.trainsNextGame, trains.ports.trainsNextGamePick, channel, nextPick)
   trains.ports.trainsNextLevel.subscribe(() => {
     channel.push("next_level", {})
       .receive("ok", ({id}) => window.location.assign(`${trainsNode.dataset.indexUrl}/${id}`))
@@ -362,7 +392,8 @@ if (nimbleMosaicNode) {
   let muted = false
   try { muted = localStorage.getItem("nimble-mosaic-muted") === "true" } catch (_e) {}
 
-  const nimbleMosaic = window.Elm.NimbleMosaic.init({node: nimbleMosaicNode, flags: {gameUrl: window.location.href, settingsUrl: nimbleMosaicNode.dataset.settingsUrl, changeSettingsUrl: nimbleMosaicNode.dataset.changeSettingsUrl || null, nextGame: {name: nimbleMosaicNode.dataset.nextGameName, path: nimbleMosaicNode.dataset.nextGamePath, icon: nimbleMosaicNode.dataset.nextGameIcon}, guest: !nimbleMosaicNode.dataset.userToken, muted}})
+  const nextPick = nextGame(nimbleMosaicNode.dataset)
+  const nimbleMosaic = window.Elm.NimbleMosaic.init({node: nimbleMosaicNode, flags: {gameUrl: window.location.href, settingsUrl: nimbleMosaicNode.dataset.settingsUrl, changeSettingsUrl: nimbleMosaicNode.dataset.changeSettingsUrl || null, nextGame: nextPick.flags, guest: !nimbleMosaicNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: nimbleMosaicNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -403,7 +434,7 @@ if (nimbleMosaicNode) {
 
   nimbleMosaic.ports.nimbleMosaicPick.subscribe(number => channel.push("pick", {number}))
   nimbleMosaic.ports.nimbleMosaicRestart.subscribe(() => channel.push("restart", {}))
-  connectNextGame(nimbleMosaic.ports.nimbleMosaicNextGame, channel, nimbleMosaicNode)
+  connectNextGame(nimbleMosaic.ports.nimbleMosaicNextGame, nimbleMosaic.ports.nimbleMosaicNextGamePick, channel, nextPick)
   nimbleMosaic.ports.nimbleMosaicCopyText.subscribe(text => navigator.clipboard.writeText(text))
   nimbleMosaic.ports.nimbleMosaicPlaySound.subscribe(playNimbleMosaicSound)
   nimbleMosaic.ports.nimbleMosaicSaveMuted.subscribe(value => {
@@ -420,7 +451,8 @@ if (schulteNode) {
   let muted = false
   try { muted = localStorage.getItem("schulte-muted") === "true" } catch (_e) {}
 
-  const schulte = window.Elm.Schulte.init({node: schulteNode, flags: {gameUrl: window.location.href, settingsUrl: schulteNode.dataset.settingsUrl, changeSettingsUrl: schulteNode.dataset.changeSettingsUrl || null, nextGame: {name: schulteNode.dataset.nextGameName, path: schulteNode.dataset.nextGamePath, icon: schulteNode.dataset.nextGameIcon}, guest: !schulteNode.dataset.userToken, muted}})
+  const nextPick = nextGame(schulteNode.dataset)
+  const schulte = window.Elm.Schulte.init({node: schulteNode, flags: {gameUrl: window.location.href, settingsUrl: schulteNode.dataset.settingsUrl, changeSettingsUrl: schulteNode.dataset.changeSettingsUrl || null, nextGame: nextPick.flags, guest: !schulteNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: schulteNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -457,7 +489,7 @@ if (schulteNode) {
 
   schulte.ports.schultePick.subscribe(number => channel.push("pick", {number}))
   schulte.ports.schulteRestart.subscribe(() => channel.push("restart", {}))
-  connectNextGame(schulte.ports.schulteNextGame, channel, schulteNode)
+  connectNextGame(schulte.ports.schulteNextGame, schulte.ports.schulteNextGamePick, channel, nextPick)
   schulte.ports.schulteCopyText.subscribe(text => navigator.clipboard.writeText(text))
   schulte.ports.schultePlaySound.subscribe(playNimbleMosaicSound)
   schulte.ports.schulteSaveMuted.subscribe(value => {
@@ -475,7 +507,8 @@ if (grazeNode) {
   let muted = false
   try { muted = localStorage.getItem("graze-muted") === "true" } catch (_e) {}
 
-  const graze = window.Elm.Graze.init({node: grazeNode, flags: {gameUrl: window.location.href, settingsUrl: grazeNode.dataset.settingsUrl, nextGame: {name: grazeNode.dataset.nextGameName, path: grazeNode.dataset.nextGamePath, icon: grazeNode.dataset.nextGameIcon}, guest: !grazeNode.dataset.userToken, muted}})
+  const nextPick = nextGame(grazeNode.dataset)
+  const graze = window.Elm.Graze.init({node: grazeNode, flags: {gameUrl: window.location.href, settingsUrl: grazeNode.dataset.settingsUrl, nextGame: nextPick.flags, guest: !grazeNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: grazeNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -512,7 +545,7 @@ if (grazeNode) {
 
   graze.ports.grazeSteer.subscribe(place => channel.push("steer", place))
   graze.ports.grazeRestart.subscribe(() => channel.push("restart", {}))
-  connectNextGame(graze.ports.grazeNextGame, channel, grazeNode)
+  connectNextGame(graze.ports.grazeNextGame, graze.ports.grazeNextGamePick, channel, nextPick)
   graze.ports.grazeCopyText.subscribe(text => navigator.clipboard.writeText(text))
   graze.ports.grazePlaySound.subscribe(playNimbleMosaicSound)
   graze.ports.grazeSaveMuted.subscribe(value => {
@@ -529,7 +562,8 @@ if (whackNode) {
   let muted = false
   try { muted = localStorage.getItem("whack-muted") === "true" } catch (_e) {}
 
-  const whack = window.Elm.Whack.init({node: whackNode, flags: {gameUrl: window.location.href, settingsUrl: whackNode.dataset.settingsUrl, nextGame: {name: whackNode.dataset.nextGameName, path: whackNode.dataset.nextGamePath, icon: whackNode.dataset.nextGameIcon}, donateUrl: whackNode.dataset.donateUrl, guest: !whackNode.dataset.userToken, muted, texts: JSON.parse(whackNode.dataset.texts), plurals: JSON.parse(whackNode.dataset.plurals), locale: whackNode.dataset.locale}})
+  const nextPick = nextGame(whackNode.dataset)
+  const whack = window.Elm.Whack.init({node: whackNode, flags: {gameUrl: window.location.href, settingsUrl: whackNode.dataset.settingsUrl, nextGame: nextPick.flags, donateUrl: whackNode.dataset.donateUrl, guest: !whackNode.dataset.userToken, muted, texts: JSON.parse(whackNode.dataset.texts), plurals: JSON.parse(whackNode.dataset.plurals), locale: whackNode.dataset.locale}})
   const socket = new Socket("/socket", {params: {user_token: whackNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -564,7 +598,7 @@ if (whackNode) {
 
   whack.ports.whackHit.subscribe(hit => channel.push("whack", hit))
   whack.ports.whackRestart.subscribe(() => channel.push("restart", {}))
-  connectNextGame(whack.ports.whackNextGame, channel, whackNode)
+  connectNextGame(whack.ports.whackNextGame, whack.ports.whackNextGamePick, channel, nextPick)
   whack.ports.whackCopyText.subscribe(text => navigator.clipboard.writeText(text))
   whack.ports.whackPlaySound.subscribe(playWhackSound)
   whack.ports.whackSaveMuted.subscribe(value => {
@@ -590,7 +624,8 @@ if (memoryNode) {
     if (Array.isArray(saved)) localNames = saved.map(name => typeof name === "string" ? name : "")
   } catch (_e) {}
 
-  const memory = window.Elm.Memory.init({node: memoryNode, flags: {gameUrl: window.location.href, homeUrl: memoryNode.dataset.homeUrl, indexUrl: memoryNode.dataset.indexUrl, settingsUrl: memoryNode.dataset.settingsUrl, changeSettingsUrl: memoryNode.dataset.changeSettingsUrl, nextGame: {name: memoryNode.dataset.nextGameName, path: memoryNode.dataset.nextGamePath, icon: memoryNode.dataset.nextGameIcon}, donateUrl: memoryNode.dataset.donateUrl, guest: !memoryNode.dataset.userToken, muted, localNames, texts: JSON.parse(memoryNode.dataset.texts)}})
+  const nextPick = nextGame(memoryNode.dataset)
+  const memory = window.Elm.Memory.init({node: memoryNode, flags: {gameUrl: window.location.href, homeUrl: memoryNode.dataset.homeUrl, indexUrl: memoryNode.dataset.indexUrl, settingsUrl: memoryNode.dataset.settingsUrl, changeSettingsUrl: memoryNode.dataset.changeSettingsUrl, nextGame: nextPick.flags, donateUrl: memoryNode.dataset.donateUrl, guest: !memoryNode.dataset.userToken, muted, localNames, texts: JSON.parse(memoryNode.dataset.texts)}})
   const socket = new Socket("/socket", {params: {user_token: memoryNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -663,7 +698,7 @@ if (memoryNode) {
         if (id) window.location.assign(`${memoryNode.dataset.indexUrl}/${id}`)
       })
   })
-  connectNextGame(memory.ports.memoryNextGame, channel, memoryNode)
+  connectNextGame(memory.ports.memoryNextGame, memory.ports.memoryNextGamePick, channel, nextPick)
   memory.ports.memoryNextLevel.subscribe(() => {
     channel.push("next_level", {})
       .receive("ok", ({id}) => window.location.assign(`${memoryNode.dataset.indexUrl}/${id}`))
@@ -688,7 +723,8 @@ if (setNode) {
   let muted = false
   try { muted = localStorage.getItem("set-muted") === "true" } catch (_e) {}
 
-  const setGame = window.Elm.SetGame.init({node: setNode, flags: {gameUrl: window.location.href, indexUrl: setNode.dataset.indexUrl, settingsUrl: setNode.dataset.settingsUrl, changeSettingsUrl: setNode.dataset.changeSettingsUrl || null, nextGame: {name: setNode.dataset.nextGameName, path: setNode.dataset.nextGamePath, icon: setNode.dataset.nextGameIcon}, donateUrl: setNode.dataset.donateUrl, guest: !setNode.dataset.userToken, muted, texts: JSON.parse(setNode.dataset.texts), cardNames: JSON.parse(setNode.dataset.cardNames)}})
+  const nextPick = nextGame(setNode.dataset)
+  const setGame = window.Elm.SetGame.init({node: setNode, flags: {gameUrl: window.location.href, indexUrl: setNode.dataset.indexUrl, settingsUrl: setNode.dataset.settingsUrl, changeSettingsUrl: setNode.dataset.changeSettingsUrl || null, nextGame: nextPick.flags, donateUrl: setNode.dataset.donateUrl, guest: !setNode.dataset.userToken, muted, texts: JSON.parse(setNode.dataset.texts), cardNames: JSON.parse(setNode.dataset.cardNames)}})
   const socket = new Socket("/socket", {params: {user_token: setNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -725,7 +761,7 @@ if (setNode) {
 
   setGame.ports.setGameClaim.subscribe(cards => channel.push("claim", {cards}))
   setGame.ports.setGameRestart.subscribe(() => channel.push("restart", {}))
-  connectNextGame(setGame.ports.setGameNextGame, channel, setNode)
+  connectNextGame(setGame.ports.setGameNextGame, setGame.ports.setGameNextGamePick, channel, nextPick)
   setGame.ports.setGameCopyText.subscribe(text => navigator.clipboard.writeText(text))
   setGame.ports.setGamePlaySound.subscribe(playSetSound)
   setGame.ports.setGameSaveMuted.subscribe(value => {
@@ -743,7 +779,8 @@ if (sudokuNode) {
   let muted = false
   try { muted = localStorage.getItem("sudoku-muted") === "true" } catch (_e) {}
 
-  const sudoku = window.Elm.Sudoku.init({node: sudokuNode, flags: {gameUrl: window.location.href, settingsUrl: sudokuNode.dataset.settingsUrl, changeSettingsUrl: sudokuNode.dataset.changeSettingsUrl || null, nextGame: {name: sudokuNode.dataset.nextGameName, path: sudokuNode.dataset.nextGamePath, icon: sudokuNode.dataset.nextGameIcon}, guest: !sudokuNode.dataset.userToken, muted}})
+  const nextPick = nextGame(sudokuNode.dataset)
+  const sudoku = window.Elm.Sudoku.init({node: sudokuNode, flags: {gameUrl: window.location.href, settingsUrl: sudokuNode.dataset.settingsUrl, changeSettingsUrl: sudokuNode.dataset.changeSettingsUrl || null, nextGame: nextPick.flags, guest: !sudokuNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: sudokuNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -786,7 +823,7 @@ if (sudokuNode) {
       .receive("timeout", () => placed("ignored"))
   })
   sudoku.ports.sudokuRestart.subscribe(() => channel.push("restart", {}))
-  connectNextGame(sudoku.ports.sudokuNextGame, channel, sudokuNode)
+  connectNextGame(sudoku.ports.sudokuNextGame, sudoku.ports.sudokuNextGamePick, channel, nextPick)
   sudoku.ports.sudokuCopyText.subscribe(text => navigator.clipboard.writeText(text))
   sudoku.ports.sudokuPlaySound.subscribe(playSudokuSound)
   sudoku.ports.sudokuSaveMuted.subscribe(value => {
@@ -809,7 +846,8 @@ if (echoNode) {
     shapes = localStorage.getItem("echo-shapes") !== "false"
   } catch (_e) {}
 
-  const echo = window.Elm.Echo.init({node: echoNode, flags: {gameUrl: window.location.href, indexUrl: echoNode.dataset.indexUrl, settingsUrl: echoNode.dataset.settingsUrl, changeSettingsUrl: echoNode.dataset.changeSettingsUrl || null, nextGame: {name: echoNode.dataset.nextGameName, path: echoNode.dataset.nextGamePath, icon: echoNode.dataset.nextGameIcon}, donateUrl: echoNode.dataset.donateUrl, guest: !echoNode.dataset.userToken, muted, shapes, texts: JSON.parse(echoNode.dataset.texts), plurals: JSON.parse(echoNode.dataset.plurals), locale: echoNode.dataset.locale}})
+  const nextPick = nextGame(echoNode.dataset)
+  const echo = window.Elm.Echo.init({node: echoNode, flags: {gameUrl: window.location.href, indexUrl: echoNode.dataset.indexUrl, settingsUrl: echoNode.dataset.settingsUrl, changeSettingsUrl: echoNode.dataset.changeSettingsUrl || null, nextGame: nextPick.flags, donateUrl: echoNode.dataset.donateUrl, guest: !echoNode.dataset.userToken, muted, shapes, texts: JSON.parse(echoNode.dataset.texts), plurals: JSON.parse(echoNode.dataset.plurals), locale: echoNode.dataset.locale}})
   const socket = new Socket("/socket", {params: {user_token: echoNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -847,7 +885,7 @@ if (echoNode) {
   echo.ports.echoStart.subscribe(() => channel.push("start", {}))
   echo.ports.echoPress.subscribe(pad => channel.push("press", {pad}))
   echo.ports.echoRestart.subscribe(() => channel.push("restart", {}))
-  connectNextGame(echo.ports.echoNextGame, channel, echoNode)
+  connectNextGame(echo.ports.echoNextGame, echo.ports.echoNextGamePick, channel, nextPick)
   echo.ports.echoCopyText.subscribe(text => navigator.clipboard.writeText(text))
   echo.ports.echoPlaySound.subscribe(playEchoSound)
   echo.ports.echoSaveMuted.subscribe(value => {
@@ -868,7 +906,8 @@ if (mahjongNode) {
   let muted = false
   try { muted = localStorage.getItem("mahjong-muted") === "true" } catch (_e) {}
 
-  const mahjong = window.Elm.Mahjong.init({node: mahjongNode, flags: {gameUrl: window.location.href, settingsUrl: mahjongNode.dataset.settingsUrl, nextGame: {name: mahjongNode.dataset.nextGameName, path: mahjongNode.dataset.nextGamePath, icon: mahjongNode.dataset.nextGameIcon}, guest: !mahjongNode.dataset.userToken, muted}})
+  const nextPick = nextGame(mahjongNode.dataset)
+  const mahjong = window.Elm.Mahjong.init({node: mahjongNode, flags: {gameUrl: window.location.href, settingsUrl: mahjongNode.dataset.settingsUrl, nextGame: nextPick.flags, guest: !mahjongNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: mahjongNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -912,7 +951,7 @@ if (mahjongNode) {
   })
   mahjong.ports.mahjongShuffle.subscribe(() => channel.push("shuffle", {}))
   mahjong.ports.mahjongRestart.subscribe(() => channel.push("restart", {}))
-  connectNextGame(mahjong.ports.mahjongNextGame, channel, mahjongNode)
+  connectNextGame(mahjong.ports.mahjongNextGame, mahjong.ports.mahjongNextGamePick, channel, nextPick)
   mahjong.ports.mahjongCopyText.subscribe(text => navigator.clipboard.writeText(text))
   mahjong.ports.mahjongPlaySound.subscribe(playMahjongSound)
   mahjong.ports.mahjongSaveMuted.subscribe(value => {
@@ -942,7 +981,8 @@ if (overlapNode) {
     })
   }
 
-  const overlap = window.Elm.Overlap.init({node: overlapNode, flags: {gameUrl: window.location.href, settingsUrl: overlapNode.dataset.settingsUrl, nextGame: {name: overlapNode.dataset.nextGameName, path: overlapNode.dataset.nextGamePath, icon: overlapNode.dataset.nextGameIcon}, guest: !overlapNode.dataset.userToken, muted, symbols}})
+  const nextPick = nextGame(overlapNode.dataset)
+  const overlap = window.Elm.Overlap.init({node: overlapNode, flags: {gameUrl: window.location.href, settingsUrl: overlapNode.dataset.settingsUrl, nextGame: nextPick.flags, guest: !overlapNode.dataset.userToken, muted, symbols}})
   const socket = new Socket("/socket", {params: {user_token: overlapNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -983,7 +1023,7 @@ if (overlapNode) {
 
   overlap.ports.overlapTap.subscribe(tap => channel.push("tap", tap))
   overlap.ports.overlapRestart.subscribe(() => channel.push("restart", {}))
-  connectNextGame(overlap.ports.overlapNextGame, channel, overlapNode)
+  connectNextGame(overlap.ports.overlapNextGame, overlap.ports.overlapNextGamePick, channel, nextPick)
   overlap.ports.overlapCopyText.subscribe(text => navigator.clipboard.writeText(text))
   overlap.ports.overlapPlaySound.subscribe(playOverlapSound)
   overlap.ports.overlapSaveMuted.subscribe(value => {
@@ -1002,7 +1042,8 @@ if (afterglowNode) {
   let muted = false
   try { muted = localStorage.getItem("afterglow-muted") === "true" } catch (_e) {}
 
-  const afterglow = window.Elm.Afterglow.init({node: afterglowNode, flags: {settingsUrl: afterglowNode.dataset.settingsUrl, nextGame: {name: afterglowNode.dataset.nextGameName, path: afterglowNode.dataset.nextGamePath, icon: afterglowNode.dataset.nextGameIcon}, guest: !afterglowNode.dataset.userToken, muted}})
+  const nextPick = nextGame(afterglowNode.dataset)
+  const afterglow = window.Elm.Afterglow.init({node: afterglowNode, flags: {settingsUrl: afterglowNode.dataset.settingsUrl, nextGame: nextPick.flags, guest: !afterglowNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: afterglowNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -1020,6 +1061,7 @@ if (afterglowNode) {
   const channel = socket.channel(`afterglow:${afterglowNode.dataset.gameId}`, () => token ? {token} : {})
   channel.on("state", state => afterglow.ports.afterglowState.send(state))
   channel.on("joined", joined)
+  nextPick.watch(afterglow.ports.afterglowNextGamePick, channel)
   channel.join()
     .receive("ok", joined)
     .receive("error", ({reason}) => {
@@ -1051,7 +1093,8 @@ if (afterglowTurnsNode) {
   try { muted = localStorage.getItem("afterglow-muted") === "true" } catch (_e) {}
 
   const dataset = afterglowTurnsNode.dataset
-  const afterglow = window.Elm.AfterglowTurns.init({node: afterglowTurnsNode, flags: {gameUrl: window.location.href, settingsUrl: dataset.settingsUrl, changeSettingsUrl: dataset.changeSettingsUrl || null, nextGame: {name: dataset.nextGameName, path: dataset.nextGamePath, icon: dataset.nextGameIcon}, guest: !dataset.userToken, muted}})
+  const nextPick = nextGame(dataset)
+  const afterglow = window.Elm.AfterglowTurns.init({node: afterglowTurnsNode, flags: {gameUrl: window.location.href, settingsUrl: dataset.settingsUrl, changeSettingsUrl: dataset.changeSettingsUrl || null, nextGame: nextPick.flags, guest: !dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -1090,7 +1133,7 @@ if (afterglowTurnsNode) {
   afterglow.ports.afterglowTurnsTap.subscribe(cell => channel.push("tap", {cell}))
   afterglow.ports.afterglowTurnsRestart.subscribe(() => channel.push("restart", {}))
   afterglow.ports.afterglowTurnsPlayLarger.subscribe(() => channel.push("play_larger", {}))
-  connectNextGame(afterglow.ports.afterglowTurnsNextGame, channel, afterglowTurnsNode)
+  connectNextGame(afterglow.ports.afterglowTurnsNextGame, afterglow.ports.afterglowTurnsNextGamePick, channel, nextPick)
   afterglow.ports.afterglowTurnsCopyText.subscribe(text => navigator.clipboard.writeText(text))
   afterglow.ports.afterglowTurnsPlaySound.subscribe(playAfterglowSound)
   afterglow.ports.afterglowTurnsSaveMuted.subscribe(value => {

@@ -17,7 +17,8 @@ defmodule Octomocto.Sudoku.Game do
     state_message: :sudoku_state,
     lobby_topic: "sudoku_lobby",
     store: Octomocto.Sudoku.Store,
-    context: Octomocto.Sudoku
+    context: Octomocto.Sudoku,
+    kind: "sudoku"
 
   alias Octomocto.RaceServer
   alias Octomocto.Sudoku.Puzzle

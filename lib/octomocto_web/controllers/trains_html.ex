@@ -52,6 +52,7 @@ defmodule OctomoctoWeb.TrainsHTML do
       "The {color} player changes the settings…" =>
         dgettext("trains", "The {color} player changes the settings…"),
       "Or try" => dgettext("trains", "Or try"),
+      "Or play" => dgettext("trains", "Or play"),
       "Sign in" => dgettext("trains", "Sign in"),
       "{sign_in} to keep your scores." => dgettext("trains", "{sign_in} to keep your scores."),
       "Support the author" => dgettext("trains", "Support the author"),

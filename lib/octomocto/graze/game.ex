@@ -32,7 +32,8 @@ defmodule Octomocto.Graze.Game do
     state_message: :graze_state,
     lobby_topic: "graze_lobby",
     store: Octomocto.Graze.Store,
-    context: Octomocto.Graze
+    context: Octomocto.Graze,
+    kind: "graze"
 
   alias Octomocto.Graze.World
   alias Octomocto.{RaceServer, Seats}

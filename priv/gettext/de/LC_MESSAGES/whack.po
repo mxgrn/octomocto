@@ -252,3 +252,7 @@ msgstr "{sign_in} und deine Ergebnisse speichern."
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Oder probier"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Oder spiel"

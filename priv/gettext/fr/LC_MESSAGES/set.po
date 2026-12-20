@@ -472,3 +472,7 @@ msgstr "{sign_in} pour garder tes scores."
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Ou essaie"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Ou joue à"

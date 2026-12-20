@@ -609,3 +609,7 @@ msgstr "{sign_in}後再玩一次，即可登上今日排行榜。"
 #, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "或試試"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "或來玩"

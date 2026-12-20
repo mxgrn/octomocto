@@ -77,6 +77,16 @@ defmodule OctomoctoWeb.WhackLive do
     {:noreply, assign(socket, watchers: Lobby.watchers(Game))}
   end
 
+  @doc """
+  Starts a game for the number of players (1 or 2), and gives its id. See
+  `OctomoctoWeb.NextGame`.
+  """
+  def create_default_game(players, public) do
+    # Any player can start the next game, thus it has no creator (see
+    # `Octomocto.Seats`)
+    Whack.create_game(players, public, false)
+  end
+
   def handle_event("new_game", _params, socket) do
     %{players: players, public: public} = socket.assigns.settings
     id = Whack.create_game(players, public)

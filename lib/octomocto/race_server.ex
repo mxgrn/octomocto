@@ -39,7 +39,9 @@ defmodule Octomocto.RaceServer do
           lobby_topic: "nimble_mosaic_lobby",
           store: Octomocto.NimbleMosaic.Store,
           # The module with `save_results/4`
-          context: Octomocto.NimbleMosaic
+          context: Octomocto.NimbleMosaic,
+          # The id of the game on the front page
+          kind: "nimble-mosaic"
       end
 
   The game is created with `{id, config}`, where the config has the
@@ -49,7 +51,7 @@ defmodule Octomocto.RaceServer do
   """
   use GenServer
 
-  alias Octomocto.{GameEnd, GameProcess, Lobby, Match, Seats}
+  alias Octomocto.{GameEnd, GameProcess, Lobby, Match, NextPick, Seats}
 
   @countdown_ms 3000
 
@@ -415,7 +417,7 @@ defmodule Octomocto.RaceServer do
       end)
 
     %{state | players: players}
-    |> Map.delete(:next_game)
+    |> Map.drop([:next_game, :next_pick])
     |> then(&new_field(game, &1))
     |> start_clock()
   end
@@ -451,7 +453,8 @@ defmodule Octomocto.RaceServer do
   defp start_clock(state), do: state
 
   # Saves the results when the move finished the field with all players
-  # still in the game
+  # still in the game. Then the result screen also invites the players to
+  # the next game.
   defp save_results(game, %{finished_at: nil}, %{finished_at: finished_at} = state)
        when finished_at != nil and map_size(state.players) == state.needed do
     settings = Map.put(game.result_settings(state), "players", state.needed)
@@ -463,7 +466,7 @@ defmodule Octomocto.RaceServer do
       Map.values(state.players)
     )
 
-    GameEnd.finished(state)
+    state |> GameEnd.finished() |> NextPick.put(game.__game__()[:kind])
   end
 
   defp save_results(_game, _old_state, state), do: state
@@ -500,7 +503,8 @@ defmodule Octomocto.RaceServer do
         players_needed: state.needed,
         public: state.public,
         editing: state.editing,
-        ties: state.ties
+        ties: state.ties,
+        next_pick: NextPick.public(state)
       },
       game.public_field(state)
     )
