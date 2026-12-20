@@ -1,0 +1,443 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{joined} of %{needed}"
+msgstr "%{joined} dari %{needed}"
+
+#, elixir-autogen, elixir-format
+msgid "%{score} pts"
+msgstr "%{score} poin"
+
+#, elixir-autogen, elixir-format
+msgid "Actions"
+msgstr "Aksi"
+
+#, elixir-autogen, elixir-format
+msgid "Brain Games to Play Solo or with Friends"
+msgstr "Game Asah Otak: Main Sendiri atau Bareng Teman"
+
+#, elixir-autogen, elixir-format
+msgid "Close"
+msgstr "Tutup"
+
+#, elixir-autogen, elixir-format
+msgid "Dark theme"
+msgstr "Tema gelap"
+
+#, elixir-autogen, elixir-format
+msgid "Email me a sign-in link"
+msgstr "Kirimi aku link masuk lewat email"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "Dukung pembuatnya"
+
+#, elixir-autogen, elixir-format
+msgid "Paused"
+msgstr "Dijeda"
+
+#, elixir-autogen, elixir-format
+msgid "Guest"
+msgstr "Tamu"
+
+#, elixir-autogen, elixir-format
+msgid "How to play"
+msgstr "Cara bermain"
+
+#, elixir-autogen, elixir-format
+msgid "Join"
+msgstr "Gabung"
+
+#, elixir-autogen, elixir-format
+msgid "Language"
+msgstr "Bahasa"
+
+#, elixir-autogen, elixir-format
+msgid "Light theme"
+msgstr "Tema terang"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet — be the first."
+msgstr "Belum ada game — jadilah yang pertama."
+
+#, elixir-autogen, elixir-format
+msgid "Octomocto: Use your heads. Play solo or with friends."
+msgstr "Octomocto: Asah otak kalian. Main sendiri atau bareng teman."
+
+#, elixir-autogen, elixir-format
+msgid "Only players with the link can join."
+msgstr "Hanya pemain yang punya link yang bisa gabung."
+
+#, elixir-autogen, elixir-format
+msgid "Only players with the link can watch."
+msgstr "Hanya pemain yang punya link yang bisa menonton."
+
+#, elixir-autogen, elixir-format
+msgid "Other players can watch this game in Ongoing games."
+msgstr "Pemain lain bisa menonton game ini di Game yang berlangsung."
+
+#, elixir-autogen, elixir-format
+msgid "Other players see this game in Ongoing games."
+msgstr "Pemain lain melihat game ini di Game yang berlangsung."
+
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Kebijakan Privasi"
+
+#, elixir-autogen, elixir-format
+msgid "Ongoing games"
+msgstr "Game yang berlangsung"
+
+#, elixir-autogen, elixir-format
+msgid "Quick brain games for memory, logic and speed. Play solo or go head to head with friends."
+msgstr "Game asah otak singkat untuk ingatan, logika, dan kecepatan. Main sendiri atau adu dengan teman."
+
+#, elixir-autogen, elixir-format
+msgid "Settings"
+msgstr "Pengaturan"
+
+#, elixir-autogen, elixir-format
+msgid "Sign out"
+msgstr "Keluar"
+
+#, elixir-autogen, elixir-format
+msgid "Start game"
+msgstr "Mulai game"
+
+#, elixir-autogen, elixir-format
+msgid "Starting..."
+msgstr "Memulai..."
+
+#, elixir-autogen, elixir-format
+msgid "System theme"
+msgstr "Tema sistem"
+
+#, elixir-autogen, elixir-format
+msgid "Terms of Service"
+msgstr "Ketentuan Layanan"
+
+#, elixir-autogen, elixir-format
+msgid "Theme"
+msgstr "Tema"
+
+#, elixir-autogen, elixir-format
+msgid "This game does not exist (any more). Start a new one."
+msgstr "Game ini tidak ada (lagi). Mulai game baru."
+
+#, elixir-autogen, elixir-format
+msgid "Use your heads"
+msgstr "Asah otak kalian"
+
+#, elixir-autogen, elixir-format
+msgid "Watch"
+msgstr "Tonton"
+
+#, elixir-autogen, elixir-format
+msgid "You get a link to share with other players."
+msgstr "Kamu mendapat link untuk dibagikan ke pemain lain."
+
+#, elixir-autogen, elixir-format
+msgid "amber"
+msgstr "kuning"
+
+#, elixir-autogen, elixir-format
+msgid "close"
+msgstr "tutup"
+
+#, elixir-autogen, elixir-format
+msgid "indigo"
+msgstr "nila"
+
+#, elixir-autogen, elixir-format
+msgid "lime"
+msgstr "hijau limau"
+
+#, elixir-autogen, elixir-format
+msgid "or"
+msgstr "atau"
+
+#, elixir-autogen, elixir-format
+msgid "pink"
+msgstr "merah muda"
+
+#, elixir-autogen, elixir-format
+msgid "red"
+msgstr "merah"
+
+#, elixir-autogen, elixir-format
+msgid "sky"
+msgstr "biru langit"
+
+#, elixir-autogen, elixir-format
+msgid "teal"
+msgstr "toska"
+
+#, elixir-autogen, elixir-format
+msgid "violet"
+msgstr "ungu"
+
+#, elixir-autogen, elixir-format
+msgid "you@example.com"
+msgstr "kamu@example.com"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "Menu"
+
+#, elixir-autogen, elixir-format
+msgid "Create game"
+msgstr "Buat game"
+
+#, elixir-autogen, elixir-format
+msgid "Creating..."
+msgstr "Membuat..."
+
+#, elixir-autogen, elixir-format
+msgid "Suggest a game"
+msgstr "Usulkan game"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} tie"
+msgid_plural "%{count} ties"
+msgstr[0] "%{count} seri"
+
+#, elixir-autogen, elixir-format
+msgid "Back to the game"
+msgstr "Kembali ke game"
+
+#, elixir-autogen, elixir-format
+msgid "Match"
+msgstr "Pertandingan"
+
+#, elixir-autogen, elixir-format
+msgid "Start next game"
+msgstr "Mulai game berikutnya"
+
+#, elixir-autogen, elixir-format
+msgid "The other players wait until you start the next game."
+msgstr "Pemain lain menunggu sampai kamu memulai game berikutnya."
+
+#, elixir-autogen, elixir-format
+msgid "Wins"
+msgstr "Menang"
+
+#, elixir-autogen, elixir-format
+msgid "you"
+msgstr "kamu"
+
+#, elixir-autogen, elixir-format
+msgid "Make a public one."
+msgstr "Buat game publik."
+
+#, elixir-autogen, elixir-format
+msgid "No games now."
+msgstr "Tidak ada game saat ini."
+
+#, elixir-autogen, elixir-format
+msgid "Invite sound"
+msgstr "Suara undangan"
+
+#, elixir-autogen, elixir-format
+msgid "All other sounds"
+msgstr "Semua suara lainnya"
+
+#, elixir-autogen, elixir-format
+msgid "Profile"
+msgstr "Profil"
+
+#, elixir-autogen, elixir-format
+msgid "Hi! I'm Max, an indie developer, and I make Octomocto on my own. It has no ads, and your support pays for the servers and the time to make new games."
+msgstr "Hai! Aku Max, developer indie, dan aku membuat Octomocto sendirian. Tidak ada iklan di sini, dan dukunganmu membiayai server serta waktu untuk membuat game baru."
+
+#, elixir-autogen, elixir-format
+msgid "Support on Patreon"
+msgstr "Dukung di Patreon"
+
+#, elixir-autogen, elixir-format
+msgid "Feed Octo & Mocto now!"
+msgstr "Beri makan Octo & Mocto sekarang!"
+
+#, elixir-autogen, elixir-format
+msgid "All sounds"
+msgstr "Semua suara"
+
+#, elixir-autogen, elixir-format
+msgid "All"
+msgstr "Semua"
+
+#, elixir-autogen, elixir-format
+msgid "Following"
+msgstr "Mengikuti"
+
+#, elixir-autogen, elixir-format
+msgid "No results of you and the players you follow."
+msgstr "Belum ada hasil darimu dan pemain yang kamu ikuti."
+
+#, elixir-autogen, elixir-format
+msgid "Notifications"
+msgstr "Notifikasi"
+
+#, elixir-autogen, elixir-format
+msgid "Enter a valid email."
+msgstr "Masukkan email yang valid."
+
+#, elixir-autogen, elixir-format
+msgid "Please confirm that you are not a robot."
+msgstr "Konfirmasi dulu bahwa kamu bukan robot."
+
+#, elixir-autogen, elixir-format
+msgid "Please sign in again before you change your account."
+msgstr "Masuk lagi dulu sebelum mengubah akunmu."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Masuk"
+
+#, elixir-autogen, elixir-format
+msgid "We sent a sign-in link to %{email}. If you do not see it, look in your spam folder."
+msgstr "Kami mengirim link masuk ke %{email}. Kalau tidak kelihatan, cek folder spam."
+
+#, elixir-autogen, elixir-format
+msgid "online"
+msgstr "online"
+
+#, elixir-autogen, elixir-format
+msgid "game played"
+msgid_plural "games played"
+msgstr[0] "game dimainkan"
+
+#, elixir-autogen, elixir-format
+msgid "Go to the home page"
+msgstr "Ke halaman utama"
+
+#, elixir-autogen, elixir-format
+msgid "Page not found"
+msgstr "Halaman tidak ditemukan"
+
+#, elixir-autogen, elixir-format
+msgid "The link is incorrect, or the page does not exist any more."
+msgstr "Linknya salah, atau halaman ini sudah tidak ada."
+
+#, elixir-autogen, elixir-format
+msgid "We cannot find this page"
+msgstr "Kami tidak menemukan halaman ini"
+
+#, elixir-autogen, elixir-format
+msgid "FAQ"
+msgstr "FAQ"
+
+#, elixir-autogen, elixir-format
+msgid "Continue with Google"
+msgstr "Lanjutkan dengan Google"
+
+#, elixir-autogen, elixir-format
+msgid "How Telegram sign-in works"
+msgstr "Cara kerja masuk dengan Telegram"
+
+#, elixir-autogen, elixir-format
+msgid "No SMS required"
+msgstr "Tanpa SMS"
+
+#, elixir-autogen, elixir-format
+msgid "Telegram sends no code. You only confirm the sign-in in the Telegram app, on a device where you are already signed in."
+msgstr "Telegram tidak mengirim kode. Kamu cukup mengonfirmasi di aplikasi Telegram, di perangkat tempat kamu sudah masuk."
+
+#, elixir-autogen, elixir-format
+msgid "Octomocto is free and has no ads. Support the indie developer on Patreon to pay for the servers and new games."
+msgstr "Octomocto gratis dan tanpa iklan. Dukung developer indie-nya di Patreon untuk membiayai server dan game baru."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to Octomocto to keep your results on all your devices, choose your name, and add friends."
+msgstr "Masuk ke Octomocto untuk menyimpan hasilmu di semua perangkat, memilih nama, dan menambah teman."
+
+#, elixir-autogen, elixir-format
+msgid "More games that train your memory"
+msgstr "Game lain yang melatih daya ingat"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to see your progress"
+msgstr "Masuk untuk melihat progresmu"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} star"
+msgid_plural "%{count} stars"
+msgstr[0] "%{count} bintang"
+
+#, elixir-autogen, elixir-format
+msgid "How do you like this game?"
+msgstr "Bagaimana menurutmu game ini?"
+
+#, elixir-autogen, elixir-format
+msgid "Optional"
+msgstr "Opsional"
+
+#, elixir-autogen, elixir-format
+msgid "Send"
+msgstr "Kirim"
+
+#, elixir-autogen, elixir-format
+msgid "Thank you!"
+msgstr "Terima kasih!"
+
+#, elixir-autogen, elixir-format
+msgid "Thank you! We're happy that you like it!"
+msgstr "Terima kasih! Kami senang kamu menyukainya!"
+
+#, elixir-autogen, elixir-format
+msgid "What can we do better?"
+msgstr "Apa yang bisa kami perbaiki?"
+
+#, elixir-autogen, elixir-format
+msgid "%{name} invites you to %{game}"
+msgstr "%{name} mengajakmu main %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "Declined"
+msgstr "Ditolak"
+
+#, elixir-autogen, elixir-format
+msgid "Invite"
+msgstr "Undang"
+
+#, elixir-autogen, elixir-format
+msgid "Invite a friend"
+msgstr "Undang teman"
+
+#, elixir-autogen, elixir-format
+msgid "Invited"
+msgstr "Diundang"
+
+#, elixir-autogen, elixir-format
+msgid "No friends online."
+msgstr "Tidak ada teman yang online."
+
+#, elixir-autogen, elixir-format
+msgid "Not now"
+msgstr "Nanti saja"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to invite your friends."
+msgstr "Masuk untuk mengundang temanmu."
+
+#, elixir-autogen, elixir-format
+msgid "%{game} Lobby: Open and Ongoing Games"
+msgstr "Lobi %{game}: Game Terbuka dan yang Berlangsung"
+
+#, elixir-autogen, elixir-format
+msgid "All players play on this device."
+msgstr "Semua pemain bermain di perangkat ini."
+
+#, elixir-autogen, elixir-format
+msgid "Reconnecting…"
+msgstr "Menghubungkan ulang…"

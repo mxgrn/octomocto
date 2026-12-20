@@ -1,0 +1,152 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "A Dobble-like game: any two cards have exactly one symbol in common. Spot it first."
+msgstr "Game mirip Dobble: dua kartu mana pun punya tepat satu simbol yang sama. Temukan lebih dulu."
+
+#, elixir-autogen, elixir-format
+msgid "A Simon-like game: repeat the sequence of colored pads. With friends, each player adds a pad."
+msgstr "Game mirip Simon: ulangi urutan tombol berwarna. Bareng teman, tiap pemain menambah satu tombol."
+
+#, elixir-autogen, elixir-format
+msgid "All games"
+msgstr "Semua game"
+
+#, elixir-autogen, elixir-format
+msgid "Attention"
+msgstr "Fokus"
+
+#, elixir-autogen, elixir-format
+msgid "Click the switches to send each train to the house with its colors."
+msgstr "Klik wesel untuk mengarahkan tiap kereta ke rumah yang warnanya sama."
+
+#, elixir-autogen, elixir-format
+msgid "Eat the squares but keep away from the red ones, with up to 3 friends in one field."
+msgstr "Makan kotak-kotak tapi jauhi yang merah, bareng sampai 3 teman di satu arena."
+
+#, elixir-autogen, elixir-format
+msgid "Fill the same sudoku with your friends. The first player to put the correct digit gets the point."
+msgstr "Isi sudoku yang sama bareng teman. Pemain pertama yang menaruh angka yang benar mendapat poin."
+
+#, elixir-autogen, elixir-format
+msgid "Filter games"
+msgstr "Filter game"
+
+#, elixir-autogen, elixir-format
+msgid "Find 3 cards where each feature is all the same or all different. Race your friends."
+msgstr "Cari 3 kartu yang tiap cirinya sama semua atau beda semua. Adu cepat dengan teman."
+
+#, elixir-autogen, elixir-format
+msgid "Find the cards with the same image. Play alone against the clock, or take turns."
+msgstr "Cocokkan kartu dengan gambar yang sama. Main sendiri melawan waktu, atau bergiliran."
+
+#, elixir-autogen, elixir-format
+msgid "Find the numbers in order. The first player to click the next number gets the point."
+msgstr "Cari angka secara berurutan. Pemain pertama yang mengeklik angka berikutnya mendapat poin."
+
+#, elixir-autogen, elixir-format
+msgid "Friends online"
+msgstr "Teman online"
+
+#, elixir-autogen, elixir-format
+msgid "Logic"
+msgstr "Logika"
+
+#, elixir-autogen, elixir-format
+msgid "Memory"
+msgstr "Ingatan"
+
+#, elixir-autogen, elixir-format
+msgid "Most popular"
+msgstr "Terpopuler"
+
+#, elixir-autogen, elixir-format
+msgid "No friends online. You become friends when you finish a game from a link that one of you shared."
+msgstr "Tidak ada teman yang online. Kalian menjadi teman saat menyelesaikan game dari link yang dibagikan salah satu dari kalian."
+
+#, elixir-autogen, elixir-format
+msgid "On the %{game} page"
+msgstr "Di halaman %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "Online"
+msgstr "Online"
+
+#, elixir-autogen, elixir-format
+msgid "Playing %{game}"
+msgstr "Sedang main %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "Remove pairs of free tiles from the Turtle. With friends, the first to take a pair gets the point."
+msgstr "Ambil pasangan ubin bebas dari susunan Kura-kura. Bareng teman, yang pertama mengambil pasangan mendapat poin."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Masuk"
+
+#, elixir-autogen, elixir-format
+msgid "Sound for new games"
+msgstr "Suara untuk game baru"
+
+#, elixir-autogen, elixir-format
+msgid "Speed"
+msgstr "Kecepatan"
+
+#, elixir-autogen, elixir-format
+msgid "The classic Schulte table: find the numbers in order on a square grid, with your eyes on the center."
+msgstr "Tabel Schulte klasik: cari angka secara berurutan di kisi persegi, dengan mata tetap di tengah."
+
+#, elixir-autogen, elixir-format
+msgid "Tiles light up for a moment. Click the tiles that were lit. With friends, make one pattern in turns."
+msgstr "Ubin menyala sesaat. Klik ubin yang tadi menyala. Bareng teman, buat satu pola secara bergiliran."
+
+#, elixir-autogen, elixir-format
+msgid "Trending now"
+msgstr "Sedang tren"
+
+#, elixir-autogen, elixir-format
+msgid "Watching %{game}"
+msgstr "Menonton %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "What are we playing today?"
+msgstr "Main apa kita hari ini?"
+
+#, elixir-autogen, elixir-format
+msgid "to see when your friends are online. You become friends when you finish a game from a link that one of you shared."
+msgstr "untuk melihat kapan temanmu online. Kalian menjadi teman saat menyelesaikan game dari link yang dibagikan salah satu dari kalian."
+
+#, elixir-autogen, elixir-format
+msgid "Multiplayer brain games: play with friends or solo"
+msgstr "Game asah otak multiplayer: main sendiri atau mabar bareng teman"
+
+#, elixir-autogen, elixir-format
+msgid "Free online brain games for memory, logic and speed. Play every game alone or with up to 3 friends: no sign-up, nothing to install."
+msgstr "Game asah otak online gratis untuk melatih ingatan, logika, dan kecepatan. Mainkan tiap game sendiri atau mabar dengan sampai 3 teman: tanpa daftar, tanpa download."
+
+#, elixir-autogen, elixir-format
+msgid "Recent"
+msgstr "Terakhir dimainkan"
+
+#, elixir-autogen, elixir-format
+msgid "Your recent games show here after you finish a game."
+msgstr "Game terakhirmu muncul di sini setelah kamu menyelesaikan satu game."
+
+#, elixir-autogen, elixir-format
+msgid "to see your recent games here."
+msgstr "untuk melihat game terakhirmu di sini."
+
+#, elixir-autogen, elixir-format
+msgid "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
+msgstr "Ketuk tiap cumi-cumi secepat mungkin — tapi jangan sampai salah! Sendiri atau melawan teman di satu papan."

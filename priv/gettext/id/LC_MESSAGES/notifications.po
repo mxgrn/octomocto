@@ -1,0 +1,64 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count}d"
+msgstr "%{count} hr"
+
+#, elixir-autogen, elixir-format
+msgid "%{count}h"
+msgstr "%{count} jam"
+
+#, elixir-autogen, elixir-format
+msgid "%{count}m"
+msgstr "%{count} mnt"
+
+#, elixir-autogen, elixir-format
+msgid "Follow back"
+msgstr "Ikuti balik"
+
+#, elixir-autogen, elixir-format
+msgid "Following"
+msgstr "Mengikuti"
+
+#, elixir-autogen, elixir-format
+msgid "No notifications yet. News about the site and new games show here."
+msgstr "Belum ada notifikasi. Kabar tentang situs dan game baru muncul di sini."
+
+#, elixir-autogen, elixir-format
+msgid "No notifications yet. When someone follows you, you see it here."
+msgstr "Belum ada notifikasi. Saat ada yang mengikutimu, kamu melihatnya di sini."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to see who follows you, and to get your notifications on all your devices."
+msgstr "Masuk untuk melihat siapa yang mengikutimu, dan untuk mendapat notifikasi di semua perangkatmu."
+
+#, elixir-autogen, elixir-format
+msgid "Someone"
+msgstr "Seseorang"
+
+#, elixir-autogen, elixir-format
+msgid "followed you"
+msgstr "mulai mengikutimu"
+
+#, elixir-autogen, elixir-format
+msgid "now"
+msgstr "baru saja"
+
+#, elixir-autogen, elixir-format
+msgid "Win it back"
+msgstr "Rebut kembali"
+
+#, elixir-autogen, elixir-format
+msgid "took your #1 place in %{game}"
+msgstr "merebut peringkat 1-mu di %{game}"

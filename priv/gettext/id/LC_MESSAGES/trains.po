@@ -1,0 +1,403 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} error"
+msgid_plural "%{count} errors"
+msgstr[0] "%{count} kesalahan"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} house."
+msgid_plural "%{count} houses."
+msgstr[0] "%{count} rumah."
+
+#, elixir-autogen, elixir-format
+msgid "%{count} per house"
+msgstr "%{count} per rumah"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} switch"
+msgid_plural "%{count} switches"
+msgstr[0] "%{count} wesel"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} train"
+msgid_plural "%{count} trains"
+msgstr[0] "%{count} kereta"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} train."
+msgid_plural "%{count} trains."
+msgstr[0] "%{count} kereta."
+
+#, elixir-autogen, elixir-format
+msgid "A train switching game: click the switches to send each train to the house with its colors."
+msgstr "Game kereta api untuk melatih fokus: klik wesel untuk mengarahkan tiap kereta ke rumah yang warnanya sama."
+
+#, elixir-autogen, elixir-format
+msgid "Back to the map"
+msgstr "Kembali ke peta"
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "Terbaik"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "Hasil terbaik"
+
+#, elixir-autogen, elixir-format
+msgid "Best: %{correct} of %{trains} home · %{pass} to pass"
+msgstr "Terbaik: %{correct} dari %{trains} sampai · %{pass} untuk lulus"
+
+#, elixir-autogen, elixir-format
+msgid "Campaign"
+msgstr "Kampanye"
+
+#, elixir-autogen, elixir-format
+msgid "Change settings"
+msgstr "Ubah pengaturan"
+
+#, elixir-autogen, elixir-format
+msgid "Choose the settings of the next game."
+msgstr "Pilih pengaturan game berikutnya."
+
+#, elixir-autogen, elixir-format
+msgid "Click the switches to send each train to the house with its colors."
+msgstr "Klik wesel untuk mengarahkan tiap kereta ke rumah yang warnanya sama."
+
+#, elixir-autogen, elixir-format
+msgid "Click the switches to send each train to the house with its colors. Similar to Train of Thought on Lumosity, alone or with up to 3 friends. Free, in your browser."
+msgstr "Game kereta api untuk melatih fokus dan konsentrasi: klik wesel untuk mengarahkan tiap kereta ke rumah yang warnanya sama. Sendiri atau mabar dengan sampai 3 teman. Gratis, langsung di browser."
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "Tersalin!"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "Salin link"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "Tidak bisa gabung ke game: {reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Each player owns %{count} switch."
+msgid_plural "Each player owns %{count} switches."
+msgstr[0] "Tiap pemain memegang %{count} wesel."
+
+#, elixir-autogen, elixir-format
+msgid "Easy"
+msgstr "Mudah"
+
+#, elixir-autogen, elixir-format
+msgid "Expert"
+msgstr "Ahli"
+
+#, elixir-autogen, elixir-format
+msgid "Free play"
+msgstr "Main bebas"
+
+#, elixir-autogen, elixir-format
+msgid "From 4 down to 2 seconds apart. The trains get very fast very early in the game."
+msgstr "Jeda dari 4 turun ke 2 detik. Kereta menjadi sangat cepat sejak awal game."
+
+#, elixir-autogen, elixir-format
+msgid "From 5 down to 3 seconds apart. The trains get fast early in the game."
+msgstr "Jeda dari 5 turun ke 3 detik. Kereta menjadi cepat sejak awal game."
+
+#, elixir-autogen, elixir-format
+msgid "Get %{pass} of %{trains} trains home to pass."
+msgstr "Antar %{pass} dari %{trains} kereta ke rumahnya untuk lulus."
+
+#, elixir-autogen, elixir-format
+msgid "Get 90% of the trains home to unlock the next level."
+msgstr "Antar 90% kereta ke rumahnya untuk membuka level berikutnya."
+
+#, elixir-autogen, elixir-format
+msgid "Good work."
+msgstr "Kerja bagus."
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "Sulit"
+
+#, elixir-autogen, elixir-format
+msgid "Highest level"
+msgstr "Level tertinggi"
+
+#, elixir-autogen, elixir-format
+msgid "Highest levels"
+msgstr "Level tertinggi"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "Gabung ke game…"
+
+#, elixir-autogen, elixir-format
+msgid "Level %{level}"
+msgstr "Level %{level}"
+
+#, elixir-autogen, elixir-format
+msgid "Level {level}"
+msgstr "Level {level}"
+
+#, elixir-autogen, elixir-format
+msgid "Level {level} done · {correct} of {total} trains got home."
+msgstr "Level {level} selesai · {correct} dari {total} kereta sampai di rumah."
+
+#, elixir-autogen, elixir-format
+msgid "Levels"
+msgstr "Level"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "Lobi"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "Menu"
+
+#, elixir-autogen, elixir-format
+msgid "New board"
+msgstr "Papan baru"
+
+#, elixir-autogen, elixir-format
+msgid "Next level"
+msgstr "Level berikutnya"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "Belum ada game."
+
+#, elixir-autogen, elixir-format
+msgid "Nobody has passed a level yet."
+msgstr "Belum ada yang lulus level."
+
+#, elixir-autogen, elixir-format
+msgid "Normal"
+msgstr "Normal"
+
+#, elixir-autogen, elixir-format
+msgid "Not enough trains got home"
+msgstr "Kereta yang sampai di rumah kurang banyak"
+
+#, elixir-autogen, elixir-format
+msgid "Or try {game}"
+msgstr "Atau coba {game}"
+
+#, elixir-autogen, elixir-format
+msgid "Pace"
+msgstr "Tempo"
+
+#, elixir-autogen, elixir-format
+msgid "Perfect!"
+msgstr "Sempurna!"
+
+#, elixir-autogen, elixir-format
+msgid "Play"
+msgstr "Main"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "Main lagi"
+
+#, elixir-autogen, elixir-format
+msgid "Play together. Each player owns some of the switches."
+msgstr "Main bersama. Tiap pemain memegang sebagian wesel."
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "Pemain"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "Privat"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "Publik"
+
+#, elixir-autogen, elixir-format
+msgid "Right on Track"
+msgstr "Right on Track"
+
+#, elixir-autogen, elixir-format
+msgid "Right on Track is a Train of Thought-like game. Lumosity and Train of Thought are trademarks of Lumos Labs. Octomocto is not affiliated with Lumos Labs."
+msgstr "Right on Track adalah game mirip Train of Thought. Lumosity dan Train of Thought adalah merek dagang Lumos Labs. Octomocto tidak berafiliasi dengan Lumos Labs."
+
+#, elixir-autogen, elixir-format
+msgid "Right on Track: a Train of Thought-Like Game"
+msgstr "Right on Track: Game Kereta Api untuk Melatih Fokus"
+
+#, elixir-autogen, elixir-format
+msgid "Send each train to the house with its colors."
+msgstr "Arahkan tiap kereta ke rumah yang warnanya sama."
+
+#, elixir-autogen, elixir-format
+msgid "Send each train to the house with its colors. You can flip only the switches in your color."
+msgstr "Arahkan tiap kereta ke rumah yang warnanya sama. Kamu hanya bisa mengubah wesel dengan warnamu."
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players."
+msgstr "Kirim link ke pemain lain."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Masuk"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to enable campaigns"
+msgstr "Masuk untuk mengaktifkan kampanye"
+
+#, elixir-autogen, elixir-format
+msgid "Starting..."
+msgstr "Memulai..."
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "Dukung pembuatnya"
+
+#, elixir-autogen, elixir-format
+msgid "Switches"
+msgstr "Wesel"
+
+#, elixir-autogen, elixir-format
+msgid "The pace tells how fast the trains come one after another."
+msgstr "Tempo menentukan seberapa cepat kereta datang satu demi satu."
+
+#, elixir-autogen, elixir-format
+msgid "The round ends when all trains have arrived. The score is the number of trains that got to the correct house."
+msgstr "Ronde berakhir saat semua kereta sudah tiba. Skornya adalah jumlah kereta yang sampai di rumah yang benar."
+
+#, elixir-autogen, elixir-format
+msgid "The tracks split at the switches. Click a switch to change its direction. A train follows the direction of each switch on its way."
+msgstr "Rel bercabang di wesel. Klik wesel untuk mengubah arahnya. Kereta mengikuti arah tiap wesel yang dilewatinya."
+
+#, elixir-autogen, elixir-format
+msgid "The trains come a bit faster and faster: from 8 down to 6 seconds apart."
+msgstr "Kereta datang sedikit demi sedikit lebih cepat: jeda dari 8 turun ke 6 detik."
+
+#, elixir-autogen, elixir-format
+msgid "The trains come faster and faster: from 6 down to 4 seconds apart."
+msgstr "Kereta datang makin lama makin cepat: jeda dari 6 turun ke 4 detik."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player changes the settings…"
+msgstr "Pemain {color} sedang mengubah pengaturan…"
+
+#, elixir-autogen, elixir-format
+msgid "Trains leave the station one at a time. Each train has the colors of one of the houses."
+msgstr "Kereta berangkat dari stasiun satu per satu. Tiap kereta punya warna salah satu rumah."
+
+#, elixir-autogen, elixir-format
+msgid "Trains per house"
+msgstr "Kereta per rumah"
+
+#, elixir-autogen, elixir-format
+msgid "Try again"
+msgstr "Coba lagi"
+
+#, elixir-autogen, elixir-format
+msgid "Try again with a new layout."
+msgstr "Coba lagi dengan susunan baru."
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "Matikan suara"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "Nyalakan suara"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "Visibilitas"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "Menunggu pemain"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "Penonton: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "With more players, each player owns some of the switches and can change only those."
+msgstr "Dengan lebih banyak pemain, tiap pemain memegang sebagian wesel dan hanya bisa mengubah wesel itu."
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "Kamu sedang menonton game ini."
+
+#, elixir-autogen, elixir-format
+msgid "You finished the campaign!"
+msgstr "Kamu menamatkan kampanye!"
+
+#, elixir-autogen, elixir-format
+msgid "You own all the switches."
+msgstr "Kamu memegang semua wesel."
+
+#, elixir-autogen, elixir-format
+msgid "Your progress is saved to your account."
+msgstr "Progresmu tersimpan di akunmu."
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "Hasilmu"
+
+#, elixir-autogen, elixir-format
+msgid "correct"
+msgstr "benar"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "untuk tampil di daftar"
+
+#, elixir-autogen, elixir-format
+msgid "train"
+msgstr "kereta"
+
+#, elixir-autogen, elixir-format
+msgid "{correct} of {total} trains got home"
+msgstr "{correct} dari {total} kereta sampai di rumah"
+
+#, elixir-autogen, elixir-format
+msgid "{correct} of {total} trains got home."
+msgstr "{correct} dari {total} kereta sampai di rumah."
+
+#, elixir-autogen, elixir-format
+msgid "{correct} of {total} trains got home. {pass} are needed."
+msgstr "{correct} dari {total} kereta sampai di rumah. Perlu {pass}."
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name} (kamu)"
+
+#, elixir-autogen, elixir-format
+msgid "{name} changes the settings…"
+msgstr "{name} sedang mengubah pengaturan…"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "{players} dari {needed} pemain sudah gabung"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in} untuk menyimpan skormu."
+
+#, elixir-autogen, elixir-format
+msgid "All %{count} level"
+msgid_plural "All %{count} levels"
+msgstr[0] "Semua %{count} level"

@@ -3,7 +3,7 @@ defmodule OctomoctoWeb.EchoLiveTest do
 
   import Phoenix.LiveViewTest
 
-  for locale <- ~w(de ru fr uk pl it es ja tr ar zh) do
+  for locale <- ~w(de ru fr uk pl it es ja tr ar zh id) do
     test "/#{locale}/echo shows Echo in the language", %{conn: conn} do
       {:ok, view, _html} = live(conn, "/#{unquote(locale)}/echo")
 

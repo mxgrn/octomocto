@@ -1,0 +1,579 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} card"
+msgid_plural "%{count} cards"
+msgstr[0] "%{count} kartu"
+
+#, elixir-autogen, elixir-format
+msgid "Accuracy"
+msgstr "Akurasi"
+
+#, elixir-autogen, elixir-format
+msgid "Accuracy {accuracy}"
+msgstr "Akurasi {accuracy}"
+
+#, elixir-autogen, elixir-format
+msgid "Animals"
+msgstr "Hewan"
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "Terbaik"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "Hasil terbaik"
+
+#, elixir-autogen, elixir-format
+msgid "Birds"
+msgstr "Burung"
+
+#, elixir-autogen, elixir-format
+msgid "Cards"
+msgstr "Kartu"
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "Tersalin!"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "Salin link"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "Tidak bisa gabung ke game: {reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Done!"
+msgstr "Selesai!"
+
+#, elixir-autogen, elixir-format
+msgid "Eighties"
+msgstr "Tahun 80-an"
+
+#, elixir-autogen, elixir-format
+msgid "Fairy Tales"
+msgstr "Dongeng"
+
+#, elixir-autogen, elixir-format
+msgid "Fewer cards"
+msgstr "Kurangi kartu"
+
+#, elixir-autogen, elixir-format
+msgid "Find 2 cards with the same image."
+msgstr "Cari 2 kartu dengan gambar yang sama."
+
+#, elixir-autogen, elixir-format
+msgid "Find 3 cards with the same image."
+msgstr "Cari 3 kartu dengan gambar yang sama."
+
+#, elixir-autogen, elixir-format
+msgid "Find the pairs of cards with the same image."
+msgstr "Cari pasangan kartu dengan gambar yang sama."
+
+#, elixir-autogen, elixir-format
+msgid "Find the triplets of cards with the same image."
+msgstr "Cari trio kartu dengan gambar yang sama."
+
+#, elixir-autogen, elixir-format
+msgid "Flags"
+msgstr "Bendera"
+
+#, elixir-autogen, elixir-format
+msgid "Flowers"
+msgstr "Bunga"
+
+#, elixir-autogen, elixir-format
+msgid "Halloween"
+msgstr "Halloween"
+
+#, elixir-autogen, elixir-format
+msgid "If they match, you get a point for each card, and you go again. If not, the next player goes."
+msgstr "Kalau cocok, kamu mendapat satu poin untuk tiap kartu, dan kamu main lagi. Kalau tidak, giliran pemain berikutnya."
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "Seri!"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "Gabung ke game…"
+
+#, elixir-autogen, elixir-format
+msgid "Look for"
+msgstr "Cari"
+
+#, elixir-autogen, elixir-format
+msgid "Memory"
+msgstr "Game Memori"
+
+#, elixir-autogen, elixir-format
+msgid "Multiplayer Memory Card Game"
+msgstr "Game Memori Online: Memory Game Multiplayer"
+
+#, elixir-autogen, elixir-format
+msgid "More cards"
+msgstr "Tambah kartu"
+
+#, elixir-autogen, elixir-format
+msgid "Music"
+msgstr "Musik"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "Belum ada game."
+
+#, elixir-autogen, elixir-format
+msgid "Or try {game}"
+msgstr "Atau coba {game}"
+
+#, elixir-autogen, elixir-format
+msgid "Pairs"
+msgstr "Pasangan"
+
+#, elixir-autogen, elixir-format
+msgid "Pairs One is now Octomocto. Your favorite Memory game (improved!) plus more games to play."
+msgstr "Pairs One sekarang menjadi Octomocto. Game Memory favoritmu (makin bagus!) plus game lain untuk dimainkan."
+
+#, elixir-autogen, elixir-format
+msgid "Pets"
+msgstr "Hewan peliharaan"
+
+#, elixir-autogen, elixir-format
+msgid "Play multiplayer Memory online with friends, or solo. Free, instant, no sign-up."
+msgstr "Main game memori online: cocokkan gambar sendiri atau mabar bareng teman. Gratis, langsung main, tanpa daftar."
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "Main lagi"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "Pemain"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "Privat"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "Publik"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "Ulangi game"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The game starts when all of them are in."
+msgstr "Kirim link ke pemain lain. Game dimulai saat semuanya sudah gabung."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Masuk"
+
+#, elixir-autogen, elixir-format
+msgid "Spring"
+msgstr "Musim semi"
+
+#, elixir-autogen, elixir-format
+msgid "The players take turns. The game starts when all players are in."
+msgstr "Pemain bermain bergiliran. Game dimulai saat semua pemain sudah gabung."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "Pemain {color} menang!"
+
+#, elixir-autogen, elixir-format
+msgid "Theme"
+msgstr "Tema"
+
+#, elixir-autogen, elixir-format
+msgid "Time {time}"
+msgstr "Waktu {time}"
+
+#, elixir-autogen, elixir-format
+msgid "Triplets"
+msgstr "Trio"
+
+#, elixir-autogen, elixir-format
+msgid "Turn over 2 cards at a time (3 for triplets) to find the cards with the same image."
+msgstr "Balik 2 kartu sekaligus (3 untuk trio) untuk mencari kartu dengan gambar yang sama."
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "Matikan suara"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "Nyalakan suara"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "Visibilitas"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "Menunggu pemain"
+
+#, elixir-autogen, elixir-format
+msgid "Whoever has the most points wins. Alone, clear the field as fast as you can."
+msgstr "Yang poinnya paling banyak menang. Kalau sendiri, kosongkan papan secepat mungkin."
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "Kamu sedang menonton game ini."
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "Kamu menang!"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "Hasilmu"
+
+#, elixir-autogen, elixir-format
+msgid "accuracy"
+msgstr "akurasi"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "waktu"
+
+#, elixir-autogen, elixir-format
+msgid "turn"
+msgstr "giliran"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name} (kamu)"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "{name} menang!"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "{players} dari {needed} pemain sudah gabung"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in} untuk menyimpan skormu."
+
+#, elixir-autogen, elixir-format
+msgid "Insects"
+msgstr "Serangga"
+
+#, elixir-autogen, elixir-format
+msgid "Monsters"
+msgstr "Monster"
+
+#, elixir-autogen, elixir-format
+msgid "Ocean"
+msgstr "Laut"
+
+#, elixir-autogen, elixir-format
+msgid "Desert"
+msgstr "Gurun"
+
+#, elixir-autogen, elixir-format
+msgid "Food"
+msgstr "Makanan"
+
+#, elixir-autogen, elixir-format
+msgid "Sushi"
+msgstr "Sushi"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "untuk tampil di daftar"
+
+#, elixir-autogen, elixir-format
+msgid "Cats"
+msgstr "Kucing"
+
+#, elixir-autogen, elixir-format
+msgid "Change settings"
+msgstr "Ubah pengaturan"
+
+#, elixir-autogen, elixir-format
+msgid "Choose the settings of the next game."
+msgstr "Pilih pengaturan game berikutnya."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player changes the settings…"
+msgstr "Pemain {color} sedang mengubah pengaturan…"
+
+#, elixir-autogen, elixir-format
+msgid "{name} changes the settings…"
+msgstr "{name} sedang mengubah pengaturan…"
+
+#, elixir-autogen, elixir-format
+msgid "Back to the map"
+msgstr "Kembali ke peta"
+
+#, elixir-autogen, elixir-format
+msgid "Campaign"
+msgstr "Kampanye"
+
+#, elixir-autogen, elixir-format
+msgid "Finish level %{level} with no errors first."
+msgstr "Selesaikan dulu level %{level} tanpa kesalahan."
+
+#, elixir-autogen, elixir-format
+msgid "Free play"
+msgstr "Main bebas"
+
+#, elixir-autogen, elixir-format
+msgid "Get 100% accuracy to unlock the next level."
+msgstr "Raih akurasi 100% untuk membuka level berikutnya."
+
+#, elixir-autogen, elixir-format
+msgid "Highest level"
+msgstr "Level tertinggi"
+
+#, elixir-autogen, elixir-format
+msgid "Highest levels"
+msgstr "Level tertinggi"
+
+#, elixir-autogen, elixir-format
+msgid "Level %{level}"
+msgstr "Level %{level}"
+
+#, elixir-autogen, elixir-format
+msgid "Level {level}"
+msgstr "Level {level}"
+
+#, elixir-autogen, elixir-format
+msgid "Level {level} done"
+msgstr "Level {level} selesai"
+
+#, elixir-autogen, elixir-format
+msgid "Levels"
+msgstr "Level"
+
+#, elixir-autogen, elixir-format
+msgid "Next level"
+msgstr "Level berikutnya"
+
+#, elixir-autogen, elixir-format
+msgid "Nobody has finished a level yet."
+msgstr "Belum ada yang menyelesaikan level."
+
+#, elixir-autogen, elixir-format
+msgid "Perfect!"
+msgstr "Sempurna!"
+
+#, elixir-autogen, elixir-format
+msgid "Play"
+msgstr "Main"
+
+#, elixir-autogen, elixir-format
+msgid "Random"
+msgstr "Acak"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to enable campaigns"
+msgstr "Masuk untuk mengaktifkan kampanye"
+
+#, elixir-autogen, elixir-format
+msgid "Starting..."
+msgstr "Memulai..."
+
+#, elixir-autogen, elixir-format
+msgid "Try again"
+msgstr "Coba lagi"
+
+#, elixir-autogen, elixir-format
+msgid "Wrong card!"
+msgstr "Kartu salah!"
+
+#, elixir-autogen, elixir-format
+msgid "You cleared {cleared} of {cards} cards."
+msgstr "Kamu membersihkan {cleared} dari {cards} kartu."
+
+#, elixir-autogen, elixir-format
+msgid "You finished the campaign!"
+msgstr "Kamu menamatkan kampanye!"
+
+#, elixir-autogen, elixir-format
+msgid "Your progress is saved to your account."
+msgstr "Progresmu tersimpan di akunmu."
+
+#, elixir-autogen, elixir-format
+msgid "best: %{cleared} of %{cards} cleared"
+msgstr "terbaik: %{cleared} dari %{cards} kartu"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "Penonton: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} bomb"
+msgid_plural "%{count} bombs"
+msgstr[0] "%{count} bom"
+
+#, elixir-autogen, elixir-format
+msgid "Bombs"
+msgstr "Bom"
+
+#, elixir-autogen, elixir-format
+msgid "Boom!"
+msgstr "Duar!"
+
+#, elixir-autogen, elixir-format
+msgid "Demine the field now: turn all other bombs. A wrong card puts you out."
+msgstr "Jinakkan papan sekarang: balik semua bom lainnya. Satu kartu salah, dan kamu gugur."
+
+#, elixir-autogen, elixir-format
+msgid "Deminer"
+msgstr "Penjinak bom"
+
+#, elixir-autogen, elixir-format
+msgid "None"
+msgstr "Tidak ada"
+
+#, elixir-autogen, elixir-format
+msgid "Out"
+msgstr "Gugur"
+
+#, elixir-autogen, elixir-format
+msgid "The demining failed: the last card was not a bomb."
+msgstr "Penjinakan gagal: kartu terakhir bukan bom."
+
+#, elixir-autogen, elixir-format
+msgid "The field wasn't demined."
+msgstr "Papan tidak berhasil dijinakkan."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player demines the field…"
+msgstr "Pemain {color} sedang menjinakkan papan…"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player found the last bomb and can demine the field…"
+msgstr "Pemain {color} menemukan bom terakhir dan bisa menjinakkan papan…"
+
+#, elixir-autogen, elixir-format
+msgid "Turn a bomb that was seen, and you are out. Turn all bombs in one go to demine the field."
+msgstr "Balik bom yang sudah pernah terlihat, dan kamu gugur. Balik semua bom sekaligus untuk menjinakkan papan."
+
+#, elixir-autogen, elixir-format
+msgid "You demined the field!"
+msgstr "Kamu menjinakkan papan!"
+
+#, elixir-autogen, elixir-format
+msgid "You found the last bomb! Turn another bomb now to demine the field, or any other card to play on."
+msgstr "Kamu menemukan bom terakhir! Balik bom lain sekarang untuk menjinakkan papan, atau kartu lain untuk lanjut main."
+
+#, elixir-autogen, elixir-format
+msgid "You turned a bomb that was seen."
+msgstr "Kamu membalik bom yang sudah pernah terlihat."
+
+#, elixir-autogen, elixir-format
+msgid "bombs"
+msgstr "bom"
+
+#, elixir-autogen, elixir-format
+msgid "demining"
+msgstr "penjinakan"
+
+#, elixir-autogen, elixir-format
+msgid "{name} demines the field…"
+msgstr "{name} sedang menjinakkan papan…"
+
+#, elixir-autogen, elixir-format
+msgid "{name} found the last bomb and can demine the field…"
+msgstr "{name} menemukan bom terakhir dan bisa menjinakkan papan…"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "Dukung pembuatnya"
+
+#, elixir-autogen, elixir-format
+msgid "Turn a bomb that was seen, and you are out."
+msgstr "Balik bom yang sudah pernah terlihat, dan kamu gugur."
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "Lobi"
+
+#, elixir-autogen, elixir-format
+msgid "Add bombs to make the game harder."
+msgstr "Tambah bom supaya game lebih sulit."
+
+#, elixir-autogen, elixir-format
+msgid "Clear the board as fast as you can."
+msgstr "Bersihkan papan secepat mungkin."
+
+#, elixir-autogen, elixir-format
+msgid "A new theme for each game."
+msgstr "Tema baru di tiap game."
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "Menu"
+
+#, elixir-autogen, elixir-format
+msgid "The classic card game: turn over the cards and find the ones that match."
+msgstr "Game kartu klasik: balik kartu dan cocokkan gambar yang sama."
+
+#, elixir-autogen, elixir-format
+msgid "All %{count} level"
+msgid_plural "All %{count} levels"
+msgstr[0] "Semua %{count} level"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 26"
+msgstr "Natal 26"
+
+#, elixir-autogen, elixir-format
+msgid "Local"
+msgstr "Lokal"
+
+#, elixir-autogen, elixir-format
+msgid "The players take turns."
+msgstr "Pemain bermain bergiliran."
+
+#, elixir-autogen, elixir-format
+msgid "Change the name"
+msgstr "Ubah nama"
+
+#, elixir-autogen, elixir-format
+msgid "Christmas 27"
+msgstr "Natal 27"
+
+#, elixir-autogen, elixir-format
+msgid "Children's Day"
+msgstr "Hari Anak"
+
+#, elixir-autogen, elixir-format
+msgid "Valentine's Day"
+msgstr "Hari Valentine"
+
+#, elixir-autogen, elixir-format
+msgid "Snowflakes"
+msgstr "Kepingan salju"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "Sulit"
+
+#, elixir-autogen, elixir-format
+msgid "Butterflies"
+msgstr "Kupu-kupu"
+
+#, elixir-autogen, elixir-format
+msgid "Japan"
+msgstr "Jepang"

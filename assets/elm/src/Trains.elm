@@ -2090,6 +2090,9 @@ pluralForm locale n =
         "zh" ->
             0
 
+        "id" ->
+            0
+
         _ ->
             boolToInt (n /= 1)
 

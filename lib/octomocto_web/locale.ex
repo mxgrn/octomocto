@@ -27,7 +27,8 @@ defmodule OctomoctoWeb.Locale do
     "ja" => "日本語",
     "tr" => "Türkçe",
     "ar" => "العربية",
-    "zh" => "繁體中文"
+    "zh" => "繁體中文",
+    "id" => "Bahasa Indonesia"
   }
 
   # The value of the `lang` and `hreflang` attributes. The Portuguese
@@ -46,7 +47,8 @@ defmodule OctomoctoWeb.Locale do
     "ja" => "ja",
     "tr" => "tr",
     "ar" => "ar",
-    "zh" => "zh-Hant"
+    "zh" => "zh-Hant",
+    "id" => "id"
   }
 
   # The languages that are written from right to left
@@ -65,7 +67,8 @@ defmodule OctomoctoWeb.Locale do
     "ja" => ["memory", "echo", "set", "trains", "whack"],
     "tr" => ["memory", "echo", "set", "trains", "whack"],
     "ar" => ["memory", "echo", "set", "trains", "whack"],
-    "zh" => ["memory", "echo", "set", "trains", "whack"]
+    "zh" => ["memory", "echo", "set", "trains", "whack"],
+    "id" => ["memory", "echo", "set", "trains", "whack"]
   }
 
   def init(locale), do: locale
@@ -179,7 +182,9 @@ defmodule OctomoctoWeb.Locale do
 
   @ar_months ~w(يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر)
 
-  @doc "A short date in the language of the process, for example \"Oct 17\", \"17 de out.\", \"17. Okt.\", \"17 окт.\", \"17 oct.\", \"17 жовт.\", \"17 paź.\", \"17 ott.\", \"17 oct.\", \"10月17日\", \"17 Eki\" or \"17 أكتوبر\"."
+  @id_months ~w(Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des)
+
+  @doc "A short date in the language of the process, for example \"Oct 17\", \"17 de out.\", \"17. Okt.\", \"17 окт.\", \"17 oct.\", \"17 жовт.\", \"17 paź.\", \"17 ott.\", \"17 oct.\", \"10月17日\", \"17 Eki\", \"17 أكتوبر\" or \"17 Okt\"."
   def short_date(date) do
     case Gettext.get_locale(OctomoctoWeb.Gettext) do
       "pt" ->
@@ -216,6 +221,9 @@ defmodule OctomoctoWeb.Locale do
 
       "ar" ->
         Calendar.strftime(date, "%-d %b", abbreviated_month_names: &Enum.at(@ar_months, &1 - 1))
+
+      "id" ->
+        Calendar.strftime(date, "%-d %b", abbreviated_month_names: &Enum.at(@id_months, &1 - 1))
 
       _ ->
         Calendar.strftime(date, "%b %-d")
