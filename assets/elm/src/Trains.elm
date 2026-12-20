@@ -2093,6 +2093,9 @@ pluralForm locale n =
         "id" ->
             0
 
+        "ko" ->
+            0
+
         _ ->
             boolToInt (n /= 1)
 

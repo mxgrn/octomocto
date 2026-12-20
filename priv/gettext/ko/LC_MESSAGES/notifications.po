@@ -1,0 +1,64 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count}d"
+msgstr "%{count}일"
+
+#, elixir-autogen, elixir-format
+msgid "%{count}h"
+msgstr "%{count}시간"
+
+#, elixir-autogen, elixir-format
+msgid "%{count}m"
+msgstr "%{count}분"
+
+#, elixir-autogen, elixir-format
+msgid "Follow back"
+msgstr "맞팔로우"
+
+#, elixir-autogen, elixir-format
+msgid "Following"
+msgstr "팔로잉"
+
+#, elixir-autogen, elixir-format
+msgid "No notifications yet. News about the site and new games show here."
+msgstr "아직 알림이 없어요. 사이트 소식과 새 게임이 여기에 표시돼요."
+
+#, elixir-autogen, elixir-format
+msgid "No notifications yet. When someone follows you, you see it here."
+msgstr "아직 알림이 없어요. 누군가 나를 팔로우하면 여기에 표시돼요."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in to see who follows you, and to get your notifications on all your devices."
+msgstr "로그인하면 누가 나를 팔로우하는지 볼 수 있고, 모든 기기에서 알림을 받을 수 있어요."
+
+#, elixir-autogen, elixir-format
+msgid "Someone"
+msgstr "익명"
+
+#, elixir-autogen, elixir-format
+msgid "followed you"
+msgstr "님이 나를 팔로우했어요"
+
+#, elixir-autogen, elixir-format
+msgid "now"
+msgstr "방금"
+
+#, elixir-autogen, elixir-format
+msgid "Win it back"
+msgstr "되찾기"
+
+#, elixir-autogen, elixir-format
+msgid "took your #1 place in %{game}"
+msgstr "님이 %{game} 1위 자리를 가져갔어요"

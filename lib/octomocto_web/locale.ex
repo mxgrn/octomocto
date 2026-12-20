@@ -28,7 +28,8 @@ defmodule OctomoctoWeb.Locale do
     "tr" => "Türkçe",
     "ar" => "العربية",
     "zh" => "繁體中文",
-    "id" => "Bahasa Indonesia"
+    "id" => "Bahasa Indonesia",
+    "ko" => "한국어"
   }
 
   # The value of the `lang` and `hreflang` attributes. The Portuguese
@@ -48,7 +49,8 @@ defmodule OctomoctoWeb.Locale do
     "tr" => "tr",
     "ar" => "ar",
     "zh" => "zh-Hant",
-    "id" => "id"
+    "id" => "id",
+    "ko" => "ko"
   }
 
   # The languages that are written from right to left
@@ -68,7 +70,8 @@ defmodule OctomoctoWeb.Locale do
     "tr" => ["memory", "echo", "set", "trains", "whack"],
     "ar" => ["memory", "echo", "set", "trains", "whack"],
     "zh" => ["memory", "echo", "set", "trains", "whack"],
-    "id" => ["memory", "echo", "set", "trains", "whack"]
+    "id" => ["memory", "echo", "set", "trains", "whack"],
+    "ko" => ["memory", "echo", "set", "trains", "whack"]
   }
 
   def init(locale), do: locale
@@ -184,7 +187,7 @@ defmodule OctomoctoWeb.Locale do
 
   @id_months ~w(Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des)
 
-  @doc "A short date in the language of the process, for example \"Oct 17\", \"17 de out.\", \"17. Okt.\", \"17 окт.\", \"17 oct.\", \"17 жовт.\", \"17 paź.\", \"17 ott.\", \"17 oct.\", \"10月17日\", \"17 Eki\", \"17 أكتوبر\" or \"17 Okt\"."
+  @doc "A short date in the language of the process, for example \"Oct 17\", \"17 de out.\", \"17. Okt.\", \"17 окт.\", \"17 oct.\", \"17 жовт.\", \"17 paź.\", \"17 ott.\", \"17 oct.\", \"10月17日\", \"17 Eki\", \"17 أكتوبر\", \"17 Okt\" or \"10월 17일\"."
   def short_date(date) do
     case Gettext.get_locale(OctomoctoWeb.Gettext) do
       "pt" ->
@@ -224,6 +227,9 @@ defmodule OctomoctoWeb.Locale do
 
       "id" ->
         Calendar.strftime(date, "%-d %b", abbreviated_month_names: &Enum.at(@id_months, &1 - 1))
+
+      "ko" ->
+        Calendar.strftime(date, "%-m월 %-d일")
 
       _ ->
         Calendar.strftime(date, "%b %-d")

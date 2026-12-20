@@ -71,6 +71,10 @@ defmodule OctomoctoWeb.Router do
     plug OctomoctoWeb.Locale, "id"
   end
 
+  pipeline :korean do
+    plug OctomoctoWeb.Locale, "ko"
+  end
+
   pipeline :api do
     plug :accepts, ["json"]
   end
@@ -171,7 +175,8 @@ defmodule OctomoctoWeb.Router do
         tr: :turkish,
         ar: :arabic,
         zh: :chinese,
-        id: :indonesian
+        id: :indonesian,
+        ko: :korean
       ] do
     scope "/#{locale}", OctomoctoWeb do
       pipe_through [:browser, language, :store_return_to_for_guest, :mark_guest_seen]
@@ -761,6 +766,52 @@ defmodule OctomoctoWeb.Router do
         OctomoctoWeb.Notices,
         OctomoctoWeb.UnreadNotifications,
         {OctomoctoWeb.Locale, "id"}
+      ] do
+      live "/", HomeLive
+      live "/memory", MemoryLive, :index
+      live "/memory/campaign", MemoryLive, :campaign
+      live "/memory/lobby", MemoryLive, :lobby
+      live "/echo", EchoLive, :index
+      live "/echo/lobby", EchoLive, :lobby
+      live "/set", SetGameLive, :index
+      live "/set/lobby", SetGameLive, :lobby
+      live "/trains", TrainsLive, :index
+      live "/trains/campaign", TrainsLive, :campaign
+      live "/trains/lobby", TrainsLive, :lobby
+      live "/whack", WhackLive, :index
+      live "/whack/lobby", WhackLive, :lobby
+    end
+
+    # After the live routes, so that "campaign" and "lobby" are not game ids
+    get "/memory/:id", MemoryController, :show
+    get "/echo/:id", EchoController, :show
+    get "/set/:id", SetGameController, :show
+    get "/trains/:id", TrainsController, :show
+    get "/whack/:id", WhackController, :show
+
+    get "/donate", PageController, :donate
+    get "/faq", PageController, :faq
+    get "/signin", UserSessionController, :new
+    get "/reauth", UserSessionController, :reauth
+    post "/signin", UserSessionController, :create
+
+    get "/*path", LocaleController, :english
+  end
+
+  # The pages in Korean, the same as the pages in Portuguese
+  scope "/ko", OctomoctoWeb do
+    pipe_through [:browser, :korean]
+
+    live_session :korean,
+      on_mount: [
+        {OctomoctoWeb.UserAuth, :mount_current_scope},
+        OctomoctoWeb.GamesPlayed,
+        OctomoctoWeb.GuestName,
+        OctomoctoWeb.Visitors,
+        OctomoctoWeb.OnlineUsers,
+        OctomoctoWeb.Notices,
+        OctomoctoWeb.UnreadNotifications,
+        {OctomoctoWeb.Locale, "ko"}
       ] do
       live "/", HomeLive
       live "/memory", MemoryLive, :index

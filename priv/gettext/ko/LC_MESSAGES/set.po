@@ -1,0 +1,471 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} %{color} %{shading} diamond"
+msgid_plural "%{count} %{color} %{shading} diamonds"
+msgstr[0] "%{color} %{shading} 마름모 %{count}개"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} %{color} %{shading} oval"
+msgid_plural "%{count} %{color} %{shading} ovals"
+msgstr[0] "%{color} %{shading} 타원 %{count}개"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} %{color} %{shading} squiggle"
+msgid_plural "%{count} %{color} %{shading} squiggles"
+msgstr[0] "%{color} %{shading} 물결 %{count}개"
+
+#, elixir-autogen, elixir-format
+msgid "27 cards, one feature is the same."
+msgstr "카드 27장, 한 가지 속성이 모두 같아요."
+
+#, elixir-autogen, elixir-format
+msgid "A set is 3 cards where each feature is the same on all 3 cards, or different on all 3 cards."
+msgstr "세트는 각 속성이 3장 모두 같거나 3장 모두 다른 카드 3장이에요."
+
+#, elixir-autogen, elixir-format
+msgid "All 81 cards."
+msgstr "카드 81장 전부."
+
+#, elixir-autogen, elixir-format
+msgid "All players look at the same table. The first player who claims a set gets the point."
+msgstr "모든 플레이어가 같은 테이블을 봐요. 세트를 먼저 가져간 플레이어가 점수를 얻어요."
+
+#, elixir-autogen, elixir-format
+msgid "All players race on the same table. The game starts when all players are in."
+msgstr "모든 플레이어가 같은 테이블에서 속도를 겨뤄요. 모든 플레이어가 들어오면 게임이 시작돼요."
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "최고"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "최고 기록"
+
+#, elixir-autogen, elixir-format
+msgid "Change settings"
+msgstr "설정 변경"
+
+#, elixir-autogen, elixir-format
+msgid "Choose the settings of the next game."
+msgstr "다음 게임의 설정을 선택하세요."
+
+#, elixir-autogen, elixir-format
+msgid "Click 3 cards to claim a set. A correct set goes off the table, and new cards take its place. A wrong set changes nothing."
+msgstr "카드 3장을 눌러 세트를 가져가세요. 맞는 세트는 테이블에서 사라지고 새 카드가 그 자리를 채워요. 틀린 세트는 아무 일도 일어나지 않아요."
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "복사했어요!"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "링크 복사"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "게임에 참여하지 못했어요: {reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Done!"
+msgstr "완료!"
+
+#, elixir-autogen, elixir-format
+msgid "Each card has 4 features: the number of shapes (1, 2 or 3), the shape (diamond, oval or squiggle), the shading (solid, striped or open) and the color (red, green or purple)."
+msgstr "카드에는 4가지 속성이 있어요: 도형의 개수(1, 2, 3), 모양(마름모, 타원, 물결), 채우기(꽉 찬 것, 줄무늬, 속 빈 것), 색(빨간색, 초록색, 보라색)."
+
+#, elixir-autogen, elixir-format
+msgid "Each of them has 1 shape"
+msgstr "세 장 모두 도형이 1개예요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them has 2 shapes"
+msgstr "세 장 모두 도형이 2개예요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them has 3 shapes"
+msgstr "세 장 모두 도형이 3개예요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them has a different color"
+msgstr "세 장 모두 색이 달라요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them has a different number of shapes"
+msgstr "세 장 모두 도형의 개수가 달라요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them has a different shading"
+msgstr "세 장 모두 채우기가 달라요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them has a different shape"
+msgstr "세 장 모두 모양이 달라요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them has the diamond shape"
+msgstr "세 장 모두 마름모예요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them has the oval shape"
+msgstr "세 장 모두 타원이에요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them has the squiggle shape"
+msgstr "세 장 모두 물결이에요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them is green"
+msgstr "세 장 모두 초록색이에요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them is open"
+msgstr "세 장 모두 속이 비었어요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them is purple"
+msgstr "세 장 모두 보라색이에요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them is red"
+msgstr "세 장 모두 빨간색이에요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them is solid"
+msgstr "세 장 모두 꽉 찼어요"
+
+#, elixir-autogen, elixir-format
+msgid "Each of them is striped"
+msgstr "세 장 모두 줄무늬예요"
+
+#, elixir-autogen, elixir-format
+msgid "Easy"
+msgstr "쉬움"
+
+#, elixir-autogen, elixir-format
+msgid "Find 3 cards where each feature is all the same or all different."
+msgstr "각 속성이 모두 같거나 모두 다른 카드 3장을 찾으세요."
+
+#, elixir-autogen, elixir-format
+msgid "For example, 1 red solid diamond, 2 red striped ovals and 3 red open squiggles are a set: the color is the same on all cards, and the number, the shape and the shading are different on all cards."
+msgstr "예를 들어 빨간색 꽉 찬 마름모 1개, 빨간색 줄무늬 타원 2개, 빨간색 속 빈 물결 3개는 세트예요. 색은 모든 카드에서 같고, 개수와 모양과 채우기는 모든 카드에서 다르기 때문이에요."
+
+#, elixir-autogen, elixir-format
+msgid "Hint"
+msgstr "힌트"
+
+#, elixir-autogen, elixir-format
+msgid "In the easy mode, the deck has only 27 cards. One feature is the same on all of them, for example the color. The game picks this feature and its value at random."
+msgstr "쉬움 모드에서는 덱에 카드가 27장뿐이에요. 모든 카드에서 한 가지 속성(예: 색)이 같아요. 어떤 속성과 값이 될지는 게임이 무작위로 정해요."
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "무승부!"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "게임에 참여하는 중…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "로비"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "메뉴"
+
+#, elixir-autogen, elixir-format
+msgid "Mode"
+msgstr "모드"
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "새 게임"
+
+#, elixir-autogen, elixir-format
+msgid "Next hint"
+msgstr "다음 힌트"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "아직 게임이 없어요."
+
+#, elixir-autogen, elixir-format
+msgid "No more hints"
+msgstr "힌트가 더 없어요"
+
+#, elixir-autogen, elixir-format
+msgid "Normal"
+msgstr "보통"
+
+#, elixir-autogen, elixir-format
+msgid "Or try {game}"
+msgstr "{game}도 해 보세요"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "다시 하기"
+
+#, elixir-autogen, elixir-format
+msgid "Play the Set card game online: find 3 cards where each feature is all the same or all different. Solo against the clock or race up to 3 friends. Free."
+msgstr "카드 퍼즐 게임 Set(세트)을 온라인 보드게임으로 즐겨 보세요. 각 속성이 모두 같거나 모두 다른 카드 3장을 찾으면 돼요. 혼자 시간에 도전하거나 최대 3명의 친구와 겨뤄 보세요. 무료."
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "플레이어"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "비공개"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "공개"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "게임 다시 시작"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The game starts when all of them are in."
+msgstr "다른 플레이어에게 링크를 보내세요. 모두 들어오면 게임이 시작돼요."
+
+#, elixir-autogen, elixir-format
+msgid "Set"
+msgstr "Set"
+
+#, elixir-autogen, elixir-format
+msgid "Set Card Game Online: Solo or Multiplayer"
+msgstr "Set 온라인 보드게임: 혼자서도 친구와도 즐기는 카드 퍼즐 게임"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "로그인"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "개발자 후원하기"
+
+#, elixir-autogen, elixir-format
+msgid "The Set card game: find 3 cards where each feature is all the same or all different."
+msgstr "카드 게임 Set: 각 속성이 모두 같거나 모두 다른 카드 3장을 찾으세요."
+
+#, elixir-autogen, elixir-format
+msgid "The game ends when the deck is empty and the table has no set. Alone, find all sets as fast as you can. With other players, find the most sets."
+msgstr "덱이 비고 테이블에 세트가 없으면 게임이 끝나요. 혼자일 때는 최대한 빨리 모든 세트를 찾으세요. 다른 플레이어와 할 때는 세트를 가장 많이 찾으세요."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player changes the settings…"
+msgstr "{color} 플레이어가 설정을 변경하는 중…"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "{color} 플레이어 승리!"
+
+#, elixir-autogen, elixir-format
+msgid "Time {time}"
+msgstr "시간 {time}"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "소리 끄기"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "소리 켜기"
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are green, but one is purple."
+msgstr "두 장은 초록색인데 한 장은 보라색이에요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are green, but one is red."
+msgstr "두 장은 초록색인데 한 장은 빨간색이에요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are open, but one is solid."
+msgstr "두 장은 속이 비었는데 한 장은 꽉 찼어요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are open, but one is striped."
+msgstr "두 장은 속이 비었는데 한 장은 줄무늬예요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are purple, but one is green."
+msgstr "두 장은 보라색인데 한 장은 초록색이에요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are purple, but one is red."
+msgstr "두 장은 보라색인데 한 장은 빨간색이에요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are red, but one is green."
+msgstr "두 장은 빨간색인데 한 장은 초록색이에요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are red, but one is purple."
+msgstr "두 장은 빨간색인데 한 장은 보라색이에요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are solid, but one is open."
+msgstr "두 장은 꽉 찼는데 한 장은 속이 비었어요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are solid, but one is striped."
+msgstr "두 장은 꽉 찼는데 한 장은 줄무늬예요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are striped, but one is open."
+msgstr "두 장은 줄무늬인데 한 장은 속이 비었어요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards are striped, but one is solid."
+msgstr "두 장은 줄무늬인데 한 장은 꽉 찼어요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have 1 shape, but one has 2 shapes."
+msgstr "두 장은 도형이 1개인데 한 장은 2개예요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have 1 shape, but one has 3 shapes."
+msgstr "두 장은 도형이 1개인데 한 장은 3개예요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have 2 shapes, but one has 1 shape."
+msgstr "두 장은 도형이 2개인데 한 장은 1개예요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have 2 shapes, but one has 3 shapes."
+msgstr "두 장은 도형이 2개인데 한 장은 3개예요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have 3 shapes, but one has 1 shape."
+msgstr "두 장은 도형이 3개인데 한 장은 1개예요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have 3 shapes, but one has 2 shapes."
+msgstr "두 장은 도형이 3개인데 한 장은 2개예요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have diamonds, but one has ovals."
+msgstr "두 장은 마름모인데 한 장은 타원이에요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have diamonds, but one has squiggles."
+msgstr "두 장은 마름모인데 한 장은 물결이에요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have ovals, but one has diamonds."
+msgstr "두 장은 타원인데 한 장은 마름모예요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have ovals, but one has squiggles."
+msgstr "두 장은 타원인데 한 장은 물결이에요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have squiggles, but one has diamonds."
+msgstr "두 장은 물결인데 한 장은 마름모예요."
+
+#, elixir-autogen, elixir-format
+msgid "Two cards have squiggles, but one has ovals."
+msgstr "두 장은 물결인데 한 장은 타원이에요."
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "공개 범위"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "플레이어를 기다리는 중"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "관전자: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "When the table has no set, 3 more cards come from the deck."
+msgstr "테이블에 세트가 없으면 덱에서 카드 3장이 더 나와요."
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "이 게임을 관전하고 있어요."
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "승리!"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "내 기록"
+
+#, elixir-autogen, elixir-format
+msgid "deck"
+msgstr "덱"
+
+#, elixir-autogen, elixir-format
+msgid "green"
+msgstr "초록색"
+
+#, elixir-autogen, elixir-format
+msgid "last set"
+msgstr "직전 세트"
+
+#, elixir-autogen, elixir-format
+msgid "open"
+msgstr "속 빈"
+
+#, elixir-autogen, elixir-format
+msgid "purple"
+msgstr "보라색"
+
+#, elixir-autogen, elixir-format
+msgid "red"
+msgstr "빨간색"
+
+#, elixir-autogen, elixir-format
+msgid "solid"
+msgstr "꽉 찬"
+
+#, elixir-autogen, elixir-format
+msgid "striped"
+msgstr "줄무늬"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "시간"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "하고 순위에 올라 보세요"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name} (나)"
+
+#, elixir-autogen, elixir-format
+msgid "{name} changes the settings…"
+msgstr "{name}: 설정을 변경하는 중…"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "{name} 승리!"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "참여 인원: {players}/{needed}명"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in}하고 점수를 저장하세요."

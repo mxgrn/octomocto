@@ -1,0 +1,152 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "A Dobble-like game: any two cards have exactly one symbol in common. Spot it first."
+msgstr "도블과 비슷한 게임: 어떤 카드 두 장이든 같은 그림이 딱 하나 있어요. 먼저 찾아보세요."
+
+#, elixir-autogen, elixir-format
+msgid "A Simon-like game: repeat the sequence of colored pads. With friends, each player adds a pad."
+msgstr "사이먼 같은 순서 기억 게임: 색깔 패드가 켜지는 순서를 따라 하세요. 친구와 할 때는 한 명씩 패드를 하나 추가해요."
+
+#, elixir-autogen, elixir-format
+msgid "All games"
+msgstr "모든 게임"
+
+#, elixir-autogen, elixir-format
+msgid "Attention"
+msgstr "집중력"
+
+#, elixir-autogen, elixir-format
+msgid "Click the switches to send each train to the house with its colors."
+msgstr "선로 전환기를 눌러 기차를 같은 색 집으로 보내세요."
+
+#, elixir-autogen, elixir-format
+msgid "Eat the squares but keep away from the red ones, with up to 3 friends in one field."
+msgstr "네모를 먹되 빨간 네모는 피하세요. 한 필드에서 최대 3명의 친구와 함께해요."
+
+#, elixir-autogen, elixir-format
+msgid "Fill the same sudoku with your friends. The first player to put the correct digit gets the point."
+msgstr "친구들과 같은 스도쿠를 채워 보세요. 올바른 숫자를 먼저 넣은 플레이어가 점수를 얻어요."
+
+#, elixir-autogen, elixir-format
+msgid "Filter games"
+msgstr "게임 필터"
+
+#, elixir-autogen, elixir-format
+msgid "Find 3 cards where each feature is all the same or all different. Race your friends."
+msgstr "각 속성이 모두 같거나 모두 다른 카드 3장을 찾으세요. 친구와 속도를 겨뤄 보세요."
+
+#, elixir-autogen, elixir-format
+msgid "Find the cards with the same image. Play alone against the clock, or take turns."
+msgstr "같은 그림의 카드를 찾으세요. 혼자 시간에 도전하거나, 번갈아 가며 플레이해요."
+
+#, elixir-autogen, elixir-format
+msgid "Find the numbers in order. The first player to click the next number gets the point."
+msgstr "숫자를 순서대로 찾으세요. 다음 숫자를 먼저 누른 플레이어가 점수를 얻어요."
+
+#, elixir-autogen, elixir-format
+msgid "Friends online"
+msgstr "접속 중인 친구"
+
+#, elixir-autogen, elixir-format
+msgid "Logic"
+msgstr "논리"
+
+#, elixir-autogen, elixir-format
+msgid "Memory"
+msgstr "기억력"
+
+#, elixir-autogen, elixir-format
+msgid "Most popular"
+msgstr "인기"
+
+#, elixir-autogen, elixir-format
+msgid "No friends online. You become friends when you finish a game from a link that one of you shared."
+msgstr "접속 중인 친구가 없어요. 둘 중 한 명이 공유한 링크로 게임을 끝까지 하면 친구가 돼요."
+
+#, elixir-autogen, elixir-format
+msgid "On the %{game} page"
+msgstr "%{game} 페이지에 있음"
+
+#, elixir-autogen, elixir-format
+msgid "Online"
+msgstr "접속 중"
+
+#, elixir-autogen, elixir-format
+msgid "Playing %{game}"
+msgstr "%{game} 플레이 중"
+
+#, elixir-autogen, elixir-format
+msgid "Remove pairs of free tiles from the Turtle. With friends, the first to take a pair gets the point."
+msgstr "'거북이' 배치에서 자유로운 패를 짝지어 없애세요. 친구와 할 때는 짝을 먼저 가져간 사람이 점수를 얻어요."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "로그인"
+
+#, elixir-autogen, elixir-format
+msgid "Sound for new games"
+msgstr "새 게임 알림음"
+
+#, elixir-autogen, elixir-format
+msgid "Speed"
+msgstr "스피드"
+
+#, elixir-autogen, elixir-format
+msgid "The classic Schulte table: find the numbers in order on a square grid, with your eyes on the center."
+msgstr "클래식 슐테 테이블: 시선을 가운데에 두고, 정사각형 격자에서 숫자를 순서대로 찾으세요."
+
+#, elixir-autogen, elixir-format
+msgid "Tiles light up for a moment. Click the tiles that were lit. With friends, make one pattern in turns."
+msgstr "타일이 잠깐 빛나요. 빛났던 타일을 누르세요. 친구와 할 때는 번갈아 가며 하나의 패턴을 만들어요."
+
+#, elixir-autogen, elixir-format
+msgid "Trending now"
+msgstr "지금 인기"
+
+#, elixir-autogen, elixir-format
+msgid "Watching %{game}"
+msgstr "%{game} 관전 중"
+
+#, elixir-autogen, elixir-format
+msgid "What are we playing today?"
+msgstr "오늘은 뭐 하고 놀까요?"
+
+#, elixir-autogen, elixir-format
+msgid "to see when your friends are online. You become friends when you finish a game from a link that one of you shared."
+msgstr "하면 친구가 접속 중일 때 알 수 있어요. 둘 중 한 명이 공유한 링크로 게임을 끝까지 하면 친구가 돼요."
+
+#, elixir-autogen, elixir-format
+msgid "Multiplayer brain games: play with friends or solo"
+msgstr "멀티 두뇌 게임: 친구랑 같이, 또는 혼자서"
+
+#, elixir-autogen, elixir-format
+msgid "Free online brain games for memory, logic and speed. Play every game alone or with up to 3 friends: no sign-up, nothing to install."
+msgstr "기억력, 논리력, 순발력을 키우는 무료 온라인 두뇌 게임. 모든 게임을 혼자서, 또는 2인용부터 4인용까지 친구랑 같이 하는 멀티 게임으로 즐길 수 있어요. 가입도 설치도 필요 없어요."
+
+#, elixir-autogen, elixir-format
+msgid "Recent"
+msgstr "최근"
+
+#, elixir-autogen, elixir-format
+msgid "Your recent games show here after you finish a game."
+msgstr "게임을 끝까지 하면 최근 게임이 여기에 표시돼요."
+
+#, elixir-autogen, elixir-format
+msgid "to see your recent games here."
+msgstr "하면 최근 게임이 여기에 표시돼요."
+
+#, elixir-autogen, elixir-format
+msgid "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
+msgstr "오징어를 최대한 빨리 터치하세요. 하지만 실수는 금물! 혼자서도, 친구와 한 판에서 겨뤄도 좋아요."

@@ -59,7 +59,7 @@ defmodule OctomoctoWeb.TrainsLiveTest do
     assert %{pace: "hard", needed: 2, public: true, editing: nil} = Store.read(id)
   end
 
-  for locale <- ~w(pt de ru fr uk pl it es ja tr ar zh id) do
+  for locale <- ~w(pt de ru fr uk pl it es ja tr ar zh id ko) do
     test "/#{locale}/trains shows Right on Track in the language", %{conn: conn} do
       {:ok, view, _html} = live(conn, "/#{unquote(locale)}/trains")
 
