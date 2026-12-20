@@ -583,3 +583,35 @@ msgstr "Бабочки"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "Япония"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "Испытание дня"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "Осталось сердец: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "Без ошибок"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "Сердца закончились!"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "Пройти новое испытание"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "Результаты дня"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "жизни"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in} и сыграй ещё раз, чтобы попасть в список дня."

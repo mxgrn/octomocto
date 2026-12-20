@@ -577,3 +577,35 @@ msgstr "蝴蝶"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "日本"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "每日挑戰"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "剩餘愛心：{count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "零失誤"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "愛心用完了！"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "玩新的挑戰"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "今日成績"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "生命"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in}後再玩一次，即可登上今日排行榜。"

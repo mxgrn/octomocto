@@ -150,3 +150,45 @@ msgstr "pour voir tes parties récentes ici."
 #, elixir-autogen, elixir-format
 msgid "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
 msgstr "Touche chaque calmar le plus vite possible — mais ne te trompe pas ! Seul ou contre un ami sur le même plateau."
+
+#, elixir-autogen, elixir-format
+msgid "%{count} error permitted"
+msgid_plural "%{count} errors permitted"
+msgstr[0] "%{count} erreur permise"
+msgstr[1] "%{count} erreurs permises"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "Défi du jour"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "Difficile"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "Sans erreur"
+
+#, elixir-autogen, elixir-format
+msgid "No results today. Be the first!"
+msgstr "Aucun résultat aujourd’hui. Signe le premier temps !"
+
+#, elixir-autogen, elixir-format
+msgid "Play"
+msgstr "Jouer"
+
+#, elixir-autogen, elixir-format
+msgid "Time until the next challenge"
+msgstr "Temps avant le prochain défi"
+
+#, elixir-autogen, elixir-format
+msgid "You would be #%{position}."
+msgstr "Tu serais en position %{position}."
+
+#, elixir-autogen, elixir-format
+msgid "and play again to enter the list."
+msgstr "et rejoue pour entrer dans la liste."
+
+#, elixir-autogen, elixir-format
+msgid "to enter the list."
+msgstr "pour entrer dans la liste."

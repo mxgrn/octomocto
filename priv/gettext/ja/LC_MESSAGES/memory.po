@@ -577,3 +577,35 @@ msgstr "チョウ"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "日本"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "今日のお題"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "残りハート：{count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "ノーミス"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "ハートがなくなった！"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "新しいお題で遊ぶ"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "今日の記録"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "ライフ"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in}してもう一度遊ぶと、今日のランキングに載るよ。"

@@ -150,3 +150,44 @@ msgstr "하면 최근 게임이 여기에 표시돼요."
 #, elixir-autogen, elixir-format
 msgid "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
 msgstr "오징어를 최대한 빨리 터치하세요. 하지만 실수는 금물! 혼자서도, 친구와 한 판에서 겨뤄도 좋아요."
+
+#, elixir-autogen, elixir-format
+msgid "%{count} error permitted"
+msgid_plural "%{count} errors permitted"
+msgstr[0] "실수 %{count}번까지 허용"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "오늘의 도전"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "어려움"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "실수 없이"
+
+#, elixir-autogen, elixir-format
+msgid "No results today. Be the first!"
+msgstr "오늘은 아직 기록이 없어요. 첫 번째로 도전해 보세요!"
+
+#, elixir-autogen, elixir-format
+msgid "Play"
+msgstr "플레이"
+
+#, elixir-autogen, elixir-format
+msgid "Time until the next challenge"
+msgstr "다음 도전까지 남은 시간"
+
+#, elixir-autogen, elixir-format
+msgid "You would be #%{position}."
+msgstr "%{position}위에 해당해요."
+
+#, elixir-autogen, elixir-format
+msgid "and play again to enter the list."
+msgstr "하고 다시 플레이하면 순위에 올라요."
+
+#, elixir-autogen, elixir-format
+msgid "to enter the list."
+msgstr "하고 순위에 올라 보세요."

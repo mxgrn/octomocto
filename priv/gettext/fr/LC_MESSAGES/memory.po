@@ -580,3 +580,35 @@ msgstr "Papillons"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "Japon"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "Défi du jour"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "Cœurs restants : {count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "Sans erreur"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "Plus de cœurs !"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "Jouer le nouveau défi"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "Résultats du jour"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "vies"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in} et rejoue pour entrer dans la liste du jour."

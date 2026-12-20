@@ -592,3 +592,35 @@ msgstr "فراشات"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "اليابان"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "تحدي اليوم"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "القلوب المتبقية: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "بلا أخطاء"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "انتهت القلوب!"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "العب التحدي الجديد"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "نتائج اليوم"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "الأرواح"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in} والعب مجددًا لتدخل قائمة اليوم."

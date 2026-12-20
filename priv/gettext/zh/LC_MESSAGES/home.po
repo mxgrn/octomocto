@@ -150,3 +150,44 @@ msgstr "即可在這裡看到你最近玩過的遊戲。"
 #, elixir-autogen, elixir-format
 msgid "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
 msgstr "盡快點擊每隻魷魚——但別出錯！可以單人玩，或和朋友在同一個棋盤上對戰。"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} error permitted"
+msgid_plural "%{count} errors permitted"
+msgstr[0] "可失誤 %{count} 次"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "每日挑戰"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "困難"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "零失誤"
+
+#, elixir-autogen, elixir-format
+msgid "No results today. Be the first!"
+msgstr "今天還沒有成績，來當第一個吧！"
+
+#, elixir-autogen, elixir-format
+msgid "Play"
+msgstr "開始玩"
+
+#, elixir-autogen, elixir-format
+msgid "Time until the next challenge"
+msgstr "距離下一個挑戰的時間"
+
+#, elixir-autogen, elixir-format
+msgid "You would be #%{position}."
+msgstr "你會排在第 %{position} 名。"
+
+#, elixir-autogen, elixir-format
+msgid "and play again to enter the list."
+msgstr "後再玩一次，即可登上排行榜。"
+
+#, elixir-autogen, elixir-format
+msgid "to enter the list."
+msgstr "即可登上排行榜。"

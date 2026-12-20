@@ -583,3 +583,35 @@ msgstr "Motyle"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "Japonia"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "Wyzwanie dnia"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "Pozostałe serca: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "Bez błędów"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "Koniec serc!"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "Zagraj w nowe wyzwanie"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "Wyniki dnia"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "życia"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in} i zagraj jeszcze raz, aby trafić na listę dnia."

@@ -42,6 +42,14 @@ defmodule Octomocto.Memory.Game do
   saves the run of the level (see `Octomocto.Memory.Campaign.save_run/3`)
   and a result with the level in its settings.
 
+  A game of the daily challenge (see `Octomocto.Memory.Daily`) has one
+  player, the settings of its day (`daily`), and a lock: the number of
+  errors that the player can make. The field stops at the next error
+  (`failed`), and the game does not save it. A finished field is a result
+  with the day of the challenge in its settings, when its first card was
+  turned on that day. Else the game does not save it. After that day, the
+  game starts no new field.
+
   The players of a game with 2 or more players play a match: each finished
   field gives a win to its winner (`wins` of the player), or a tie
   (`ties`). Between two fields, one player can change the settings of the
@@ -86,8 +94,8 @@ defmodule Octomocto.Memory.Game do
   """
   use GenServer, restart: :temporary
 
-  alias Octomocto.{GameEnd, Lobby, Memory, Seats}
-  alias Octomocto.Memory.{Board, Campaign, Store, Themes}
+  alias Octomocto.{DailyChallenge, GameEnd, Lobby, Memory, Seats}
+  alias Octomocto.Memory.{Board, Campaign, Daily, Store, Themes}
 
   # How long a player stays after its process stops, when the config of
   # the game does not say (see `Octomocto.Seats`)
@@ -156,7 +164,12 @@ defmodule Octomocto.Memory.Game do
 
     # A game of the campaign has its level. Thus it never has the settings
     # of a new game of the settings page.
-    if state.campaign, do: Map.put(settings, :campaign, state.campaign.level), else: settings
+    cond do
+      state.campaign -> Map.put(settings, :campaign, state.campaign.level)
+      # A stored state from before the daily challenge has no `:daily`
+      state[:daily] -> Map.put(settings, :daily, true)
+      true -> settings
+    end
   end
 
   @impl true
@@ -188,6 +201,9 @@ defmodule Octomocto.Memory.Game do
         # The `:level`, the `:user_id` of the player and the `:theme` choice
         # of a game of the campaign, else nil
         campaign: Map.get(config, :campaign),
+        # The `:date` and the lock `:max_errors` (nil for no limit) of a
+        # game of the daily challenge, else nil
+        daily: Map.get(config, :daily),
         # True when all players play on one device
         local: local
       }
@@ -234,6 +250,8 @@ defmodule Octomocto.Memory.Game do
       # A state from before the campaign
       |> Map.put_new(:campaign, nil)
       |> Map.put_new(:failed, false)
+      # A state from before the daily challenge
+      |> Map.put_new(:daily, nil)
       # A state from before the local games
       |> Map.put_new(:local, false)
       # A state from before the bombs
@@ -435,12 +453,18 @@ defmodule Octomocto.Memory.Game do
   def handle_cast({:flip, _player_id, _card_id}, state), do: {:noreply, state}
 
   # A player can restart at any time, but not while a player changes the
-  # settings. A field that is not finished is not saved.
+  # settings. A field that is not finished is not saved. A game of the
+  # daily challenge starts no field after its day: the player starts a
+  # game of the new day (see `OctomoctoWeb.MemoryChannel`).
   def handle_cast({:restart, player_id}, %{editing: nil} = state)
       when is_map_key(state.players, player_id) do
-    state = state |> pick_theme() |> new_round()
-    publish(state)
-    {:noreply, state}
+    if daily_over?(state) do
+      {:noreply, state}
+    else
+      state = state |> pick_theme() |> new_round()
+      publish(state)
+      {:noreply, state}
+    end
   end
 
   def handle_cast({:restart, _player_id}, state), do: {:noreply, state}
@@ -592,19 +616,36 @@ defmodule Octomocto.Memory.Game do
 
   defp make_ready(state), do: state
 
-  # The first error stops a field of the campaign. The cards of the turn
-  # stay face up, so that the player sees the error. The `known` cards that
-  # the player had to turn are shown too (as :revealed).
-  defp end_turn_or_fail(%{campaign: %{}} = state, :error, known) do
-    cards =
-      state.cards
-      |> Enum.with_index()
-      |> Enum.map(fn {card, i} -> if i in known, do: %{card | state: :revealed}, else: card end)
+  # The first error stops a field of the campaign, and an error above the
+  # lock stops a field of the daily challenge. The cards of the turn stay
+  # face up, so that the player sees the error. The `known` cards that the
+  # player had to turn are shown too (as :revealed).
+  defp end_turn_or_fail(state, :error, known) do
+    if over_limit?(state) do
+      cards =
+        state.cards
+        |> Enum.with_index()
+        |> Enum.map(fn {card, i} -> if i in known, do: %{card | state: :revealed}, else: card end)
 
-    %{state | cards: cards, failed: true, ongoing: false, finished_at: now()}
+      %{state | cards: cards, failed: true, ongoing: false, finished_at: now()}
+    else
+      state |> end_turn() |> stop_clock()
+    end
   end
 
   defp end_turn_or_fail(state, _flip, _known), do: state |> end_turn() |> stop_clock()
+
+  # True when the player of the turn has more errors than the game permits
+  defp over_limit?(%{campaign: %{}}), do: true
+
+  defp over_limit?(%{daily: %{max_errors: max}} = state) when is_integer(max),
+    do: state.players[state.turn].errors > max
+
+  defp over_limit?(_state), do: false
+
+  @doc "True for the state of a game of the daily challenge whose day is over."
+  def daily_over?(%{daily: %{date: date}}), do: Date.utc_today() != date
+  def daily_over?(_state), do: false
 
   # The rules of the bombs for the turned card. `before` is the state
   # before the flip. A try starts when no card of the turn is face up.
@@ -828,6 +869,32 @@ defmodule Octomocto.Memory.Game do
     state
   end
 
+  # A run of the daily challenge is a result of its day, when the first
+  # card was turned on that day. The day in the settings keeps it out of
+  # the lists of the settings page, which look for the exact settings.
+  defp save_results(%{daily: %{date: date}} = state)
+       when state.finished_at != nil and not state.failed do
+    started_on = state.started_at |> DateTime.from_unix!(:millisecond) |> DateTime.to_date()
+
+    if started_on == date do
+      settings = Daily.result_settings(date, state.set, state.size, state.bombs)
+      elapsed_ms = state.finished_at - state.started_at
+
+      Memory.save_results(
+        state.field_id,
+        settings,
+        state.theme,
+        elapsed_ms,
+        Map.values(state.players)
+      )
+
+      DailyChallenge.broadcast_result(date)
+      GameEnd.finished(state)
+    else
+      state
+    end
+  end
+
   defp save_results(state)
        when state.finished_at != nil and map_size(state.players) == state.needed and
               not state.failed do
@@ -939,11 +1006,23 @@ defmodule Octomocto.Memory.Game do
       local: Map.get(state, :local, false),
       # The level of a game of the campaign, and the number of levels
       campaign: if(state.campaign, do: %{level: state.campaign.level, levels: Campaign.count()}),
+      # The lock of a game of the daily challenge: the errors that the
+      # player can make (nil for no limit) and the errors of the player.
+      # `over` after the day of the game.
+      daily: public_daily(state),
       failed: state.failed,
       # True when the players can demine a field with bombs, see demining?/0
       demining_enabled: demining?()
     }
   end
+
+  # A stored state from before the daily challenge has no `:daily`
+  defp public_daily(%{daily: %{} = daily} = state) do
+    errors = state.players |> Map.values() |> Enum.map(& &1.errors) |> Enum.sum()
+    %{max_errors: daily.max_errors, errors: errors, over: daily_over?(state)}
+  end
+
+  defp public_daily(_state), do: nil
 
   @doc "The state that a browser that only watches sees."
   def for_watcher(state), do: Map.delete(state, :board)

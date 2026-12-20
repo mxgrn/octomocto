@@ -130,6 +130,14 @@
         id="campaign-results"
         class="mx-auto grid w-full max-w-md gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 xl:col-start-3 lg:max-w-none"
       >
+        <%!-- On an extra large screen, the card is in the left column --%>
+        <OctomoctoWeb.DailyCard.card
+          :if={@daily.day.game == "memory"}
+          daily={@daily}
+          current_scope={@current_scope}
+          locale={@locale}
+          class="xl:hidden"
+        />
         <.score_list
           id="campaign-leaderboard"
           icon="hero-trophy"
@@ -380,6 +388,14 @@
             "xl:-mt-1 xl:content-start xl:self-stretch xl:overflow-y-clip xl:pt-1"
         ]}
       >
+        <%!-- On an extra large screen, the card is in the left column --%>
+        <OctomoctoWeb.DailyCard.card
+          :if={!@match and @daily.day.game == "memory"}
+          daily={@daily}
+          current_scope={@current_scope}
+          locale={@locale}
+          class="xl:hidden"
+        />
         <.score_list
           id="your-results"
           icon="hero-user"
@@ -487,14 +503,35 @@
       </div>
     <% end %>
 
-    <%!-- The left column is empty on an extra large screen. On a smaller screen, the games are under the results. --%>
-    <.memory_games
+    <%!--
+      The left column of an extra large screen: the daily challenge, then
+      the other games. On a smaller screen, they are in the column of the
+      results: the challenge above the results, the games under them.
+      In free play, the column has the height of the window, so it scrolls
+      when the window is too low for it. The padding keeps the rings of the
+      boxes in the scroll box.
+    --%>
+    <div
       :if={!@match}
-      id="more-games-side"
-      game="memory"
-      locale={@locale}
-      class="hidden xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:block xl:self-start"
-    />
+      id="memory-side"
+      class={[
+        "hidden gap-4 xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:grid",
+        if(@live_action == :index,
+          do:
+            "xl:-mx-2 xl:-mt-1 xl:w-[calc(100%+1rem)] xl:content-start xl:self-stretch xl:overflow-y-auto xl:px-2 xl:py-1",
+          else: "xl:self-start"
+        )
+      ]}
+    >
+      <OctomoctoWeb.DailyCard.card
+        :if={@daily.day.game == "memory"}
+        id="daily-side"
+        daily={@daily}
+        current_scope={@current_scope}
+        locale={@locale}
+      />
+      <.memory_games id="more-games-side" game="memory" locale={@locale} />
+    </div>
   </div>
 
   <.rules rules={@rules} />

@@ -216,6 +216,114 @@ defmodule Octomocto.Memory.GameTest do
     end
   end
 
+  describe "a game of the daily challenge" do
+    setup tags do
+      id = "game-#{System.unique_integer([:positive])}"
+      daily = %{date: tags[:date] || Date.utc_today(), max_errors: tags[:max_errors]}
+      pid = start_supervised!(memory_game(id, daily: daily))
+      Ecto.Adapters.SQL.Sandbox.allow(Repo, self(), pid)
+      {:ok, player, _} = Memory.join(id, user_fixture().id)
+      %{id: id, pid: pid, player: player}
+    end
+
+    @tag max_errors: 2
+    test "with 2 errors permitted, the run goes on after 2 errors", context do
+      %{id: id, pid: pid, player: player} = context
+
+      make_errors(id, pid, player, 2)
+
+      assert {:ok, nil, %{finished: false, daily: %{errors: 2, max_errors: 2}}} = Memory.watch(id)
+    end
+
+    @tag max_errors: 2
+    test "with 2 errors permitted, the run stops at the third error", context do
+      %{id: id, pid: pid, player: player} = context
+
+      make_errors(id, pid, player, 3)
+
+      assert {:ok, nil, %{finished: true, failed: true}} = Memory.watch(id)
+    end
+
+    @tag max_errors: 0
+    test "with no errors permitted, the run stops at the first error", context do
+      %{id: id, pid: pid, player: player} = context
+
+      make_errors(id, pid, player, 1)
+
+      assert {:ok, nil, %{finished: true, failed: true}} = Memory.watch(id)
+    end
+
+    test "with no lock, an error does not stop the run", %{id: id, pid: pid, player: player} do
+      make_errors(id, pid, player, 3)
+
+      assert {:ok, nil, %{finished: false, daily: %{errors: 3, max_errors: nil}}} =
+               Memory.watch(id)
+    end
+
+    test "a finished run is a result with the day in its settings", context do
+      %{id: id, pid: pid, player: player} = context
+      Octomocto.DailyChallenge.subscribe()
+      today = Date.utc_today()
+
+      clear_field(id, pid, player)
+
+      assert_receive {:daily_result, ^today}
+      settings = Memory.Daily.result_settings(today, 2, 16, 0)
+      assert [%{settings: ^settings}] = Repo.all(Memory.Result)
+    end
+
+    @tag max_errors: 0
+    test "a stopped run is not saved", %{id: id, pid: pid, player: player} do
+      make_errors(id, pid, player, 1)
+      _ = :sys.get_state(pid)
+
+      assert Repo.all(Memory.Result) == []
+    end
+
+    @tag date: ~D[2026-01-01]
+    test "a run that starts after its day is not saved", context do
+      %{id: id, pid: pid, player: player} = context
+
+      clear_field(id, pid, player)
+      _ = :sys.get_state(pid)
+
+      assert Repo.all(Memory.Result) == []
+    end
+
+    test "the row in the lists has the mark of the challenge", %{pid: pid} do
+      assert %{daily: true} = Game.lobby_settings(:sys.get_state(pid))
+    end
+
+    @tag date: ~D[2026-01-01]
+    test "restart/2 does nothing after the day of the game", context do
+      %{id: id, pid: pid, player: player} = context
+      Memory.flip(id, player, 0)
+
+      Memory.restart(id, player)
+
+      assert %{flips: 1} = :sys.get_state(pid)
+    end
+  end
+
+  # The player makes errors that the game counts: a new card, and then a
+  # card with another image that was seen
+  defp make_errors(id, pid, player_id, count) do
+    [[{_, seen} | _], [{_, other} | _] | others] =
+      :sys.get_state(pid).cards
+      |> Enum.with_index()
+      |> Enum.group_by(&elem(&1, 0).image)
+      |> Map.values()
+
+    # A miss with two new cards is not an error
+    Memory.flip(id, player_id, seen)
+    Memory.flip(id, player_id, other)
+
+    for [{_, new} | _] <- Enum.take(others, count) do
+      Memory.flip(id, player_id, new)
+      Memory.flip(id, player_id, seen)
+    end
+  end
+
   # The player turns all pairs, so the turn does not change
   defp clear_field(id, pid, player_id) do
     %{cards: cards} = :sys.get_state(pid)

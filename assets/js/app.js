@@ -590,7 +590,7 @@ if (memoryNode) {
     if (Array.isArray(saved)) localNames = saved.map(name => typeof name === "string" ? name : "")
   } catch (_e) {}
 
-  const memory = window.Elm.Memory.init({node: memoryNode, flags: {gameUrl: window.location.href, indexUrl: memoryNode.dataset.indexUrl, settingsUrl: memoryNode.dataset.settingsUrl, changeSettingsUrl: memoryNode.dataset.changeSettingsUrl, nextGame: {name: memoryNode.dataset.nextGameName, path: memoryNode.dataset.nextGamePath}, donateUrl: memoryNode.dataset.donateUrl, guest: !memoryNode.dataset.userToken, muted, localNames, texts: JSON.parse(memoryNode.dataset.texts)}})
+  const memory = window.Elm.Memory.init({node: memoryNode, flags: {gameUrl: window.location.href, homeUrl: memoryNode.dataset.homeUrl, indexUrl: memoryNode.dataset.indexUrl, settingsUrl: memoryNode.dataset.settingsUrl, changeSettingsUrl: memoryNode.dataset.changeSettingsUrl, nextGame: {name: memoryNode.dataset.nextGameName, path: memoryNode.dataset.nextGamePath}, donateUrl: memoryNode.dataset.donateUrl, guest: !memoryNode.dataset.userToken, muted, localNames, texts: JSON.parse(memoryNode.dataset.texts)}})
   const socket = new Socket("/socket", {params: {user_token: memoryNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -655,7 +655,14 @@ if (memoryNode) {
     })
 
   memory.ports.memoryFlip.subscribe(card => channel.push("flip", {card}))
-  memory.ports.memoryRestart.subscribe(() => channel.push("restart", {}))
+  // After the day of a game of the daily challenge, the reply has the id
+  // of a game of the new day
+  memory.ports.memoryRestart.subscribe(() => {
+    channel.push("restart", {})
+      .receive("ok", ({id}) => {
+        if (id) window.location.assign(`${memoryNode.dataset.indexUrl}/${id}`)
+      })
+  })
   connectNextGame(memory.ports.memoryNextGame, channel, memoryNode)
   memory.ports.memoryNextLevel.subscribe(() => {
     channel.push("next_level", {})

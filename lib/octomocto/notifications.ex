@@ -79,12 +79,14 @@ defmodule Octomocto.Notifications do
   notifies the user who was first in the Best results of the `settings`
   (all players) before the insert, when another user is first after it.
   The `context` gives the Best results (`best_results/1`). A campaign run
-  is not in the Best results, and a field with no signed-in players
-  cannot change the first place, so they skip the check. Gives the value
+  and a run of the daily challenge are not in the Best results, and a
+  field with no signed-in players cannot change the first place, so they
+  skip the check. Gives the value
   of `save`.
   """
   def watch_top(context, game, settings, players, save) do
-    if Map.has_key?(settings, "campaign") or not Enum.any?(players, &Map.get(&1, :user_id)) do
+    if Map.has_key?(settings, "campaign") or Map.has_key?(settings, "daily") or
+         not Enum.any?(players, &Map.get(&1, :user_id)) do
       save.()
     else
       before = top_user_id(context, settings)

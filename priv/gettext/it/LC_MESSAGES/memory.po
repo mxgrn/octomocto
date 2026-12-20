@@ -580,3 +580,35 @@ msgstr "Farfalle"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "Giappone"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "Sfida del giorno"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "Cuori rimasti: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "Senza errori"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "Cuori finiti!"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "Gioca la nuova sfida"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "Risultati del giorno"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "vite"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in} e gioca ancora per entrare nella classifica del giorno."

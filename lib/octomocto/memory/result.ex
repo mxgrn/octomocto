@@ -15,6 +15,10 @@ defmodule Octomocto.Memory.Result do
   The `correct` and `errors` flips give the accuracy of the player (see
   `Octomocto.Memory.accuracy/1`). They are nil in the results from before
   the accuracy.
+
+  A run of the daily challenge has its day in the settings as `"daily"`,
+  for example `"2026-12-20"` (see `Octomocto.Memory.Daily`). Thus it is
+  only in the list of its day, not in the lists of the settings page.
   """
   use Ecto.Schema
 

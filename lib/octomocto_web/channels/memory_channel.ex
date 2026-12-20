@@ -2,13 +2,14 @@ defmodule OctomoctoWeb.MemoryChannel do
   @moduledoc """
   Connects one browser to a Memory game (see `OctomoctoWeb.GameChannel` for
   the join and the rejoin). Each change of the game is pushed as a
-  `"state"` event. After a level of the campaign with no slip, the player
+  `"state"` event. A `"restart"` starts a new field. Its reply has an id
+  only when the player must go to another game. After a level of the campaign with no slip, the player
   starts the next level with `"next_level"`: the reply has the id of its
   game.
   """
   use Phoenix.Channel
 
-  alias Octomocto.Memory
+  alias Octomocto.{DailyChallenge, Memory}
   alias Octomocto.Memory.{Campaign, Store}
   alias OctomoctoWeb.{GameChannel, NextGame}
 
@@ -28,9 +29,19 @@ defmodule OctomoctoWeb.MemoryChannel do
     {:noreply, socket}
   end
 
+  # A game of the daily challenge starts no field after its day (see
+  # `Octomocto.Memory.Game`). Then the player gets a game of the new day:
+  # the reply has its id.
   def handle_in("restart", _params, socket) do
-    Memory.restart(socket.assigns.game_id, socket.assigns.player_id)
-    {:noreply, socket}
+    %{game_id: game_id, player_id: player_id} = socket.assigns
+
+    if player_id && Memory.Game.daily_over?(Store.read(game_id)) do
+      id = DailyChallenge.start_game(DailyChallenge.get())
+      {:reply, {:ok, %{id: id}}, socket}
+    else
+      Memory.restart(game_id, player_id)
+      {:reply, {:ok, %{}}, socket}
+    end
   end
 
   # The next level has the same theme choice

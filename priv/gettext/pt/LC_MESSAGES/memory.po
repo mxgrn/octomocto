@@ -580,3 +580,35 @@ msgstr "Borboletas"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "Japão"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "Desafio diário"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "Corações restantes: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "Sem erros"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "Acabaram os corações!"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "Jogar o novo desafio"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "Resultados do dia"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "vidas"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in} e jogue de novo para entrar na lista do dia."

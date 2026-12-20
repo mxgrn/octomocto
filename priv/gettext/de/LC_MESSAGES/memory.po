@@ -580,3 +580,35 @@ msgstr "Schmetterlinge"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "Japan"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "Tages-Challenge"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "Herzen übrig: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "Ohne Fehler"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "Keine Herzen mehr!"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "Neue Challenge spielen"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "Ergebnisse des Tages"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "Leben"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in} und noch mal spielen, um in die Liste des Tages zu kommen."

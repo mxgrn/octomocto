@@ -577,3 +577,35 @@ msgstr "Kupu-kupu"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "Jepang"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "Tantangan harian"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "Sisa hati: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "Tanpa salah"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "Hati habis!"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "Main tantangan baru"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "Hasil hari ini"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "nyawa"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in} dan main lagi untuk tampil di daftar hari ini."

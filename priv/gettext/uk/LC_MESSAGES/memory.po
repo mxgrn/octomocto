@@ -583,3 +583,35 @@ msgstr "Метелики"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "Японія"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "Випробування дня"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "Залишилося сердець: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "Без помилок"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "Серця закінчилися!"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "Пройти нове випробування"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "Результати дня"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "життя"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in} і зіграй ще раз, щоб потрапити до списку дня."

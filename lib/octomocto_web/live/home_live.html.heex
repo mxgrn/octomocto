@@ -145,6 +145,12 @@
       </section>
 
       <div id="lobby" class="grid grid-cols-1 gap-4 sm:col-start-1 sm:row-start-1">
+        <OctomoctoWeb.DailyCard.card
+          daily={@daily}
+          current_scope={@current_scope}
+          locale={@locale}
+        />
+
         <.lobby_games
           games={@lobby_games}
           watchers={@watchers}

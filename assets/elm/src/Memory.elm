@@ -45,6 +45,8 @@ import Html.Events exposing (onBlur, onClick, onInput)
 import Json.Decode as Decode exposing (Decoder)
 import Press
 import Process
+import Svg
+import Svg.Attributes
 import Task
 import Time
 
@@ -192,8 +194,11 @@ type alias Game =
     -- The level of a game of the campaign, Nothing for other games
     , campaign : Maybe Campaign
 
-    -- True when a field of the campaign stopped at an error, or when the
-    -- only player turned a bomb that was seen
+    -- The lock of a game of the daily challenge, Nothing for other games
+    , daily : Maybe Daily
+
+    -- True when a field of the campaign or of the daily challenge stopped
+    -- at an error, or when the only player turned a bomb that was seen
     , failed : Bool
 
     -- The number of bombs, and the bombs that were face up at some time
@@ -222,6 +227,19 @@ type alias Campaign =
     }
 
 
+{-| A game of the daily challenge. The player can make `maxErrors` errors
+(Nothing for no limit): the field stops at the next one. Only the `errors`
+that the server counts are errors: the player saw the card before. The day
+of the game is `over` after 00:00 UTC: then a restart opens a game of the
+new day.
+-}
+type alias Daily =
+    { maxErrors : Maybe Int
+    , errors : Int
+    , over : Bool
+    }
+
+
 {-| The player id of this browser. Nothing for a watcher.
 -}
 type alias Me =
@@ -236,6 +254,9 @@ type Connection
 
 type alias Model =
     { gameUrl : String
+
+    -- The front page, in the language of the page
+    , homeUrl : String
     , indexUrl : String
     , settingsUrl : String
     , changeSettingsUrl : String
@@ -301,6 +322,7 @@ type alias NextGame =
 
 type alias Flags =
     { gameUrl : String
+    , homeUrl : String
     , indexUrl : String
     , settingsUrl : String
     , changeSettingsUrl : String
@@ -318,6 +340,7 @@ type alias Flags =
 init : Flags -> ( Model, Cmd Msg )
 init flags =
     ( { gameUrl = flags.gameUrl
+      , homeUrl = flags.homeUrl
       , indexUrl = flags.indexUrl
       , settingsUrl = flags.settingsUrl
       , changeSettingsUrl = flags.changeSettingsUrl
@@ -677,7 +700,8 @@ replay me pending game =
 {-| The game after a flip. It is `Undecided` when the server must tell what
 happens next. The browser does not know which cards were seen, so it cannot
 tell if a bomb puts the player out, or if a miss ends a level of the
-campaign. Without a `board`, it does not know the image of the card.
+campaign or a run of the daily challenge with a lock. Without a `board`,
+it does not know the image of the card.
 -}
 type Flipped
     = Decided Game
@@ -721,7 +745,7 @@ turnCard index game =
     if face == Nothing || face == Just Bomb || game.offer || game.demining then
         Undecided turned
 
-    else if game.campaign /= Nothing && not (isSet up) then
+    else if (game.campaign /= Nothing || hasLock game) && not (isSet up) then
         Undecided turned
 
     else if List.length up < game.set then
@@ -732,6 +756,13 @@ turnCard index game =
 
     else
         Decided { turned | ongoing = False, turn = nextTurn game }
+
+
+{-| True for a game of the daily challenge that stops at some error
+-}
+hasLock : Game -> Bool
+hasLock game =
+    Maybe.andThen .maxErrors game.daily /= Nothing
 
 
 {-| The face-up cards go off the field, and the player of the turn gets the
@@ -959,6 +990,8 @@ gameDecoder =
         |> andMap (Decode.field "players_needed" Decode.int)
         |> andMap (Decode.field "editing" (Decode.nullable Decode.string))
         |> andMap (Decode.field "campaign" (Decode.nullable campaignDecoder))
+        -- A game on a node with older code has no "daily"
+        |> andMap (Decode.oneOf [ Decode.field "daily" (Decode.nullable dailyDecoder), Decode.succeed Nothing ])
         |> andMap (Decode.field "failed" Decode.bool)
         |> andMap (Decode.field "bombs" Decode.int)
         |> andMap (Decode.field "bombs_seen" Decode.int)
@@ -990,6 +1023,14 @@ campaignDecoder =
     Decode.map2 Campaign
         (Decode.field "level" Decode.int)
         (Decode.field "levels" Decode.int)
+
+
+dailyDecoder : Decoder Daily
+dailyDecoder =
+    Decode.map3 Daily
+        (Decode.field "max_errors" (Decode.nullable Decode.int))
+        (Decode.field "errors" Decode.int)
+        (Decode.field "over" Decode.bool)
 
 
 andMap : Decoder a -> Decoder (a -> b) -> Decoder b
@@ -1126,6 +1167,12 @@ viewGame model me game =
 
                             Nothing ->
                                 text ""
+                        , case game.daily of
+                            Just daily ->
+                                viewDailyMark model.texts daily
+
+                            Nothing ->
+                                text ""
                         , viewWatchers model.texts (me == Nothing) model.watchers
                         ]
                     , p [ class "hidden text-sm opacity-60 lg:block" ]
@@ -1165,13 +1212,22 @@ viewGame model me game =
                 text ""
             , a
                 [ id "memory-leaderboards-link"
-                , href model.settingsUrl
+                , href
+                    (if game.daily /= Nothing then
+                        model.homeUrl
+
+                     else
+                        model.settingsUrl
+                    )
                 , class "hidden text-sm font-medium text-octo-indigo underline-offset-4 transition hover:underline lg:order-6 lg:block dark:text-octo-indigo-light"
                 ]
                 [ text
                     (t model.texts
                         (if game.campaign /= Nothing then
                             "Back to the map"
+
+                         else if game.daily /= Nothing then
+                            "Results of the day"
 
                          else
                             "Best results"
@@ -1186,11 +1242,14 @@ viewGame model me game =
                     viewWaiting model.texts game
 
                   else if game.finished then
-                    case game.campaign of
-                        Just campaign ->
+                    case ( game.campaign, game.daily ) of
+                        ( Just campaign, _ ) ->
                             viewCampaignResult model me game campaign
 
-                        Nothing ->
+                        ( Nothing, Just daily ) ->
+                            viewDailyResult model me game daily
+
+                        ( Nothing, Nothing ) ->
                             viewResult model me game
 
                   else
@@ -1315,6 +1374,97 @@ fieldWidth model me game layout gap =
         ++ "))"
 
 
+{-| The mark of a game of the daily challenge, next to the title. With no
+errors permitted, it has the words. On a small screen, the row has little
+space: the mark is only an icon, or only the words "No errors", and it does
+not show when the hearts are in the row (see `viewClock`).
+-}
+viewDailyMark : Texts -> Daily -> Html Msg
+viewDailyMark texts daily =
+    let
+        strict =
+            daily.maxErrors == Just 0
+
+        hearts =
+            not strict && daily.maxErrors /= Nothing
+    in
+    span
+        [ id "memory-daily"
+        , class "shrink-0 items-center gap-1 rounded-full bg-octo-mist px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap text-octo-indigo dark:bg-octo-indigo/15 dark:text-octo-indigo-light"
+        , classList [ ( "hidden lg:inline-flex", hearts ), ( "inline-flex", not hearts ) ]
+        , Html.Attributes.title (t texts "Daily challenge")
+        ]
+        [ span [ class "hero-calendar-days-mini size-4", classList [ ( "hidden lg:block", strict ) ] ] []
+        , span [ class "hidden lg:inline" ] [ text (t texts "Daily challenge") ]
+        , if strict then
+            span [ id "memory-no-errors" ] [ span [ class "hidden lg:inline" ] [ text "· " ], text (t texts "No errors") ]
+
+          else
+            text ""
+        ]
+
+
+{-| The hearts of a game of the daily challenge that permits some errors:
+one more heart than the errors that the player can make. Each error breaks
+a heart, from the last one. With no hearts left, the field stops.
+-}
+viewHearts : Texts -> Int -> Int -> Html Msg
+viewHearts texts maxErrors errors =
+    let
+        left =
+            max 0 (maxErrors + 1 - errors)
+    in
+    span
+        [ id "memory-hearts"
+        , class "flex items-center gap-0.5 py-1 lg:gap-1 lg:py-1.5"
+        , attribute "role" "img"
+        , attribute "aria-label" (tf texts "Hearts left: {count}" [ ( "count", String.fromInt left ) ])
+        ]
+        (List.map (\index -> viewHeart (index < left)) (List.range 0 maxErrors))
+
+
+{-| A heart, or a broken heart: grey, with a crack
+-}
+viewHeart : Bool -> Html Msg
+viewHeart whole =
+    Svg.svg
+        [ Svg.Attributes.viewBox "0 0 24 24"
+        , Svg.Attributes.fill "currentColor"
+        , Svg.Attributes.class
+            ("size-4 transition-colors duration-500 lg:size-6 "
+                ++ (if whole then
+                        "memory-heart text-rose-500"
+
+                    else
+                        "memory-heart-broken text-slate-300 dark:text-white/25"
+                   )
+            )
+        ]
+        [ Svg.defs []
+            [ Svg.mask [ Svg.Attributes.id "memory-heart-crack" ]
+                [ Svg.rect [ Svg.Attributes.width "24", Svg.Attributes.height "24", Svg.Attributes.fill "white" ] []
+                , Svg.polyline
+                    [ Svg.Attributes.points "12,3 9.5,8.5 14,11.5 10.5,15.5 12.5,21.5"
+                    , Svg.Attributes.fill "none"
+                    , Svg.Attributes.stroke "black"
+                    , Svg.Attributes.strokeWidth "1.8"
+                    ]
+                    []
+                ]
+            ]
+        , Svg.path
+            ([ Svg.Attributes.d "M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" ]
+                ++ (if whole then
+                        []
+
+                    else
+                        [ Svg.Attributes.mask "url(#memory-heart-crack)" ]
+                   )
+            )
+            []
+        ]
+
+
 {-| The number of browsers that only watch the game, when there are any.
 -}
 viewWatchers : Texts -> Bool -> Int -> Html Msg
@@ -1391,7 +1541,9 @@ viewShareLink model =
 
 
 {-| The time, and for one player, the accuracy (with more players, it is
-next to each score). In a field with bombs, the bombs that were seen, or
+next to each score). A game of the daily challenge with a lock has no
+accuracy: the hearts show the errors, and with no errors permitted, there
+are none. In a field with bombs, the bombs that were seen, or
 during a demining, the bombs that are face up. On a small screen, they are
 small and without a box, at the right of the compact row of the panel.
 -}
@@ -1411,11 +1563,32 @@ viewClock model game =
         solo =
             List.length game.players == 1
 
+        -- The hearts of a game of the daily challenge: the errors that the
+        -- player can make, and the errors of the player
+        hearts =
+            game.daily
+                |> Maybe.andThen
+                    (\daily ->
+                        case daily.maxErrors of
+                            Just maxErrors ->
+                                if maxErrors > 0 then
+                                    Just ( maxErrors, daily.errors )
+
+                                else
+                                    Nothing
+
+                            Nothing ->
+                                Nothing
+                    )
+
+        accuracyShown =
+            solo && not (hasLock game)
+
         bombsUp =
             List.length (List.filter (\card -> card.bomb && card.state == "up") game.cards)
 
         columns =
-            (if solo then
+            (if accuracyShown || hearts /= Nothing then
                 2
 
              else
@@ -1444,11 +1617,20 @@ viewClock model game =
             ]
         ]
         [ stat "time" "memory-time" (formatTime elapsedMs)
-        , if solo then
+        , if accuracyShown then
             stat "accuracy" "memory-accuracy" (formatAccuracy (List.head game.players |> Maybe.andThen .accuracy))
 
           else
             text ""
+        , case hearts of
+            Just ( maxErrors, errors ) ->
+                div [ class "flex flex-col items-center justify-center" ]
+                    [ span [ class "text-[0.625rem] font-medium tracking-wide text-slate-400 uppercase lg:text-xs" ] [ text (t model.texts "lives") ]
+                    , viewHearts model.texts maxErrors errors
+                    ]
+
+            Nothing ->
+                text ""
         , if game.bombs == 0 then
             text ""
 
@@ -2116,6 +2298,126 @@ viewCampaignResult model me game campaign =
                     ]
                     [ text (t texts "Back to the map") ]
                 ]
+        , viewFeed model.donateUrl texts
+        ]
+
+
+{-| The end of a field of the daily challenge. A field that stopped tells
+its cause: a bomb, also when the player has hearts left, or an error above
+the lock. The player can try again as many times as the player wants. After
+the day of the game, the button opens a game of the new day (see app.js).
+-}
+viewDailyResult : Model -> Me -> Game -> Daily -> Html Msg
+viewDailyResult model me game daily =
+    let
+        texts =
+            model.texts
+
+        cleared =
+            List.length (List.filter (\card -> card.state == "cleared") game.cards)
+
+        clearedText =
+            tf texts "You cleared {cleared} of {cards} cards." [ ( "cleared", String.fromInt cleared ), ( "cards", String.fromInt (List.length game.cards) ) ]
+
+        exploded =
+            List.any .dead game.players
+
+        strict =
+            daily.maxErrors == Just 0
+
+        ( message, details ) =
+            if game.failed && exploded then
+                ( t texts "Boom!", t texts "You turned a bomb that was seen." )
+
+            else if game.failed && strict then
+                ( t texts "Wrong card!", clearedText )
+
+            else if game.failed then
+                ( t texts "No hearts left!", clearedText )
+
+            else
+                ( t texts
+                    (if strict then
+                        "Perfect!"
+
+                     else
+                        "Done!"
+                    )
+                , tf texts "Time {time}" [ ( "time", formatTime game.elapsedMs ) ]
+                    ++ (if hasLock game then
+                            ""
+
+                        else
+                            " · " ++ tf texts "Accuracy {accuracy}" [ ( "accuracy", formatAccuracy (List.head game.players |> Maybe.andThen .accuracy) ) ]
+                       )
+                )
+    in
+    div
+        [ id "memory-result"
+        , class "absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-2xl bg-octo-navy/70 p-4 text-center text-white backdrop-blur-[2px]"
+        ]
+        [ p [ class "text-3xl font-semibold" ] [ text message ]
+        , p [ id "memory-final-time", class "text-lg tabular-nums opacity-80" ] [ text details ]
+        , if me == Nothing then
+            text ""
+
+          else
+            div [ class "flex flex-wrap items-center justify-center gap-3" ]
+                [ button
+                    [ id "memory-retry"
+                    , class "rounded-full bg-white px-6 py-2.5 font-medium text-octo-indigo shadow-lg transition hover:bg-octo-mist"
+                    , onClick Restart
+                    ]
+                    [ text
+                        (t texts
+                            (if daily.over then
+                                "Play the new challenge"
+
+                             else if game.failed then
+                                "Try again"
+
+                             else
+                                "Play again"
+                            )
+                        )
+                    ]
+                , a
+                    [ id "memory-daily-results"
+                    , href model.homeUrl
+                    , class "rounded-full px-5 py-2.5 font-medium text-white ring-1 ring-white/40 transition hover:bg-white/10"
+                    ]
+                    [ text (t texts "Results of the day") ]
+                ]
+        , if game.failed then
+            text ""
+
+          else
+            viewRating me
+
+        -- Only a guest who finished a run gets the call to sign in
+        , if model.guest && me /= Nothing && not game.failed then
+            let
+                -- The text around the link, which can be at any place of the text
+                ( before, after ) =
+                    case String.split "{sign_in}" (t texts "{sign_in} and play again to enter the list of the day.") of
+                        [ b, c ] ->
+                            ( b, c )
+
+                        _ ->
+                            ( "", "" )
+            in
+            p [ id "memory-sign-in", class "text-sm text-white/70" ]
+                [ text before
+                , a
+                    [ href "/signin"
+                    , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
+                    ]
+                    [ text (t texts "Sign in") ]
+                , text after
+                ]
+
+          else
+            text ""
         , viewFeed model.donateUrl texts
         ]
 

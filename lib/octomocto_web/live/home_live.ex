@@ -1,13 +1,15 @@
 defmodule OctomoctoWeb.HomeLive do
   @moduledoc """
-  The front page: the list of all games, the public games of all games
-  together (see `Octomocto.Lobby`), and the friends of the user who are
-  online (see `Octomocto.Friends` and `Octomocto.OnlineUsers`). A guest
-  sees a text that asks to sign in instead.
+  The front page: the list of all games, the daily challenge (see
+  `OctomoctoWeb.DailyCard`), the public games of all games together
+  (see `Octomocto.Lobby`), and the friends of the user who are online (see
+  `Octomocto.Friends` and `Octomocto.OnlineUsers`). A guest sees a text
+  that asks to sign in instead.
   """
   use OctomoctoWeb, :live_view
 
   on_mount {OctomoctoWeb.SiteBanners, nil}
+  on_mount OctomoctoWeb.DailyCard
 
   import OctomoctoWeb.GamePageComponents
 

@@ -128,6 +128,21 @@ defmodule Octomocto.NotificationsTest do
       assert Notifications.list(user) == []
     end
 
+    test "a run of the daily challenge notifies nobody", %{follower: rival, user: user} do
+      settings = %{"set" => 2, "cards" => 16, "players" => 1, "daily" => "2027-07-10"}
+      player = %{name: nil, guest_id: nil, score: 16, correct: 8, errors: 0}
+
+      Octomocto.Memory.save_results("a", settings, "sushi", 2000, [
+        Map.put(player, :user_id, user)
+      ])
+
+      Octomocto.Memory.save_results("b", settings, "sushi", 1000, [
+        Map.put(player, :user_id, rival)
+      ])
+
+      assert Notifications.list(user) == []
+    end
+
     defp graze(user_id, score) do
       Octomocto.Graze.save_results("game", @settings, 0, [
         %{user_id: user_id, score: score, survived_ms: 1000}

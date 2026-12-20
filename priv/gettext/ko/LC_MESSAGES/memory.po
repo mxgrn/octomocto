@@ -577,3 +577,35 @@ msgstr "나비"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "일본"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "오늘의 도전"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "남은 하트: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "실수 없이"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "하트를 다 썼어요!"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "새 도전 하기"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "오늘의 기록"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "목숨"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in}하고 다시 플레이하면 오늘의 순위에 올라요."

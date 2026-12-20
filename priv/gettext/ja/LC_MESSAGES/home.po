@@ -150,3 +150,44 @@ msgstr "すると、最近遊んだゲームがここに表示されるよ。"
 #, elixir-autogen, elixir-format
 msgid "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
 msgstr "イカをできるだけ速くタップしよう。でもミスはしないでね！1人でも、友達と同じボードで対戦もできるよ。"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} error permitted"
+msgid_plural "%{count} errors permitted"
+msgstr[0] "ミスは%{count}回まで"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "今日のお題"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "難しい"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "ノーミス"
+
+#, elixir-autogen, elixir-format
+msgid "No results today. Be the first!"
+msgstr "今日の記録はまだない。最初のひとりになろう！"
+
+#, elixir-autogen, elixir-format
+msgid "Play"
+msgstr "プレイ"
+
+#, elixir-autogen, elixir-format
+msgid "Time until the next challenge"
+msgstr "次のお題までの時間"
+
+#, elixir-autogen, elixir-format
+msgid "You would be #%{position}."
+msgstr "%{position}位に相当するよ。"
+
+#, elixir-autogen, elixir-format
+msgid "and play again to enter the list."
+msgstr "してもう一度遊ぶと、ランキングに載るよ。"
+
+#, elixir-autogen, elixir-format
+msgid "to enter the list."
+msgstr "してランキングに載ろう。"

@@ -32,6 +32,47 @@ defmodule OctomoctoWeb.MemoryChannelTest do
     refute is_map_key(state, :board)
   end
 
+  describe "the restart of a game of the daily challenge" do
+    defp daily_game(date) do
+      id = "game-#{System.unique_integer([:positive])}"
+      start_supervised!(memory_game(id, daily: %{date: date, max_errors: nil}), id: id)
+      id
+    end
+
+    test "on the day of the game, starts a new field in the same game" do
+      {:ok, _, socket} = join_memory(daily_game(Date.utc_today()))
+      push(socket, "flip", %{"card" => 0})
+      assert_push "state", %{flips: 1}
+
+      ref = push(socket, "restart", %{})
+
+      assert_reply ref, :ok, reply
+      assert reply == %{}
+      assert_push "state", %{flips: 0}
+    end
+
+    test "after the day of the game, gives the id of a game of the new day" do
+      {:ok, _, socket} = join_memory(daily_game(~D[2026-01-01]))
+
+      ref = push(socket, "restart", %{})
+
+      assert_reply ref, :ok, %{id: id}
+      today = Date.utc_today()
+      assert %{daily: %{date: ^today}} = Octomocto.Memory.Store.read(id)
+    end
+
+    test "after the day of the game, a watcher starts no game" do
+      id = daily_game(~D[2026-01-01])
+      {:ok, _, _} = Octomocto.Memory.join(id)
+      {:ok, %{player_id: nil}, socket} = join_memory(id)
+
+      ref = push(socket, "restart", %{})
+
+      assert_reply ref, :ok, reply
+      assert reply == %{}
+    end
+  end
+
   defp join_memory(id) do
     OctomoctoWeb.UserSocket
     |> socket()

@@ -580,3 +580,35 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr ""

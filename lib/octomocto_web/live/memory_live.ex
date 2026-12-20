@@ -3,6 +3,7 @@ defmodule OctomoctoWeb.MemoryLive do
 
   on_mount {OctomoctoWeb.SiteBanners, "memory"}
   on_mount OctomoctoWeb.BestResults
+  on_mount OctomoctoWeb.DailyCard
 
   # The same settings and result lists as on the Nimble Mosaic page
   import OctomoctoWeb.SettingsComponents,
@@ -630,7 +631,8 @@ defmodule OctomoctoWeb.MemoryLive do
 
   @doc """
   The settings of a game in the list of public games. In a campaign game,
-  the word "Campaign" is a link to the campaign page.
+  the word "Campaign" is a link to the campaign page. A game of the daily
+  challenge has its name first.
   """
   def game_summary(%{id: id, settings: settings}) do
     set =
@@ -647,6 +649,9 @@ defmodule OctomoctoWeb.MemoryLive do
         else: summary
 
     case settings do
+      %{daily: true} ->
+        dgettext("memory", "Daily challenge") <> " · " <> summary
+
       %{campaign: level} ->
         assigns = %{
           id: id,
@@ -667,6 +672,34 @@ defmodule OctomoctoWeb.MemoryLive do
       _ ->
         summary
     end
+  end
+
+  @doc """
+  The texts of the configuration of a day of the daily challenge (see
+  `Octomocto.Memory.Daily`) for its card (`OctomoctoWeb.DailyCard`): the path of
+  the `:cover` image, the `:title` of the theme, `:hard` for a hard
+  theme, the `:details` of the field, and the lock `:max_errors`.
+  """
+  def daily_card(config) do
+    theme = Themes.get(config["theme"])
+
+    set =
+      if config["set"] == 3, do: dgettext("memory", "Triplets"), else: dgettext("memory", "Pairs")
+
+    cards = dngettext("memory", "%{count} card", "%{count} cards", config["cards"])
+
+    bombs =
+      if config["bombs"] > 0,
+        do: [dngettext("memory", "%{count} bomb", "%{count} bombs", config["bombs"])],
+        else: []
+
+    %{
+      cover: ~p"/images/memory/#{theme.name}/#{Themes.cover(theme.name)}",
+      title: theme_title(theme),
+      hard: theme[:hard] == true,
+      details: Enum.join([cards, set | bombs], " · "),
+      max_errors: config["max_errors"]
+    }
   end
 
   # The titles of the themes in `Themes`, for `mix gettext.extract`. A new

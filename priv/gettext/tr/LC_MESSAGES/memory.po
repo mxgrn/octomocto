@@ -580,3 +580,35 @@ msgstr "Kelebekler"
 #, elixir-autogen, elixir-format
 msgid "Japan"
 msgstr "Japonya"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "Günün görevi"
+
+#, elixir-autogen, elixir-format
+msgid "Hearts left: {count}"
+msgstr "Kalan kalp: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "Hatasız"
+
+#, elixir-autogen, elixir-format
+msgid "No hearts left!"
+msgstr "Kalbin kalmadı!"
+
+#, elixir-autogen, elixir-format
+msgid "Play the new challenge"
+msgstr "Yeni görevi oyna"
+
+#, elixir-autogen, elixir-format
+msgid "Results of the day"
+msgstr "Günün sonuçları"
+
+#, elixir-autogen, elixir-format
+msgid "lives"
+msgstr "can"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} and play again to enter the list of the day."
+msgstr "{sign_in} ve günün listesine girmek için tekrar oyna."

@@ -150,3 +150,45 @@ msgstr "son oyunlarını burada görmek için."
 #, elixir-autogen, elixir-format
 msgid "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
 msgstr "Her kalamara olabildiğince hızlı dokun — ama hata yapma! Tek başına ya da aynı tahtada bir arkadaşına karşı."
+
+#, elixir-autogen, elixir-format
+msgid "%{count} error permitted"
+msgid_plural "%{count} errors permitted"
+msgstr[0] "%{count} hata hakkı"
+msgstr[1] "%{count} hata hakkı"
+
+#, elixir-autogen, elixir-format
+msgid "Daily challenge"
+msgstr "Günün görevi"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "Zor"
+
+#, elixir-autogen, elixir-format
+msgid "No errors"
+msgstr "Hatasız"
+
+#, elixir-autogen, elixir-format
+msgid "No results today. Be the first!"
+msgstr "Bugün henüz sonuç yok. İlk sen ol!"
+
+#, elixir-autogen, elixir-format
+msgid "Play"
+msgstr "Oyna"
+
+#, elixir-autogen, elixir-format
+msgid "Time until the next challenge"
+msgstr "Sonraki göreve kalan süre"
+
+#, elixir-autogen, elixir-format
+msgid "You would be #%{position}."
+msgstr "%{position}. sırada olurdun."
+
+#, elixir-autogen, elixir-format
+msgid "and play again to enter the list."
+msgstr "ve listeye girmek için tekrar oyna."
+
+#, elixir-autogen, elixir-format
+msgid "to enter the list."
+msgstr "ve listeye gir."
