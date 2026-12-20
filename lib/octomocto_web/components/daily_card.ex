@@ -244,7 +244,13 @@ defmodule OctomoctoWeb.DailyCard do
           id={"#{@id}-result-#{position}"}
           data-mine={result.user_id == @user_id}
         >
-          <.result position={position} result={result} mine={result.user_id == @user_id} />
+          <.result
+            id={"#{@id}-result-#{position}"}
+            position={position}
+            result={result}
+            note={@texts.note}
+            mine={result.user_id == @user_id}
+          />
         </.result_row>
         <%!-- The user is below the top: a cut, then the line of the user --%>
         <li
@@ -256,7 +262,13 @@ defmodule OctomoctoWeb.DailyCard do
           ⋯
         </li>
         <.result_row :if={@standings.mine} id={"#{@id}-mine"} data-mine>
-          <.result position={@standings.mine.position} result={@standings.mine.result} mine />
+          <.result
+            id={"#{@id}-mine"}
+            position={@standings.mine.position}
+            result={@standings.mine.result}
+            note={@texts.note}
+            mine
+          />
         </.result_row>
       </ol>
       <%!-- Guests are not in the list --%>
@@ -289,18 +301,37 @@ defmodule OctomoctoWeb.DailyCard do
   defp errors_permitted(max_errors),
     do: dngettext("home", "%{count} error permitted", "%{count} errors permitted", max_errors)
 
+  attr :id, :string, required: true, doc: "the DOM id of the row"
   attr :position, :integer, required: true
   attr :result, :map, required: true, doc: "a result with its user and its `:elapsed_ms`"
+
+  attr :note, :map,
+    required: true,
+    doc: """
+    a second value of the result from the game of the day, for example the
+    accuracy: its `:title`, and `:text`, a function of the result. Nil for
+    no value.
+    """
+
   attr :mine, :boolean, default: false, doc: "true for the result of the user of the page"
 
-  # A row of the list of the day
+  # A row of the list of the day, as a row of the Best results of a game.
+  # The pill of the user of the page is amber.
   defp result(assigns) do
     ~H"""
     <span class="w-4 shrink-0 text-end tabular-nums text-base-content/40">{@position}</span>
-    <span class={["min-w-0 flex-1 truncate font-medium", @mine && "text-octo-indigo"]}>
+    <span class="min-w-0 flex-1 truncate font-medium">
       <.player_link player={@result.user}>{player_name(@result.user)}</.player_link>
     </span>
-    <.result_pill>{format_time(@result.elapsed_ms)}</.result_pill>
+    <span
+      :if={@note}
+      id={"#{@id}-note"}
+      class="w-12 text-end tabular-nums text-base-content/60"
+      title={@note.title}
+    >
+      {@note.text.(@result)}
+    </span>
+    <.result_pill best={@mine}>{format_time(@result.elapsed_ms)}</.result_pill>
     """
   end
 end

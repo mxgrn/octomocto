@@ -124,6 +124,25 @@ defmodule OctomoctoWeb.HomeDailyChallengeTest do
     end
   end
 
+  test "shows the accuracy of each result", %{conn: conn} do
+    challenge()
+    run(%{user_id: user_fixture().id, correct: 4, errors: 1})
+
+    {:ok, view, _html} = live(conn, ~p"/")
+
+    assert has_element?(view, "#daily-result-1 #daily-result-1-note", "80%")
+  end
+
+  test "shows no accuracy on a day that permits no errors", %{conn: conn} do
+    challenge(%{"max_errors" => 0})
+    run(%{user_id: user_fixture().id, correct: 4, errors: 0})
+
+    {:ok, view, _html} = live(conn, ~p"/")
+
+    assert has_element?(view, "#daily-result-1")
+    refute has_element?(view, "#daily-result-1-note")
+  end
+
   describe "a signed-in user" do
     setup :register_and_log_in_user
 

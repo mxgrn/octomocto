@@ -676,9 +676,11 @@ defmodule OctomoctoWeb.MemoryLive do
 
   @doc """
   The texts of the configuration of a day of the daily challenge (see
-  `Octomocto.Memory.Daily`) for its card (`OctomoctoWeb.DailyCard`): the path of
-  the `:cover` image, the `:title` of the theme, `:hard` for a hard
-  theme, the `:details` of the field, and the lock `:max_errors`.
+  `Octomocto.Memory.Daily`) for its card (`OctomoctoWeb.DailyCard`): the
+  path of the `:cover` image, the `:title` of the theme, `:hard` for a
+  hard theme, the `:details` of the field, and the lock `:max_errors`.
+  The `:note` is the second value of each result in the list of the day:
+  the accuracy, with its `:title` and the function `:text` of a result.
   """
   def daily_card(config) do
     theme = Themes.get(config["theme"])
@@ -698,7 +700,12 @@ defmodule OctomoctoWeb.MemoryLive do
       title: theme_title(theme),
       hard: theme[:hard] == true,
       details: Enum.join([cards, set | bombs], " · "),
-      max_errors: config["max_errors"]
+      max_errors: config["max_errors"],
+      # A finished run of a day with no errors permitted always has 100%
+      note:
+        if(config["max_errors"] != 0,
+          do: %{title: dgettext("memory", "Accuracy"), text: &format_accuracy/1}
+        )
     }
   end
 
