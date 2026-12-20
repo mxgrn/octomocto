@@ -2118,6 +2118,33 @@ viewResult model me game =
                         )
                         ranked
                 )
+
+        -- Only a guest who played gets the call to sign in, not a spectator.
+        -- A local game saves no scores. The call is directly below the
+        -- scores, because it is about them.
+        , if model.guest && me /= Nothing && not game.local then
+            let
+                -- The text around the link, which can be at any place of the text
+                ( before, after ) =
+                    case String.split "{sign_in}" (t texts "{sign_in} to keep your scores.") of
+                        [ b, c ] ->
+                            ( b, c )
+
+                        _ ->
+                            ( "", "" )
+            in
+            p [ id "memory-sign-in", class "mb-2 text-sm text-white/70" ]
+                [ text before
+                , a
+                    [ href "/signin"
+                    , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
+                    ]
+                    [ text (t texts "Sign in") ]
+                , text after
+                ]
+
+          else
+            text ""
         , case editor of
             Just player ->
                 p [ id "memory-editing", class "animate-pulse text-sm text-white/80" ]
@@ -2185,32 +2212,6 @@ viewResult model me game =
             [ text (tf texts "Or try {game}" [ ( "game", model.nextGame.name ) ] ++ " ")
             , span [ class "inline-block transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" ] [ text "→" ]
             ]
-
-        -- Only a guest who played gets the call to sign in, not a spectator.
-        -- A local game saves no scores.
-        , if model.guest && me /= Nothing && not game.local then
-            let
-                -- The text around the link, which can be at any place of the text
-                ( before, after ) =
-                    case String.split "{sign_in}" (t texts "{sign_in} to keep your scores.") of
-                        [ b, c ] ->
-                            ( b, c )
-
-                        _ ->
-                            ( "", "" )
-            in
-            p [ id "memory-sign-in", class "text-sm text-white/70" ]
-                [ text before
-                , a
-                    [ href "/signin"
-                    , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
-                    ]
-                    [ text (t texts "Sign in") ]
-                , text after
-                ]
-
-          else
-            text ""
         , viewFeed model.donateUrl texts
         ]
 
@@ -2220,7 +2221,7 @@ The link opens in a new tab, so that the player stays in the game.
 -}
 viewFeed : String -> Texts -> Html msg
 viewFeed donateUrl texts =
-    p [ id "memory-feed", class "mt-2 max-w-sm border-t border-white/15 pt-4 text-center text-sm leading-10 text-balance text-white/80" ]
+    p [ id "memory-feed", class "mt-2 max-w-sm text-center text-sm leading-10 text-balance text-white/80" ]
         [ a
             [ href donateUrl
             , target "_blank"
