@@ -194,10 +194,6 @@ msgid "Not enough trains got home"
 msgstr "到家的火車不夠多"
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "或試試 {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Pace"
 msgstr "節奏"
 
@@ -401,3 +397,7 @@ msgstr "{sign_in}即可保存你的分數。"
 msgid "All %{count} level"
 msgid_plural "All %{count} levels"
 msgstr[0] "全部 %{count} 關"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "或試試"

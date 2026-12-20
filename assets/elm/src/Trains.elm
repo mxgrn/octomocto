@@ -377,6 +377,9 @@ type Connection
 type alias NextGame =
     { name : String
     , path : String
+
+    -- The image of the game, as a `data:` URL
+    , icon : String
     }
 
 
@@ -2588,6 +2591,24 @@ viewResult model me game =
 
           else
             text ""
+
+        -- Only a guest who played gets the call to sign in, not a spectator.
+        -- The call is directly below the scores, because it is about them.
+        , if model.guest && me /= Nothing then
+            p [ id "trains-sign-in", class "mt-2 mb-1 text-sm text-white/70" ]
+                (withLink texts
+                    "{sign_in} to keep your scores."
+                    "sign_in"
+                    (a
+                        [ href "/signin"
+                        , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
+                        ]
+                        [ text (tr texts "Sign in") ]
+                    )
+                )
+
+          else
+            text ""
         , case editor of
             Just player ->
                 p [ id "trains-editing", class "animate-pulse text-sm text-white/80" ]
@@ -2653,28 +2674,18 @@ viewResult model me game =
             , attribute "data-ga-link" "or_try"
             , attribute "data-ga-from" "Right on Track"
             , attribute "data-ga-to" model.nextGame.name
-            , class "group mt-2 text-sm font-medium text-white underline-offset-4 transition hover:underline disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:no-underline"
+            , class "group mt-2 flex flex-col items-center gap-1.5 text-white disabled:cursor-not-allowed disabled:opacity-50"
             ]
-            [ text (tf texts "Or try {game}" [ ( "game", model.nextGame.name ) ] ++ " ")
-            , span [ class "inline-block transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" ] [ text "→" ]
+            [ span [ class "text-sm text-white/70" ] [ text (tr texts "Or try") ]
+            , span [ class "flex items-center gap-2.5 text-lg font-semibold" ]
+                -- The images are for a light background, so the image is
+                -- on a white tile
+                [ span [ class "flex size-9 shrink-0 items-center justify-center rounded-xl bg-white" ]
+                    [ img [ id "trains-next-game-icon", src model.nextGame.icon, alt "", class "size-7" ] [] ]
+                , span [ class "underline-offset-4 group-hover:underline group-disabled:no-underline" ] [ text model.nextGame.name ]
+                , span [ class "inline-block transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" ] [ text "→" ]
+                ]
             ]
-
-        -- Only a guest who played gets the call to sign in, not a spectator
-        , if model.guest && me /= Nothing then
-            p [ id "trains-sign-in", class "text-sm text-white/70" ]
-                (withLink texts
-                    "{sign_in} to keep your scores."
-                    "sign_in"
-                    (a
-                        [ href "/signin"
-                        , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
-                        ]
-                        [ text (tr texts "Sign in") ]
-                    )
-                )
-
-          else
-            text ""
         , viewFeed model.donateUrl texts
         ]
 
@@ -2726,7 +2737,7 @@ The link opens in a new tab, so that the player stays in the game.
 -}
 viewFeed : String -> Texts -> Html msg
 viewFeed donateUrl texts =
-    p [ id "trains-feed", class "mt-2 max-w-sm border-t border-white/15 pt-4 text-center text-sm leading-10 text-balance text-white/80" ]
+    p [ id "trains-feed", class "mt-2 max-w-sm text-center text-sm leading-10 text-balance text-white/80" ]
         [ a
             [ href donateUrl
             , target "_blank"

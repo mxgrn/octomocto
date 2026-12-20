@@ -317,6 +317,9 @@ type alias Texts =
 type alias NextGame =
     { name : String
     , path : String
+
+    -- The image of the game, as a `data:` URL
+    , icon : String
     }
 
 
@@ -2207,10 +2210,17 @@ viewResult model me game =
             , attribute "data-ga-link" "or_try"
             , attribute "data-ga-from" "Memory"
             , attribute "data-ga-to" model.nextGame.name
-            , class "group text-sm font-medium text-white underline-offset-4 transition hover:underline disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:no-underline"
+            , class "group flex flex-col items-center gap-1.5 text-white disabled:cursor-not-allowed disabled:opacity-50"
             ]
-            [ text (tf texts "Or try {game}" [ ( "game", model.nextGame.name ) ] ++ " ")
-            , span [ class "inline-block transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" ] [ text "→" ]
+            [ span [ class "text-sm text-white/70" ] [ text (t texts "Or try") ]
+            , span [ class "flex items-center gap-2.5 text-lg font-semibold" ]
+                -- The images are for a light background, so the image is
+                -- on a white tile
+                [ span [ class "flex size-9 shrink-0 items-center justify-center rounded-xl bg-white" ]
+                    [ img [ id "memory-next-game-icon", src model.nextGame.icon, alt "", class "size-7" ] [] ]
+                , span [ class "underline-offset-4 group-hover:underline group-disabled:no-underline" ] [ text model.nextGame.name ]
+                , span [ class "inline-block transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" ] [ text "→" ]
+                ]
             ]
         , viewFeed model.donateUrl texts
         ]

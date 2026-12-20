@@ -109,10 +109,6 @@ msgid "No games yet."
 msgstr "まだゲームはない。"
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "{game}も遊んでみよう"
-
-#, elixir-autogen, elixir-format
 msgid "Play again"
 msgstr "もう一度遊ぶ"
 
@@ -247,3 +243,7 @@ msgstr "参加者：{players}/{needed}人"
 #, elixir-autogen, elixir-format
 msgid "{sign_in} to keep your scores."
 msgstr "{sign_in}して、スコアを残そう。"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "これも遊んでみよう"

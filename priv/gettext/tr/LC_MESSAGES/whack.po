@@ -114,10 +114,6 @@ msgid "No games yet."
 msgstr "Henüz oyun yok."
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "Ya da şunu dene: {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Play again"
 msgstr "Tekrar oyna"
 
@@ -252,3 +248,7 @@ msgstr "{players}/{needed} oyuncu katıldı"
 #, elixir-autogen, elixir-format
 msgid "{sign_in} to keep your scores."
 msgstr "{sign_in} ve skorların kaydedilsin."
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Ya da şunu dene:"

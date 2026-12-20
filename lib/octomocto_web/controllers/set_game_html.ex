@@ -61,7 +61,7 @@ defmodule OctomoctoWeb.SetGameHTML do
       "Play again" => dgettext("set", "Play again"),
       "Change settings" => dgettext("set", "Change settings"),
       "Best results" => dgettext("set", "Best results"),
-      "Or try {game}" => dgettext("set", "Or try {game}"),
+      "Or try" => dgettext("set", "Or try"),
       "Sign in" => dgettext("set", "Sign in"),
       "{sign_in} to keep your scores." => dgettext("set", "{sign_in} to keep your scores."),
       "Support the author" => dgettext("set", "Support the author"),

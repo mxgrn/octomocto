@@ -92,7 +92,7 @@ defmodule OctomoctoWeb.EchoHTML do
       "{name} changes the settings…" => dgettext("echo", "{name} changes the settings…"),
       "The {color} player changes the settings…" =>
         dgettext("echo", "The {color} player changes the settings…"),
-      "Or try {game}" => dgettext("echo", "Or try {game}"),
+      "Or try" => dgettext("echo", "Or try"),
       "Sign in" => dgettext("echo", "Sign in"),
       "{sign_in} to keep your scores." => dgettext("echo", "{sign_in} to keep your scores."),
       "Support the author" => dgettext("echo", "Support the author")

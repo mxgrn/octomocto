@@ -97,10 +97,6 @@ msgid "Now add a pad of your choice."
 msgstr "Sekarang tambah satu tombol pilihanmu."
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "Atau coba {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Orange"
 msgstr "Oranye"
 
@@ -392,3 +388,7 @@ msgstr "Game baru"
 msgid "%{count} tap"
 msgid_plural "%{count} taps"
 msgstr[0] "%{count} ketukan"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Atau coba"

@@ -102,10 +102,6 @@ msgid "Now add a pad of your choice."
 msgstr "والآن أضف زرًّا من اختيارك."
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "أو جرّب {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Orange"
 msgstr "البرتقالي"
 
@@ -402,3 +398,7 @@ msgstr[2] "نقرتان"
 msgstr[3] "%{count} نقرات"
 msgstr[4] "%{count} نقرة"
 msgstr[5] "%{count} نقرة"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "أو جرّب"

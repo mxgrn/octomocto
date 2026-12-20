@@ -114,10 +114,6 @@ msgid "No games yet."
 msgstr ""
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr ""
-
-#, elixir-autogen, elixir-format
 msgid "Play again"
 msgstr ""
 
@@ -251,4 +247,8 @@ msgstr ""
 
 #, elixir-autogen, elixir-format
 msgid "{sign_in} to keep your scores."
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
 msgstr ""

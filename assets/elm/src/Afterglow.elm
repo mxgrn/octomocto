@@ -140,6 +140,9 @@ type alias Round =
 type alias NextGame =
     { name : String
     , path : String
+
+    -- The image of the game, as a `data:` URL
+    , icon : String
     }
 
 
@@ -1024,6 +1027,18 @@ viewResult model watching game =
                        )
                 )
             ]
+        , if model.guest then
+            p [ id "afterglow-sign-in", class "mb-2 text-sm text-white/70" ]
+                [ a
+                    [ href "/signin"
+                    , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
+                    ]
+                    [ text "Sign in" ]
+                , text " to keep your scores."
+                ]
+
+          else
+            text ""
         , if watching then
             text ""
 
@@ -1051,23 +1066,18 @@ viewResult model watching game =
             , attribute "data-ga-link" "or_try"
             , attribute "data-ga-from" "Afterglow Memory"
             , attribute "data-ga-to" model.nextGame.name
-            , class "group text-sm font-medium text-white underline-offset-4 transition hover:underline"
+            , class "group flex flex-col items-center gap-1.5 text-white"
             ]
-            [ text ("Or try " ++ model.nextGame.name ++ " ")
-            , span [ class "inline-block transition group-hover:translate-x-0.5" ] [ text "→" ]
-            ]
-        , if model.guest then
-            p [ id "afterglow-sign-in", class "text-sm text-white/70" ]
-                [ a
-                    [ href "/signin"
-                    , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
-                    ]
-                    [ text "Sign in" ]
-                , text " to keep your scores."
+            [ span [ class "text-sm text-white/70" ] [ text "Or try" ]
+            , span [ class "flex items-center gap-2.5 text-lg font-semibold" ]
+                -- The images are for a light background, so the image is
+                -- on a white tile
+                [ span [ class "flex size-9 shrink-0 items-center justify-center rounded-xl bg-white" ]
+                    [ img [ id "afterglow-next-game-icon", src model.nextGame.icon, alt "", class "size-7" ] [] ]
+                , span [ class "underline-offset-4 group-hover:underline" ] [ text model.nextGame.name ]
+                , span [ class "inline-block transition group-hover:translate-x-0.5" ] [ text "→" ]
                 ]
-
-          else
-            text ""
+            ]
         , viewFeed
         ]
 
@@ -1077,7 +1087,7 @@ The link opens in a new tab, so that the player stays in the game.
 -}
 viewFeed : Html msg
 viewFeed =
-    p [ id "afterglow-feed", class "mt-2 max-w-sm border-t border-white/15 pt-4 text-center text-sm leading-10 text-balance text-white/80" ]
+    p [ id "afterglow-feed", class "mt-2 max-w-sm text-center text-sm leading-10 text-balance text-white/80" ]
         [ a
             [ href "/donate"
             , target "_blank"

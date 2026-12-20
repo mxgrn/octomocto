@@ -194,10 +194,6 @@ msgid "Not enough trains got home"
 msgstr "Kereta yang sampai di rumah kurang banyak"
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "Atau coba {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Pace"
 msgstr "Tempo"
 
@@ -401,3 +397,7 @@ msgstr "{sign_in} untuk menyimpan skormu."
 msgid "All %{count} level"
 msgid_plural "All %{count} levels"
 msgstr[0] "Semua %{count} level"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Atau coba"

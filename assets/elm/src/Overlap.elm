@@ -174,6 +174,9 @@ type Connection
 type alias NextGame =
     { name : String
     , path : String
+
+    -- The image of the game, as a `data:` URL
+    , icon : String
     }
 
 
@@ -1296,6 +1299,21 @@ viewResult settingsUrl nextGame guest me game =
                     )
                     ranked
                 )
+
+        -- Only a guest who played gets the call to sign in, not a spectator.
+        -- The call is directly below the scores, because it is about them.
+        , if guest && me /= Nothing then
+            p [ id "overlap-sign-in", class "mb-2 text-sm text-white/70" ]
+                [ a
+                    [ href "/signin"
+                    , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
+                    ]
+                    [ text "Sign in" ]
+                , text " to keep your scores."
+                ]
+
+          else
+            text ""
         , if me == Nothing then
             text ""
 
@@ -1327,25 +1345,18 @@ viewResult settingsUrl nextGame guest me game =
             , attribute "data-ga-link" "or_try"
             , attribute "data-ga-from" "Overlap"
             , attribute "data-ga-to" nextGame.name
-            , class "group text-sm font-medium text-white underline-offset-4 transition hover:underline"
+            , class "group flex flex-col items-center gap-1.5 text-white"
             ]
-            [ text ("Or try " ++ nextGame.name ++ " ")
-            , span [ class "inline-block transition group-hover:translate-x-0.5" ] [ text "→" ]
-            ]
-
-        -- Only a guest who played gets the call to sign in, not a spectator
-        , if guest && me /= Nothing then
-            p [ id "overlap-sign-in", class "text-sm text-white/70" ]
-                [ a
-                    [ href "/signin"
-                    , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
-                    ]
-                    [ text "Sign in" ]
-                , text " to keep your scores."
+            [ span [ class "text-sm text-white/70" ] [ text "Or try" ]
+            , span [ class "flex items-center gap-2.5 text-lg font-semibold" ]
+                -- The images are for a light background, so the image is
+                -- on a white tile
+                [ span [ class "flex size-9 shrink-0 items-center justify-center rounded-xl bg-white" ]
+                    [ img [ id "overlap-next-game-icon", src nextGame.icon, alt "", class "size-7" ] [] ]
+                , span [ class "underline-offset-4 group-hover:underline" ] [ text nextGame.name ]
+                , span [ class "inline-block transition group-hover:translate-x-0.5" ] [ text "→" ]
                 ]
-
-          else
-            text ""
+            ]
         , viewFeed
         ]
 
@@ -1355,7 +1366,7 @@ The link opens in a new tab, so that the player stays in the game.
 -}
 viewFeed : Html msg
 viewFeed =
-    p [ id "overlap-feed", class "mt-2 max-w-sm border-t border-white/15 pt-4 text-center text-sm leading-10 text-balance text-white/80" ]
+    p [ id "overlap-feed", class "mt-2 max-w-sm text-center text-sm leading-10 text-balance text-white/80" ]
         [ a
             [ href "/donate"
             , target "_blank"

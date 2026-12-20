@@ -138,10 +138,6 @@ msgid "No games yet."
 msgstr "Noch keine Spiele."
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "Oder probier {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Pairs"
 msgstr "Paare"
 
@@ -612,3 +608,7 @@ msgstr "Leben"
 #, elixir-autogen, elixir-format
 msgid "{sign_in} and play again to enter the list of the day."
 msgstr "{sign_in} und noch mal spielen, um in die Liste des Tages zu kommen."
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Oder probier"

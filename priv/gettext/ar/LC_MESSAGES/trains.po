@@ -224,10 +224,6 @@ msgid "Not enough trains got home"
 msgstr "لم يصل عدد كافٍ من القطارات"
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "أو جرّب {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Pace"
 msgstr "الوتيرة"
 
@@ -436,3 +432,7 @@ msgstr[2] "المستويان كلاهما"
 msgstr[3] "جميع المستويات الـ%{count}"
 msgstr[4] "جميع المستويات الـ%{count}"
 msgstr[5] "جميع المستويات الـ%{count}"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "أو جرّب"

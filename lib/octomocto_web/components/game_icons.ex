@@ -393,6 +393,25 @@ defmodule OctomoctoWeb.GameIcons do
     """
   end
 
+  @doc """
+  The image of the game as a `data:` URL, for an `<img>`. The Elm games
+  use it, because they cannot show the component.
+  """
+  def data_url(game) do
+    svg =
+      %{game: game, class: nil, __changed__: nil}
+      |> game_icon()
+      |> Phoenix.HTML.Safe.to_iodata()
+      |> IO.iodata_to_binary()
+      # An SVG that is not in a page needs the namespace
+      |> String.replace("<svg ", ~s(<svg xmlns="http://www.w3.org/2000/svg" ), global: false)
+      # In development, LiveView adds this attribute for its debug
+      # annotations. It has no value, which is not valid in an SVG file.
+      |> String.replace(" phx-r ", " ")
+
+    "data:image/svg+xml;base64," <> Base.encode64(svg)
+  end
+
   # The digits of a 3 x 3 grid, with the positions of their text
   defp schulte_cells do
     for {digit, i} <- Enum.with_index([7, 2, 5, 4, 9, 1, 6, 3, 8]) do

@@ -137,10 +137,6 @@ msgid "No games yet."
 msgstr "還沒有遊戲。"
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "或試試 {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Pairs"
 msgstr "兩張"
 
@@ -609,3 +605,7 @@ msgstr "生命"
 #, elixir-autogen, elixir-format
 msgid "{sign_in} and play again to enter the list of the day."
 msgstr "{sign_in}後再玩一次，即可登上今日排行榜。"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "或試試"

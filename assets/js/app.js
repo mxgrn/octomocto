@@ -293,7 +293,7 @@ if (trainsNode) {
   let muted = false
   try { muted = localStorage.getItem("trains-muted") === "true" } catch (_e) {}
 
-  const trains = window.Elm.Trains.init({node: trainsNode, flags: {gameUrl: window.location.href, indexUrl: trainsNode.dataset.indexUrl, settingsUrl: trainsNode.dataset.settingsUrl, changeSettingsUrl: trainsNode.dataset.changeSettingsUrl || null, nextGame: {name: trainsNode.dataset.nextGameName, path: trainsNode.dataset.nextGamePath}, donateUrl: trainsNode.dataset.donateUrl, guest: !trainsNode.dataset.userToken, muted, texts: JSON.parse(trainsNode.dataset.texts), plurals: JSON.parse(trainsNode.dataset.plurals), locale: trainsNode.dataset.locale}})
+  const trains = window.Elm.Trains.init({node: trainsNode, flags: {gameUrl: window.location.href, indexUrl: trainsNode.dataset.indexUrl, settingsUrl: trainsNode.dataset.settingsUrl, changeSettingsUrl: trainsNode.dataset.changeSettingsUrl || null, nextGame: {name: trainsNode.dataset.nextGameName, path: trainsNode.dataset.nextGamePath, icon: trainsNode.dataset.nextGameIcon}, donateUrl: trainsNode.dataset.donateUrl, guest: !trainsNode.dataset.userToken, muted, texts: JSON.parse(trainsNode.dataset.texts), plurals: JSON.parse(trainsNode.dataset.plurals), locale: trainsNode.dataset.locale}})
   const socket = new Socket("/socket", {params: {user_token: trainsNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -362,7 +362,7 @@ if (nimbleMosaicNode) {
   let muted = false
   try { muted = localStorage.getItem("nimble-mosaic-muted") === "true" } catch (_e) {}
 
-  const nimbleMosaic = window.Elm.NimbleMosaic.init({node: nimbleMosaicNode, flags: {gameUrl: window.location.href, settingsUrl: nimbleMosaicNode.dataset.settingsUrl, changeSettingsUrl: nimbleMosaicNode.dataset.changeSettingsUrl || null, nextGame: {name: nimbleMosaicNode.dataset.nextGameName, path: nimbleMosaicNode.dataset.nextGamePath}, guest: !nimbleMosaicNode.dataset.userToken, muted}})
+  const nimbleMosaic = window.Elm.NimbleMosaic.init({node: nimbleMosaicNode, flags: {gameUrl: window.location.href, settingsUrl: nimbleMosaicNode.dataset.settingsUrl, changeSettingsUrl: nimbleMosaicNode.dataset.changeSettingsUrl || null, nextGame: {name: nimbleMosaicNode.dataset.nextGameName, path: nimbleMosaicNode.dataset.nextGamePath, icon: nimbleMosaicNode.dataset.nextGameIcon}, guest: !nimbleMosaicNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: nimbleMosaicNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -420,7 +420,7 @@ if (schulteNode) {
   let muted = false
   try { muted = localStorage.getItem("schulte-muted") === "true" } catch (_e) {}
 
-  const schulte = window.Elm.Schulte.init({node: schulteNode, flags: {gameUrl: window.location.href, settingsUrl: schulteNode.dataset.settingsUrl, changeSettingsUrl: schulteNode.dataset.changeSettingsUrl || null, nextGame: {name: schulteNode.dataset.nextGameName, path: schulteNode.dataset.nextGamePath}, guest: !schulteNode.dataset.userToken, muted}})
+  const schulte = window.Elm.Schulte.init({node: schulteNode, flags: {gameUrl: window.location.href, settingsUrl: schulteNode.dataset.settingsUrl, changeSettingsUrl: schulteNode.dataset.changeSettingsUrl || null, nextGame: {name: schulteNode.dataset.nextGameName, path: schulteNode.dataset.nextGamePath, icon: schulteNode.dataset.nextGameIcon}, guest: !schulteNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: schulteNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -475,7 +475,7 @@ if (grazeNode) {
   let muted = false
   try { muted = localStorage.getItem("graze-muted") === "true" } catch (_e) {}
 
-  const graze = window.Elm.Graze.init({node: grazeNode, flags: {gameUrl: window.location.href, settingsUrl: grazeNode.dataset.settingsUrl, nextGame: {name: grazeNode.dataset.nextGameName, path: grazeNode.dataset.nextGamePath}, guest: !grazeNode.dataset.userToken, muted}})
+  const graze = window.Elm.Graze.init({node: grazeNode, flags: {gameUrl: window.location.href, settingsUrl: grazeNode.dataset.settingsUrl, nextGame: {name: grazeNode.dataset.nextGameName, path: grazeNode.dataset.nextGamePath, icon: grazeNode.dataset.nextGameIcon}, guest: !grazeNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: grazeNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -529,7 +529,7 @@ if (whackNode) {
   let muted = false
   try { muted = localStorage.getItem("whack-muted") === "true" } catch (_e) {}
 
-  const whack = window.Elm.Whack.init({node: whackNode, flags: {gameUrl: window.location.href, settingsUrl: whackNode.dataset.settingsUrl, nextGame: {name: whackNode.dataset.nextGameName, path: whackNode.dataset.nextGamePath}, donateUrl: whackNode.dataset.donateUrl, guest: !whackNode.dataset.userToken, muted, texts: JSON.parse(whackNode.dataset.texts), plurals: JSON.parse(whackNode.dataset.plurals), locale: whackNode.dataset.locale}})
+  const whack = window.Elm.Whack.init({node: whackNode, flags: {gameUrl: window.location.href, settingsUrl: whackNode.dataset.settingsUrl, nextGame: {name: whackNode.dataset.nextGameName, path: whackNode.dataset.nextGamePath, icon: whackNode.dataset.nextGameIcon}, donateUrl: whackNode.dataset.donateUrl, guest: !whackNode.dataset.userToken, muted, texts: JSON.parse(whackNode.dataset.texts), plurals: JSON.parse(whackNode.dataset.plurals), locale: whackNode.dataset.locale}})
   const socket = new Socket("/socket", {params: {user_token: whackNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -590,7 +590,7 @@ if (memoryNode) {
     if (Array.isArray(saved)) localNames = saved.map(name => typeof name === "string" ? name : "")
   } catch (_e) {}
 
-  const memory = window.Elm.Memory.init({node: memoryNode, flags: {gameUrl: window.location.href, homeUrl: memoryNode.dataset.homeUrl, indexUrl: memoryNode.dataset.indexUrl, settingsUrl: memoryNode.dataset.settingsUrl, changeSettingsUrl: memoryNode.dataset.changeSettingsUrl, nextGame: {name: memoryNode.dataset.nextGameName, path: memoryNode.dataset.nextGamePath}, donateUrl: memoryNode.dataset.donateUrl, guest: !memoryNode.dataset.userToken, muted, localNames, texts: JSON.parse(memoryNode.dataset.texts)}})
+  const memory = window.Elm.Memory.init({node: memoryNode, flags: {gameUrl: window.location.href, homeUrl: memoryNode.dataset.homeUrl, indexUrl: memoryNode.dataset.indexUrl, settingsUrl: memoryNode.dataset.settingsUrl, changeSettingsUrl: memoryNode.dataset.changeSettingsUrl, nextGame: {name: memoryNode.dataset.nextGameName, path: memoryNode.dataset.nextGamePath, icon: memoryNode.dataset.nextGameIcon}, donateUrl: memoryNode.dataset.donateUrl, guest: !memoryNode.dataset.userToken, muted, localNames, texts: JSON.parse(memoryNode.dataset.texts)}})
   const socket = new Socket("/socket", {params: {user_token: memoryNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -688,7 +688,7 @@ if (setNode) {
   let muted = false
   try { muted = localStorage.getItem("set-muted") === "true" } catch (_e) {}
 
-  const setGame = window.Elm.SetGame.init({node: setNode, flags: {gameUrl: window.location.href, indexUrl: setNode.dataset.indexUrl, settingsUrl: setNode.dataset.settingsUrl, changeSettingsUrl: setNode.dataset.changeSettingsUrl || null, nextGame: {name: setNode.dataset.nextGameName, path: setNode.dataset.nextGamePath}, donateUrl: setNode.dataset.donateUrl, guest: !setNode.dataset.userToken, muted, texts: JSON.parse(setNode.dataset.texts), cardNames: JSON.parse(setNode.dataset.cardNames)}})
+  const setGame = window.Elm.SetGame.init({node: setNode, flags: {gameUrl: window.location.href, indexUrl: setNode.dataset.indexUrl, settingsUrl: setNode.dataset.settingsUrl, changeSettingsUrl: setNode.dataset.changeSettingsUrl || null, nextGame: {name: setNode.dataset.nextGameName, path: setNode.dataset.nextGamePath, icon: setNode.dataset.nextGameIcon}, donateUrl: setNode.dataset.donateUrl, guest: !setNode.dataset.userToken, muted, texts: JSON.parse(setNode.dataset.texts), cardNames: JSON.parse(setNode.dataset.cardNames)}})
   const socket = new Socket("/socket", {params: {user_token: setNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -743,7 +743,7 @@ if (sudokuNode) {
   let muted = false
   try { muted = localStorage.getItem("sudoku-muted") === "true" } catch (_e) {}
 
-  const sudoku = window.Elm.Sudoku.init({node: sudokuNode, flags: {gameUrl: window.location.href, settingsUrl: sudokuNode.dataset.settingsUrl, changeSettingsUrl: sudokuNode.dataset.changeSettingsUrl || null, nextGame: {name: sudokuNode.dataset.nextGameName, path: sudokuNode.dataset.nextGamePath}, guest: !sudokuNode.dataset.userToken, muted}})
+  const sudoku = window.Elm.Sudoku.init({node: sudokuNode, flags: {gameUrl: window.location.href, settingsUrl: sudokuNode.dataset.settingsUrl, changeSettingsUrl: sudokuNode.dataset.changeSettingsUrl || null, nextGame: {name: sudokuNode.dataset.nextGameName, path: sudokuNode.dataset.nextGamePath, icon: sudokuNode.dataset.nextGameIcon}, guest: !sudokuNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: sudokuNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -809,7 +809,7 @@ if (echoNode) {
     shapes = localStorage.getItem("echo-shapes") !== "false"
   } catch (_e) {}
 
-  const echo = window.Elm.Echo.init({node: echoNode, flags: {gameUrl: window.location.href, indexUrl: echoNode.dataset.indexUrl, settingsUrl: echoNode.dataset.settingsUrl, changeSettingsUrl: echoNode.dataset.changeSettingsUrl || null, nextGame: {name: echoNode.dataset.nextGameName, path: echoNode.dataset.nextGamePath}, donateUrl: echoNode.dataset.donateUrl, guest: !echoNode.dataset.userToken, muted, shapes, texts: JSON.parse(echoNode.dataset.texts), plurals: JSON.parse(echoNode.dataset.plurals), locale: echoNode.dataset.locale}})
+  const echo = window.Elm.Echo.init({node: echoNode, flags: {gameUrl: window.location.href, indexUrl: echoNode.dataset.indexUrl, settingsUrl: echoNode.dataset.settingsUrl, changeSettingsUrl: echoNode.dataset.changeSettingsUrl || null, nextGame: {name: echoNode.dataset.nextGameName, path: echoNode.dataset.nextGamePath, icon: echoNode.dataset.nextGameIcon}, donateUrl: echoNode.dataset.donateUrl, guest: !echoNode.dataset.userToken, muted, shapes, texts: JSON.parse(echoNode.dataset.texts), plurals: JSON.parse(echoNode.dataset.plurals), locale: echoNode.dataset.locale}})
   const socket = new Socket("/socket", {params: {user_token: echoNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -868,7 +868,7 @@ if (mahjongNode) {
   let muted = false
   try { muted = localStorage.getItem("mahjong-muted") === "true" } catch (_e) {}
 
-  const mahjong = window.Elm.Mahjong.init({node: mahjongNode, flags: {gameUrl: window.location.href, settingsUrl: mahjongNode.dataset.settingsUrl, nextGame: {name: mahjongNode.dataset.nextGameName, path: mahjongNode.dataset.nextGamePath}, guest: !mahjongNode.dataset.userToken, muted}})
+  const mahjong = window.Elm.Mahjong.init({node: mahjongNode, flags: {gameUrl: window.location.href, settingsUrl: mahjongNode.dataset.settingsUrl, nextGame: {name: mahjongNode.dataset.nextGameName, path: mahjongNode.dataset.nextGamePath, icon: mahjongNode.dataset.nextGameIcon}, guest: !mahjongNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: mahjongNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -942,7 +942,7 @@ if (overlapNode) {
     })
   }
 
-  const overlap = window.Elm.Overlap.init({node: overlapNode, flags: {gameUrl: window.location.href, settingsUrl: overlapNode.dataset.settingsUrl, nextGame: {name: overlapNode.dataset.nextGameName, path: overlapNode.dataset.nextGamePath}, guest: !overlapNode.dataset.userToken, muted, symbols}})
+  const overlap = window.Elm.Overlap.init({node: overlapNode, flags: {gameUrl: window.location.href, settingsUrl: overlapNode.dataset.settingsUrl, nextGame: {name: overlapNode.dataset.nextGameName, path: overlapNode.dataset.nextGamePath, icon: overlapNode.dataset.nextGameIcon}, guest: !overlapNode.dataset.userToken, muted, symbols}})
   const socket = new Socket("/socket", {params: {user_token: overlapNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -1002,7 +1002,7 @@ if (afterglowNode) {
   let muted = false
   try { muted = localStorage.getItem("afterglow-muted") === "true" } catch (_e) {}
 
-  const afterglow = window.Elm.Afterglow.init({node: afterglowNode, flags: {settingsUrl: afterglowNode.dataset.settingsUrl, nextGame: {name: afterglowNode.dataset.nextGameName, path: afterglowNode.dataset.nextGamePath}, guest: !afterglowNode.dataset.userToken, muted}})
+  const afterglow = window.Elm.Afterglow.init({node: afterglowNode, flags: {settingsUrl: afterglowNode.dataset.settingsUrl, nextGame: {name: afterglowNode.dataset.nextGameName, path: afterglowNode.dataset.nextGamePath, icon: afterglowNode.dataset.nextGameIcon}, guest: !afterglowNode.dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: afterglowNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -1051,7 +1051,7 @@ if (afterglowTurnsNode) {
   try { muted = localStorage.getItem("afterglow-muted") === "true" } catch (_e) {}
 
   const dataset = afterglowTurnsNode.dataset
-  const afterglow = window.Elm.AfterglowTurns.init({node: afterglowTurnsNode, flags: {gameUrl: window.location.href, settingsUrl: dataset.settingsUrl, changeSettingsUrl: dataset.changeSettingsUrl || null, nextGame: {name: dataset.nextGameName, path: dataset.nextGamePath}, guest: !dataset.userToken, muted}})
+  const afterglow = window.Elm.AfterglowTurns.init({node: afterglowTurnsNode, flags: {gameUrl: window.location.href, settingsUrl: dataset.settingsUrl, changeSettingsUrl: dataset.changeSettingsUrl || null, nextGame: {name: dataset.nextGameName, path: dataset.nextGamePath, icon: dataset.nextGameIcon}, guest: !dataset.userToken, muted}})
   const socket = new Socket("/socket", {params: {user_token: dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 

@@ -98,10 +98,6 @@ msgid "Now add a pad of your choice."
 msgstr ""
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr ""
-
-#, elixir-autogen, elixir-format
 msgid "Orange"
 msgstr ""
 
@@ -394,3 +390,7 @@ msgid "%{count} tap"
 msgid_plural "%{count} taps"
 msgstr[0] ""
 msgstr[1] ""
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr ""

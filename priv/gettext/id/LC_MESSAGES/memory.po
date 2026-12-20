@@ -137,10 +137,6 @@ msgid "No games yet."
 msgstr "Belum ada game."
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "Atau coba {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Pairs"
 msgstr "Pasangan"
 
@@ -609,3 +605,7 @@ msgstr "nyawa"
 #, elixir-autogen, elixir-format
 msgid "{sign_in} and play again to enter the list of the day."
 msgstr "{sign_in} dan main lagi untuk tampil di daftar hari ini."
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Atau coba"

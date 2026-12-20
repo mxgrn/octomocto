@@ -138,10 +138,6 @@ msgid "No games yet."
 msgstr "Henüz oyun yok."
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "Ya da şunu dene: {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Pairs"
 msgstr "Çiftler"
 
@@ -612,3 +608,7 @@ msgstr "can"
 #, elixir-autogen, elixir-format
 msgid "{sign_in} and play again to enter the list of the day."
 msgstr "{sign_in} ve günün listesine girmek için tekrar oyna."
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Ya da şunu dene:"

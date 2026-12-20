@@ -109,10 +109,6 @@ msgid "No games yet."
 msgstr "아직 게임이 없어요."
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "{game}도 해 보세요"
-
-#, elixir-autogen, elixir-format
 msgid "Play again"
 msgstr "다시 하기"
 
@@ -247,3 +243,7 @@ msgstr "참여 인원: {players}/{needed}명"
 #, elixir-autogen, elixir-format
 msgid "{sign_in} to keep your scores."
 msgstr "{sign_in}하고 점수를 저장하세요."
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "이것도 해 보세요"

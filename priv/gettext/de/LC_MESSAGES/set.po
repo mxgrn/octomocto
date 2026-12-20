@@ -214,10 +214,6 @@ msgid "Normal"
 msgstr "Normal"
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "Oder probier {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Play again"
 msgstr "Noch mal spielen"
 
@@ -472,3 +468,7 @@ msgstr "{players} von {needed} Spielern sind da"
 #, elixir-autogen, elixir-format
 msgid "{sign_in} to keep your scores."
 msgstr "{sign_in} und deine Ergebnisse speichern."
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Oder probier"

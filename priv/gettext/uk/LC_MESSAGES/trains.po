@@ -206,10 +206,6 @@ msgid "Not enough trains got home"
 msgstr "Замало потягів удома"
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "Або спробуй {game}"
-
-#, elixir-autogen, elixir-format
 msgid "Pace"
 msgstr "Темп"
 
@@ -415,3 +411,7 @@ msgid_plural "All %{count} levels"
 msgstr[0] "Усі %{count} рівень"
 msgstr[1] "Усі %{count} рівні"
 msgstr[2] "Усі %{count} рівнів"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Або спробуй"

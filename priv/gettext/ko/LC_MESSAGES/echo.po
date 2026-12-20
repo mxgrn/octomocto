@@ -97,10 +97,6 @@ msgid "Now add a pad of your choice."
 msgstr "이제 원하는 패드를 하나 추가하세요."
 
 #, elixir-autogen, elixir-format
-msgid "Or try {game}"
-msgstr "{game}도 해 보세요"
-
-#, elixir-autogen, elixir-format
 msgid "Orange"
 msgstr "주황색"
 
@@ -392,3 +388,7 @@ msgstr "새 게임"
 msgid "%{count} tap"
 msgid_plural "%{count} taps"
 msgstr[0] "%{count}번"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "이것도 해 보세요"
