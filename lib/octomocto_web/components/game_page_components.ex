@@ -313,6 +313,10 @@ defmodule OctomoctoWeb.GamePageComponents do
   attr :multiplayer, :boolean, required: true, doc: "shows the hint about the link"
   attr :match, :boolean, default: false, doc: "starts the next game of a match"
 
+  attr :enter_game, :boolean,
+    default: false,
+    doc: "the game starts without a page load (see `OctomoctoWeb.EnterGame`)"
+
   @doc """
   The Start game button, or the Create game button for a multiplayer
   game, because other players must join before it starts. It sends
@@ -334,6 +338,7 @@ defmodule OctomoctoWeb.GamePageComponents do
         id="new-game"
         type="button"
         phx-click="new_game"
+        data-enter-game={@enter_game}
         phx-disable-with={
           if(@multiplayer and not @match, do: gettext("Creating..."), else: gettext("Starting..."))
         }

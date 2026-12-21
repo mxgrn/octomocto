@@ -2,6 +2,7 @@ defmodule OctomoctoWeb.MemoryGameLiveTest do
   use OctomoctoWeb.ConnCase
 
   import Phoenix.LiveViewTest
+  require Phoenix.ChannelTest
 
   alias Octomocto.{Memory, Notices}
 
@@ -70,14 +71,81 @@ defmodule OctomoctoWeb.MemoryGameLiveTest do
     assert has_element?(view, "#site-welcome")
   end
 
-  test "shows each notice one time, in the view of the game notices", %{conn: conn} do
-    conn = get(conn, ~p"/memory/#{create_game()}")
-    {:ok, view, _html} = live(conn)
+  describe "a notice" do
+    setup %{conn: conn} do
+      conn = get(conn, ~p"/memory/#{create_game()}")
+      {:ok, view, _html} = live(conn)
+      %{view: view, guest: {:guest, get_session(conn, "guest_id")}}
+    end
 
-    id = Notices.notify({:guest, get_session(conn, "guest_id")}, "The site restarts soon.")
+    # The browser waits for a nested view before it shows the game
+    test "shows without a nested view", %{view: view, guest: guest} do
+      id = Notices.notify(guest, "The site restarts soon.")
 
-    assert view |> find_live_child("game-notices-live") |> has_element?("#notice-#{id}")
-    refute has_element?(view, "#notice-float")
+      assert has_element?(view, "#notice-float #notice-#{id}")
+      assert live_children(view) == []
+    end
+
+    # The game of the page cannot stop without a page load
+    test "leaves the game with a page load", %{view: view, guest: guest} do
+      id =
+        Notices.notify(guest, "Join me!",
+          actions: [%{id: "join", label: "Join", href: "/memory"}]
+        )
+
+      assert {:error, {:redirect, %{to: "/memory"}}} =
+               view |> element("#notice-#{id}-join") |> render_click()
+    end
+  end
+
+  describe "the early socket of the game" do
+    # The browser opens the socket at the tap (see game_socket.js)
+    test "opens from the buttons and links that enter a Memory game", %{conn: conn} do
+      open = create_game(2)
+      {:ok, _, _} = Memory.join(open)
+
+      {:ok, view, _html} = live(conn, ~p"/memory")
+      assert has_element?(view, "#new-game[data-enter-game]")
+
+      {:ok, view, _html} = live(conn, ~p"/memory/lobby")
+      assert has_element?(view, "#join-#{open}[data-enter-game]")
+
+      {:ok, view, _html} = live(conn, ~p"/")
+      assert has_element?(view, "[phx-click=play_daily][data-enter-game]")
+    end
+
+    test "does not open from a game with a page load", %{conn: conn} do
+      {:ok, view, _html} = live(conn, ~p"/set")
+
+      assert has_element?(view, "#new-game")
+      refute has_element?(view, "[data-enter-game]")
+    end
+  end
+
+  describe "the head of a page" do
+    defp user_token_meta(conn) do
+      conn
+      |> get(~p"/")
+      |> html_response(200)
+      |> LazyHTML.from_document()
+      |> LazyHTML.query("head meta[name=user-token]")
+      |> LazyHTML.attribute("content")
+    end
+
+    test "has the token of a signed-in user for the early socket", %{conn: conn} do
+      %{conn: conn, user: user} = register_and_log_in_user(%{conn: conn})
+
+      assert [token] = user_token_meta(conn)
+
+      assert {:ok, socket} =
+               Phoenix.ChannelTest.connect(OctomoctoWeb.UserSocket, %{"user_token" => token})
+
+      assert socket.assigns.user_id == user.id
+    end
+
+    test "has no token for a guest", %{conn: conn} do
+      assert user_token_meta(conn) == []
+    end
   end
 
   describe "the entry without a page load" do

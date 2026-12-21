@@ -39,6 +39,7 @@ import {playWhackSound} from "./whack_sounds"
 import {LobbySound} from "./lobby_sounds"
 import {setGameMenu} from "./game_menu"
 import {liveGame, PrefetchElm, startOnLoad} from "./live_game"
+import {gameSocket} from "./game_socket"
 import "./rating"
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
@@ -617,8 +618,7 @@ const startMemory = (memoryNode, node) => {
 
   const nextPick = nextGame(memoryNode.dataset)
   const memory = window.Elm.Memory.init({node, flags: {gameUrl: window.location.href, homeUrl: memoryNode.dataset.homeUrl, indexUrl: memoryNode.dataset.indexUrl, settingsUrl: memoryNode.dataset.settingsUrl, changeSettingsUrl: memoryNode.dataset.changeSettingsUrl, nextGame: nextPick.flags, donateUrl: memoryNode.dataset.donateUrl, guest: !memoryNode.dataset.userToken, muted, localNames, texts: JSON.parse(memoryNode.dataset.texts)}})
-  const socket = new Socket("/socket", {params: {user_token: memoryNode.dataset.userToken, _csrf_token: csrfToken}})
-  socket.connect()
+  const socket = gameSocket(memoryNode.dataset.userToken)
 
   const tokenKey = `memory-token:${memoryNode.dataset.gameId}`
   let token = null

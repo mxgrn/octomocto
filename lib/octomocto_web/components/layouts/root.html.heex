@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
+    <%!-- For the socket of a game, see game_socket.js --%>
+    <meta
+      :if={assigns[:current_scope]}
+      name="user-token"
+      content={OctomoctoWeb.UserSocket.user_token(@current_scope.user.id)}
+    />
     <meta name="description" content={page_description(assigns)} />
     <%!-- Game rooms are private links, so search engines must not show them --%>
     <meta :if={assigns[:noindex]} name="robots" content="noindex" />

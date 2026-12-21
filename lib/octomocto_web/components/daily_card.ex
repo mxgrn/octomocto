@@ -219,6 +219,7 @@ defmodule OctomoctoWeb.DailyCard do
           id={"#{@id}-play"}
           type="button"
           phx-click="play_daily"
+          data-enter-game={EnterGame.live?(game_path(@locale, @daily.day.game, "id"))}
           phx-disable-with={dgettext("home", "Play")}
           class="shrink-0 cursor-pointer rounded-full bg-octo-indigo px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-octo-indigo/90 hover:shadow-md hover:shadow-octo-indigo/25 active:scale-95"
         >

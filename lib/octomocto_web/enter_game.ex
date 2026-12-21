@@ -17,8 +17,17 @@ defmodule OctomoctoWeb.EnterGame do
   The attribute of a `<.link>` to the path of a game:
 
       <.link {EnterGame.link(path)}>
+
+  An element that enters a game without a page load has `data-enter-game`:
+  a tap on it opens the socket of the game while the browser gets the page
+  (see `assets/js/game_socket.js`).
   """
-  def link(path), do: if(live_session(path), do: [navigate: path], else: [href: path])
+  def link(path) do
+    if live?(path), do: [navigate: path, "data-enter-game": true], else: [href: path]
+  end
+
+  @doc "Is the page of the path a LiveView? If not, the entry is a page load."
+  def live?(path), do: live_session(path) != nil
 
   @doc "Sends the page of the socket to the path of a game."
   def go(socket, path) do

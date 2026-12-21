@@ -1,10 +1,11 @@
-<Layouts.app flash={@flash} current_scope={@current_scope} welcome={@welcome} wide game>
-  <:game_notices>
-    {live_render(@socket, OctomoctoWeb.GameNoticesLive,
-      id: "game-notices-live",
-      session: %{"locale" => @locale}
-    )}
-  </:game_notices>
+<Layouts.app
+  flash={@flash}
+  notices={@notices}
+  current_scope={@current_scope}
+  welcome={@welcome}
+  wide
+  game
+>
   <%!-- The game starts in the hook, one time only (see live_game.js) --%>
   <div
     id="memory-main"
