@@ -51,7 +51,7 @@ defmodule Octomocto.Whack.Game do
     context: Octomocto.Whack,
     kind: "whack"
 
-  alias Octomocto.RaceServer
+  alias Octomocto.{RaceServer, Seats}
 
   @holes 12
   @duration_ms 45_000
@@ -84,7 +84,9 @@ defmodule Octomocto.Whack.Game do
   @impl true
   def new_field(state) do
     schedule_tick(state.field_id, @idle_tick_ms)
-    Map.merge(state, %{moles: [], next_mole_id: 1, next_bomb_at: nil})
+    # The `:final_players` are the players at the end of the field, for the
+    # result screen: it stays the same when the players leave.
+    Map.merge(state, %{moles: [], next_mole_id: 1, next_bomb_at: nil, final_players: nil})
   end
 
   @impl true
@@ -98,7 +100,7 @@ defmodule Octomocto.Whack.Game do
 
   # The game starts again on another node: its ticks were on the old node.
   # A mole from older code has no owner and no points, and its state has
-  # no `:next_bomb_at`.
+  # no `:next_bomb_at` and no `:final_players`.
   @impl true
   def restore(state) do
     schedule_tick(state.field_id, @tick_ms)
@@ -106,6 +108,7 @@ defmodule Octomocto.Whack.Game do
     state
     |> Map.put(:moles, Enum.map(state.moles, &Map.merge(%{owner: nil, points: nil}, &1)))
     |> Map.put_new(:next_bomb_at, nil)
+    |> Map.put_new(:final_players, nil)
   end
 
   # The `at` is the time of the tap from the browser, or nil
@@ -219,7 +222,7 @@ defmodule Octomocto.Whack.Game do
         {:ignore, state}
 
       now >= end_at(state) ->
-        {:publish, %{state | moles: [], finished_at: end_at(state)}}
+        {:publish, %{state | moles: [], finished_at: end_at(state), final_players: state.players}}
 
       true ->
         schedule_tick(field_id, @tick_ms)
@@ -334,9 +337,16 @@ defmodule Octomocto.Whack.Game do
           Map.take(mole, [:id, :hole, :kind, :owner, :from, :until, :hit_by, :points])
         end),
       counts:
-        for {id, p} <- state.players do
+        for {id, p} <- state.final_players || state.players do
           %{id: id, hits: p.hits, misses: p.misses, bombs: p.bombs, gifts: Map.get(p, :gifts, 0)}
-        end
+        end,
+      final_players: final_players(state)
     }
+  end
+
+  defp final_players(%{final_players: nil}), do: nil
+
+  defp final_players(%{final_players: players}) do
+    Seats.public_players(%{players: players}, fn _id, p -> %{score: p.score} end)
   end
 end

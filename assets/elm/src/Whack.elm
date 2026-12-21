@@ -138,6 +138,10 @@ type alias Counts =
 
 type alias Game =
     { players : List Player
+
+    -- The players at the end of the field. They stay here when they leave
+    -- the game. Nothing before the end.
+    , finalPlayers : Maybe (List Player)
     , moles : List Mole
     , counts : List Counts
 
@@ -771,7 +775,11 @@ endSounds me game =
         []
 
     else
-        case ( List.length game.players, winners game.players ) of
+        let
+            players =
+                resultPlayers game
+        in
+        case ( List.length players, winners players ) of
             ( 1, _ ) ->
                 [ "win" ]
 
@@ -784,6 +792,14 @@ endSounds me game =
 
             _ ->
                 [ "lose" ]
+
+
+{-| The players of the result, also when some of them left the game after
+the end
+-}
+resultPlayers : Game -> List Player
+resultPlayers game =
+    Maybe.withDefault game.players game.finalPlayers
 
 
 winners : List Player -> List Player
@@ -810,6 +826,7 @@ gameDecoder : Decoder Game
 gameDecoder =
     Decode.succeed Game
         |> andMap (Decode.field "players" (Decode.list playerDecoder))
+        |> andMap (Decode.maybe (Decode.field "final_players" (Decode.list playerDecoder)))
         |> andMap (Decode.field "moles" (Decode.list moleDecoder))
         |> andMap (Decode.field "counts" (Decode.list countsDecoder))
         |> andMap (Decode.field "now" Decode.float)
@@ -1467,12 +1484,12 @@ viewClock model me game =
             game.durationMs - elapsedMs
 
         score =
-            case List.filter (\p -> Just p.id == me) game.players of
+            case List.filter (\p -> Just p.id == me) (resultPlayers game) of
                 player :: _ ->
                     player.score
 
                 [] ->
-                    List.maximum (List.map .score game.players) |> Maybe.withDefault 0
+                    List.maximum (List.map .score (resultPlayers game)) |> Maybe.withDefault 0
     in
     div [ id "whack-clock", class "ms-auto flex gap-4 pe-2 max-lg:landscape:ms-0 max-lg:landscape:gap-6 max-lg:landscape:pe-0 max-lg:landscape:ps-2 lg:order-2 lg:ms-0 lg:grid lg:grid-cols-2 lg:gap-0 lg:divide-x rtl:lg:divide-x-reverse lg:divide-slate-200 lg:rounded-2xl lg:bg-white lg:py-3 lg:pe-0 lg:shadow-sm lg:ring-1 lg:ring-slate-200 dark:lg:divide-white/10 dark:lg:bg-white/5 dark:lg:shadow-none dark:lg:ring-white/10" ]
         [ div [ class "flex flex-col items-center justify-center max-lg:landscape:items-start" ]
@@ -1593,7 +1610,7 @@ viewResult model me game =
             model.texts
 
         players =
-            game.players
+            resultPlayers game
 
         solo =
             List.length players == 1

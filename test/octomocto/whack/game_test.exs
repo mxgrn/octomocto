@@ -1,6 +1,7 @@
 defmodule Octomocto.Whack.GameTest do
   use ExUnit.Case, async: true
 
+  alias Octomocto.Seats
   alias Octomocto.Whack.Game
 
   # A running solo game with one squid of the player in hole 0
@@ -47,5 +48,39 @@ defmodule Octomocto.Whack.GameTest do
     state = state(now, %{from: now - 100, until: now + 800})
 
     assert %{hits: 0, misses: 1, score: -1} = whack(state, now - 200)
+  end
+
+  # A field whose time is over: the next tick finishes it
+  defp finish(players) do
+    now = System.system_time(:millisecond)
+    state = %{field_id: "f1", started_at: now - 60_000, finished_at: nil, players: players}
+    state = Map.merge(state, %{moles: [], final_players: nil})
+
+    {:publish, state} = Game.handle_message({:whack_tick, "f1"}, state)
+    state
+  end
+
+  defp seat(name, joined_at, score) do
+    %{name: name, color: "#fff", color_name: "pink", joined_at: joined_at, left: nil}
+    |> Map.merge(%{score: score, hits: score, misses: 0, bombs: 0, gifts: 0})
+  end
+
+  test "the final result stays when the players leave" do
+    state = finish(%{"p1" => seat("Ann", 1, 5), "p2" => seat("Bob", 2, 7)})
+    state = state |> Seats.remove("p1") |> Seats.remove("p2")
+
+    assert %{
+             final_players: [
+               %{id: "p1", name: "Ann", color_name: "pink", score: 5},
+               %{id: "p2", name: "Bob", color_name: "pink", score: 7}
+             ],
+             counts: [%{id: "p1", hits: 5}, %{id: "p2", hits: 7}]
+           } = Game.public_field(state)
+  end
+
+  test "a new field has no final result" do
+    state = finish(%{"p1" => seat("Ann", 1, 5)})
+
+    assert %{final_players: nil} = state |> Game.new_field() |> Game.public_field()
   end
 end
