@@ -35,7 +35,10 @@
         >
           {@profile.name}
         </h1>
-        <p :if={@profile.guest} id="player-guest" class="text-sm text-base-content/60">Guest</p>
+        <%!-- The first language of the browser, for example "pt-BR" --%>
+        <p :if={@profile.guest} id="player-guest" class="text-sm text-base-content/60">
+          Guest<span :if={@profile.locale} id="player-locale"> · {@profile.locale}</span>
+        </p>
         <p :if={!@profile.guest} id="player-follows" class="mt-0.5 flex gap-4 text-sm">
           <.link
             :for={
@@ -53,6 +56,9 @@
             </span>
             {label}
           </.link>
+          <span :if={@profile.locale} id="player-locale" class="text-base-content/60">
+            {@profile.locale}
+          </span>
         </p>
       </div>
       <div :if={@follow} class="ml-auto shrink-0">

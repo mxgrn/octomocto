@@ -73,6 +73,35 @@ defmodule OctomoctoWeb.PlayerLiveTest do
     refute has_element?(view, "#player-follows")
   end
 
+  test "shows the locale of a guest", %{conn: conn} do
+    guest_id = Ecto.UUID.generate()
+
+    NimbleMosaic.save_results("a", @settings, 1000, [
+      %{user_id: nil, guest_id: guest_id, name: "Brave Otter", score: 90}
+    ])
+
+    Octomocto.Locales.put(nil, guest_id, "pt-BR")
+
+    {:ok, view, _html} = live(conn, ~p"/players/#{Repo.get!(Guest, guest_id).public_id}")
+
+    assert view |> element("#player-locale") |> render() =~ "pt-BR"
+  end
+
+  test "shows the locale of a user", %{conn: conn} do
+    user = user_fixture()
+    Octomocto.Locales.put(user.id, nil, "de")
+
+    {:ok, view, _html} = live(conn, ~p"/players/#{user.public_id}")
+
+    assert view |> element("#player-locale") |> render() =~ "de"
+  end
+
+  test "shows no locale when it is not known", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/players/#{user_fixture().public_id}")
+
+    refute has_element?(view, "#player-locale")
+  end
+
   test "shows how long ago a player last played", %{conn: conn} do
     user = user_fixture()
     NimbleMosaic.save_results("a", @settings, 1000, [%{user_id: user.id, score: 90}])
