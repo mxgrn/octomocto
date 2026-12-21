@@ -1,16 +1,58 @@
-defmodule OctomoctoWeb.MemoryHTML do
-  use OctomoctoWeb, :html
+defmodule OctomoctoWeb.MemoryGameLive do
+  @moduledoc """
+  The page of a Memory game. The Elm program `Memory.elm` is the game: this
+  view only gives it the data attributes of its element, and LiveView never
+  changes the element after that.
 
-  alias OctomoctoWeb.GamePageComponents
-
-  embed_templates "memory_html/*"
-
-  @doc """
-  The texts of the game in the language of the page, by the English text,
-  for `Memory.elm`. The game shows a text without a translation in
-  English. The game puts the values into the `{name}` parts.
+  The page is a LiveView, so that a player enters the game from the
+  settings or from a list of games without a page load (see
+  `OctomoctoWeb.EnterGame`). The browser leaves the page with a page load,
+  because an Elm program cannot stop (see `assets/js/live_game.js`).
   """
-  def elm_texts do
+  use OctomoctoWeb, :live_view
+
+  alias Octomocto.Memory.Store
+  alias OctomoctoWeb.{GamePageComponents, MemoryLive, NextGame}
+
+  def mount(%{"id" => id} = params, _session, socket) do
+    locale = socket.assigns.locale
+
+    if state = Store.read(id) do
+      {:ok,
+       socket
+       |> assign(MemoryLive.seo())
+       |> assign(
+         # The head of the first page load has the Elm code of the game
+         elm: "Memory",
+         noindex: true,
+         id: id,
+         index_path: Locale.path(locale, ~p"/memory"),
+         settings_path: MemoryLive.settings_path(locale, state),
+         change_settings_path: MemoryLive.match_path(locale, state),
+         user_token: user_token(socket.assigns.current_scope),
+         # The end screen invites the player to try this game
+         next_game: NextGame.pick("memory", id),
+         welcome: MemoryLive.welcome(params),
+         # After a deploy, the browser has the old app.js for the new Elm code
+         stale: static_changed?(socket)
+       )}
+    else
+      # With a page load, also when the game of an open page ended
+      {:ok,
+       socket
+       |> put_flash(:error, gettext("This game does not exist (any more). Start a new one."))
+       # Keeps the link source, so that the Memory page can show its welcome line
+       |> redirect(to: Locale.path(locale, ~p"/memory?#{Map.take(params, ["utm_source"])}"))}
+    end
+  end
+
+  defp user_token(%{user: user}), do: OctomoctoWeb.UserSocket.user_token(user.id)
+  defp user_token(nil), do: nil
+
+  # The texts of the game in the language of the page, by the English text,
+  # for `Memory.elm`. The game shows a text without a translation in
+  # English. The game puts the values into the `{name}` parts.
+  defp elm_texts do
     %{
       "Joining the game…" => dgettext("memory", "Joining the game…"),
       "Could not join the game: {reason}" =>

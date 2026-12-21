@@ -1,12 +1,17 @@
 <Layouts.app flash={@flash} current_scope={@current_scope} welcome={@welcome} wide game>
   <:game_notices>
-    {live_render(@conn, OctomoctoWeb.GameNoticesLive,
+    {live_render(@socket, OctomoctoWeb.GameNoticesLive,
       id: "game-notices-live",
       session: %{"locale" => @locale}
     )}
   </:game_notices>
+  <%!-- The game starts in the hook, one time only (see live_game.js) --%>
   <div
     id="memory-main"
+    phx-hook="MemoryGame"
+    phx-update="ignore"
+    data-elm-src={~p"/assets/js/elm/Memory.js"}
+    data-stale={@stale}
     data-game-id={@id}
     data-user-token={@user_token}
     data-home-url={Locale.path(@locale, ~p"/")}

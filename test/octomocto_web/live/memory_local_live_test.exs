@@ -33,7 +33,7 @@ defmodule OctomoctoWeb.MemoryLocalLiveTest do
   test "new game starts a local game", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/memory?players=3&visibility=local")
 
-    {:error, {:redirect, %{to: "/memory/" <> id}}} =
+    {:error, {:live_redirect, %{to: "/memory/" <> id}}} =
       view |> element("#new-game") |> render_click()
 
     assert %{local: true, public: false, needed: 3} = Store.read(id)
@@ -42,7 +42,7 @@ defmodule OctomoctoWeb.MemoryLocalLiveTest do
   test "the settings link of a local game selects Local", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/memory?players=2&visibility=local")
 
-    {:error, {:redirect, %{to: "/memory/" <> id}}} =
+    {:error, {:live_redirect, %{to: "/memory/" <> id}}} =
       view |> element("#new-game") |> render_click()
 
     path = OctomoctoWeb.MemoryLive.settings_path("en", Store.read(id))

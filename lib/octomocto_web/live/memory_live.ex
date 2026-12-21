@@ -329,7 +329,7 @@ defmodule OctomoctoWeb.MemoryLive do
       Map.take(settings, [:theme, :set, :cards, :bombs])
     )
 
-    {:noreply, redirect(socket, to: Locale.path(locale, ~p"/memory/#{match.id}"))}
+    {:noreply, push_navigate(socket, to: Locale.path(locale, ~p"/memory/#{match.id}"))}
   end
 
   def handle_event(
@@ -339,7 +339,7 @@ defmodule OctomoctoWeb.MemoryLive do
       ) do
     with {n, ""} <- Integer.parse(level),
          {:ok, id} <- Campaign.start(user.id, n, socket.assigns.campaign.theme) do
-      {:noreply, redirect(socket, to: Locale.path(socket.assigns.locale, ~p"/memory/#{id}"))}
+      {:noreply, push_navigate(socket, to: Locale.path(socket.assigns.locale, ~p"/memory/#{id}"))}
     else
       _ -> {:noreply, socket}
     end
@@ -349,7 +349,7 @@ defmodule OctomoctoWeb.MemoryLive do
 
   def handle_event("new_game", _params, socket) do
     id = Memory.create_game(socket.assigns.settings)
-    {:noreply, redirect(socket, to: Locale.path(socket.assigns.locale, ~p"/memory/#{id}"))}
+    {:noreply, push_navigate(socket, to: Locale.path(socket.assigns.locale, ~p"/memory/#{id}"))}
   end
 
   # The slider gives the position of the size in the list of possible sizes,

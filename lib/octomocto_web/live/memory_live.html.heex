@@ -11,6 +11,13 @@
   banners={@banners}
   languages={@languages}
 >
+  <%!-- Loads the code of the game early, so that the game starts at once --%>
+  <div
+    id="memory-prefetch"
+    phx-hook="PrefetchElm"
+    data-elm-src={~p"/assets/js/elm/Memory.js"}
+    hidden
+  />
   <%!--
     Wider than the app container, so that the columns have room. One column
     on a small screen: the title, the tab and the results. Two columns on a

@@ -49,6 +49,28 @@ defmodule OctomoctoWeb.GamePageComponentsTest do
     end
   end
 
+  # The page of Trains is not a LiveView
+  test "lobby_games/1 links to a game of another page with a page load" do
+    game = %{
+      id: "abc",
+      status: :started,
+      players: [%{name: "Ann", away: false}]
+    }
+
+    link =
+      render_component(&GamePageComponents.lobby_games/1,
+        games: [game],
+        path: fn game -> "/trains/#{game.id}" end,
+        icon: [],
+        summary: []
+      )
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query("#watch-abc")
+
+    assert LazyHTML.attribute(link, "href") == ["/trains/abc?watch=1"]
+    assert LazyHTML.attribute(link, "data-phx-link") == []
+  end
+
   describe "memory_games/1" do
     test "links to the other memory games" do
       html =

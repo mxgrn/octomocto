@@ -25,13 +25,13 @@ defmodule OctomoctoWeb.DailyCard do
   """
   use OctomoctoWeb, :html
 
-  import Phoenix.LiveView, only: [attach_hook: 4, connected?: 1, redirect: 2]
+  import Phoenix.LiveView, only: [attach_hook: 4, connected?: 1]
 
   import OctomoctoWeb.SettingsComponents,
     only: [format_time: 1, result_name: 1, result_pill: 1, result_row: 1]
 
   alias Octomocto.DailyChallenge
-  alias OctomoctoWeb.{HomeLive, MemoryLive}
+  alias OctomoctoWeb.{EnterGame, HomeLive, MemoryLive}
 
   def on_mount(:default, _params, _session, socket) do
     day = DailyChallenge.get()
@@ -52,7 +52,7 @@ defmodule OctomoctoWeb.DailyCard do
   defp handle_event("play_daily", _params, socket) do
     day = DailyChallenge.get()
     id = DailyChallenge.start_game(day)
-    {:halt, redirect(socket, to: game_path(socket.assigns.locale, day.game, id))}
+    {:halt, EnterGame.go(socket, game_path(socket.assigns.locale, day.game, id))}
   end
 
   defp handle_event(_event, _params, socket), do: {:cont, socket}

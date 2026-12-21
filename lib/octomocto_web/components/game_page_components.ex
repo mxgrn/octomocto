@@ -11,7 +11,7 @@ defmodule OctomoctoWeb.GamePageComponents do
   import OctomoctoWeb.CoreComponents, only: [icon: 1, show: 2, hide: 1, player_link: 1]
   import OctomoctoWeb.SettingsComponents, only: [option: 1, option_slider: 1]
 
-  alias OctomoctoWeb.{GameIcons, HomeLive, Locale}
+  alias OctomoctoWeb.{EnterGame, GameIcons, HomeLive, Locale}
   alias Phoenix.LiveView.JS
 
   @doc """
@@ -192,7 +192,7 @@ defmodule OctomoctoWeb.GamePageComponents do
             </span>
             <.link
               id={"join-#{game.id}"}
-              href={@path.(game) <> "?from=lobby"}
+              {EnterGame.link(@path.(game) <> "?from=lobby")}
               class={[
                 "shrink-0 rounded-full px-4 py-1.5 text-sm font-medium text-white shadow-sm transition",
                 "bg-octo-indigo hover:bg-octo-indigo/90"
@@ -211,7 +211,7 @@ defmodule OctomoctoWeb.GamePageComponents do
             <.link
               :if={!game[:finished]}
               id={"watch-#{game.id}"}
-              href={@path.(game) <> "?watch=1"}
+              {EnterGame.link(@path.(game) <> "?watch=1")}
               class={[
                 "shrink-0 rounded-full px-4 py-1.5 text-sm font-medium ring-1 transition",
                 "text-octo-indigo ring-octo-indigo/30 hover:bg-octo-mist dark:hover:bg-octo-indigo/10"
@@ -268,9 +268,9 @@ defmodule OctomoctoWeb.GamePageComponents do
         <h3 class="flex items-center gap-2 font-semibold">
           <.icon name="hero-trophy" class="size-4 text-octo-indigo" /> {gettext("Match")}
         </h3>
-        <a
+        <.link
           id="match-back"
-          href={@back}
+          {EnterGame.link(@back)}
           class="group flex items-center gap-1 text-sm font-medium text-octo-indigo transition hover:text-octo-indigo/80 dark:text-octo-indigo-light"
         >
           <.icon
@@ -278,7 +278,7 @@ defmodule OctomoctoWeb.GamePageComponents do
             class="size-3.5 transition group-hover:-translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:translate-x-0.5"
           />
           {gettext("Back to the game")}
-        </a>
+        </.link>
       </div>
       <div
         :if={@wins}

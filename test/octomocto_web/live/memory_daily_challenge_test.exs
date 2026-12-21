@@ -21,7 +21,7 @@ defmodule OctomoctoWeb.MemoryDailyChallengeTest do
   test "Play starts a game of the day", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/memory?players=1")
 
-    {:error, {:redirect, %{to: "/memory/" <> id}}} =
+    {:error, {:live_redirect, %{to: "/memory/" <> id}}} =
       view |> element("#daily-side-play") |> render_click()
 
     today = Date.utc_today()

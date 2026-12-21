@@ -77,7 +77,7 @@ defmodule OctomoctoWeb.HomeDailyChallengeTest do
     challenge(%{"max_errors" => 2})
     {:ok, view, _html} = live(conn, ~p"/")
 
-    {:error, {:redirect, %{to: "/memory/" <> id}}} =
+    {:error, {:live_redirect, %{to: "/memory/" <> id}}} =
       view |> element("#daily-play") |> render_click()
 
     today = today()

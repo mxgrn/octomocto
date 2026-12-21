@@ -1,7 +1,7 @@
 defmodule OctomoctoWeb.GameNoticesLive do
   @moduledoc """
-  The notices on a game page (see `OctomoctoWeb.Notices`). A game page is
-  not a LiveView, so the game controller renders this view with
+  The notices on a game page (see `OctomoctoWeb.Notices`). The page of most
+  games is not a LiveView, so each game page renders this view with
   `live_render/3`, with the `"locale"` of the page in the session.
 
   The first notice floats over the top of the page, as on the other pages

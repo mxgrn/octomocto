@@ -118,6 +118,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/set", SetGameLive, :index
       live "/set/lobby", SetGameLive, :lobby
       live "/sudoku", SudokuLive, :index
@@ -145,7 +146,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/trains/:id", TrainsController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/schulte/:id", SchulteController, :show
@@ -219,6 +219,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -231,7 +232,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -265,6 +265,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -277,7 +278,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -311,6 +311,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -323,7 +324,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -357,6 +357,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -369,7 +370,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -403,6 +403,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -415,7 +416,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -449,6 +449,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -461,7 +462,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -495,6 +495,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -507,7 +508,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -541,6 +541,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -553,7 +554,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -587,6 +587,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -599,7 +600,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -633,6 +633,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -645,7 +646,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -679,6 +679,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -691,7 +692,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -725,6 +725,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -737,7 +738,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -771,6 +771,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -783,7 +784,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show
@@ -817,6 +817,7 @@ defmodule OctomoctoWeb.Router do
       live "/memory", MemoryLive, :index
       live "/memory/campaign", MemoryLive, :campaign
       live "/memory/lobby", MemoryLive, :lobby
+      live "/memory/:id", MemoryGameLive
       live "/echo", EchoLive, :index
       live "/echo/lobby", EchoLive, :lobby
       live "/set", SetGameLive, :index
@@ -829,7 +830,6 @@ defmodule OctomoctoWeb.Router do
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
-    get "/memory/:id", MemoryController, :show
     get "/echo/:id", EchoController, :show
     get "/set/:id", SetGameController, :show
     get "/trains/:id", TrainsController, :show

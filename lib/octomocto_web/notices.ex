@@ -17,6 +17,11 @@ defmodule OctomoctoWeb.Notices do
   import Phoenix.LiveView
 
   alias Octomocto.Notices
+  alias OctomoctoWeb.{EnterGame, GameNoticesLive, MemoryGameLive}
+
+  # A game page shows its notices in a `GameNoticesLive` of its own
+  def on_mount(:default, _params, _session, %{view: MemoryGameLive} = socket),
+    do: {:cont, assign(socket, notices: [])}
 
   def on_mount(:default, _params, _session, socket) do
     socket = assign(socket, notices: [])
@@ -68,13 +73,17 @@ defmodule OctomoctoWeb.Notices do
          %{} = action <- Enum.find(notice.actions, &(&1.id == action_id)) do
       Notices.dismiss(socket.assigns.notice_recipient, id)
       Notices.answer(notice, action_id, socket.assigns.notice_recipient)
-      if action.href, do: {:halt, redirect(socket, to: action.href)}, else: {:halt, socket}
+      if action.href, do: {:halt, go(socket, action.href)}, else: {:halt, socket}
     else
       _ -> {:halt, socket}
     end
   end
 
   defp handle_event(_event, _params, socket), do: {:cont, socket}
+
+  # A game page is always left with a page load
+  defp go(%{view: GameNoticesLive} = socket, path), do: redirect(socket, to: path)
+  defp go(socket, path), do: EnterGame.go(socket, path)
 
   # The browser plays the sound of the notice, if it has one (see
   # `assets/js/sounds.js`). All pages of the recipient get it.

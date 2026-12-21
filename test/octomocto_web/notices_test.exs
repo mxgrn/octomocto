@@ -76,9 +76,17 @@ defmodule OctomoctoWeb.NoticesTest do
 
     test "goes to the link of a button", %{conn: conn, user: user} do
       {:ok, view, _html} = live(conn, ~p"/")
+      Notices.push({:user, user.id}, notice("first", href: "/trains/abc"))
+
+      assert {:error, {:redirect, %{to: "/trains/abc"}}} =
+               view |> element("#notice-first-join") |> render_click()
+    end
+
+    test "goes to a game that is a LiveView without a page load", %{conn: conn, user: user} do
+      {:ok, view, _html} = live(conn, ~p"/")
       Notices.push({:user, user.id}, notice("first", href: "/memory/abc"))
 
-      assert {:error, {:redirect, %{to: "/memory/abc"}}} =
+      assert {:error, {:live_redirect, %{to: "/memory/abc"}}} =
                view |> element("#notice-first-join") |> render_click()
     end
 
@@ -116,6 +124,17 @@ defmodule OctomoctoWeb.NoticesTest do
       Notices.push({:user, user.id}, notice("first"))
 
       assert has_element?(view, "#game-notice #notice-first")
+    end
+
+    # The game of the page cannot stop without a page load
+    test "leaves a game page with a page load", %{conn: conn, user: user} do
+      {:ok, view, _html} =
+        live_isolated(conn, OctomoctoWeb.GameNoticesLive, session: %{"locale" => "en"})
+
+      Notices.push({:user, user.id}, notice("first", href: "/memory/abc"))
+
+      assert {:error, {:redirect, %{to: "/memory/abc"}}} =
+               view |> element("#notice-first-join") |> render_click()
     end
   end
 end

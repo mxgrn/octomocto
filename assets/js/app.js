@@ -38,6 +38,7 @@ import {playAfterglowSound} from "./afterglow_sounds"
 import {playWhackSound} from "./whack_sounds"
 import {LobbySound} from "./lobby_sounds"
 import {setGameMenu} from "./game_menu"
+import {liveGame, PrefetchElm, startOnLoad} from "./live_game"
 import "./rating"
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
@@ -46,14 +47,17 @@ const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute
 // OctomoctoWeb.GamePageComponents). The game page takes it out of the
 // address bar before the game reads the URL, so that a copied link does not
 // have it, and sends it in the join params of the channel.
-const fromLobby = (() => {
+// Also after an entry without a page load (see live_game.js).
+let lobbyParams = {}
+const readFromLobby = () => {
   const url = new URL(window.location.href)
-  if (url.searchParams.get("from") !== "lobby") return false
+  if (url.searchParams.get("from") !== "lobby") return
   url.searchParams.delete("from")
   history.replaceState(history.state, "", url)
-  return true
-})()
-const lobbyParams = fromLobby ? {from: "lobby"} : {}
+  lobbyParams = {from: "lobby"}
+}
+readFromLobby()
+
 // On a LiveView page, also after live navigation
 const TelegramLogin = {
   mounted() { showTelegramLogin(this.el) },
@@ -114,7 +118,10 @@ const liveSocket = new LiveSocket("/live", Socket, {
   // The "Reconnecting…" toast shows only when the reconnect takes longer.
   disconnectedTimeout: 5000,
   params: () => ({_csrf_token: csrfToken, ...matchToken()}),
-  hooks: {...colocatedHooks, TelegramLogin, Turnstile, LobbySound, SiteBanners},
+  hooks: {
+    ...colocatedHooks, TelegramLogin, Turnstile, LobbySound, SiteBanners, PrefetchElm,
+    MemoryGame: liveGame("Memory", (el, node) => startMemory(el, node)),
+  },
 })
 
 // The socket often drops while the tab is in the background, and the
@@ -593,9 +600,10 @@ if (whackNode) {
 
 // Start the Memory game and connect its ports to the game channel. It
 // works as Nimble Mosaic above: the browser remembers if the player
-// muted the sounds, and the tab remembers the token of the player.
-const memoryNode = document.getElementById("memory-main")
-if (memoryNode) {
+// muted the sounds, and the tab remembers the token of the player. The page
+// is a LiveView, so the game can also start later (see live_game.js).
+const startMemory = (memoryNode, node) => {
+  readFromLobby()
   let muted = false
   try { muted = localStorage.getItem("memory-muted") === "true" } catch (_e) {}
 
@@ -608,7 +616,7 @@ if (memoryNode) {
   } catch (_e) {}
 
   const nextPick = nextGame(memoryNode.dataset)
-  const memory = window.Elm.Memory.init({node: memoryNode, flags: {gameUrl: window.location.href, homeUrl: memoryNode.dataset.homeUrl, indexUrl: memoryNode.dataset.indexUrl, settingsUrl: memoryNode.dataset.settingsUrl, changeSettingsUrl: memoryNode.dataset.changeSettingsUrl, nextGame: nextPick.flags, donateUrl: memoryNode.dataset.donateUrl, guest: !memoryNode.dataset.userToken, muted, localNames, texts: JSON.parse(memoryNode.dataset.texts)}})
+  const memory = window.Elm.Memory.init({node, flags: {gameUrl: window.location.href, homeUrl: memoryNode.dataset.homeUrl, indexUrl: memoryNode.dataset.indexUrl, settingsUrl: memoryNode.dataset.settingsUrl, changeSettingsUrl: memoryNode.dataset.changeSettingsUrl, nextGame: nextPick.flags, donateUrl: memoryNode.dataset.donateUrl, guest: !memoryNode.dataset.userToken, muted, localNames, texts: JSON.parse(memoryNode.dataset.texts)}})
   const socket = new Socket("/socket", {params: {user_token: memoryNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
@@ -695,6 +703,7 @@ if (memoryNode) {
     try { localStorage.setItem("memory-local-names", JSON.stringify(names)) } catch (_e) {}
   })
 }
+startOnLoad("memory-main", "Memory", startMemory)
 
 // Start the Set game and connect its ports to the game channel. It works
 // as Nimble Mosaic above: the browser remembers if the player muted the

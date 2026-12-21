@@ -312,7 +312,7 @@ type alias NameEdit =
 
 
 {-| The texts in the language of the page, by the English text (see
-`OctomoctoWeb.MemoryHTML.elm_texts/0`).
+`OctomoctoWeb.MemoryGameLive`).
 -}
 type alias Texts =
     Dict String String
