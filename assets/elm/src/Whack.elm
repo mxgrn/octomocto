@@ -1488,7 +1488,12 @@ viewClock model me game =
         , div [ class "flex flex-col items-center justify-center max-lg:landscape:items-start" ]
             [ span [ class "text-[0.625rem] font-medium tracking-wide text-slate-400 uppercase lg:text-xs" ] [ text (tr model.texts "score") ]
             , Html.Keyed.node "span"
-                [ class "text-xl leading-tight font-bold text-octo-indigo tabular-nums lg:text-4xl lg:leading-none dark:text-octo-indigo-light" ]
+                [ class "text-xl leading-tight font-bold tabular-nums lg:text-4xl lg:leading-none"
+                , classList
+                    [ ( "text-octo-indigo dark:text-octo-indigo-light", score >= 0 )
+                    , ( "text-red-500", score < 0 )
+                    ]
+                ]
                 [ ( String.fromInt score
                   , span [ id "whack-score", class "countdown-pop inline-block" ] [ text (String.fromInt score) ]
                   )
