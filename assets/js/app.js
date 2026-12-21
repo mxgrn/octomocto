@@ -147,11 +147,11 @@ document.addEventListener("input", e => {
 window.addEventListener("phx:page-loading-start", _info => topbar.show(300))
 window.addEventListener("phx:page-loading-stop", _info => topbar.hide())
 
-// A notice can come on any page, so each page unlocks the audio at the
-// first click or key press of the player.
+// All pages unlock the audio here, for the sounds of the games and for a
+// notice, which can come on any page. After a click on a link to this page,
+// some browsers let the page start the audio at once.
 if (navigator.userActivation?.hasBeenActive) unlockAudio()
-document.addEventListener("pointerdown", unlockAudio, {once: true})
-document.addEventListener("keydown", unlockAudio, {once: true})
+unlockAudioOnGestures()
 
 window.addEventListener("phx:notice-sound", e => {
   if (e.detail.sound === "invite") inviteSound()
@@ -243,12 +243,9 @@ document.addEventListener("click", e => {
 })
 
 // Start the astronaut maze and connect its ports to the game channel.
-// Stop the arrow keys from scrolling the page. The player can use only the
-// keys, so a key press also unlocks the audio.
+// Stop the arrow keys from scrolling the page.
 const astronautNode = document.getElementById("astronaut-main")
 if (astronautNode) {
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
-  document.addEventListener("keydown", unlockAudio, {once: true})
   window.addEventListener("keydown", e => {
     if (e.key.startsWith("Arrow")) e.preventDefault()
   })
@@ -312,13 +309,9 @@ const connectNextGame = (startPort, pickPort, channel, nextPick) => {
 
 // Start the trains game and connect its ports to the game channel. The
 // token gets the same player back after a reload, as in Nimble Mosaic
-// below. The browser remembers if the player muted the sounds. Audio can
-// start only after a click, so the first click on the page (normally on
-// "Start game") unlocks it.
+// below. The browser remembers if the player muted the sounds.
 const trainsNode = document.getElementById("trains-main")
 if (trainsNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
   let muted = false
   try { muted = localStorage.getItem("trains-muted") === "true" } catch (_e) {}
 
@@ -387,8 +380,6 @@ if (trainsNode) {
 // audio on the first click.
 const nimbleMosaicNode = document.getElementById("nimble-mosaic-main")
 if (nimbleMosaicNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
   let muted = false
   try { muted = localStorage.getItem("nimble-mosaic-muted") === "true" } catch (_e) {}
 
@@ -446,8 +437,6 @@ if (nimbleMosaicNode) {
 // works as Nimble Mosaic above, with the same sounds.
 const schulteNode = document.getElementById("schulte-main")
 if (schulteNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
   let muted = false
   try { muted = localStorage.getItem("schulte-muted") === "true" } catch (_e) {}
 
@@ -502,8 +491,6 @@ if (schulteNode) {
 // of the circle of the player many times a second.
 const grazeNode = document.getElementById("graze-main")
 if (grazeNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
   let muted = false
   try { muted = localStorage.getItem("graze-muted") === "true" } catch (_e) {}
 
@@ -557,8 +544,6 @@ if (grazeNode) {
 // above.
 const whackNode = document.getElementById("whack-main")
 if (whackNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  unlockAudioOnGestures()
   let muted = false
   try { muted = localStorage.getItem("whack-muted") === "true" } catch (_e) {}
 
@@ -611,8 +596,6 @@ if (whackNode) {
 // muted the sounds, and the tab remembers the token of the player.
 const memoryNode = document.getElementById("memory-main")
 if (memoryNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
   let muted = false
   try { muted = localStorage.getItem("memory-muted") === "true" } catch (_e) {}
 
@@ -718,8 +701,6 @@ if (memoryNode) {
 // sounds, and the tab remembers the token of the player.
 const setNode = document.getElementById("set-main")
 if (setNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
   let muted = false
   try { muted = localStorage.getItem("set-muted") === "true" } catch (_e) {}
 
@@ -774,8 +755,6 @@ if (setNode) {
 // is wrong.
 const sudokuNode = document.getElementById("sudoku-main")
 if (sudokuNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
   let muted = false
   try { muted = localStorage.getItem("sudoku-muted") === "true" } catch (_e) {}
 
@@ -836,9 +815,6 @@ if (sudokuNode) {
 // the shapes on the pads.
 const echoNode = document.getElementById("echo-main")
 if (echoNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
-  document.addEventListener("keydown", unlockAudio, {once: true})
   let muted = false
   let shapes = true
   try {
@@ -901,8 +877,6 @@ if (echoNode) {
 // pair went off the board.
 const mahjongNode = document.getElementById("mahjong-main")
 if (mahjongNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
   let muted = false
   try { muted = localStorage.getItem("mahjong-muted") === "true" } catch (_e) {}
 
@@ -965,8 +939,6 @@ if (mahjongNode) {
 // places. With the theme "random", the next game can have another theme.
 const overlapNode = document.getElementById("overlap-main")
 if (overlapNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
   let muted = false
   try { muted = localStorage.getItem("overlap-muted") === "true" } catch (_e) {}
 
@@ -1036,9 +1008,6 @@ if (overlapNode) {
 // all players, because this game has one player.
 const afterglowNode = document.getElementById("afterglow-main")
 if (afterglowNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
-  document.addEventListener("keydown", unlockAudio, {once: true})
   let muted = false
   try { muted = localStorage.getItem("afterglow-muted") === "true" } catch (_e) {}
 
@@ -1086,9 +1055,6 @@ if (afterglowNode) {
 // in the single-player game, so that the settings page of a match finds it.
 const afterglowTurnsNode = document.getElementById("afterglow-turns-main")
 if (afterglowTurnsNode) {
-  if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
-  document.addEventListener("keydown", unlockAudio, {once: true})
   let muted = false
   try { muted = localStorage.getItem("afterglow-muted") === "true" } catch (_e) {}
 

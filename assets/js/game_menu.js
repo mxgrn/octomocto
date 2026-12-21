@@ -22,6 +22,13 @@
 // not there when the browser cannot do it (an iPhone can only show videos
 // on all of the screen).
 //
+// The sound icon is off when the player muted the sounds, and also when the
+// browser blocks them until a tap on the page (Safari does it after each
+// page load). A blocked sound button is also next to the burger, so that the
+// player sees it without the dropdown. The header of a phone has no space for
+// it, so there it is in the place of the burger until the first tap. Then
+// the board does not move when the button goes away.
+//
 // A game that chooses its layout from the shape of the screen gives it in
 // layout="row" (the panel is a compact row above the board) or
 // layout="side" (the panel is a column at the left of the board). Then the
@@ -34,6 +41,8 @@
 // on the socket of the game, which the page gives with setGameMenu/1 after
 // it connects. The menu joins the channel at once on a large screen, and
 // the first time that the dropdown opens on a small one.
+
+import {audioBlocked, watchAudio} from "./sounds"
 
 let game = null
 
@@ -99,11 +108,14 @@ class OctoGameMenu extends HTMLElement {
     this.onOutside = e => { if (this.open && !this.contains(e.target)) this.toggle(false) }
     this.onKey = e => { if (e.key === "Escape") this.toggle(false) }
     this.onResize = () => { this.open = false; this.render() }
+    this.onAudio = () => this.render()
     this.onFullscreen = () => { this.render(); remeasure() }
     document.addEventListener("click", this.onOutside)
     document.addEventListener("keydown", this.onKey)
     largeScreen.addEventListener("change", this.onResize)
     fullscreenEvents.forEach(name => document.addEventListener(name, this.onFullscreen))
+    document.addEventListener("octo:audio-blocked", this.onAudio)
+    watchAudio()
     this.render()
   }
 
@@ -112,6 +124,7 @@ class OctoGameMenu extends HTMLElement {
     document.removeEventListener("keydown", this.onKey)
     largeScreen.removeEventListener("change", this.onResize)
     fullscreenEvents.forEach(name => document.removeEventListener(name, this.onFullscreen))
+    document.removeEventListener("octo:audio-blocked", this.onAudio)
     if (this.channel) this.channel.leave()
     this.channel = null
   }
@@ -158,9 +171,13 @@ class OctoGameMenu extends HTMLElement {
       this.replaceChildren(this.panel())
     } else {
       this.style.alignSelf = ""
-      const fullscreen = this.fullscreenButton()
-      const buttons = fullscreen
-        ? h("div", {class: "flex items-center gap-1"}, [fullscreen, this.burger()])
+      const blocked = !this.muted() && audioBlocked()
+      const extra = [
+        blocked && this.soundButton("game-menu-sound-blocked"),
+        this.fullscreenButton()
+      ].filter(Boolean)
+      const buttons = extra.length > 0
+        ? h("div", {class: "flex items-center gap-1"}, [...extra, this.burger(blocked && !this.open)])
         : this.burger()
       this.replaceChildren(...[buttons, this.open && this.dropdown()].filter(Boolean))
     }
@@ -168,20 +185,10 @@ class OctoGameMenu extends HTMLElement {
 
   // Large screen: the buttons in a row, and the card of the friends
   panel() {
-    const muted = this.getAttribute("muted") === "true"
     const player = this.getAttribute("player") === "true"
-    const soundLabel = this.soundLabel()
 
     const buttons = h("div", {class: "flex items-center gap-2"}, [
-      h("button", {
-        type: "button",
-        id: "game-menu-sound",
-        title: soundLabel,
-        "aria-label": soundLabel,
-        "aria-pressed": String(!muted),
-        class: panelButton,
-        onclick: () => this.dispatchEvent(new CustomEvent("octo-toggle-mute"))
-      }, icon(muted ? "hero-speaker-x-mark" : "hero-speaker-wave")),
+      this.soundButton("game-menu-sound"),
       player && h("button", {
         type: "button",
         id: "game-menu-restart",
@@ -206,10 +213,45 @@ class OctoGameMenu extends HTMLElement {
     return h("div", {id: "game-menu"}, [buttons, card].filter(Boolean))
   }
 
-  soundLabel() {
+  muted() {
     return this.getAttribute("muted") === "true"
-      ? this.getAttribute("sound-on-label") || "Turn the sounds on"
-      : this.getAttribute("sound-off-label") || "Turn the sounds off"
+  }
+
+  // The player hears the sounds
+  soundOn() {
+    return !this.muted() && !audioBlocked()
+  }
+
+  soundIcon() {
+    return icon(this.soundOn() ? "hero-speaker-wave" : "hero-speaker-x-mark")
+  }
+
+  soundLabel() {
+    return this.soundOn()
+      ? this.getAttribute("sound-off-label") || "Turn the sounds off"
+      : this.getAttribute("sound-on-label") || "Turn the sounds on"
+  }
+
+  // The round sound button, in the panel or next to the burger
+  soundButton(id) {
+    const label = this.soundLabel()
+
+    return h("button", {
+      type: "button",
+      id,
+      title: label,
+      "aria-label": label,
+      "aria-pressed": String(this.soundOn()),
+      class: panelButton,
+      onclick: () => this.toggleSound()
+    }, this.soundIcon())
+  }
+
+  // Each tap on the page starts blocked audio (see unlockAudioOnGestures),
+  // so a tap on a blocked button must not also mute the sounds
+  toggleSound() {
+    if (audioBlocked() && !this.muted()) return
+    this.dispatchEvent(new CustomEvent("octo-toggle-mute"))
   }
 
   // The page on all of the screen, or back in the browser
@@ -233,7 +275,7 @@ class OctoGameMenu extends HTMLElement {
   }
 
   // Small screen: the burger button of the dropdown
-  burger() {
+  burger(hiddenOnPhone = false) {
     const label = this.getAttribute("menu-label") || "Menu"
 
     return h("button", {
@@ -242,7 +284,7 @@ class OctoGameMenu extends HTMLElement {
       title: label,
       "aria-haspopup": "true",
       "aria-expanded": String(this.open),
-      class: this.burgerClass(),
+      class: `${this.burgerClass()} ${hiddenOnPhone ? "max-sm:hidden" : ""}`,
       onclick: e => { e.stopPropagation(); this.toggle(!this.open) }
     }, [
       icon("hero-bars-3"),
@@ -265,21 +307,20 @@ class OctoGameMenu extends HTMLElement {
   dropdown() {
     const locked = this.getAttribute("locked") === "true"
     const restartLabel = this.getAttribute("restart-label") || "Restart game"
-    const muted = this.getAttribute("muted") === "true"
     const item = "group flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium transition hover:bg-base-200 disabled:pointer-events-none disabled:opacity-50"
 
     // The menu stays open, so that the new state shows
     const sound = h("button", {
       type: "button",
       id: "game-menu-sound",
-      "aria-pressed": String(!muted),
+      "aria-pressed": String(this.soundOn()),
       class: item,
       onclick: e => {
         e.stopPropagation()
-        this.dispatchEvent(new CustomEvent("octo-toggle-mute"))
+        this.toggleSound()
       }
     }, [
-      icon(muted ? "hero-speaker-x-mark" : "hero-speaker-wave"),
+      this.soundIcon(),
       this.soundLabel()
     ])
 

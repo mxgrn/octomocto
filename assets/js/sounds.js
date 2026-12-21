@@ -17,14 +17,27 @@ export function setMuted(kind, value) {
 
 // True only while the invite sound plays, so that it ignores the "sounds" switch
 let invitePlaying = false
-const silent = () => !invitePlaying && muted("sounds")
+const silent = () => !audioReady() || (!invitePlaying && muted("sounds"))
+
+let lastUnlock = -Infinity
+let blocked = false
+let blockedTimer = null
+
+function createContext() {
+  if (context) return
+  context = new AudioContext()
+  context.addEventListener("statechange", checkBlocked)
+}
 
 // Browsers start audio only after a user gesture, so call this on a click
 // or a key press.
 export function unlockAudio() {
-  context ||= new AudioContext()
+  createContext()
   // Safari on iOS also has the state "interrupted", for example after a call
-  if (context.state !== "running") context.resume()
+  if (context.state === "running") return
+  lastUnlock = performance.now()
+  // The browser can refuse, then the next gesture tries again
+  context.resume().catch(() => {})
 }
 
 // On a touch screen, Safari on iOS does not accept `pointerdown` as a user
@@ -37,8 +50,36 @@ export function unlockAudioOnGestures() {
   }
 }
 
+// A context that does not run keeps its sounds and plays them all together
+// when it starts, so the games skip them. But the gesture that starts the
+// audio can also make a sound (a card turns), and the start takes a moment.
 export function audioReady() {
-  return context !== null
+  if (!context) return false
+  return context.state === "running" || performance.now() - lastUnlock < 500
+}
+
+// True when the browser does not let the page play sounds. The page sends
+// "octo:audio-blocked" when this changes, after a call of watchAudio.
+export const audioBlocked = () => blocked
+
+// The state of a context is known only after it is created
+export function watchAudio() {
+  createContext()
+  checkBlocked()
+}
+
+// The state must stay the same for a moment. A new context is "suspended"
+// for a short time also when the browser lets it play. And a tap starts the
+// audio before its click event, so an immediate change would replace the
+// buttons of the game menu before they get the click.
+function checkBlocked() {
+  clearTimeout(blockedTimer)
+  blockedTimer = setTimeout(() => {
+    const now = context.state !== "running"
+    if (now === blocked) return
+    blocked = now
+    document.dispatchEvent(new CustomEvent("octo:audio-blocked"))
+  }, 300)
 }
 
 // Send a source through an optional filter and a fade in and out.
@@ -117,7 +158,7 @@ export function goBeep() {
 // out of tune, so the bell shimmers softly. Pure sine tones with slow
 // starts, so that it is clear but not loud.
 export function inviteSound() {
-  if (!context || muted("invites")) return
+  if (muted("invites")) return
   invitePlaying = true
   try {
     for (const start of [0, 0.16]) {
