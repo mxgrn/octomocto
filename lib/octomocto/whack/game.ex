@@ -27,12 +27,16 @@ defmodule Octomocto.Whack.Game do
   whack changes the scores, so it is published.
 
   The players see a mole a bit later than the server brings it up, because
-  of the network delay. Thus a mole can be whacked until `@lag_ms` after
-  it went down. A tap on a hole whose mole another player whacked less
-  than `@lag_ms` ago counts for nothing. For the same reason, the browser
-  sends the time of the tap (as well as it knows the time of the server),
-  and the points come from this time. The game does not accept a time more
-  than `@lag_ms` before the tap came.
+  of the network delay, and their taps come to the server late. Thus the
+  browser sends the time of the tap (as well as it knows the time of the
+  server), and the server judges the tap at this time, as the browser
+  does: a tap hits a mole that was up at the tap, or that went down less
+  than `@grace_ms` before it (the player still sees it go down). The points
+  come from this time too. The game does not accept a time more than
+  `@max_lag_ms` before the tap came, and it keeps a mole that went down for
+  this time, for the late taps. The hole of such a mole is free for a new
+  mole `@lag_ms` after it went down. A tap on a hole whose mole another
+  player whacked less than `@lag_ms` ago counts for nothing.
 
   The players, the clock, the lists of the settings page and the copy in
   `Octomocto.Whack.Store` are the same as in the other games, see
@@ -55,6 +59,11 @@ defmodule Octomocto.Whack.Game do
   # Before the start, the tick only waits for the countdown
   @idle_tick_ms 250
   @lag_ms 250
+  # The browser accepts a tap on a mole for `lag_ms / 2` after it went down
+  # (`tappable` in Whack.elm)
+  @grace_ms div(@lag_ms, 2)
+  # The oldest time of a tap that the game accepts
+  @max_lag_ms 500
   # A whacked mole stays in the state for this time, so that all players
   # see who whacked it. It keeps its hole for this time, so a long time
   # leaves too few free holes for the new moles.
@@ -119,11 +128,11 @@ defmodule Octomocto.Whack.Game do
 
   def handle_move(_move, state), do: {:ignore, :ok, state}
 
-  defp tap_time(at, now) when is_number(at), do: at |> max(now - @lag_ms) |> min(now)
+  defp tap_time(at, now) when is_number(at), do: at |> max(now - @max_lag_ms) |> min(now)
   defp tap_time(_at, now), do: now
 
   defp whack(state, player_id, hole, at, now) do
-    case Enum.find(state.moles, &(&1.hole == hole and up?(&1, now - @lag_ms))) do
+    case Enum.find(state.moles, &(&1.hole == hole and hittable?(&1, at))) do
       nil ->
         if Enum.any?(state.moles, &(&1.hole == hole and whacked_since?(&1, now - @lag_ms))) do
           # Another player was faster
@@ -191,6 +200,10 @@ defmodule Octomocto.Whack.Game do
   # The mole is up and nobody whacked it at the time `t`
   defp up?(mole, t), do: mole.hit_by == nil and mole.until >= t
 
+  # A tap at the time `at` hits the mole
+  defp hittable?(mole, at),
+    do: mole.hit_by == nil and mole.from <= at and at <= mole.until + @grace_ms
+
   defp whacked_since?(mole, t), do: mole.hit_by != nil and mole.hit_at >= t
 
   @impl true
@@ -238,7 +251,15 @@ defmodule Octomocto.Whack.Game do
   defp gone?(mole, now) do
     if mole.hit_by,
       do: mole.hit_at + @whacked_ms < now,
-      else: mole.until + @lag_ms < now
+      else: mole.until + @grace_ms + @max_lag_ms < now
+  end
+
+  # The mole keeps its hole: it is up, or it went down a moment ago, or a
+  # player whacked it a moment ago
+  defp busy?(mole, now) do
+    if mole.hit_by,
+      do: mole.hit_at + @whacked_ms >= now,
+      else: mole.until + @lag_ms >= now
   end
 
   # Brings up a new mole for each mole that a player has less than
@@ -251,7 +272,7 @@ defmodule Octomocto.Whack.Game do
           do: id
 
     Enum.reduce(missing, state, fn id, state ->
-      if hole = free_hole(state), do: add_mole(state, :mole, id, hole, now), else: state
+      if hole = free_hole(state, now), do: add_mole(state, :mole, id, hole, now), else: state
     end)
   end
 
@@ -261,7 +282,7 @@ defmodule Octomocto.Whack.Game do
 
     if next_bomb_at <= now do
       state = %{state | next_bomb_at: bomb_time(now)}
-      if hole = free_hole(state), do: add_mole(state, :bomb, nil, hole, now), else: state
+      if hole = free_hole(state, now), do: add_mole(state, :bomb, nil, hole, now), else: state
     else
       state
     end
@@ -269,8 +290,10 @@ defmodule Octomocto.Whack.Game do
 
   defp bomb_time(from), do: from + round(@bomb_ms * (0.75 + :rand.uniform() * 0.5))
 
-  defp free_hole(state) do
-    case Enum.to_list(0..(@holes - 1)) -- Enum.map(state.moles, & &1.hole) do
+  defp free_hole(state, now) do
+    busy = for mole <- state.moles, busy?(mole, now), do: mole.hole
+
+    case Enum.to_list(0..(@holes - 1)) -- busy do
       [] -> nil
       holes -> Enum.random(holes)
     end
