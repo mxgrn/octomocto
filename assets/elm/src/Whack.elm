@@ -1495,7 +1495,7 @@ viewClock model me game =
                     ]
                 ]
                 [ ( String.fromInt score
-                  , span [ id "whack-score", class "countdown-pop inline-block" ] [ text (String.fromInt score) ]
+                  , span [ id "whack-score", class "whack-score inline-block" ] [ text (String.fromInt score) ]
                   )
                 ]
             ]
