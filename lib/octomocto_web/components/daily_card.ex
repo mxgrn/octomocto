@@ -233,7 +233,14 @@ defmodule OctomoctoWeb.DailyCard do
       >
         {dgettext("home", "No results today. Be the first!")}
       </p>
-      <ol :if={@standings.top != []} id={"#{@id}-results"} class="-mx-2 mt-3 space-y-1">
+      <h4
+        :if={@standings.top != []}
+        id={"#{@id}-top"}
+        class="mt-4 text-xs font-semibold text-base-content/50"
+      >
+        {dgettext("home", "Top 5")}
+      </h4>
+      <ol :if={@standings.top != []} id={"#{@id}-results"} class="-mx-2 mt-1 space-y-1">
         <.result_row
           :for={%{position: position, result: result, mine?: mine?} <- @standings.top}
           id={"#{@id}-result-#{position}"}

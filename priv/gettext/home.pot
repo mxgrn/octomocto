@@ -180,3 +180,7 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Time until the next challenge"
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Top 5"
+msgstr ""
