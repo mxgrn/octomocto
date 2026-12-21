@@ -192,21 +192,19 @@ defmodule OctomoctoWeb.DailyCard do
           </p>
           <p
             id={"#{@id}-settings"}
-            class="flex flex-wrap items-center gap-x-1.5 text-sm text-octo-navy/60 dark:text-base-content/60"
+            class="text-sm text-octo-navy/60 dark:text-base-content/60"
           >
-            <span>{@texts.details}</span>
-            <%!-- The lock: one more heart than the errors that the player can make --%>
+            <%!-- The lock: one more heart than the errors that the player can make.
+                 The separator is text, the same as the separators in the details. --%>
+            {@texts.details}
             <%= cond do %>
               <% @texts.max_errors == 0 -> %>
-                <span>·</span>
-                <span
+                {" · "}<span
                   id={"#{@id}-no-errors"}
-                  class="font-semibold text-rose-600 dark:text-rose-400"
-                >
-                  {dgettext("home", "No errors")}
-                </span>
+                  class="font-semibold whitespace-nowrap text-octo-navy dark:text-base-content"
+                >{dgettext("home", "No errors")}</span>
               <% @texts.max_errors != nil -> %>
-                <span>·</span>
+                {" · "}
                 <span
                   id={"#{@id}-hearts"}
                   role="img"
