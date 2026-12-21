@@ -35,6 +35,21 @@
         Your circle eats the squares to stay alive but keeps away from
         the red ones.
       </p>
+      <%!--
+        Only when the main pointer is a finger: the circle follows the pointer,
+        and a finger hides it. A laptop with a touch screen has a trackpad, so
+        it does not get the note.
+      --%>
+      <div
+        id="graze-pointer-note"
+        class="hidden items-center gap-3 rounded-2xl bg-octo-orange/10 px-4 py-3 text-start ring-1 ring-octo-orange/30 pointer-coarse:flex"
+      >
+        <.icon name="hero-cursor-arrow-rays" class="size-6 shrink-0 text-octo-orange" />
+        <p class="text-sm">
+          <span class="font-semibold">Best with a mouse or trackpad.</span>
+          Your circle follows the pointer, and on a touch screen your finger hides it.
+        </p>
+      </div>
       <.how_to_play />
       <div class="pt-2">
         <.mode_tabs
