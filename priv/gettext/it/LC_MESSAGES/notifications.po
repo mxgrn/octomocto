@@ -62,3 +62,7 @@ msgstr "Riprenditelo"
 #, elixir-autogen, elixir-format
 msgid "took your #1 place in %{game}"
 msgstr "ti ha tolto il 1º posto in %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "beat your best in %{game}"
+msgstr "ha battuto il tuo record in %{game}"

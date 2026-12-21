@@ -50,15 +50,11 @@
           ]}
         >
           <%= case notification do %>
-            <% %Notification{kind: :lost_top, actor: actor} -> %>
+            <% %Notification{kind: kind, actor: actor} when kind in [:lost_top, :passed] -> %>
               <.avatar actor={actor} />
               <p class="min-w-0 flex-1 text-sm">
                 <.player_link player={actor} class="font-medium">{name(actor)}</.player_link>
-                <span class="text-base-content/70">
-                  {dgettext("notifications", "took your #1 place in %{game}",
-                    game: game_name(notification.game)
-                  )}
-                </span>
+                <span class="text-base-content/70">{result_text(notification)}</span>
                 <span class="ms-1 whitespace-nowrap text-xs text-base-content/45 tabular-nums">
                   {ago(notification.inserted_at)}
                 </span>

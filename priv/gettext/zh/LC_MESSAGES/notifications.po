@@ -62,3 +62,7 @@ msgstr "搶回來"
 #, elixir-autogen, elixir-format
 msgid "took your #1 place in %{game}"
 msgstr "搶走了你在 %{game} 的第 1 名"
+
+#, elixir-autogen, elixir-format
+msgid "beat your best in %{game}"
+msgstr "超越了你在 %{game} 的最佳成績"

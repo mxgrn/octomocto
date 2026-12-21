@@ -15,6 +15,9 @@ defmodule Octomocto.Notifications do
       * `:lost_top`: a user took the first place of the user in the Best
         results of a game (see `watch_top/5`). Each lost first place is a
         new notification.
+      * `:passed`: a user whom the user follows got a better result than
+        the user in the Best results of a game (see `watch_top/5`). Each
+        pass is a new notification.
     * `Octomocto.Notifications.Broadcast`, from the admins to all users
       and guests (at `/admin/notifications`). A user gets the broadcasts
       from after the signup. A guest gets the broadcasts from after the
@@ -76,23 +79,44 @@ defmodule Octomocto.Notifications do
 
   @doc """
   Runs `save`, the insert of the results of one field of the `game`, and
-  notifies the user who was first in the Best results of the `settings`
-  (all players) before the insert, when another user is first after it.
-  The `context` gives the Best results (`best_results/1`). A campaign run
+  compares the Best results of the `settings` before and after it:
+
+    * The user who was first (all players) before the insert gets
+      `:lost_top`, when another user is first after it.
+    * A follower of a signed-in player of the field gets `:passed`, when
+      the best result of the follower was better than the best result of
+      the player before the insert (or the player had none), and is worse
+      after it. A follower who played in the field, and the user who got
+      `:lost_top`, do not get it.
+
+  The `context` gives the Best results (`best_results/2`). A campaign run
   and a run of the daily challenge are not in the Best results, and a
-  field with no signed-in players cannot change the first place, so they
-  skip the check. Gives the value
-  of `save`.
+  field with no signed-in players cannot change them, so they skip the
+  checks. Gives the value of `save`.
   """
   def watch_top(context, game, settings, players, save) do
-    if Map.has_key?(settings, "campaign") or Map.has_key?(settings, "daily") or
-         not Enum.any?(players, &Map.get(&1, :user_id)) do
+    user_ids = players |> Enum.map(&Map.get(&1, :user_id)) |> Enum.reject(&is_nil/1)
+
+    if Map.has_key?(settings, "campaign") or Map.has_key?(settings, "daily") or user_ids == [] do
       save.()
     else
       before = top_user_id(context, settings)
+      ahead = followers_ahead(context, settings, user_ids)
       result = save.()
       now = top_user_id(context, settings)
-      if before && now != before, do: lost_top(before, now, game, settings)
+
+      lost_top_id =
+        if before && now != before do
+          lost_top(before, now, game, settings)
+          before
+        end
+
+      for {follower_id, user_id} <- ahead,
+          follower_id != lost_top_id,
+          ahead?(context, settings, user_id, follower_id) do
+        passed(follower_id, user_id, game, settings)
+      end
+
       result
     end
   end
@@ -104,15 +128,44 @@ defmodule Octomocto.Notifications do
     end
   end
 
+  # The pairs {follower, player} of the players of the field, where the
+  # follower is not in the field and is ahead of the player
+  defp followers_ahead(context, settings, user_ids) do
+    from(f in Follow,
+      where: f.followed_id in ^user_ids and f.follower_id not in ^user_ids,
+      select: {f.follower_id, f.followed_id}
+    )
+    |> Repo.all()
+    |> Enum.filter(fn {follower_id, user_id} ->
+      ahead?(context, settings, follower_id, user_id)
+    end)
+  end
+
+  # True when the user `a` has a result and is ahead of the user `b` in the
+  # Best results
+  defp ahead?(context, settings, a, b),
+    do: match?([%{user_id: ^a} | _], context.best_results(settings, [a, b]))
+
   @doc """
   Notifies the user `user_id` that the user `actor_id` took the first
   place in the Best results of the `game` with the `settings`.
   """
-  def lost_top(user_id, actor_id, game, settings) do
+  def lost_top(user_id, actor_id, game, settings),
+    do: notify(:lost_top, user_id, actor_id, game, settings)
+
+  @doc """
+  Notifies the user `user_id` that the user `actor_id`, whom they follow,
+  has a better result than theirs in the Best results of the `game` with
+  the `settings`.
+  """
+  def passed(user_id, actor_id, game, settings),
+    do: notify(:passed, user_id, actor_id, game, settings)
+
+  defp notify(kind, user_id, actor_id, game, settings) do
     Repo.insert_all(Notification, [
       %{
         user_id: user_id,
-        kind: :lost_top,
+        kind: kind,
         actor_id: actor_id,
         game: game,
         settings: settings,
@@ -154,7 +207,7 @@ defmodule Octomocto.Notifications do
       where: is_nil(u.notifications_seen_at) or n.inserted_at > u.notifications_seen_at
   end
 
-  # A lost first place in a game that the site no longer has does not show:
+  # A notification of a game that the site no longer has does not show:
   # the notification stays in the database, but the game has no page
   defp shown do
     games = Enum.map(OctomoctoWeb.HomeLive.games(), & &1.id)
@@ -199,14 +252,14 @@ defmodule Octomocto.Notifications do
           where: n.kind == :followed
       )
 
-    lost_tops = Repo.all(from n in newest, where: n.kind == :lost_top)
+    results = Repo.all(from n in newest, where: n.kind in [:lost_top, :passed])
 
     broadcasts =
       Repo.all(
         from b in user_broadcasts(user_id), order_by: [desc: b.inserted_at], limit: ^limit()
       )
 
-    (follows ++ lost_tops ++ broadcasts)
+    (follows ++ results ++ broadcasts)
     |> Enum.sort_by(& &1.inserted_at, {:desc, DateTime})
     |> Enum.take(limit())
   end

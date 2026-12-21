@@ -7,9 +7,10 @@ defmodule OctomoctoWeb.NotificationsLive do
   marked on the page until the next visit.
 
   A follow notification has a "Follow back" button, or "Following" when
-  the user already follows the follower. A lost first place has a "Win it
-  back" link to the settings page of the game with the settings of the
-  Best results (see `OctomoctoWeb.BestResults.path/2`).
+  the user already follows the follower. A lost first place, and a better
+  result of a user whom the user follows, have a "Win it back" link to the
+  settings page of the game with the settings of the Best results (see
+  `OctomoctoWeb.BestResults.path/2`).
 
   A guest gets only the broadcasts, and a link to sign in. The session of
   the guest keeps the read state (see `OctomoctoWeb.UnreadNotifications`).
@@ -87,6 +88,7 @@ defmodule OctomoctoWeb.NotificationsLive do
   end
 
   defp dom_id(%Notification{kind: :lost_top, id: id}), do: "notifications-lost-top-#{id}"
+  defp dom_id(%Notification{kind: :passed, id: id}), do: "notifications-passed-#{id}"
   defp dom_id(%Notification{id: id}), do: "notifications-follow-#{id}"
   defp dom_id(%Broadcast{id: id}), do: "notifications-broadcast-#{id}"
 
@@ -153,6 +155,12 @@ defmodule OctomoctoWeb.NotificationsLive do
   # In the language of the page, when the game has translations
   defp game_name(game),
     do: HomeLive.games() |> Enum.find(&(&1.id == game)) |> HomeLive.game_name()
+
+  defp result_text(%Notification{kind: :lost_top, game: game}),
+    do: dgettext("notifications", "took your #1 place in %{game}", game: game_name(game))
+
+  defp result_text(%Notification{kind: :passed, game: game}),
+    do: dgettext("notifications", "beat your best in %{game}", game: game_name(game))
 
   # In the language of the page, when the game has translations
   defp game_path(%Notification{game: game, settings: settings}, locale),

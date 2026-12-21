@@ -62,3 +62,7 @@ msgstr "되찾기"
 #, elixir-autogen, elixir-format
 msgid "took your #1 place in %{game}"
 msgstr "님이 %{game} 1위 자리를 가져갔어요"
+
+#, elixir-autogen, elixir-format
+msgid "beat your best in %{game}"
+msgstr "님이 %{game}에서 내 최고 기록을 넘었어요"

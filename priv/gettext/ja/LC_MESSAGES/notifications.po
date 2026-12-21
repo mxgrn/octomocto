@@ -62,3 +62,7 @@ msgstr "取り返す"
 #, elixir-autogen, elixir-format
 msgid "took your #1 place in %{game}"
 msgstr "が%{game}であなたの1位を奪いました"
+
+#, elixir-autogen, elixir-format
+msgid "beat your best in %{game}"
+msgstr "が%{game}であなたの自己ベストを超えました"

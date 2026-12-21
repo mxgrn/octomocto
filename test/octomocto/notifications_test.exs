@@ -150,6 +150,67 @@ defmodule Octomocto.NotificationsTest do
     end
   end
 
+  describe "a followed user passes the result" do
+    setup %{user: user} do
+      graze(user_fixture().id, 100)
+      graze(user, 20)
+      followed = user_fixture().id
+      Friends.follow(user, followed)
+      %{followed: followed}
+    end
+
+    test "a better result notifies the follower", %{user: user, followed: followed} do
+      Notifications.subscribe(user)
+
+      graze(followed, 30)
+
+      assert_receive {:unread_notifications, 1}
+
+      assert [%{kind: :passed, actor_id: ^followed, game: "graze", settings: @settings}] =
+               Notifications.list(user)
+    end
+
+    test "a worse result notifies nobody", %{user: user, followed: followed} do
+      graze(followed, 10)
+
+      assert Notifications.list(user) == []
+    end
+
+    test "a better result of a user who was already ahead notifies nobody",
+         %{user: user, followed: followed} do
+      graze(followed, 30)
+      Notifications.mark_seen(user)
+
+      graze(followed, 40)
+
+      assert Notifications.unread_count(user) == 0
+    end
+
+    test "a user who is not followed notifies nobody", %{user: user} do
+      graze(user_fixture().id, 30)
+
+      assert Notifications.list(user) == []
+    end
+
+    test "a new #1 notifies only of the lost first place", %{follower: other, user: user} do
+      Friends.follow(user, other)
+
+      graze(user, 200)
+      graze(other, 300)
+
+      assert [%{kind: :lost_top}] = Notifications.list(user)
+    end
+
+    test "a result from the same field notifies nobody", %{user: user, followed: followed} do
+      Octomocto.Graze.save_results("game", @settings, 0, [
+        %{user_id: user, score: 10, survived_ms: 1000},
+        %{user_id: followed, score: 30, survived_ms: 1000}
+      ])
+
+      assert Notifications.list(user) == []
+    end
+  end
+
   describe "broadcasts" do
     test "a broadcast notifies the users who signed up before it", %{user: user} do
       Notifications.subscribe_broadcasts()

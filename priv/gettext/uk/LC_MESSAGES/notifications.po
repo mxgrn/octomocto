@@ -62,3 +62,7 @@ msgstr "Повернути"
 #, elixir-autogen, elixir-format
 msgid "took your #1 place in %{game}"
 msgstr "забирає твоє 1-ше місце в %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "beat your best in %{game}"
+msgstr "обходить твій найкращий результат у %{game}"

@@ -62,3 +62,7 @@ msgstr "Rebut kembali"
 #, elixir-autogen, elixir-format
 msgid "took your #1 place in %{game}"
 msgstr "merebut peringkat 1-mu di %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "beat your best in %{game}"
+msgstr "melampaui skor terbaikmu di %{game}"

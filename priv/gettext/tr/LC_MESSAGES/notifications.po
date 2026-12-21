@@ -62,3 +62,7 @@ msgstr "Geri al"
 #, elixir-autogen, elixir-format
 msgid "took your #1 place in %{game}"
 msgstr "%{game} oyununda 1. sıranı aldı"
+
+#, elixir-autogen, elixir-format
+msgid "beat your best in %{game}"
+msgstr "%{game} oyununda en iyi sonucunu geçti"

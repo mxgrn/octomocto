@@ -126,6 +126,22 @@ defmodule OctomoctoWeb.NotificationsLiveTest do
              )
     end
 
+    test "sees a passed result with a link to the game", %{conn: conn, user: user} do
+      Notifications.passed(user.id, user_fixture().id, "set", %{
+        "mode" => "normal",
+        "players" => 1
+      })
+
+      [notification] = Notifications.list(user.id)
+
+      {:ok, view, _html} = live(conn, ~p"/notifications")
+
+      assert has_element?(
+               view,
+               ~s|#notifications-passed-#{notification.id} a[href="/set?players=1&mode=normal"]|
+             )
+    end
+
     test "sees the link to the game in the language", %{conn: conn, user: user} do
       Notifications.lost_top(user.id, user_fixture().id, "set", %{
         "mode" => "normal",
