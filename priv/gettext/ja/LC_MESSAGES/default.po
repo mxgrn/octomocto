@@ -441,3 +441,7 @@ msgstr "全員がこの端末でプレイする。"
 #, elixir-autogen, elixir-format
 msgid "Reconnecting…"
 msgstr "再接続中…"
+
+#, elixir-autogen, elixir-format
+msgid "Registered player"
+msgstr "登録済みプレイヤー"

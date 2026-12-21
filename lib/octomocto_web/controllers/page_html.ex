@@ -72,6 +72,31 @@ defmodule OctomoctoWeb.PageHTML do
     """
   end
 
+  @doc """
+  Renders a small octopus in the color of the text. It has its own drawing,
+  because the octopus of the logo is not clear at the size of an icon. The
+  color must be solid: its parts are on top of each other.
+  """
+  attr :class, :any, default: nil
+
+  def mini_octopus(assigns) do
+    ~H"""
+    <svg viewBox="0 0 24 24" aria-hidden="true" class={@class}>
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path d="M6.6 13C6.4 17 5 18.8 2.2 18.6" />
+        <path d="M10 15C10 19 9.2 21 7 21.8" />
+        <path d="M17.4 13C17.6 17 19 18.8 21.8 18.6" />
+        <path d="M14 15C14 19 14.8 21 17 21.8" />
+      </g>
+      <circle cx="12" cy="9.3" r="7.8" fill="currentColor" />
+      <circle cx="8.9" cy="9.8" r="2.4" fill="#fff" />
+      <circle cx="15.1" cy="9.8" r="2.4" fill="#fff" />
+      <circle cx="8.9" cy="10.2" r="1.25" fill="#171532" />
+      <circle cx="15.1" cy="10.2" r="1.25" fill="#171532" />
+    </svg>
+    """
+  end
+
   defp octopus(assigns) do
     ~H"""
     <g fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round">

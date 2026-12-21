@@ -441,3 +441,7 @@ msgstr "모든 플레이어가 이 기기에서 플레이해요."
 #, elixir-autogen, elixir-format
 msgid "Reconnecting…"
 msgstr "다시 연결하는 중…"
+
+#, elixir-autogen, elixir-format
+msgid "Registered player"
+msgstr "가입한 플레이어"

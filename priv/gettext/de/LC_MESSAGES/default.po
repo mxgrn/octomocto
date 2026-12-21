@@ -444,3 +444,7 @@ msgstr "Alle spielen auf diesem Gerät."
 #, elixir-autogen, elixir-format
 msgid "Reconnecting…"
 msgstr "Verbindung wird wiederhergestellt…"
+
+#, elixir-autogen, elixir-format
+msgid "Registered player"
+msgstr "Registrierter Spieler"

@@ -441,3 +441,7 @@ msgstr "Semua pemain bermain di perangkat ini."
 #, elixir-autogen, elixir-format
 msgid "Reconnecting…"
 msgstr "Menghubungkan ulang…"
+
+#, elixir-autogen, elixir-format
+msgid "Registered player"
+msgstr "Pemain terdaftar"

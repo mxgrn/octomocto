@@ -444,3 +444,7 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Reconnecting…"
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Registered player"
+msgstr ""

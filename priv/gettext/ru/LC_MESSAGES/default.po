@@ -447,3 +447,7 @@ msgstr "Все играют на этом устройстве."
 #, elixir-autogen, elixir-format
 msgid "Reconnecting…"
 msgstr "Переподключение…"
+
+#, elixir-autogen, elixir-format
+msgid "Registered player"
+msgstr "Зарегистрированный игрок"

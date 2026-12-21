@@ -444,3 +444,7 @@ msgstr "Tüm oyuncular bu cihazda oynar."
 #, elixir-autogen, elixir-format
 msgid "Reconnecting…"
 msgstr "Yeniden bağlanılıyor…"
+
+#, elixir-autogen, elixir-format
+msgid "Registered player"
+msgstr "Kayıtlı oyuncu"

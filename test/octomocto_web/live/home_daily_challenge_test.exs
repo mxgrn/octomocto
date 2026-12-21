@@ -104,7 +104,10 @@ defmodule OctomoctoWeb.HomeDailyChallengeTest do
       %{conn: init_test_session(conn, %{"guest_id" => guest_id}), guest_id: guest_id}
     end
 
-    test "is in the list with its name and a guest label", %{conn: conn, guest_id: guest_id} do
+    test "is in the list with its name, without the mark of a registered player", %{
+      conn: conn,
+      guest_id: guest_id
+    } do
       challenge()
       run(%{user_id: user_fixture().id, elapsed_ms: 1000})
       run(%{guest_id: guest_id, elapsed_ms: 2000})
@@ -112,9 +115,9 @@ defmodule OctomoctoWeb.HomeDailyChallengeTest do
       {:ok, view, _html} = live(conn, ~p"/")
 
       assert has_element?(view, "#daily-result-2[data-mine]", "Zippy Sponge")
-      assert has_element?(view, "#daily-result-2-guest")
+      refute has_element?(view, "#daily-result-2-registered")
       refute has_element?(view, "#daily-result-1[data-mine]")
-      refute has_element?(view, "#daily-result-1-guest")
+      assert has_element?(view, "#daily-result-1-registered")
     end
   end
 

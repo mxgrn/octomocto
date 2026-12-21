@@ -444,3 +444,7 @@ msgstr "Todos jogam neste dispositivo."
 #, elixir-autogen, elixir-format
 msgid "Reconnecting…"
 msgstr "Reconectando…"
+
+#, elixir-autogen, elixir-format
+msgid "Registered player"
+msgstr "Jogador cadastrado"

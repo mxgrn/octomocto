@@ -302,18 +302,12 @@ defmodule OctomoctoWeb.DailyCard do
   defp result(assigns) do
     ~H"""
     <span class="w-4 shrink-0 text-end tabular-nums text-base-content/40">{@position}</span>
-    <span class="flex min-w-0 flex-1 items-baseline gap-1.5">
+    <span class="flex min-w-0 flex-1 items-center gap-1.5">
       <.player_link player={@result.user || @result.guest} class="truncate font-medium">
         {result_name(@result)}
       </.player_link>
-      <%!-- A long name is cut, the label always shows --%>
-      <span
-        :if={!@result.user}
-        id={"#{@id}-guest"}
-        class="shrink-0 text-xs text-base-content/50"
-      >
-        {gettext("Guest")}
-      </span>
+      <%!-- A long name is cut, the mark always shows --%>
+      <.registered_mark :if={@result.user} id={"#{@id}-registered"} />
     </span>
     <span
       :if={@note}
@@ -324,6 +318,33 @@ defmodule OctomoctoWeb.DailyCard do
       {@note.text.(@result)}
     </span>
     <.result_pill best={@mine}>{format_time(@result.elapsed_ms)}</.result_pill>
+    """
+  end
+
+  attr :id, :string, required: true
+
+  # The octopus of a registered player, with a tooltip. With a mouse, the
+  # tooltip shows on hover, after a short delay. A touch screen has no
+  # hover: there, a tap shows it, and a tap on it or outside it hides it.
+  # The `before:` makes the area for the finger larger than the octopus.
+  defp registered_mark(assigns) do
+    ~H"""
+    <button
+      id={@id}
+      type="button"
+      aria-label={gettext("Registered player")}
+      phx-click={JS.toggle_attribute({"data-open", "true"})}
+      phx-click-away={JS.remove_attribute("data-open")}
+      class="group/tip relative shrink-0 rounded-full before:absolute before:-inset-x-1.5 before:-inset-y-2 focus-visible:outline-2 focus-visible:outline-octo-indigo"
+    >
+      <OctomoctoWeb.PageHTML.mini_octopus class="size-4 text-zinc-600 dark:text-zinc-300" />
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 rounded-lg bg-white px-2.5 py-1.5 text-xs leading-snug whitespace-nowrap text-base-content/80 opacity-0 shadow-md ring-1 ring-base-content/10 transition group-hover/tip:opacity-100 group-hover/tip:delay-300 group-focus-visible/tip:opacity-100 [@media(hover:none)]:group-data-open/tip:opacity-100 dark:bg-base-300"
+      >
+        {gettext("Registered player")}
+      </span>
+    </button>
     """
   end
 end
