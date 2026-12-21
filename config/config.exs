@@ -106,10 +106,10 @@ config :esbuild,
     cd: Path.expand("../assets", __DIR__),
     env: %{"NODE_PATH" => [Path.expand("../deps", __DIR__), Mix.Project.build_path()]}
   ],
-  # elm make does not minify, so assets.deploy minifies elm.js in place
+  # elm make does not minify, so assets.deploy minifies the Elm files in place
   elm: [
     args:
-      ~w(../priv/static/assets/js/elm.js --minify --allow-overwrite --outfile=../priv/static/assets/js/elm.js),
+      ~w(../priv/static/assets/js/elm/*.js --minify --allow-overwrite --outdir=../priv/static/assets/js/elm),
     cd: Path.expand("../assets", __DIR__)
   ]
 

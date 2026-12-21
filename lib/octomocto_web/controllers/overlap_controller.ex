@@ -9,6 +9,7 @@ defmodule OctomoctoWeb.OverlapController do
   def show(conn, %{"id" => id}) do
     if state = Store.read(id) do
       render(conn, :show,
+        elm: "Overlap",
         id: id,
         settings_path: OverlapLive.settings_path(state),
         user_token: user_token(conn.assigns.current_scope),

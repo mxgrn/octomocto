@@ -9,6 +9,7 @@ defmodule OctomoctoWeb.MahjongController do
   def show(conn, %{"id" => id}) do
     if state = Store.read(id) do
       render(conn, :show,
+        elm: "Mahjong",
         id: id,
         settings_path: MahjongLive.settings_path(state),
         user_token: user_token(conn.assigns.current_scope),

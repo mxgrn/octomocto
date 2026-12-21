@@ -9,6 +9,7 @@ defmodule OctomoctoWeb.NimbleMosaicController do
   def show(conn, %{"id" => id}) do
     if state = Store.read(id) do
       render(conn, :show,
+        elm: "NimbleMosaic",
         id: id,
         settings_path: NimbleMosaicLive.settings_path(state),
         change_settings_path: NimbleMosaicLive.match_path(state),

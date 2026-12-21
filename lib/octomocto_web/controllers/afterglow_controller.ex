@@ -11,6 +11,7 @@ defmodule OctomoctoWeb.AfterglowController do
     cond do
       Store.read(id) ->
         render(conn, :show,
+          elm: "Afterglow",
           id: id,
           settings_path: ~p"/afterglow",
           user_token: user_token(conn.assigns.current_scope),
@@ -21,6 +22,7 @@ defmodule OctomoctoWeb.AfterglowController do
 
       state = TurnStore.read(id) ->
         render(conn, :show_turns,
+          elm: "AfterglowTurns",
           id: id,
           settings_path: AfterglowLive.settings_path(state),
           change_settings_path: AfterglowLive.match_path(state),

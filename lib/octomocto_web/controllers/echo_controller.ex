@@ -11,6 +11,7 @@ defmodule OctomoctoWeb.EchoController do
 
     if state = Store.read(id) do
       render(conn, :show,
+        elm: "Echo",
         id: id,
         index_path: Locale.path(locale, ~p"/echo"),
         settings_path: EchoLive.settings_path(locale, state),

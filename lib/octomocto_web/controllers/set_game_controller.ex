@@ -11,6 +11,7 @@ defmodule OctomoctoWeb.SetGameController do
 
     if state = Store.read(id) do
       render(conn, :show,
+        elm: "SetGame",
         id: id,
         index_path: Locale.path(locale, ~p"/set"),
         settings_path: SetGameLive.settings_path(locale, state),

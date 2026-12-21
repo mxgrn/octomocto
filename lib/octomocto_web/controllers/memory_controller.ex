@@ -11,6 +11,7 @@ defmodule OctomoctoWeb.MemoryController do
 
     if state = Store.read(id) do
       render(conn, :show,
+        elm: "Memory",
         id: id,
         index_path: Locale.path(locale, ~p"/memory"),
         settings_path: MemoryLive.settings_path(locale, state),

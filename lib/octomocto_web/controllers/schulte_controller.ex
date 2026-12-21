@@ -9,6 +9,7 @@ defmodule OctomoctoWeb.SchulteController do
   def show(conn, %{"id" => id}) do
     if state = TableStore.read(id) do
       render(conn, :show,
+        elm: "Schulte",
         id: id,
         settings_path: SchulteLive.settings_path(state),
         change_settings_path: SchulteLive.match_path(state),

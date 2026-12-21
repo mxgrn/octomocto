@@ -16,6 +16,7 @@ defmodule OctomoctoWeb.AstronautController do
   def show(conn, %{"id" => id}) do
     if Astronaut.game_exists?(id) do
       render(conn, :show,
+        elm: "Astronaut",
         id: id,
         user_token: user_token(conn.assigns.current_scope),
         noindex: true

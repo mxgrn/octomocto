@@ -9,6 +9,7 @@ defmodule OctomoctoWeb.SudokuController do
   def show(conn, %{"id" => id}) do
     if state = Store.read(id) do
       render(conn, :show,
+        elm: "Sudoku",
         id: id,
         settings_path: SudokuLive.settings_path(state),
         change_settings_path: SudokuLive.match_path(state),

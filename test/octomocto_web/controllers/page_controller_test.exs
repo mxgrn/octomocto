@@ -27,6 +27,14 @@ defmodule OctomoctoWeb.PageControllerTest do
            ]
   end
 
+  test "GET / loads no Elm code", %{conn: conn} do
+    conn = get(conn, ~p"/")
+
+    document = LazyHTML.from_document(html_response(conn, 200))
+
+    assert document |> LazyHTML.query("script[src*='/elm']") |> Enum.empty?()
+  end
+
   test "the header shows the slogan", %{conn: conn} do
     conn = get(conn, ~p"/")
 

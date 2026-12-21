@@ -11,6 +11,7 @@ defmodule OctomoctoWeb.WhackController do
 
     if state = Store.read(id) do
       render(conn, :show,
+        elm: "Whack",
         id: id,
         settings_path: WhackLive.settings_path(locale, state),
         user_token: user_token(conn.assigns.current_scope),

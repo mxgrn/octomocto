@@ -11,6 +11,7 @@ defmodule OctomoctoWeb.TrainsController do
 
     if state = Store.read(id) do
       render(conn, :show,
+        elm: "Trains",
         id: id,
         index_path: Locale.path(locale, ~p"/trains"),
         settings_path: TrainsLive.settings_path(locale, state),
