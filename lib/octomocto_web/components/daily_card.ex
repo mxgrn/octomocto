@@ -295,8 +295,18 @@ defmodule OctomoctoWeb.DailyCard do
   defp result(assigns) do
     ~H"""
     <span class="w-4 shrink-0 text-end tabular-nums text-base-content/40">{@position}</span>
-    <span class="min-w-0 flex-1 truncate font-medium">
-      <.player_link player={@result.user || @result.guest}>{result_name(@result)}</.player_link>
+    <span class="flex min-w-0 flex-1 items-baseline gap-1.5">
+      <.player_link player={@result.user || @result.guest} class="truncate font-medium">
+        {result_name(@result)}
+      </.player_link>
+      <%!-- A long name is cut, the label always shows --%>
+      <span
+        :if={!@result.user}
+        id={"#{@id}-guest"}
+        class="shrink-0 text-xs text-base-content/50"
+      >
+        {gettext("Guest")}
+      </span>
     </span>
     <span
       :if={@note}
