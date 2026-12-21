@@ -24,7 +24,7 @@ import {Socket} from "phoenix"
 import {LiveSocket} from "phoenix_live_view"
 import {hooks as colocatedHooks} from "phoenix-colocated/octomocto"
 import topbar from "../vendor/topbar"
-import {inviteSound, muted, setMuted, unlockAudio} from "./sounds"
+import {inviteSound, muted, setMuted, unlockAudio, unlockAudioOnGestures} from "./sounds"
 import {playTrainSound} from "./train_sounds"
 import {playAstronautSound} from "./astronaut_sounds"
 import {playNimbleMosaicSound} from "./nimble_mosaic_sounds"
@@ -558,7 +558,7 @@ if (grazeNode) {
 const whackNode = document.getElementById("whack-main")
 if (whackNode) {
   if (navigator.userActivation?.hasBeenActive) unlockAudio()
-  document.addEventListener("pointerdown", unlockAudio, {once: true})
+  unlockAudioOnGestures()
   let muted = false
   try { muted = localStorage.getItem("whack-muted") === "true" } catch (_e) {}
 

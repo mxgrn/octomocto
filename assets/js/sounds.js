@@ -23,7 +23,18 @@ const silent = () => !invitePlaying && muted("sounds")
 // or a key press.
 export function unlockAudio() {
   context ||= new AudioContext()
-  if (context.state === "suspended") context.resume()
+  // Safari on iOS also has the state "interrupted", for example after a call
+  if (context.state !== "running") context.resume()
+}
+
+// On a touch screen, Safari on iOS does not accept `pointerdown` as a user
+// gesture, so it starts audio only at the end of a touch. This tries on each
+// gesture, because the first try can fail, and because iOS can stop the audio
+// later (a call, a change to another app).
+export function unlockAudioOnGestures() {
+  for (const type of ["pointerup", "touchend", "click", "keydown"]) {
+    document.addEventListener(type, unlockAudio, {capture: true, passive: true})
+  }
 }
 
 export function audioReady() {
