@@ -179,7 +179,28 @@ defmodule Octomocto.Memory.DailyTest do
       assert {bob_id, ann_id} == {bob.id, ann.id}
     end
 
-    test "has no guests, no usual results and no runs of another day" do
+    test "gives the best run of each guest, among the users" do
+      guest_id = Ecto.UUID.generate()
+      other_id = Ecto.UUID.generate()
+
+      Octomocto.Guests.save(
+        [%{guest_id: guest_id, name: "Zippy Sponge"}, %{guest_id: other_id, name: "Calm Crab"}],
+        DateTime.utc_now()
+      )
+
+      run(%{guest_id: guest_id, elapsed_ms: 3000})
+      run(%{guest_id: guest_id, elapsed_ms: 1500})
+      run(%{guest_id: other_id, elapsed_ms: 2500})
+      run(%{user_id: user_fixture().id, elapsed_ms: 2000})
+
+      assert [
+               %{elapsed_ms: 1500, guest: %{name: "Zippy Sponge"}},
+               %{elapsed_ms: 2000, guest: nil},
+               %{elapsed_ms: 2500, guest: %{name: "Calm Crab"}}
+             ] = Daily.best_results(@day)
+    end
+
+    test "has no guests without an id, no usual results and no runs of another day" do
       user = user_fixture()
       run(%{user_id: nil})
       run(%{user_id: user.id, settings: %{"set" => 2, "cards" => 24, "players" => 1}})
@@ -187,19 +208,5 @@ defmodule Octomocto.Memory.DailyTest do
 
       assert Daily.best_results(@day) == []
     end
-  end
-
-  test "guest_position/3 gives the place of the best run of the guest in the list" do
-    guest_id = Ecto.UUID.generate()
-    Octomocto.Guests.save([%{guest_id: guest_id, name: "Zippy Sponge"}], DateTime.utc_now())
-    run(%{guest_id: guest_id, elapsed_ms: 3000})
-    run(%{guest_id: guest_id, elapsed_ms: 1500})
-    run(%{user_id: user_fixture().id, elapsed_ms: 1000})
-    run(%{user_id: user_fixture().id, elapsed_ms: 2000})
-
-    results = Daily.best_results(@day)
-
-    assert Daily.guest_position(@day, guest_id, results) == 2
-    assert Daily.guest_position(@day, Ecto.UUID.generate(), results) == nil
   end
 end

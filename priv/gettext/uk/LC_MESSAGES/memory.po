@@ -609,10 +609,6 @@ msgid "lives"
 msgstr "життя"
 
 #, elixir-autogen, elixir-format
-msgid "{sign_in} and play again to enter the list of the day."
-msgstr "{sign_in} і зіграй ще раз, щоб потрапити до списку дня."
-
-#, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "Або спробуй"
 

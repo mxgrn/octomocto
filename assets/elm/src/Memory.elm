@@ -2444,7 +2444,7 @@ viewDailyResult model me game daily =
             let
                 -- The text around the link, which can be at any place of the text
                 ( before, after ) =
-                    case String.split "{sign_in}" (t texts "{sign_in} and play again to enter the list of the day.") of
+                    case String.split "{sign_in}" (t texts "{sign_in} to keep your scores.") of
                         [ b, c ] ->
                             ( b, c )
 

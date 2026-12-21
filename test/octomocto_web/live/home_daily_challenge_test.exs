@@ -104,23 +104,15 @@ defmodule OctomoctoWeb.HomeDailyChallengeTest do
       %{conn: init_test_session(conn, %{"guest_id" => guest_id}), guest_id: guest_id}
     end
 
-    test "with no run sees only the call to sign in", %{conn: conn} do
-      challenge()
-
-      {:ok, view, _html} = live(conn, ~p"/")
-
-      assert has_element?(view, "#daily-guest #daily-sign-in")
-      refute has_element?(view, "#daily-guest-position")
-    end
-
-    test "with a run sees the position that it would have", %{conn: conn, guest_id: guest_id} do
+    test "is in the list with its name", %{conn: conn, guest_id: guest_id} do
       challenge()
       run(%{user_id: user_fixture().id, elapsed_ms: 1000})
       run(%{guest_id: guest_id, elapsed_ms: 2000})
 
       {:ok, view, _html} = live(conn, ~p"/")
 
-      assert has_element?(view, "#daily-guest-position", "#2")
+      assert has_element?(view, "#daily-result-2[data-mine]", "Zippy Sponge")
+      refute has_element?(view, "#daily-result-1[data-mine]")
     end
   end
 
@@ -154,7 +146,6 @@ defmodule OctomoctoWeb.HomeDailyChallengeTest do
 
       assert has_element?(view, "#daily-result-1[data-mine]")
       refute has_element?(view, "#daily-mine")
-      refute has_element?(view, "#daily-guest")
     end
 
     test "below the top sees a cut and then the position", %{conn: conn, user: user} do

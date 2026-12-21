@@ -11,7 +11,6 @@ defmodule OctomoctoWeb.DailyCard do
 
       <OctomoctoWeb.DailyCard.card
         daily={@daily}
-        current_scope={@current_scope}
         locale={@locale}
       />
 
@@ -29,7 +28,7 @@ defmodule OctomoctoWeb.DailyCard do
   import Phoenix.LiveView, only: [attach_hook: 4, connected?: 1, redirect: 2]
 
   import OctomoctoWeb.SettingsComponents,
-    only: [format_time: 1, player_name: 1, result_pill: 1, result_row: 1]
+    only: [format_time: 1, result_name: 1, result_pill: 1, result_row: 1]
 
   alias Octomocto.DailyChallenge
   alias OctomoctoWeb.{HomeLive, MemoryLive}
@@ -114,7 +113,6 @@ defmodule OctomoctoWeb.DailyCard do
     doc: "the start of the DOM ids of the card, for a page that shows the card two times"
 
   attr :daily, :map, required: true, doc: "the `:daily` assign of the hook"
-  attr :current_scope, :map, required: true, doc: "nil for a guest"
   attr :locale, :string, required: true
   attr :class, :any, default: nil
 
@@ -123,8 +121,7 @@ defmodule OctomoctoWeb.DailyCard do
       assign(assigns,
         day: assigns.daily.day,
         texts: assigns.daily.texts,
-        standings: assigns.daily.standings,
-        user_id: assigns.current_scope && assigns.current_scope.user.id
+        standings: assigns.daily.standings
       )
 
     ~H"""
@@ -238,19 +235,19 @@ defmodule OctomoctoWeb.DailyCard do
       </p>
       <ol :if={@standings.top != []} id={"#{@id}-results"} class="-mx-2 mt-3 space-y-1">
         <.result_row
-          :for={%{position: position, result: result} <- @standings.top}
+          :for={%{position: position, result: result, mine?: mine?} <- @standings.top}
           id={"#{@id}-result-#{position}"}
-          data-mine={result.user_id == @user_id}
+          data-mine={mine?}
         >
           <.result
             id={"#{@id}-result-#{position}"}
             position={position}
             result={result}
             note={@texts.note}
-            mine={result.user_id == @user_id}
+            mine={mine?}
           />
         </.result_row>
-        <%!-- The user is below the top: a cut, then the line of the user --%>
+        <%!-- The player is below the top: a cut, then the line of the player --%>
         <li
           :if={@standings.mine}
           id={"#{@id}-cut"}
@@ -269,29 +266,6 @@ defmodule OctomoctoWeb.DailyCard do
           />
         </.result_row>
       </ol>
-      <%!-- Guests are not in the list --%>
-      <p
-        :if={!@current_scope}
-        id={"#{@id}-guest"}
-        class="mt-2 text-center text-sm text-base-content/60"
-      >
-        <span :if={@standings.guest_position} id={"#{@id}-guest-position"}>
-          {dgettext("home", "You would be #%{position}.", position: @standings.guest_position)}
-        </span>
-        <.link
-          id={"#{@id}-sign-in"}
-          href={Locale.path(@locale, ~p"/signin")}
-          class="font-medium text-octo-indigo transition hover:text-octo-indigo/80 dark:text-octo-indigo-light"
-        >
-          {dgettext("home", "Sign in")}
-        </.link>
-        <%!-- The text after the link "Sign in" --%>
-        <%= if @standings.guest_position do %>
-          {dgettext("home", "and play again to enter the list.")}
-        <% else %>
-          {dgettext("home", "to enter the list.")}
-        <% end %>
-      </p>
     </section>
     """
   end
@@ -301,7 +275,10 @@ defmodule OctomoctoWeb.DailyCard do
 
   attr :id, :string, required: true, doc: "the DOM id of the row"
   attr :position, :integer, required: true
-  attr :result, :map, required: true, doc: "a result with its user and its `:elapsed_ms`"
+
+  attr :result, :map,
+    required: true,
+    doc: "a result with its user, its guest and its `:elapsed_ms`"
 
   attr :note, :map,
     required: true,
@@ -311,15 +288,15 @@ defmodule OctomoctoWeb.DailyCard do
     no value.
     """
 
-  attr :mine, :boolean, default: false, doc: "true for the result of the user of the page"
+  attr :mine, :boolean, default: false, doc: "true for the result of the player of the page"
 
   # A row of the list of the day, as a row of the Best results of a game.
-  # The pill of the user of the page is amber.
+  # The pill of the player of the page is amber.
   defp result(assigns) do
     ~H"""
     <span class="w-4 shrink-0 text-end tabular-nums text-base-content/40">{@position}</span>
     <span class="min-w-0 flex-1 truncate font-medium">
-      <.player_link player={@result.user}>{player_name(@result.user)}</.player_link>
+      <.player_link player={@result.user || @result.guest}>{result_name(@result)}</.player_link>
     </span>
     <span
       :if={@note}

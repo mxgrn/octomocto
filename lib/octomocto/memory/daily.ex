@@ -15,7 +15,7 @@ defmodule Octomocto.Memory.Daily do
   Each run has a new random field. A finished run is a result with the
   day in its settings (see `result_settings/4`). Thus it is not in the
   lists of the settings page: a field with a lock is not the same game.
-  The best run of each signed-in user is in the list of the day.
+  The best run of each user and of each guest is in the list of the day.
   """
 
   import Ecto.Query
@@ -190,38 +190,23 @@ defmodule Octomocto.Memory.Daily do
   end
 
   @doc """
-  The best run of each signed-in user in the daily challenge of the
-  `day`, the fastest first, each with its user.
+  The best run of each user and of each guest in the daily challenge of
+  the `day`, the fastest first, each with its user and its guest. A run of
+  a guest without an id is not in the list.
   """
   def best_results(%Day{} = day) do
-    best_of_each_user =
+    best_of_each_player =
       from(r in Result,
-        where: r.settings == type(^result_settings(day), :map) and not is_nil(r.user_id),
-        distinct: r.user_id,
-        order_by: [asc: r.user_id, asc: r.elapsed_ms, asc: r.inserted_at]
+        where: r.settings == type(^result_settings(day), :map),
+        where: not is_nil(r.user_id) or not is_nil(r.guest_id),
+        distinct: [r.user_id, r.guest_id],
+        order_by: [asc: r.user_id, asc: r.guest_id, asc: r.elapsed_ms, asc: r.inserted_at]
       )
 
-    from(r in subquery(best_of_each_user),
+    from(r in subquery(best_of_each_player),
       order_by: [asc: r.elapsed_ms, asc: r.inserted_at],
-      preload: :user
+      preload: [:user, :guest]
     )
     |> Repo.all()
-  end
-
-  @doc """
-  The position that the best run of the guest would have in the
-  `results` of `best_results/1` of the `day`, or nil when the guest has no
-  run. A guest is not in the list: this only shows the guest what a
-  sign-in gives.
-  """
-  def guest_position(%Day{} = day, guest_id, results) do
-    best_ms =
-      Repo.one(
-        from r in Result,
-          where: r.settings == type(^result_settings(day), :map) and r.guest_id == ^guest_id,
-          select: min(r.elapsed_ms)
-      )
-
-    if best_ms, do: Enum.count(results, &(&1.elapsed_ms <= best_ms)) + 1
   end
 end

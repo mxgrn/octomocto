@@ -618,10 +618,6 @@ msgid "lives"
 msgstr "الأرواح"
 
 #, elixir-autogen, elixir-format
-msgid "{sign_in} and play again to enter the list of the day."
-msgstr "{sign_in} والعب مجددًا لتدخل قائمة اليوم."
-
-#, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "أو جرّب"
 

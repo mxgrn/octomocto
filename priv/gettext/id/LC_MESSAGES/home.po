@@ -179,15 +179,3 @@ msgstr "Main"
 #, elixir-autogen, elixir-format
 msgid "Time until the next challenge"
 msgstr "Waktu sampai tantangan berikutnya"
-
-#, elixir-autogen, elixir-format
-msgid "You would be #%{position}."
-msgstr "Kamu akan ada di peringkat %{position}."
-
-#, elixir-autogen, elixir-format
-msgid "and play again to enter the list."
-msgstr "dan main lagi untuk tampil di daftar."
-
-#, elixir-autogen, elixir-format
-msgid "to enter the list."
-msgstr "untuk tampil di daftar."

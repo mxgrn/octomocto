@@ -78,8 +78,6 @@ defmodule OctomoctoWeb.MemoryHTML do
       "No hearts left!" => dgettext("memory", "No hearts left!"),
       "Results of the day" => dgettext("memory", "Results of the day"),
       "Play the new challenge" => dgettext("memory", "Play the new challenge"),
-      "{sign_in} and play again to enter the list of the day." =>
-        dgettext("memory", "{sign_in} and play again to enter the list of the day."),
       "bombs" => dgettext("memory", "bombs"),
       "demining" => dgettext("memory", "demining"),
       "Deminer" => dgettext("memory", "Deminer"),

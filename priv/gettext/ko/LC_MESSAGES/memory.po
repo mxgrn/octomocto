@@ -603,10 +603,6 @@ msgid "lives"
 msgstr "목숨"
 
 #, elixir-autogen, elixir-format
-msgid "{sign_in} and play again to enter the list of the day."
-msgstr "{sign_in}하고 다시 플레이하면 오늘의 순위에 올라요."
-
-#, elixir-autogen, elixir-format
 msgid "Or try"
 msgstr "이것도 해 보세요"
 

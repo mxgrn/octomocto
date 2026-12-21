@@ -180,15 +180,3 @@ msgstr "Gioca"
 #, elixir-autogen, elixir-format
 msgid "Time until the next challenge"
 msgstr "Tempo alla prossima sfida"
-
-#, elixir-autogen, elixir-format
-msgid "You would be #%{position}."
-msgstr "Saresti in posizione %{position}."
-
-#, elixir-autogen, elixir-format
-msgid "and play again to enter the list."
-msgstr "e gioca ancora per entrare in classifica."
-
-#, elixir-autogen, elixir-format
-msgid "to enter the list."
-msgstr "per entrare in classifica."

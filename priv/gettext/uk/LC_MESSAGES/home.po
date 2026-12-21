@@ -181,15 +181,3 @@ msgstr "Грати"
 #, elixir-autogen, elixir-format
 msgid "Time until the next challenge"
 msgstr "Час до наступного випробування"
-
-#, elixir-autogen, elixir-format
-msgid "You would be #%{position}."
-msgstr "У тебе було б %{position}-е місце."
-
-#, elixir-autogen, elixir-format
-msgid "and play again to enter the list."
-msgstr "і зіграй ще раз, щоб потрапити до списку."
-
-#, elixir-autogen, elixir-format
-msgid "to enter the list."
-msgstr "і потрап до списку."

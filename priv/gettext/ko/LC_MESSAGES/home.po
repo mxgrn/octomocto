@@ -179,15 +179,3 @@ msgstr "플레이"
 #, elixir-autogen, elixir-format
 msgid "Time until the next challenge"
 msgstr "다음 도전까지 남은 시간"
-
-#, elixir-autogen, elixir-format
-msgid "You would be #%{position}."
-msgstr "%{position}위에 해당해요."
-
-#, elixir-autogen, elixir-format
-msgid "and play again to enter the list."
-msgstr "하고 다시 플레이하면 순위에 올라요."
-
-#, elixir-autogen, elixir-format
-msgid "to enter the list."
-msgstr "하고 순위에 올라 보세요."

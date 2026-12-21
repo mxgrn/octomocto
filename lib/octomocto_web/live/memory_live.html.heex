@@ -134,7 +134,6 @@
         <OctomoctoWeb.DailyCard.card
           :if={@daily.day.game == "memory"}
           daily={@daily}
-          current_scope={@current_scope}
           locale={@locale}
           class="xl:hidden"
         />
@@ -392,7 +391,6 @@
         <OctomoctoWeb.DailyCard.card
           :if={!@match and @daily.day.game == "memory"}
           daily={@daily}
-          current_scope={@current_scope}
           locale={@locale}
           class="xl:hidden"
         />
@@ -527,7 +525,6 @@
         :if={@daily.day.game == "memory"}
         id="daily-side"
         daily={@daily}
-        current_scope={@current_scope}
         locale={@locale}
       />
       <.memory_games id="more-games-side" game="memory" locale={@locale} />

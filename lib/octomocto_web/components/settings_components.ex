@@ -410,7 +410,10 @@ defmodule OctomoctoWeb.SettingsComponents do
   def player_name(nil), do: gettext("Guest")
   def player_name(user), do: Octomocto.Accounts.public_name(user) || gettext("Guest")
 
-  # A guest from before the guest names is "Guest"
-  defp result_name(%{user: nil, guest: %{name: name}}), do: name
-  defp result_name(result), do: player_name(result.user)
+  @doc """
+  The name of the player of a result, with its user and its guest. A guest
+  from before the guest names is "Guest".
+  """
+  def result_name(%{user: nil, guest: %{name: name}}), do: name
+  def result_name(result), do: player_name(result.user)
 end

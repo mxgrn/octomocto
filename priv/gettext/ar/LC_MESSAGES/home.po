@@ -184,15 +184,3 @@ msgstr "العب"
 #, elixir-autogen, elixir-format
 msgid "Time until the next challenge"
 msgstr "الوقت المتبقي حتى التحدي التالي"
-
-#, elixir-autogen, elixir-format
-msgid "You would be #%{position}."
-msgstr "كنت ستحتل المركز %{position}."
-
-#, elixir-autogen, elixir-format
-msgid "and play again to enter the list."
-msgstr "والعب مجددًا لتدخل القائمة."
-
-#, elixir-autogen, elixir-format
-msgid "to enter the list."
-msgstr "لتدخل القائمة."

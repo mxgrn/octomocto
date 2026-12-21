@@ -3,8 +3,8 @@ defmodule Octomocto.DailyChallenge do
   The daily challenge: one game with one configuration for all players,
   for one UTC day (see `Octomocto.DailyChallenge.Day`). The challenge
   changes at 00:00 UTC. A player can try as many times as the player
-  wants, and the best run of each signed-in user is in the list of the
-  day.
+  wants, and the best run of each player, user or guest, is in the list of
+  the day.
 
   For now, the game of each day is Memory (see `Octomocto.Memory.Daily`).
   Each game of the challenge has a module with:
@@ -13,10 +13,8 @@ defmodule Octomocto.DailyChallenge do
       is the configuration of the day before when it had the same game,
       else nil
     * `start(day)` - starts a game of the day, gives its id
-    * `best_results(day)` - the best run of each signed-in user, the
-      best first, each with its `:user`
-    * `guest_position(day, guest_id, results)` - the position that the
-      best run of the guest would have in the `results`, or nil
+    * `best_results(day)` - the best run of each user and of each guest, the
+      best first, each with its `:user` and `:guest`
   """
 
   import Ecto.Query
@@ -64,33 +62,29 @@ defmodule Octomocto.DailyChallenge do
   The list of the challenge for the scope's user, else for the guest with
   the `guest_id` (nil for a guest with no id):
 
-    * `:top` - the 5 best results, each with its `:position` and
-      `:result`
-    * `:mine` - the best result of the user in the same form, when it is
+    * `:top` - the 5 best results, each with its `:position`, its
+      `:result`, and `:mine?`, true for the result of the player
+    * `:mine` - the best result of the player in the same form, when it is
       not in the top, else nil
-    * `:guest_position` - the position that the best run of the guest
-      would have, or nil. Guests are not in the list.
   """
   def standings(%Day{} = day, scope, guest_id) do
-    module = @games[day.game]
-
     results =
       day
-      |> module.best_results()
+      |> @games[day.game].best_results()
       |> Enum.with_index(1)
-      |> Enum.map(fn {result, position} -> %{position: position, result: result} end)
-
-    user_id = with %{user: %{id: id}} <- scope, do: id
+      |> Enum.map(fn {result, position} ->
+        %{position: position, result: result, mine?: mine?(result, scope, guest_id)}
+      end)
 
     %{
       top: Enum.take(results, @list_size),
-      mine: Enum.find(results, &(&1.position > @list_size and &1.result.user_id == user_id)),
-      guest_position:
-        if(user_id == nil and guest_id != nil,
-          do: module.guest_position(day, guest_id, Enum.map(results, & &1.result))
-        )
+      mine: Enum.find(results, &(&1.position > @list_size and &1.mine?))
     }
   end
+
+  # A signed-in user can also have a guest id, from before the sign-in
+  defp mine?(result, %{user: %{id: user_id}}, _guest_id), do: result.user_id == user_id
+  defp mine?(result, _scope, guest_id), do: guest_id != nil and result.guest_id == guest_id
 
   @doc "Subscribes the process to `{:daily_result, date}`: a new run of the day."
   def subscribe, do: Phoenix.PubSub.subscribe(Octomocto.PubSub, @topic)

@@ -180,15 +180,3 @@ msgstr "Oyna"
 #, elixir-autogen, elixir-format
 msgid "Time until the next challenge"
 msgstr "Sonraki göreve kalan süre"
-
-#, elixir-autogen, elixir-format
-msgid "You would be #%{position}."
-msgstr "%{position}. sırada olurdun."
-
-#, elixir-autogen, elixir-format
-msgid "and play again to enter the list."
-msgstr "ve listeye girmek için tekrar oyna."
-
-#, elixir-autogen, elixir-format
-msgid "to enter the list."
-msgstr "ve listeye gir."

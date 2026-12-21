@@ -59,7 +59,7 @@ defmodule Octomocto.DailyChallengeTest do
     test "gives the 5 best results with their positions", %{day: day} do
       for ms <- [6000, 5000, 4000, 3000, 2000, 1000], do: run(ms)
 
-      assert %{top: top, mine: nil, guest_position: nil} = DailyChallenge.standings(day, nil, nil)
+      assert %{top: top, mine: nil} = DailyChallenge.standings(day, nil, nil)
 
       assert Enum.map(top, &{&1.position, &1.result.elapsed_ms}) ==
                [{1, 1000}, {2, 2000}, {3, 3000}, {4, 4000}, {5, 5000}]
@@ -78,8 +78,8 @@ defmodule Octomocto.DailyChallengeTest do
       assert %{top: [_], mine: nil} = DailyChallenge.standings(day, Scope.for_user(user), nil)
     end
 
-    test "gives the position that the run of a guest would have", %{day: day} do
-      run(1000)
+    test "gives the result of a guest who is below the top", %{day: day} do
+      for ms <- [5000, 4000, 3000, 2000, 1000], do: run(ms)
       guest_id = Ecto.UUID.generate()
       Octomocto.Guests.save([%{guest_id: guest_id, name: "Zippy Sponge"}], DateTime.utc_now())
 
@@ -87,11 +87,12 @@ defmodule Octomocto.DailyChallengeTest do
         game_id: "game",
         settings: Daily.result_settings(@date, 2, 16, 0),
         score: 16,
-        elapsed_ms: 2000,
+        elapsed_ms: 6000,
         guest_id: guest_id
       })
 
-      assert %{top: [_], guest_position: 2} = DailyChallenge.standings(day, nil, guest_id)
+      assert %{mine: %{position: 6, result: %{guest_id: ^guest_id}}} =
+               DailyChallenge.standings(day, nil, guest_id)
     end
   end
 
