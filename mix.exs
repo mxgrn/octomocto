@@ -113,6 +113,7 @@ defmodule Octomocto.MixProject do
         "tailwind octomocto --minify",
         "esbuild octomocto --minify",
         "cmd --cd assets npm run elm-build -- --optimize",
+        "esbuild elm",
         "phx.digest"
       ],
       precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]

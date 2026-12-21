@@ -105,6 +105,12 @@ config :esbuild,
       ~w(js/app.js --bundle --target=es2022 --outdir=../priv/static/assets/js --external:/fonts/* --external:/images/* --alias:@=.),
     cd: Path.expand("../assets", __DIR__),
     env: %{"NODE_PATH" => [Path.expand("../deps", __DIR__), Mix.Project.build_path()]}
+  ],
+  # elm make does not minify, so assets.deploy minifies elm.js in place
+  elm: [
+    args:
+      ~w(../priv/static/assets/js/elm.js --minify --allow-overwrite --outfile=../priv/static/assets/js/elm.js),
+    cd: Path.expand("../assets", __DIR__)
   ]
 
 # Configure tailwind (the version is required)

@@ -120,11 +120,11 @@ defmodule OctomoctoWeb.GamePageComponents do
       class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-base-content/10 dark:bg-base-100"
     >
       <div class="mb-3 flex items-center justify-between gap-2">
-        <h3 class="flex items-center gap-2 font-semibold">
+        <h2 class="flex items-center gap-2 font-semibold">
           <.icon name="hero-user-group" class={["size-4", "text-octo-indigo"]} /> {gettext(
             "Ongoing games"
           )}
-        </h3>
+        </h2>
         {render_slot(@action)}
       </div>
       <p
