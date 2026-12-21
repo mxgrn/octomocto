@@ -1131,7 +1131,9 @@ viewHole model me game hole =
     in
     button
         [ id ("whack-hole-" ++ String.fromInt hole)
-        , class "whack-hole relative aspect-square touch-none"
+        -- The `after:` box fills half of the gap of the grid on each side,
+        -- so a tap between two holes goes to the nearer hole
+        , class "whack-hole relative aspect-square touch-none after:absolute after:-inset-0.5 sm:after:-inset-1.5"
         , classList [ ( "is-clickable", me /= Nothing && running model game ) ]
         , attribute "aria-label" (tf model.texts "Hole {number}" [ ( "number", String.fromInt (hole + 1) ) ])
         , Press.onPress (Whack hole)
