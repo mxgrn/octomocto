@@ -40,6 +40,17 @@
           "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
         )}
       </p>
+      <%!-- Only on screens with no touch: the game needs several fingers at once. --%>
+      <div
+        id="whack-touch-note"
+        class="flex items-center gap-3 rounded-2xl bg-octo-orange/10 px-4 py-3 text-start ring-1 ring-octo-orange/30 any-pointer-coarse:hidden"
+      >
+        <.icon name="hero-device-phone-mobile" class="size-6 shrink-0 text-octo-orange" />
+        <p class="text-sm">
+          <span class="font-semibold">{dgettext("whack", "Best on a phone or tablet.")}</span>
+          {dgettext("whack", "This game is made for multi-touch: you tap with several fingers at once.")}
+        </p>
+      </div>
       <.how_to_play />
       <div class="pt-2">
         <.mode_tabs

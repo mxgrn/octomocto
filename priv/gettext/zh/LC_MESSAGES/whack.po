@@ -251,3 +251,11 @@ msgstr "或試試"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "或來玩"
+
+#, elixir-autogen, elixir-format
+msgid "Best on a phone or tablet."
+msgstr "最適合在手機或平板上玩。"
+
+#, elixir-autogen, elixir-format
+msgid "This game is made for multi-touch: you tap with several fingers at once."
+msgstr "這款遊戲為多點觸控設計：你會同時用好幾根手指點擊。"

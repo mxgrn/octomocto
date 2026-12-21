@@ -256,3 +256,11 @@ msgstr "Ya da şunu dene:"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "Ya da şunu oyna:"
+
+#, elixir-autogen, elixir-format
+msgid "Best on a phone or tablet."
+msgstr "En iyisi telefonda veya tablette."
+
+#, elixir-autogen, elixir-format
+msgid "This game is made for multi-touch: you tap with several fingers at once."
+msgstr "Bu oyun çoklu dokunma için yapıldı: aynı anda birkaç parmakla dokunursun."

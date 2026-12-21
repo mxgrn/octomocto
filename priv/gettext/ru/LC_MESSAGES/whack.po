@@ -261,3 +261,11 @@ msgstr "Или попробуй"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "Или сыграй в"
+
+#, elixir-autogen, elixir-format
+msgid "Best on a phone or tablet."
+msgstr "Лучше всего на телефоне или планшете."
+
+#, elixir-autogen, elixir-format
+msgid "This game is made for multi-touch: you tap with several fingers at once."
+msgstr "Игра сделана для мультитача: жми несколькими пальцами одновременно."

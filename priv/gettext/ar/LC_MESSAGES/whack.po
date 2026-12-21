@@ -276,3 +276,11 @@ msgstr "أو جرّب"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "أو العب"
+
+#, elixir-autogen, elixir-format
+msgid "Best on a phone or tablet."
+msgstr "الأفضل على هاتف أو جهاز لوحي."
+
+#, elixir-autogen, elixir-format
+msgid "This game is made for multi-touch: you tap with several fingers at once."
+msgstr "هذه اللعبة مصممة للمس المتعدد: تضغط بعدة أصابع في نفس الوقت."

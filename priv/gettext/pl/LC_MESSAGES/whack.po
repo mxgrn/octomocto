@@ -261,3 +261,11 @@ msgstr "Albo spróbuj"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "Albo zagraj w"
+
+#, elixir-autogen, elixir-format
+msgid "Best on a phone or tablet."
+msgstr "Najlepiej na telefonie lub tablecie."
+
+#, elixir-autogen, elixir-format
+msgid "This game is made for multi-touch: you tap with several fingers at once."
+msgstr "Ta gra jest stworzona do multi-touch: stukasz kilkoma palcami naraz."

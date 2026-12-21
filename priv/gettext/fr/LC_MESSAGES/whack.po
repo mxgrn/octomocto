@@ -256,3 +256,11 @@ msgstr "Ou essaie"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "Ou joue à"
+
+#, elixir-autogen, elixir-format
+msgid "Best on a phone or tablet."
+msgstr "Idéal sur téléphone ou tablette."
+
+#, elixir-autogen, elixir-format
+msgid "This game is made for multi-touch: you tap with several fingers at once."
+msgstr "Ce jeu est fait pour le multitouch : tu touches avec plusieurs doigts à la fois."

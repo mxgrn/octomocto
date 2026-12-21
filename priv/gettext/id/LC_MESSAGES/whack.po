@@ -251,3 +251,11 @@ msgstr "Atau coba"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "Atau main"
+
+#, elixir-autogen, elixir-format
+msgid "Best on a phone or tablet."
+msgstr "Paling seru di ponsel atau tablet."
+
+#, elixir-autogen, elixir-format
+msgid "This game is made for multi-touch: you tap with several fingers at once."
+msgstr "Game ini dibuat untuk multi-touch: kamu mengetuk dengan beberapa jari sekaligus."

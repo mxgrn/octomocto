@@ -251,3 +251,11 @@ msgstr "これも遊んでみよう"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "次はこれで遊ぼう"
+
+#, elixir-autogen, elixir-format
+msgid "Best on a phone or tablet."
+msgstr "スマホかタブレットがおすすめ。"
+
+#, elixir-autogen, elixir-format
+msgid "This game is made for multi-touch: you tap with several fingers at once."
+msgstr "このゲームはマルチタッチ向け。何本もの指で同時にタップするよ。"
