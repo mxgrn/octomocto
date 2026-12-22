@@ -28,7 +28,13 @@ defmodule OctomoctoWeb.DailyCard do
   import Phoenix.LiveView, only: [attach_hook: 4, connected?: 1]
 
   import OctomoctoWeb.SettingsComponents,
-    only: [format_time: 1, result_name: 1, result_pill: 1, result_row: 1]
+    only: [
+      format_time: 1,
+      registered_mark: 1,
+      result_name: 1,
+      result_pill: 1,
+      result_row: 1
+    ]
 
   alias Octomocto.DailyChallenge
   alias OctomoctoWeb.{EnterGame, HomeLive, MemoryLive}
@@ -319,33 +325,6 @@ defmodule OctomoctoWeb.DailyCard do
       {@note.text.(@result)}
     </span>
     <.result_pill best={@mine}>{format_time(@result.elapsed_ms)}</.result_pill>
-    """
-  end
-
-  attr :id, :string, required: true
-
-  # The octopus of a registered player, with a tooltip. With a mouse, the
-  # tooltip shows on hover, after a short delay. A touch screen has no
-  # hover: there, a tap shows it, and a tap on it or outside it hides it.
-  # The `before:` makes the area for the finger larger than the octopus.
-  defp registered_mark(assigns) do
-    ~H"""
-    <button
-      id={@id}
-      type="button"
-      aria-label={gettext("Registered player")}
-      phx-click={JS.toggle_attribute({"data-open", "true"})}
-      phx-click-away={JS.remove_attribute("data-open")}
-      class="group/tip relative shrink-0 rounded-full before:absolute before:-inset-x-1.5 before:-inset-y-2 focus-visible:outline-2 focus-visible:outline-octo-indigo"
-    >
-      <OctomoctoWeb.PageHTML.mini_octopus class="size-4 text-zinc-600 dark:text-zinc-300" />
-      <span
-        aria-hidden="true"
-        class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 rounded-lg bg-white px-2.5 py-1.5 text-xs leading-snug whitespace-nowrap text-base-content/80 opacity-0 shadow-md ring-1 ring-base-content/10 transition group-hover/tip:opacity-100 group-hover/tip:delay-300 group-focus-visible/tip:opacity-100 [@media(hover:none)]:group-data-open/tip:opacity-100 dark:bg-base-300"
-      >
-        {gettext("Registered player")}
-      </span>
-    </button>
     """
   end
 end

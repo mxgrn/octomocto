@@ -8,7 +8,7 @@ defmodule OctomoctoWeb.GameStatsLive do
   """
   use OctomoctoWeb, :live_view
 
-  import OctomoctoWeb.SettingsComponents, only: [player_name: 1]
+  import OctomoctoWeb.SettingsComponents, only: [player_name: 1, registered_mark: 1]
 
   on_mount {OctomoctoWeb.SiteBanners, nil}
 

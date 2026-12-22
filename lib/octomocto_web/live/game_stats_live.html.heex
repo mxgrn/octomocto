@@ -83,11 +83,12 @@
           </span>
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-4">
-              <span class="min-w-0 truncate font-medium text-octo-navy dark:text-base-content">
-                <.player_link player={player.user || player.guest}>{name(player)}</.player_link>
-                <span :if={!player.user} class="ml-1 text-xs font-normal text-base-content/50">
-                  Guest
-                </span>
+              <span class="flex min-w-0 items-center gap-1.5 font-medium text-octo-navy dark:text-base-content">
+                <.player_link player={player.user || player.guest} class="truncate">
+                  {name(player)}
+                </.player_link>
+                <%!-- A long name is cut, the mark always shows --%>
+                <.registered_mark :if={player.user} id={"top-player-#{place}-registered"} />
               </span>
               <span class="flex shrink-0 items-center gap-3">
                 <PlayerLive.sparkline id={"top-player-activity-#{place}"} days={player.days} />

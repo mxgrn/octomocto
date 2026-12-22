@@ -27,6 +27,19 @@ defmodule OctomoctoWeb.GameStatsLiveTest do
     assert has_element?(view, ~s|#top-player-2 a[href="/players/#{user.public_id}"]|)
   end
 
+  test "marks the registered players, but not the guests", %{conn: conn} do
+    guest = %{user_id: nil, guest_id: Ecto.UUID.generate(), name: "Brave Otter", score: 90}
+
+    NimbleMosaic.save_results("a", @settings, 1000, [%{user_id: user_fixture().id, score: 90}])
+    NimbleMosaic.save_results("b", @settings, 1000, [guest])
+    NimbleMosaic.save_results("c", @settings, 1000, [guest])
+
+    {:ok, view, _html} = live(conn, ~p"/stats/nimble-mosaic?today=1")
+
+    refute has_element?(view, "#top-player-1-registered")
+    assert has_element?(view, "#top-player-2-registered")
+  end
+
   test "shows a graph of the games per day of each player", %{conn: conn} do
     user = user_fixture()
     NimbleMosaic.save_results("a", @settings, 1000, [%{user_id: user.id, score: 90}])
