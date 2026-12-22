@@ -17,6 +17,16 @@ defmodule OctomoctoWeb.HreflangTest do
     end
   end
 
+  # A Portuguese or Chinese browser of any region goes to /pt or /zh
+  test "the hreflang links have no region or script", %{conn: conn} do
+    hreflangs = hreflangs(conn, "/")
+
+    assert "pt" in hreflangs
+    assert "zh" in hreflangs
+    refute "pt-BR" in hreflangs
+    refute "zh-Hant" in hreflangs
+  end
+
   for path <- [
         "/?tag=memory",
         "/echo?pads=2&players=1",

@@ -32,9 +32,9 @@ defmodule OctomoctoWeb.Locale do
     "ko" => "한국어"
   }
 
-  # The value of the `lang` and `hreflang` attributes. The Portuguese
-  # translations are Brazilian. The Chinese translations are in Traditional
-  # Chinese, as in Taiwan.
+  # The value of the `lang` attribute. The Portuguese translations are
+  # Brazilian. The Chinese translations are in Traditional Chinese, as in
+  # Taiwan.
   @html_langs %{
     "en" => "en",
     "pt" => "pt-BR",
@@ -142,12 +142,14 @@ defmodule OctomoctoWeb.Locale do
 
   @doc """
   The URLs of the same page in each language of the game, for search
-  engines, as `{hreflang, url}`. English is also the default.
+  engines, as `{hreflang, url}`. English is also the default. The hreflang
+  is "pt" and not "pt-BR", because the page is for the readers of all
+  regions, as in `OctomoctoWeb.LocaleRedirect`.
   """
   def alternate_urls(game, path) do
     base = OctomoctoWeb.Endpoint.url()
 
-    Enum.map(locales(game), &{Map.fetch!(@html_langs, &1), base <> path(&1, path)}) ++
+    Enum.map(locales(game), &{&1, base <> path(&1, path)}) ++
       [{"x-default", base <> path}]
   end
 
