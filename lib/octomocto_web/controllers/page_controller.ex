@@ -5,6 +5,7 @@ defmodule OctomoctoWeb.PageController do
 
   def privacy(conn, _params) do
     render(conn, :privacy,
+      canonical_url: url(~p"/privacy"),
       page_title: "Privacy Policy",
       page_description:
         "What data Octomocto collects when you play, why it uses the data, how long it keeps it, and your rights."
@@ -13,6 +14,7 @@ defmodule OctomoctoWeb.PageController do
 
   def terms(conn, _params) do
     render(conn, :terms,
+      canonical_url: url(~p"/terms"),
       page_title: "Terms of Service",
       page_description:
         "The rules for using Octomocto: your account, rules of conduct, our content, and the limits of our liability."
@@ -21,20 +23,20 @@ defmodule OctomoctoWeb.PageController do
 
   # The page has all the languages, as the donate page
   def faq(conn, _params) do
+    canonical_url =
+      OctomoctoWeb.Endpoint.url() <> OctomoctoWeb.Locale.path(conn.assigns.locale, ~p"/faq")
+
     render(conn, :faq,
+      canonical_url: canonical_url,
+      alternate_urls:
+        OctomoctoWeb.Locale.alternate_urls(current_url(conn), canonical_url, :all, ~p"/faq"),
       page_title: dgettext("faq", "Frequently asked questions"),
       page_description:
         dgettext(
           "faq",
           "Answers about Octomocto: is it free, how to play with a friend, public and private games, why to sign in, and how friends and follows work."
         ),
-      languages: OctomoctoWeb.Locale.languages(:all, conn.assigns.locale, ~p"/faq"),
-      # A URL with a query is a duplicate of the page, so it has no hreflang links
-      alternate_urls:
-        if(conn.query_string == "",
-          do: OctomoctoWeb.Locale.alternate_urls(:all, ~p"/faq"),
-          else: []
-        )
+      languages: OctomoctoWeb.Locale.languages(:all, conn.assigns.locale, ~p"/faq")
     )
   end
 
