@@ -6,8 +6,8 @@ defmodule OctomoctoWeb.MemoryGameLive do
 
   The page is a LiveView, so that a player enters the game from the
   settings or from a list of games without a page load (see
-  `OctomoctoWeb.EnterGame`). The browser leaves the page with a page load,
-  because an Elm program cannot stop (see `assets/js/live_game.js`).
+  `OctomoctoWeb.EnterGame`), and leaves it without one (see
+  `assets/js/live_game.js`).
   """
   use OctomoctoWeb, :live_view
 
@@ -37,12 +37,16 @@ defmodule OctomoctoWeb.MemoryGameLive do
          stale: static_changed?(socket)
        )}
     else
-      # With a page load, also when the game of an open page ended
+      # Also when the game of an open page ended. The settings replace the
+      # game in the history: the Back button must not come to it again.
       {:ok,
        socket
        |> put_flash(:error, gettext("This game does not exist (any more). Start a new one."))
        # Keeps the link source, so that the Memory page can show its welcome line
-       |> redirect(to: Locale.path(locale, ~p"/memory?#{Map.take(params, ["utm_source"])}"))}
+       |> push_navigate(
+         to: Locale.path(locale, ~p"/memory?#{Map.take(params, ["utm_source"])}"),
+         replace: true
+       )}
     end
   end
 

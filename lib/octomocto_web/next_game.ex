@@ -19,7 +19,7 @@ defmodule OctomoctoWeb.NextGame do
   call, see `Octomocto.GameProcess.next_game/3`.
   """
   alias Octomocto.NextPick
-  alias OctomoctoWeb.{GameIcons, HomeLive, Locale}
+  alias OctomoctoWeb.{EnterGame, GameIcons, HomeLive, Locale}
 
   @doc """
   The next game after the game `game_id` of the `kind` (an id in
@@ -45,16 +45,22 @@ defmodule OctomoctoWeb.NextGame do
   @doc """
   All games as JSON, by id, for the page of a game in the language: the
   name, the path and the image of each game. The browser shows the game
-  that the finished game picked.
+  that the finished game picked. A game page that is a LiveView also gets
+  which pages open without a page load (see `OctomoctoWeb.EnterGame`): the
+  settings (`live`) and the page of a game (`live_game`).
   """
   def games_json(locale \\ "en") do
     HomeLive.games()
     |> Map.new(fn game ->
+      path = Locale.game_path(locale, game)
+
       {game.id,
        %{
          name: game.name,
-         path: Locale.game_path(locale, game),
-         icon: GameIcons.data_url(game.id)
+         path: path,
+         icon: GameIcons.data_url(game.id),
+         live: EnterGame.live_from?(locale, path),
+         live_game: EnterGame.live_from?(locale, path <> "/id")
        }}
     end)
     |> Jason.encode!()

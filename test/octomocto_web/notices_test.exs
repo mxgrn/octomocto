@@ -126,7 +126,7 @@ defmodule OctomoctoWeb.NoticesTest do
       assert has_element?(view, "#game-notice #notice-first")
     end
 
-    # The game of the page cannot stop without a page load
+    # The page of a game that is not a LiveView has only this nested view
     test "leaves a game page with a page load", %{conn: conn, user: user} do
       {:ok, view, _html} =
         live_isolated(conn, OctomoctoWeb.GameNoticesLive, session: %{"locale" => "en"})

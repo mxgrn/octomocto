@@ -61,8 +61,41 @@ defmodule OctomoctoWeb.MemoryGameLiveTest do
     assert Phoenix.Flash.get(conn.assigns.flash, :error) =~ "does not exist"
   end
 
-  test "a game that does not exist goes to the settings in the same language", %{conn: conn} do
-    assert {:error, {:redirect, %{to: "/de/memory"}}} = live(conn, "/de/memory/unknown")
+  test "a game that does not exist goes to the settings in the same language, without a page load",
+       %{conn: conn} do
+    assert {:error, {:live_redirect, %{to: "/de/memory"}}} = live(conn, "/de/memory/unknown")
+  end
+
+  # Else the Back button comes to the game that does not exist again
+  test "the settings replace a game that does not exist in the history", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/memory/lobby")
+
+    assert {:error, {:live_redirect, %{to: "/memory", kind: :replace}}} =
+             live_redirect(view, to: ~p"/memory/unknown")
+  end
+
+  describe "the next games" do
+    defp next_games(conn, path) do
+      {:ok, view, _html} = live(conn, path)
+      main = view |> element("#memory-main") |> render() |> LazyHTML.from_fragment()
+      [json] = LazyHTML.attribute(main, "data-next-games")
+      Jason.decode!(json)
+    end
+
+    test "tell which pages open without a page load", %{conn: conn} do
+      games = next_games(conn, "/memory/#{create_game()}")
+
+      assert %{"path" => "/set", "live" => true, "live_game" => false} = games["set"]
+      assert %{"path" => "/memory", "live" => true, "live_game" => true} = games["memory"]
+    end
+
+    # The English pages are in a different live session
+    test "without a translation open with a page load", %{conn: conn} do
+      games = next_games(conn, "/pt/memory/#{create_game()}")
+
+      assert %{"path" => "/pt/set", "live" => true} = games["set"]
+      assert %{"path" => "/sudoku", "live" => false} = games["sudoku"]
+    end
   end
 
   test "welcomes the people from the old site", %{conn: conn} do
@@ -86,14 +119,23 @@ defmodule OctomoctoWeb.MemoryGameLiveTest do
       assert live_children(view) == []
     end
 
-    # The game of the page cannot stop without a page load
-    test "leaves the game with a page load", %{view: view, guest: guest} do
+    test "leaves the game without a page load", %{view: view, guest: guest} do
       id =
         Notices.notify(guest, "Join me!",
           actions: [%{id: "join", label: "Join", href: "/memory"}]
         )
 
-      assert {:error, {:redirect, %{to: "/memory"}}} =
+      assert {:error, {:live_redirect, %{to: "/memory"}}} =
+               view |> element("#notice-#{id}-join") |> render_click()
+    end
+
+    test "goes to a game that is not a LiveView with a page load", %{view: view, guest: guest} do
+      id =
+        Notices.notify(guest, "Join me!",
+          actions: [%{id: "join", label: "Join", href: "/set/abc"}]
+        )
+
+      assert {:error, {:redirect, %{to: "/set/abc"}}} =
                view |> element("#notice-#{id}-join") |> render_click()
     end
   end

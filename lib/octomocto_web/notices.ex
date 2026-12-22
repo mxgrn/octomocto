@@ -17,7 +17,7 @@ defmodule OctomoctoWeb.Notices do
   import Phoenix.LiveView
 
   alias Octomocto.Notices
-  alias OctomoctoWeb.{EnterGame, GameNoticesLive, MemoryGameLive}
+  alias OctomoctoWeb.{EnterGame, GameNoticesLive}
 
   def on_mount(:default, _params, _session, socket) do
     socket = assign(socket, notices: [])
@@ -77,9 +77,8 @@ defmodule OctomoctoWeb.Notices do
 
   defp handle_event(_event, _params, socket), do: {:cont, socket}
 
-  # A game page is always left with a page load
-  defp go(%{view: view} = socket, path) when view in [GameNoticesLive, MemoryGameLive],
-    do: redirect(socket, to: path)
+  # The page of a game that is not a LiveView is left with a page load
+  defp go(%{view: GameNoticesLive} = socket, path), do: redirect(socket, to: path)
 
   defp go(socket, path), do: EnterGame.go(socket, path)
 

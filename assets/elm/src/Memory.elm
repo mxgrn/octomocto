@@ -95,6 +95,11 @@ after each change.
 port memoryWatchers : (Int -> msg) -> Sub msg
 
 
+{-| The player left the page of the game (see `assets/js/live_game.js`)
+-}
+port memoryStop : (() -> msg) -> Sub msg
+
+
 port memoryPlaySound : String -> Cmd msg
 
 
@@ -299,6 +304,10 @@ type alias Model =
 
     -- The name that the player changes now
     , nameEdit : Maybe NameEdit
+
+    -- The player left the page. Elm cannot end a program, so the program
+    -- stays idle: no subscriptions, and `update` changes nothing.
+    , stopped : Bool
     }
 
 
@@ -330,6 +339,9 @@ type alias NextGame =
     -- True when the game is new for the player: the result says "Or try".
     -- If not, it says "Or play".
     , isNew : Bool
+
+    -- True when `path` opens without a page load
+    , live : Bool
     }
 
 
@@ -371,6 +383,7 @@ init flags =
       , watchers = 0
       , localNames = flags.localNames
       , nameEdit = Nothing
+      , stopped = False
       , texts = Decode.decodeValue (Decode.dict Decode.string) flags.texts |> Result.withDefault Dict.empty
       }
     , Task.perform (\vp -> Resized vp.viewport.width vp.viewport.height) Browser.Dom.getViewport
@@ -401,12 +414,25 @@ type Msg
     | NameInput String
     | SaveName
     | CancelName
+    | Stop
     | NoOp
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
 update msg model =
+    if model.stopped then
+        ( model, Cmd.none )
+
+    else
+        updateRunning msg model
+
+
+updateRunning : Msg -> Model -> ( Model, Cmd Msg )
+updateRunning msg model =
     case msg of
+        Stop ->
+            ( { model | stopped = True }, Cmd.none )
+
         GotNextGame picked ->
             ( { model | nextGame = picked }, Cmd.none )
 
@@ -1092,8 +1118,18 @@ playerDecoder =
 
 subscriptions : Model -> Sub Msg
 subscriptions model =
+    if model.stopped then
+        Sub.none
+
+    else
+        runningSubscriptions model
+
+
+runningSubscriptions : Model -> Sub Msg
+runningSubscriptions model =
     Sub.batch
-        [ memoryJoined GotJoined
+        [ memoryStop (\_ -> Stop)
+        , memoryJoined GotJoined
         , memoryNextGamePick GotNextGame
         , memoryState GotState
         , memoryJoinFailed GotJoinFailed
@@ -1130,6 +1166,14 @@ parts.
 tf : Texts -> String -> List ( String, String ) -> String
 tf texts english values =
     List.foldl (\( name, value ) result -> String.replace ("{" ++ name ++ "}") value result) (t texts english) values
+
+
+{-| The attributes of a link to a LiveView page in the live session of the
+game page, the same as `<.link navigate={...}>`: it opens without a page load.
+-}
+liveHref : String -> List (Html.Attribute msg)
+liveHref path =
+    [ href path, attribute "data-phx-link" "redirect", attribute "data-phx-link-state" "push" ]
 
 
 view : Model -> Html Msg
@@ -1169,15 +1213,12 @@ viewGame model me game =
                 [ div [ class "min-w-0 lg:order-1" ]
                     [ div [ class "flex items-center gap-1 lg:gap-2" ]
                         [ a
-                            [ id "memory-home"
-                            , href "/"
-                            , class "me-1 shrink-0 transition lg:me-0"
-                            ]
+                            (id "memory-home" :: class "me-1 shrink-0 transition lg:me-0" :: liveHref model.homeUrl)
                             [ img [ src "/images/mark.svg", alt "octomocto", class "h-8 w-auto dark:hidden lg:h-9" ] []
                             , img [ src "/images/mark-on-dark.svg", alt "octomocto", class "hidden h-8 w-auto dark:block lg:h-9" ] []
                             ]
                         , h1 [ class "text-xl font-semibold tracking-tight lg:text-2xl" ]
-                            [ a [ id "memory-title-link", href model.indexUrl, class "transition hover:text-octo-indigo dark:hover:text-octo-indigo-light" ] [ text (t model.texts "Memory") ] ]
+                            [ a (id "memory-title-link" :: class "transition hover:text-octo-indigo dark:hover:text-octo-indigo-light" :: liveHref model.indexUrl) [ text (t model.texts "Memory") ] ]
                         , case game.campaign of
                             Just campaign ->
                                 span [ id "memory-level", class "shrink-0 rounded-full bg-octo-mist px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap text-octo-indigo dark:bg-octo-indigo/15 dark:text-octo-indigo-light" ]
@@ -1229,16 +1270,16 @@ viewGame model me game =
               else
                 text ""
             , a
-                [ id "memory-leaderboards-link"
-                , href
-                    (if game.daily /= Nothing then
-                        model.homeUrl
+                (id "memory-leaderboards-link"
+                    :: class "hidden text-sm font-medium text-octo-indigo underline-offset-4 transition hover:underline lg:order-6 lg:block dark:text-octo-indigo-light"
+                    :: liveHref
+                        (if game.daily /= Nothing then
+                            model.homeUrl
 
-                     else
-                        model.settingsUrl
-                    )
-                , class "hidden text-sm font-medium text-octo-indigo underline-offset-4 transition hover:underline lg:order-6 lg:block dark:text-octo-indigo-light"
-                ]
+                         else
+                            model.settingsUrl
+                        )
+                )
                 [ text
                     (t model.texts
                         (if game.campaign /= Nothing then
@@ -2200,10 +2241,10 @@ viewResult model me game =
 
                   else
                     a
-                        [ id "memory-change-settings"
-                        , href model.changeSettingsUrl
-                        , class "rounded-full px-5 py-2.5 font-medium text-white ring-1 ring-white/40 transition hover:bg-white/10"
-                        ]
+                        (id "memory-change-settings"
+                            :: class "rounded-full px-5 py-2.5 font-medium text-white ring-1 ring-white/40 transition hover:bg-white/10"
+                            :: liveHref model.changeSettingsUrl
+                        )
                         [ text (t texts "Change settings") ]
                 ]
         , viewRating me
@@ -2211,22 +2252,25 @@ viewResult model me game =
             -- In a game with other players, a player starts the next game for
             -- all of them. Not in a local game: the other games have no
             -- local games.
-            ( element, action ) =
+            ( element, actions ) =
                 if me /= Nothing && List.length game.players > 1 && not game.local then
-                    ( button, onClick StartNextGame )
+                    ( button, [ onClick StartNextGame ] )
+
+                else if model.nextGame.live then
+                    ( a, liveHref model.nextGame.path )
 
                 else
-                    ( a, href model.nextGame.path )
+                    ( a, [ href model.nextGame.path ] )
           in
           element
-            [ id "memory-next-game"
-            , action
-            , disabled locked
-            , attribute "data-ga-link" "or_try"
-            , attribute "data-ga-from" "Memory"
-            , attribute "data-ga-to" model.nextGame.name
-            , class "group flex flex-col items-center gap-1.5 text-white disabled:cursor-not-allowed disabled:opacity-50"
-            ]
+            (id "memory-next-game"
+                :: disabled locked
+                :: attribute "data-ga-link" "or_try"
+                :: attribute "data-ga-from" "Memory"
+                :: attribute "data-ga-to" model.nextGame.name
+                :: class "group flex flex-col items-center gap-1.5 text-white disabled:cursor-not-allowed disabled:opacity-50"
+                :: actions
+            )
             [ span [ class "text-sm text-white/70" ] [ text (t texts (orLabel model.nextGame)) ]
             , span [ class "flex items-center gap-2.5 text-lg font-semibold" ]
                 -- The images are for a light background, so the image is
@@ -2337,10 +2381,10 @@ viewCampaignResult model me game campaign =
                   else
                     button [ id "memory-next-level", class primary, onClick StartNextLevel ] [ text (t texts "Next level") ]
                 , a
-                    [ id "memory-campaign-map"
-                    , href model.settingsUrl
-                    , class "rounded-full px-5 py-2.5 font-medium text-white ring-1 ring-white/40 transition hover:bg-white/10"
-                    ]
+                    (id "memory-campaign-map"
+                        :: class "rounded-full px-5 py-2.5 font-medium text-white ring-1 ring-white/40 transition hover:bg-white/10"
+                        :: liveHref model.settingsUrl
+                    )
                     [ text (t texts "Back to the map") ]
                 ]
         , viewFeed model.donateUrl texts
@@ -2427,10 +2471,10 @@ viewDailyResult model me game daily =
                         )
                     ]
                 , a
-                    [ id "memory-daily-results"
-                    , href model.homeUrl
-                    , class "rounded-full px-5 py-2.5 font-medium text-white ring-1 ring-white/40 transition hover:bg-white/10"
-                    ]
+                    (id "memory-daily-results"
+                        :: class "rounded-full px-5 py-2.5 font-medium text-white ring-1 ring-white/40 transition hover:bg-white/10"
+                        :: liveHref model.homeUrl
+                    )
                     [ text (t texts "Results of the day") ]
                 ]
         , if game.failed then

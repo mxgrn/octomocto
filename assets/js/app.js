@@ -39,7 +39,7 @@ import {playWhackSound} from "./whack_sounds"
 import {LobbySound} from "./lobby_sounds"
 import {setGameMenu} from "./game_menu"
 import {liveGame, PrefetchElm, startOnLoad} from "./live_game"
-import {gameSocket} from "./game_socket"
+import {gameSocket, releaseGameSocket} from "./game_socket"
 import "./rating"
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
@@ -103,13 +103,21 @@ const SiteBanners = {
   mounted() { showSiteBanner(this.el) },
 }
 
+// The URL of the page that LiveView gets now. During a live navigation, the
+// address bar still has the old one.
+let loadingUrl = window.location.href
+window.addEventListener("phx:page-loading-start", ({detail: {to}}) => {
+  loadingUrl = new URL(to || window.location.href, window.location.href).href
+})
+
 // The settings page of a match (?match=<game id>) holds the seat of the
 // player in the game, so it sends the token of the player in this tab
 const matchToken = () => {
-  const match = new URLSearchParams(window.location.search).get("match")
+  const url = new URL(loadingUrl)
+  const match = url.searchParams.get("match")
   if (!match) return {}
   // The last part of the path is the game, such as "memory" or "nimble-mosaic"
-  const game = window.location.pathname.split("/").pop()
+  const game = url.pathname.split("/").pop()
   try { return {match_token: sessionStorage.getItem(`${game}-token:${match}`)} } catch (_e) { return {} }
 }
 
@@ -142,6 +150,10 @@ const markResuming = () => {
 }
 markResuming()
 document.addEventListener("visibilitychange", markResuming)
+
+// Goes to a page in the live session of this page without a page load. With no
+// connection, LiveView loads the page.
+const visit = path => liveSocket.js().navigate(path)
 
 // Show progress bar on live navigation and form submits
 topbar.config({barColors: {0: "#29d"}, shadowColor: "rgba(0, 0, 0, .3)"})
@@ -296,7 +308,12 @@ const nextGame = dataset => {
 
   return {
     flags: current,
-    path: () => current.path,
+    // Starts the game with the id. Its page can be a LiveView (`live_game`).
+    go: id => {
+      const path = `${current.path}/${id}`
+      if (current.live_game) visit(path)
+      else window.location.assign(path)
+    },
     watch: (port, channel) => {
       channel.on("state", state => pick(port, state))
       channel.on("joined", reply => pick(port, reply.state))
@@ -311,7 +328,7 @@ const nextGame = dataset => {
 // players get the id of the new game.
 const connectNextGame = (startPort, pickPort, channel, nextPick) => {
   startPort.subscribe(() => channel.push("next_game", {}))
-  channel.on("next_game", ({id}) => window.location.assign(`${nextPick.path()}/${id}`))
+  channel.on("next_game", ({id}) => nextPick.go(id))
   nextPick.watch(pickPort, channel)
 }
 
@@ -602,9 +619,15 @@ if (whackNode) {
 // Start the Memory game and connect its ports to the game channel. It
 // works as Nimble Mosaic above: the browser remembers if the player
 // muted the sounds, and the tab remembers the token of the player. The page
-// is a LiveView, so the game can also start later (see live_game.js).
+// is a LiveView, so the game can also start later, and it returns the function
+// that stops it (see live_game.js).
 const startMemory = (memoryNode, node) => {
   readFromLobby()
+  // Only for this game, not for the next one in this page
+  const fromLobby = lobbyParams
+  lobbyParams = {}
+  // A reply of the channel can come after the player left the game
+  let stopped = false
   let muted = false
   try { muted = localStorage.getItem("memory-muted") === "true" } catch (_e) {}
 
@@ -624,6 +647,7 @@ const startMemory = (memoryNode, node) => {
   let token = null
   try { token = sessionStorage.getItem(tokenKey) } catch (_e) {}
   const joined = reply => {
+    if (stopped) return
     preload(reply.state)
     unscrambleBoard(reply.state)
     token = reply.token
@@ -638,7 +662,7 @@ const startMemory = (memoryNode, node) => {
   const watch = new URLSearchParams(window.location.search).has("watch")
   // The menu of the game page joins its channel on this socket
   setGameMenu({kind: "memory", id: memoryNode.dataset.gameId, socket})
-  const channel = socket.channel(`memory:${memoryNode.dataset.gameId}`, () => token ? {token} : (watch ? {watch} : lobbyParams))
+  const channel = socket.channel(`memory:${memoryNode.dataset.gameId}`, () => token ? {token} : (watch ? {watch} : fromLobby))
   // Loads the images of the field before the cards turn, so that a face
   // does not come in empty during the turn (slow on phones and tablets)
   const preloaded = new Map()
@@ -672,6 +696,7 @@ const startMemory = (memoryNode, node) => {
   channel.join()
     .receive("ok", joined)
     .receive("error", ({reason}) => {
+      if (stopped) return
       // The server of the game stopped a moment ago. The channel tries again.
       if (reason === "unavailable") return
       // The game ended. The page redirects to the settings of the game.
@@ -680,19 +705,22 @@ const startMemory = (memoryNode, node) => {
       memory.ports.memoryJoinFailed.send(reason)
     })
 
+  const goToGame = id => {
+    if (!stopped) visit(`${memoryNode.dataset.indexUrl}/${id}`)
+  }
   memory.ports.memoryFlip.subscribe(card => channel.push("flip", {card}))
   // After the day of a game of the daily challenge, the reply has the id
   // of a game of the new day
   memory.ports.memoryRestart.subscribe(() => {
     channel.push("restart", {})
       .receive("ok", ({id}) => {
-        if (id) window.location.assign(`${memoryNode.dataset.indexUrl}/${id}`)
+        if (id) goToGame(id)
       })
   })
   connectNextGame(memory.ports.memoryNextGame, memory.ports.memoryNextGamePick, channel, nextPick)
   memory.ports.memoryNextLevel.subscribe(() => {
     channel.push("next_level", {})
-      .receive("ok", ({id}) => window.location.assign(`${memoryNode.dataset.indexUrl}/${id}`))
+      .receive("ok", ({id}) => goToGame(id))
   })
   memory.ports.memoryCopyText.subscribe(text => navigator.clipboard.writeText(text))
   memory.ports.memoryPlaySound.subscribe(playMemorySound)
@@ -702,6 +730,16 @@ const startMemory = (memoryNode, node) => {
   memory.ports.memorySaveLocalNames.subscribe(names => {
     try { localStorage.setItem("memory-local-names", JSON.stringify(names)) } catch (_e) {}
   })
+
+  return () => {
+    stopped = true
+    memory.ports.memoryStop.send(null)
+    // The server can still send some events before it gets the leave
+    for (const event of ["state", "joined", "watchers", "next_game"]) channel.off(event)
+    channel.leave()
+    setGameMenu(null)
+    releaseGameSocket()
+  }
 }
 startOnLoad("memory-main", "Memory", startMemory)
 

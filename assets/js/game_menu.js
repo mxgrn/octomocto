@@ -39,7 +39,7 @@
 //
 // The friends come from the invites channel (OctomoctoWeb.InviteChannel)
 // on the socket of the game, which the page gives with setGameMenu/1 after
-// it connects. The menu joins the channel at once on a large screen, and
+// it connects. A game that stops gives null. The menu joins the channel at once on a large screen, and
 // the first time that the dropdown opens on a small one.
 
 import {audioBlocked, watchAudio} from "./sounds"
@@ -75,11 +75,16 @@ const fullscreenEnabled = () => Boolean(document.fullscreenEnabled || document.w
 const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement
 const fullscreenEvents = ["fullscreenchange", "webkitfullscreenchange"]
 
+export const exitFullscreen = () => {
+  if (!fullscreenElement()) return
+  const result = (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+  result?.catch?.(() => {})
+}
+
 const toggleFullscreen = () => {
+  if (fullscreenElement()) return exitFullscreen()
   const root = document.documentElement
-  const result = fullscreenElement()
-    ? (document.exitFullscreen || document.webkitExitFullscreen).call(document)
-    : (root.requestFullscreen || root.webkitRequestFullscreen).call(root)
+  const result = (root.requestFullscreen || root.webkitRequestFullscreen).call(root)
   // The browser can refuse, for example without a click
   result?.catch?.(() => {})
 }
