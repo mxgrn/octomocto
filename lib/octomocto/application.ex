@@ -27,7 +27,9 @@ defmodule Octomocto.Application do
       # After the PubSub, because it subscribes to the finished games
       Octomocto.Stats.Counter,
       Octomocto.Blocklist.Cache,
-      Octomocto.RecentRequests,
+      # After the Repo and before the endpoint, so that at the stop it saves the
+      # counts of the last requests
+      Octomocto.Traffic.Counter,
       Octomocto.Lobby.Watchers,
       Octomocto.OnlineUsers,
       Octomocto.Visitors,

@@ -1,7 +1,8 @@
 defmodule OctomoctoWeb.BlockRequestsTest do
   use OctomoctoWeb.ConnCase, async: true
 
-  alias Octomocto.{Blocklist, RecentRequests}
+  alias Octomocto.Blocklist
+  alias Octomocto.Traffic.Counter
 
   # Test requests come from 127.0.0.1, so the entry also has a user agent
   # that only this test sends.
@@ -19,11 +20,15 @@ defmodule OctomoctoWeb.BlockRequestsTest do
     assert conn.resp_body == "Not Found"
   end
 
-  test "does not keep a blocked request for the traffic page", %{conn: conn} do
+  test "counts only the served requests for the traffic page", %{conn: conn} do
     conn |> put_req_header("user-agent", "BlockRequestsTestBot/1.0") |> get(~p"/memory")
+    conn |> put_req_header("user-agent", "BlockRequestsTestServed") |> get(~p"/memory")
 
-    user_agents = get_in(RecentRequests.summary(), ["127.0.0.1", :user_agents]) || %{}
-    refute Map.has_key?(user_agents, "BlockRequestsTestBot/1.0")
+    user_agents =
+      for {{_hour, _ip, user_agent}, _count, _path} <- :ets.tab2list(Counter), do: user_agent
+
+    refute "BlockRequestsTestBot/1.0" in user_agents
+    assert "BlockRequestsTestServed" in user_agents
   end
 
   test "serves other clients", %{conn: conn} do

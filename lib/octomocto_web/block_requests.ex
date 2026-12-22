@@ -1,11 +1,11 @@
 defmodule OctomoctoWeb.BlockRequests do
   @moduledoc """
-  Sends a plain 404 to the clients in `Octomocto.Blocklist`, and keeps each
-  served request in `Octomocto.RecentRequests` (for /admin/traffic).
+  Sends a plain 404 to the clients in `Octomocto.Blocklist`, and counts
+  each served request in `Octomocto.Traffic.Counter` (for /admin/traffic).
 
   A 404 does not tell a bot that it is blocked, so it has less reason to
-  change its IP. The blocked requests are not in the recent requests, so
-  that they do not push the real traffic out. To see if a blocked bot
+  change its IP. The blocked requests are not counted, so that the
+  traffic page shows only the served traffic. To see if a blocked bot
   continues, turn on the log of its entry.
 
   Comes after `OctomoctoWeb.ClientIp`, which gives the real client IP, and
@@ -19,10 +19,11 @@ defmodule OctomoctoWeb.BlockRequests do
 
   import Plug.Conn
 
-  alias Octomocto.{Blocklist, RecentRequests}
+  alias Octomocto.Blocklist
+  alias Octomocto.Traffic.Counter
 
   # The deploys check this path
-  @not_recorded ["/health"]
+  @not_counted ["/health"]
 
   @impl true
   def init(opts), do: opts
@@ -33,8 +34,8 @@ defmodule OctomoctoWeb.BlockRequests do
 
     case Blocklist.check(conn.remote_ip, user_agent) do
       nil ->
-        if conn.request_path not in @not_recorded do
-          RecentRequests.record(conn.remote_ip, user_agent, conn.method, conn.request_path)
+        if conn.request_path not in @not_counted do
+          Counter.record(conn.remote_ip, user_agent, conn.request_path)
         end
 
         conn

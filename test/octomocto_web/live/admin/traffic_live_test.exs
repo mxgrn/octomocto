@@ -3,20 +3,26 @@ defmodule OctomoctoWeb.Admin.TrafficLiveTest do
 
   import Phoenix.LiveViewTest
 
-  alias Octomocto.{Blocklist, RecentRequests}
+  alias Octomocto.{Blocklist, Repo, Traffic}
   alias OctomoctoWeb.Admin.TrafficLive
 
   setup :register_and_log_in_admin
 
-  # The buffer is the same for all tests, so each test uses its own IP
+  defp insert_count(attrs) do
+    Repo.insert!(
+      struct!(
+        %Traffic.HourlyCount{hour: Traffic.hour(DateTime.utc_now()), last_path: "/", count: 1},
+        attrs
+      )
+    )
+  end
+
+  # The blocklist is the same for all tests, so each test uses its own IP
   setup do
     n = System.unique_integer([:positive])
-    ip = {10, rem(div(n, 65_536), 256), rem(div(n, 256), 256), rem(n, 256)}
+    ip = "10.#{rem(div(n, 65_536), 256)}.#{rem(div(n, 256), 256)}.#{rem(n, 256)}"
+    insert_count(ip: ip, user_agent: "TrafficTestBot/1.0", count: 2)
 
-    for _ <- 1..2,
-        do: RecentRequests.record(ip, "TrafficTestBot/1.0", "GET", "/pt/memory")
-
-    ip = ip |> :inet.ntoa() |> to_string()
     %{ip: ip, row: "#" <> TrafficLive.row_id(ip)}
   end
 
@@ -27,19 +33,19 @@ defmodule OctomoctoWeb.Admin.TrafficLiveTest do
     assert has_element?(view, row, "TrafficTestBot/1.0")
   end
 
-  test "shows the time that the requests cover", %{conn: conn} do
+  test "shows the last 24 hours or the last 7 days", %{conn: conn, ip: ip, row: row} do
+    two_days_ago = DateTime.utc_now() |> DateTime.add(-2, :day) |> Traffic.hour()
+    insert_count(ip: ip, user_agent: "TrafficTestBot/1.0", count: 40, hour: two_days_ago)
+
     {:ok, view, _html} = live(conn, ~p"/admin/traffic")
+    assert has_element?(view, "#{row} [data-role=count]", "2")
 
-    assert has_element?(view, "#traffic-span")
-  end
+    view |> element("#period-week") |> render_click()
+    assert has_element?(view, "#{row} [data-role=count]", "42")
 
-  test "gives the time span as text" do
-    now = ~U[2026-11-22 12:00:00Z]
-
-    assert TrafficLive.span(~U[2026-11-22 11:59:30Z], now) == "minute"
-    assert TrafficLive.span(~U[2026-11-22 11:46:00Z], now) == "14 min"
-    assert TrafficLive.span(~U[2026-11-22 08:48:00Z], now) == "3 h 12 min"
-    assert TrafficLive.span(~U[2026-11-20 07:00:00Z], now) == "2 d 5 h"
+    # The other tabs keep the period
+    view |> element("#tab-user-agent") |> render_click()
+    assert_patch(view, ~p"/admin/traffic?by=user_agent&period=week")
   end
 
   test "blocks the IP", %{conn: conn, ip: ip, row: row} do
@@ -76,9 +82,8 @@ defmodule OctomoctoWeb.Admin.TrafficLiveTest do
     setup do
       name = "TrafficTest#{System.unique_integer([:positive])}bot"
 
-      RecentRequests.record({192, 0, 2, 1}, "Mozilla/5.0 (compatible; #{name}/1.0)", "GET", "/")
-      RecentRequests.record({192, 0, 2, 2}, "Mozilla/5.0 (compatible; #{name}/2.0)", "GET", "/")
-      RecentRequests.record({192, 0, 2, 2}, "Mozilla/5.0 (compatible; #{name}/2.0)", "GET", "/")
+      insert_count(ip: "192.0.2.1", user_agent: "Mozilla/5.0 (compatible; #{name}/1.0)")
+      insert_count(ip: "192.0.2.2", user_agent: "Mozilla/5.0 (compatible; #{name}/2.0)", count: 2)
 
       %{name: name, row: "#" <> TrafficLive.user_agent_row_id(name)}
     end

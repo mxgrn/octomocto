@@ -76,7 +76,7 @@ defmodule OctomoctoWeb.Admin.DashboardLive do
               Traffic
             </span>
             <span class="block text-sm text-base-content/60">
-              The last requests by IP or by user agent, with Block buttons
+              The requests of the last 7 days by IP or by user agent, with Block buttons
             </span>
           </span>
           <.icon

@@ -1,69 +1,58 @@
 defmodule OctomoctoWeb.Admin.TrafficLive do
   @moduledoc """
-  The last requests on all nodes (see `Octomocto.RecentRequests`), grouped
-  by IP or by user agent, the most requests first, with buttons that add
-  them to the blocklist. Only the top 10 rows. The summary line gives the
-  time that the requests cover: a short time shows a burst of requests.
+  The requests of the last 24 hours or the last 7 days on all nodes (see
+  `Octomocto.Traffic`), grouped by IP or by user agent, the most requests
+  first, with buttons that add them to the blocklist. Only the top 10 rows.
   """
   use OctomoctoWeb, :live_view
 
-  alias Octomocto.{Blocklist, RecentRequests}
+  alias Octomocto.{Blocklist, Traffic}
 
   @note "From the traffic page"
+  @rows 10
 
   def mount(_params, _session, socket) do
     {:ok,
      socket
      |> assign(page_title: "Traffic", noindex: true)
-     |> assign(:rows, Application.get_env(:octomocto, :traffic_rows, 10))
      |> stream_configure(:ips, dom_id: &row_id(&1.ip))
      |> stream_configure(:user_agents, dom_id: &user_agent_row_id(&1.name))}
   end
 
   def handle_params(params, _uri, socket) do
     by = if params["by"] == "user_agent", do: :user_agent, else: :ip
-    {:noreply, socket |> assign(:by, by) |> load()}
+    period = if params["period"] == "week", do: :week, else: :day
+    {:noreply, socket |> assign(by: by, period: period) |> load()}
   end
 
   defp load(socket) do
-    summaries = RecentRequests.cluster_summaries()
+    period = socket.assigns.period
 
     socket =
       case socket.assigns.by do
         :ip ->
-          ips =
-            summaries
-            |> RecentRequests.top_ips(socket.assigns.rows)
-            |> Enum.map(&with_blocks/1)
-
+          ips = period |> Traffic.top_ips(@rows) |> Enum.map(&with_blocks/1)
           stream(socket, :ips, ips, reset: true)
 
         :user_agent ->
           user_agents =
-            summaries
-            |> RecentRequests.top_user_agents(socket.assigns.rows)
+            period
+            |> Traffic.top_user_agents(@rows)
             |> Enum.map(&Map.put(&1, :blocked?, Blocklist.user_agent_blocked?(&1.name)))
 
           stream(socket, :user_agents, user_agents, reset: true)
       end
 
-    socket
-    |> assign(:nodes, length(summaries))
-    |> assign(:requests, summaries |> Enum.flat_map(&Map.values/1) |> Enum.sum_by(& &1.count))
-    |> assign(:oldest_at, RecentRequests.oldest_at(summaries))
-    |> assign(:loaded_at, DateTime.utc_now())
+    assign(socket, summary: Traffic.summary(period), loaded_at: DateTime.utc_now())
   end
 
-  @doc ~S|The time from `oldest_at` to `now` as a short text, for example "3 h 12 min".|
-  def span(oldest_at, now) do
-    seconds = DateTime.diff(now, oldest_at)
+  # The address of the page. The defaults are not in the address.
+  defp traffic_path(by, period) do
+    params =
+      if(by == :user_agent, do: [by: "user_agent"], else: []) ++
+        if(period == :week, do: [period: "week"], else: [])
 
-    cond do
-      seconds < 60 -> "minute"
-      seconds < 3600 -> "#{div(seconds, 60)} min"
-      seconds < 86_400 -> "#{div(seconds, 3600)} h #{div(rem(seconds, 3600), 60)} min"
-      true -> "#{div(seconds, 86_400)} d #{div(rem(seconds, 86_400), 3600)} h"
-    end
+    ~p"/admin/traffic?#{params}"
   end
 
   # Adds if the IP is blocked for all user agents, and for each user agent
@@ -130,14 +119,11 @@ defmodule OctomoctoWeb.Admin.TrafficLive do
               Traffic
             </h1>
             <p id="traffic-summary" class="mt-1 text-sm text-base-content/60">
-              The last {@requests} requests on {@nodes} {if @nodes == 1, do: "node", else: "nodes"}<span
-                :if={@oldest_at}
-                id="traffic-span"
-                class="font-semibold text-base-content/80"
-              > cover the last {span(@oldest_at, @loaded_at)}</span>. Loaded at {Calendar.strftime(
+              <span class="font-semibold text-base-content/80">{@summary.count} requests</span>
+              {if @summary.first_hour, do: "since #{hour_text(@summary.first_hour)} UTC"}. Loaded at {Calendar.strftime(
                 @loaded_at,
                 "%H:%M:%S"
-              )} UTC. Static files are not included.
+              )} UTC. New requests show after one minute at most. Static files are not included.
             </p>
           </div>
           <div class="flex items-center gap-2">
@@ -160,30 +146,23 @@ defmodule OctomoctoWeb.Admin.TrafficLive do
           </div>
         </div>
 
-        <nav
-          id="traffic-tabs"
-          class="inline-flex w-fit gap-1 rounded-full bg-base-content/5 p-1 text-sm font-semibold"
-        >
-          <.link
-            :for={
-              {by, label, id} <- [
-                {:ip, "By IP", "tab-ip"},
-                {:user_agent, "By user agent", "tab-user-agent"}
-              ]
-            }
-            id={id}
-            patch={if(by == :ip, do: ~p"/admin/traffic", else: ~p"/admin/traffic?by=user_agent")}
-            class={[
-              "rounded-full px-4 py-1.5 transition",
-              if(@by == by,
-                do: "bg-white text-octo-navy shadow-sm dark:bg-base-100 dark:text-base-content",
-                else: "text-base-content/60 hover:text-base-content"
-              )
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <.tabs
+            id="traffic-tabs"
+            tabs={[
+              {"tab-ip", "By IP", traffic_path(:ip, @period), @by == :ip},
+              {"tab-user-agent", "By user agent", traffic_path(:user_agent, @period),
+               @by == :user_agent}
             ]}
-          >
-            {label}
-          </.link>
-        </nav>
+          />
+          <.tabs
+            id="traffic-periods"
+            tabs={[
+              {"period-day", "24 hours", traffic_path(@by, :day), @period == :day},
+              {"period-week", "7 days", traffic_path(@by, :week), @period == :week}
+            ]}
+          />
+        </div>
 
         <ul :if={@by == :ip} id="ips" phx-update="stream" class="flex flex-col gap-3">
           <li
@@ -207,7 +186,7 @@ defmodule OctomoctoWeb.Admin.TrafficLive do
               </span>
               <.blocked_badge :if={row.blocked?} />
               <span class="min-w-0 flex-1 truncate text-xs text-base-content/50">
-                Last: {Calendar.strftime(row.last_at, "%H:%M:%S")} {row.last_path}
+                Last: {hour_text(row.last_hour)} {row.last_path}
               </span>
               <button
                 :if={!row.blocked?}
@@ -251,6 +230,7 @@ defmodule OctomoctoWeb.Admin.TrafficLive do
                   <.prefill_link user_agent={ua.user_agent} />
                 </div>
               </li>
+              <.more_user_agents count={row.user_agent_count - length(row.user_agents)} />
             </ul>
           </li>
         </ul>
@@ -320,11 +300,51 @@ defmodule OctomoctoWeb.Admin.TrafficLive do
                 </span>
                 <.user_agent user_agent={user_agent} />
               </li>
+              <.more_user_agents count={group.user_agent_count - length(group.user_agents)} />
             </ul>
           </li>
         </ul>
       </div>
     </Layouts.app>
+    """
+  end
+
+  defp hour_text(hour), do: Calendar.strftime(hour, "%b %-d, %H:00")
+
+  attr :id, :string, required: true
+  attr :tabs, :list, required: true, doc: "one `{id, label, path, active?}` for each tab"
+
+  defp tabs(assigns) do
+    ~H"""
+    <nav
+      id={@id}
+      class="inline-flex w-fit gap-1 rounded-full bg-base-content/5 p-1 text-sm font-semibold"
+    >
+      <.link
+        :for={{id, label, path, active?} <- @tabs}
+        id={id}
+        patch={path}
+        class={[
+          "rounded-full px-4 py-1.5 transition",
+          if(active?,
+            do: "bg-white text-octo-navy shadow-sm dark:bg-base-100 dark:text-base-content",
+            else: "text-base-content/60 hover:text-base-content"
+          )
+        ]}
+      >
+        {label}
+      </.link>
+    </nav>
+    """
+  end
+
+  attr :count, :integer, required: true
+
+  defp more_user_agents(assigns) do
+    ~H"""
+    <li :if={@count > 0} class="pl-13 text-xs text-base-content/50">
+      and {@count} more {if @count == 1, do: "user agent", else: "user agents"}
+    </li>
     """
   end
 
