@@ -1,0 +1,284 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, elixir-autogen, elixir-format
+msgid "A mosaic of 90 shapes for focus and speed: find the numbers in order."
+msgstr "Un gioco con i numeri per attenzione e velocità: trova i numeri in ordine in un mosaico di 90 forme."
+
+#, elixir-autogen, elixir-format
+msgid "Alone, find all numbers as fast as you can."
+msgstr "Da solo, trova tutti i numeri il più velocemente possibile."
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "Record"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "Migliori risultati"
+
+#, elixir-autogen, elixir-format
+msgid "Board"
+msgstr "Tabellone"
+
+#, elixir-autogen, elixir-format
+msgid "Change settings"
+msgstr "Cambia impostazioni"
+
+#, elixir-autogen, elixir-format
+msgid "Choose the settings of the next game."
+msgstr "Scegli le impostazioni della prossima partita."
+
+#, elixir-autogen, elixir-format
+msgid "Classic"
+msgstr "Classico"
+
+#, elixir-autogen, elixir-format
+msgid "Classic board"
+msgstr "Tabellone classico"
+
+#, elixir-autogen, elixir-format
+msgid "Click the numbers in order. The first click gets the point."
+msgstr "Clicca sui numeri in ordine. Il primo clic prende il punto."
+
+#, elixir-autogen, elixir-format
+msgid "Click the numbers in order: 1, 2, 3 and so on."
+msgstr "Clicca sui numeri in ordine: 1, 2, 3 e così via."
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "Copiato!"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "Copia link"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "Impossibile entrare nella partita: {reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Done!"
+msgstr "Fatto!"
+
+#, elixir-autogen, elixir-format
+msgid "Easy"
+msgstr "Facile"
+
+#, elixir-autogen, elixir-format
+msgid "In the easy mode, the found numbers disappear. In the normal mode, they stay on the board."
+msgstr "In modalità facile, i numeri trovati spariscono. In modalità normale, restano sul tabellone."
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "Pareggio!"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "Ingresso nella partita…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "Lobby"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "Menu"
+
+#, elixir-autogen, elixir-format
+msgid "Mode"
+msgstr "Modalità"
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "Nuova partita"
+
+#, elixir-autogen, elixir-format
+msgid "Nimble Mosaic"
+msgstr "Nimble Mosaic"
+
+#, elixir-autogen, elixir-format
+msgid "Nimble Mosaic: Find the Numbers 1–90 in Order"
+msgstr "Nimble Mosaic: gioco dei numeri online, da 1 a 90 in ordine"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "Ancora nessuna partita."
+
+#, elixir-autogen, elixir-format
+msgid "Normal"
+msgstr "Normale"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Oppure gioca a"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Oppure prova"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "Gioca ancora"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "Giocatori"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "Privata"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "Pubblica"
+
+#, elixir-autogen, elixir-format
+msgid "Random"
+msgstr "Casuale"
+
+#, elixir-autogen, elixir-format
+msgid "Random board"
+msgstr "Tabellone casuale"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "Ricomincia la partita"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The race starts when all of them are in."
+msgstr "Invia il link agli altri giocatori. La gara inizia quando ci sono tutti."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Accedi"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "Sostieni l'autore"
+
+#, elixir-autogen, elixir-format
+msgid "The board has the numbers from 1 to 90 in a random order."
+msgstr "Il tabellone ha i numeri da 1 a 90 in ordine casuale."
+
+#, elixir-autogen, elixir-format
+msgid "The board is always the same."
+msgstr "Il tabellone è sempre lo stesso."
+
+#, elixir-autogen, elixir-format
+msgid "The board is new for each game."
+msgstr "Il tabellone è nuovo a ogni partita."
+
+#, elixir-autogen, elixir-format
+msgid "The classic board always has the same shapes. The random board has new shapes for each race."
+msgstr "Il tabellone classico ha sempre le stesse forme. Il tabellone casuale ha forme nuove a ogni gara."
+
+#, elixir-autogen, elixir-format
+msgid "The found numbers disappear."
+msgstr "I numeri trovati spariscono."
+
+#, elixir-autogen, elixir-format
+msgid "The found numbers stay on the board."
+msgstr "I numeri trovati restano sul tabellone."
+
+#, elixir-autogen, elixir-format
+msgid "The race starts after a countdown, when all players are in."
+msgstr "La gara inizia dopo un conto alla rovescia, quando ci sono tutti."
+
+#, elixir-autogen, elixir-format
+msgid "The race starts when all players are in."
+msgstr "La gara inizia quando ci sono tutti."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player changes the settings…"
+msgstr "{color} sta cambiando le impostazioni…"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "Vince {color}!"
+
+#, elixir-autogen, elixir-format
+msgid "Time {time}"
+msgstr "Tempo {time}"
+
+#, elixir-autogen, elixir-format
+msgid "Train your focus and speed: find the numbers 1 to 90 in order, solo or in a race with up to 3 friends. Free, in your browser."
+msgstr "Il gioco dei numeri per allenare attenzione e velocità: trova i numeri da 1 a 90 in ordine, da solo o in gara con un massimo di 3 amici. Gratis, nel browser."
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "Disattiva i suoni"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "Attiva i suoni"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "Visibilità"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "In attesa dei giocatori"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "Spettatori: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "With other players, all players look for the same next number. The first player to click it gets the point. The player with the most points wins."
+msgstr "Con altri giocatori, tutti cercano lo stesso numero successivo. Il primo che lo clicca prende il punto. Vince chi ha più punti."
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "Stai guardando questa partita."
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "Hai vinto!"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "I tuoi risultati"
+
+#, elixir-autogen, elixir-format
+msgid "looking for"
+msgstr "cerca"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "tempo"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "per entrare in classifica"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name} (tu)"
+
+#, elixir-autogen, elixir-format
+msgid "{name} changes the settings…"
+msgstr "{name} sta cambiando le impostazioni…"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "Vince {name}!"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "Giocatori presenti: {players} su {needed}"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in} per salvare i tuoi punteggi."

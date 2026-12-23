@@ -409,7 +409,7 @@ if (nimbleMosaicNode) {
   try { muted = localStorage.getItem("nimble-mosaic-muted") === "true" } catch (_e) {}
 
   const nextPick = nextGame(nimbleMosaicNode.dataset)
-  const nimbleMosaic = window.Elm.NimbleMosaic.init({node: nimbleMosaicNode, flags: {gameUrl: window.location.href, settingsUrl: nimbleMosaicNode.dataset.settingsUrl, changeSettingsUrl: nimbleMosaicNode.dataset.changeSettingsUrl || null, nextGame: nextPick.flags, guest: !nimbleMosaicNode.dataset.userToken, muted}})
+  const nimbleMosaic = window.Elm.NimbleMosaic.init({node: nimbleMosaicNode, flags: {gameUrl: window.location.href, indexUrl: nimbleMosaicNode.dataset.indexUrl, settingsUrl: nimbleMosaicNode.dataset.settingsUrl, changeSettingsUrl: nimbleMosaicNode.dataset.changeSettingsUrl || null, nextGame: nextPick.flags, donateUrl: nimbleMosaicNode.dataset.donateUrl, guest: !nimbleMosaicNode.dataset.userToken, muted, texts: JSON.parse(nimbleMosaicNode.dataset.texts)}})
   const socket = new Socket("/socket", {params: {user_token: nimbleMosaicNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 

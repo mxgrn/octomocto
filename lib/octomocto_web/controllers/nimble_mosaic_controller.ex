@@ -2,17 +2,20 @@ defmodule OctomoctoWeb.NimbleMosaicController do
   use OctomoctoWeb, :controller
 
   alias Octomocto.NimbleMosaic.Store
-  alias OctomoctoWeb.{NextGame, NimbleMosaicLive}
+  alias OctomoctoWeb.{Locale, NextGame, NimbleMosaicLive}
 
   plug :put_seo
 
   def show(conn, %{"id" => id}) do
+    locale = conn.assigns.locale
+
     if state = Store.read(id) do
       render(conn, :show,
         elm: "NimbleMosaic",
         id: id,
-        settings_path: NimbleMosaicLive.settings_path(state),
-        change_settings_path: NimbleMosaicLive.match_path(state),
+        index_path: Locale.path(locale, ~p"/nimble-mosaic"),
+        settings_path: NimbleMosaicLive.settings_path(locale, state),
+        change_settings_path: NimbleMosaicLive.match_path(locale, state),
         user_token: user_token(conn.assigns.current_scope),
         # The end screen invites the player to try this game
         next_game: NextGame.pick("nimble-mosaic", id),
@@ -20,8 +23,8 @@ defmodule OctomoctoWeb.NimbleMosaicController do
       )
     else
       conn
-      |> put_flash(:error, "This game does not exist (any more). Start a new one.")
-      |> redirect(to: ~p"/nimble-mosaic")
+      |> put_flash(:error, gettext("This game does not exist (any more). Start a new one."))
+      |> redirect(to: Locale.path(locale, ~p"/nimble-mosaic"))
     end
   end
 

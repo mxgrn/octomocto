@@ -32,6 +32,7 @@ with the same name in one bundle.
 import Browser
 import Browser.Dom
 import Browser.Events
+import Dict exposing (Dict)
 import Html exposing (Html, a, aside, button, div, h1, img, input, li, ol, p, span, text, ul)
 import Html.Attributes exposing (alt, attribute, class, classList, disabled, href, id, readonly, rel, src, style, target, value)
 import Html.Events exposing (onClick)
@@ -181,14 +182,28 @@ type alias NextGame =
     }
 
 
+{-| The texts in the language of the page, by the English text (see
+`OctomoctoWeb.NimbleMosaicHTML.elm_texts/0`)
+-}
+type alias Texts =
+    Dict String String
+
+
 type alias Model =
     { gameUrl : String
+
+    -- The start page of the game, in the language of the page
+    , indexUrl : String
     , settingsUrl : String
 
     -- The settings page of the next game of the match. Nothing for a
     -- game with one player.
     , changeSettingsUrl : Maybe String
     , nextGame : NextGame
+
+    -- The page to support the author, in the language of the page
+    , donateUrl : String
+    , texts : Texts
     , guest : Bool
     , connection : Connection
     , copied : Bool
@@ -225,23 +240,29 @@ type alias Model =
 
 type alias Flags =
     { gameUrl : String
+    , indexUrl : String
     , settingsUrl : String
 
     -- The settings page of the next game of the match. Nothing for a
     -- game with one player.
     , changeSettingsUrl : Maybe String
     , nextGame : NextGame
+    , donateUrl : String
     , guest : Bool
     , muted : Bool
+    , texts : Decode.Value
     }
 
 
 init : Flags -> ( Model, Cmd Msg )
 init flags =
     ( { gameUrl = flags.gameUrl
+      , indexUrl = flags.indexUrl
       , settingsUrl = flags.settingsUrl
       , changeSettingsUrl = flags.changeSettingsUrl
       , nextGame = flags.nextGame
+      , donateUrl = flags.donateUrl
+      , texts = Decode.decodeValue (Decode.dict Decode.string) flags.texts |> Result.withDefault Dict.empty
       , guest = flags.guest
       , connection = Connecting
       , copied = False
@@ -699,14 +720,43 @@ subscriptions model =
 -- VIEW
 
 
+{-| The text in the language of the page. A text without a translation
+stays in English.
+-}
+tr : Texts -> String -> String
+tr texts english =
+    Dict.get english texts |> Maybe.withDefault english
+
+
+{-| The text in the language of the page, with the values in its `{name}`
+parts.
+-}
+tf : Texts -> String -> List ( String, String ) -> String
+tf texts english values =
+    List.foldl (\( name, value ) result -> String.replace ("{" ++ name ++ "}") value result) (tr texts english) values
+
+
+{-| The text in the language of the page, with the link in its `{name}`
+part
+-}
+withLink : Texts -> String -> String -> Html msg -> List (Html msg)
+withLink texts english name link =
+    case String.split ("{" ++ name ++ "}") (tr texts english) of
+        [ before, after ] ->
+            [ text before, link, text after ]
+
+        _ ->
+            [ text (tr texts english), link ]
+
+
 view : Model -> Html Msg
 view model =
     case model.connection of
         Connecting ->
-            p [ id "nimble-mosaic-connecting", class "py-24 text-center opacity-60" ] [ text "Joining the game…" ]
+            p [ id "nimble-mosaic-connecting", class "py-24 text-center opacity-60" ] [ text (tr model.texts "Joining the game…") ]
 
         Failed reason ->
-            p [ id "nimble-mosaic-failed", class "py-24 text-center text-red-600 dark:text-red-400" ] [ text ("Could not join the game: " ++ reason) ]
+            p [ id "nimble-mosaic-failed", class "py-24 text-center text-red-600 dark:text-red-400" ] [ text (tf model.texts "Could not join the game: {reason}" [ ( "reason", reason ) ]) ]
 
         Joined me game ->
             viewGame model me (optimistic model me game)
@@ -736,7 +786,7 @@ viewGame model me game =
                         [ a
                             [ id "nimble-mosaic-home"
                             , href "/"
-                            , class "mr-1 shrink-0 transition side:lg:mr-0"
+                            , class "me-1 shrink-0 transition side:lg:me-0"
                             ]
                             [ img [ src "/images/mark.svg", alt "octomocto", class "h-8 w-auto dark:hidden side:lg:h-9" ] []
                             , img [ src "/images/mark-on-dark.svg", alt "octomocto", class "hidden h-8 w-auto dark:block side:lg:h-9" ] []
@@ -744,17 +794,17 @@ viewGame model me game =
                         , h1 [ class "truncate text-xl font-semibold tracking-tight side:lg:text-2xl" ]
                             [ a
                                 [ id "nimble-mosaic-title-link"
-                                , href "/nimble-mosaic"
+                                , href model.indexUrl
                                 , class "transition hover:text-octo-indigo dark:hover:text-octo-indigo-light"
                                 ]
-                                [ text "Nimble Mosaic" ]
+                                [ text (tr model.texts "Nimble Mosaic") ]
                             ]
-                        , viewWatchers (me == Nothing) model.watchers
+                        , viewWatchers model.texts (me == Nothing) model.watchers
                         ]
-                    , p [ class "hidden text-sm opacity-60 side:lg:block" ] [ text "Click the numbers in order. The first click gets the point." ]
+                    , p [ class "hidden text-sm opacity-60 side:lg:block" ] [ text (tr model.texts "Click the numbers in order. The first click gets the point.") ]
                     ]
                 , viewClock model game
-                , viewMenu arrangement.layout (game.editing /= Nothing) model.muted (me /= Nothing)
+                , viewMenu model.texts arrangement.layout (game.editing /= Nothing) model.muted (me /= Nothing)
                 ]
             , if game.playersNeeded > 1 then
                 viewShareLink model
@@ -779,13 +829,13 @@ viewBoard model me arrangement game =
     div [ class "relative mx-auto", style "width" (fieldWidth model me arrangement game) ]
         [ viewField model arrangement.tall game
         , if game.waiting then
-            viewWaiting game
+            viewWaiting model.texts game
 
           else if Maybe.withDefault 0 (countdownStep model) > 0 then
             viewCountdown (Maybe.withDefault 0 (countdownStep model))
 
           else if finished game then
-            viewResult model.settingsUrl model.changeSettingsUrl model.nextGame model.guest me game
+            viewResult model me game
 
           else
             text ""
@@ -936,8 +986,8 @@ fieldWidth model me arrangement game =
 
 {-| The number of browsers that only watch the game, when there are any.
 -}
-viewWatchers : Bool -> Int -> Html Msg
-viewWatchers watching count =
+viewWatchers : Texts -> Bool -> Int -> Html Msg
+viewWatchers texts watching count =
     if watching || count > 0 then
         span
             [ id "nimble-mosaic-watchers"
@@ -948,10 +998,10 @@ viewWatchers watching count =
                 ]
             , Html.Attributes.title
                 (if watching then
-                    "You are watching this game."
+                    tr texts "You are watching this game."
 
                  else
-                    "Watchers: " ++ String.fromInt count
+                    tf texts "Watchers: {count}" [ ( "count", String.fromInt count ) ]
                 )
             ]
             [ span [ class "hero-eye size-4" ] [], text (String.fromInt (max count 1)) ]
@@ -963,16 +1013,16 @@ viewWatchers watching count =
 {-| Starts a new field for all players, also during a race. In the row
 layout, only the icon shows.
 -}
-viewMenu : PanelLayout -> Bool -> Bool -> Bool -> Html Msg
-viewMenu layout locked muted player =
+viewMenu : Texts -> PanelLayout -> Bool -> Bool -> Bool -> Html Msg
+viewMenu texts layout locked muted player =
     Html.node "octo-game-menu"
         [ class "relative shrink-0 side:lg:order-5 side:lg:self-start"
         , attribute "layout" (layoutName layout)
         , attribute "fullscreen" "true"
-        , attribute "menu-label" "Menu"
-        , attribute "restart-label" "Restart game"
-        , attribute "sound-on-label" "Turn the sounds on"
-        , attribute "sound-off-label" "Turn the sounds off"
+        , attribute "menu-label" (tr texts "Menu")
+        , attribute "restart-label" (tr texts "Restart game")
+        , attribute "sound-on-label" (tr texts "Turn the sounds on")
+        , attribute "sound-off-label" (tr texts "Turn the sounds off")
         , attribute "locked" (boolAttribute locked)
         , attribute "muted" (boolAttribute muted)
         , attribute "player" (boolAttribute player)
@@ -993,7 +1043,7 @@ nextText model game =
 
 viewShareLink : Model -> Html Msg
 viewShareLink model =
-    div [ class "flex items-center gap-2 rounded-full bg-octo-mist p-1 pl-4 text-sm side:lg:order-3 ring-1 ring-octo-indigo/20 side:max-lg:flex-col side:max-lg:items-stretch side:max-lg:rounded-2xl side:max-lg:p-2 side:lg:flex-col side:lg:items-stretch side:lg:rounded-2xl side:lg:p-2 side:lg:pl-2 dark:bg-octo-indigo/15 dark:ring-octo-indigo-light/25" ]
+    div [ class "flex items-center gap-2 rounded-full bg-octo-mist p-1 ps-4 text-sm side:lg:order-3 ring-1 ring-octo-indigo/20 side:max-lg:flex-col side:max-lg:items-stretch side:max-lg:rounded-2xl side:max-lg:p-2 side:lg:flex-col side:lg:items-stretch side:lg:rounded-2xl side:lg:p-2 side:lg:ps-2 dark:bg-octo-indigo/15 dark:ring-octo-indigo-light/25" ]
         [ input
             [ id "nimble-mosaic-link"
             , readonly True
@@ -1007,11 +1057,13 @@ viewShareLink model =
             , onClick CopyLink
             ]
             [ text
-                (if model.copied then
-                    "Copied!"
+                (tr model.texts
+                    (if model.copied then
+                        "Copied!"
 
-                 else
-                    "Copy link"
+                     else
+                        "Copy link"
+                    )
                 )
             ]
         ]
@@ -1047,7 +1099,7 @@ viewScores model me players =
                         )
                     ]
                     [ span [ class "size-3 rounded-full", style "background" player.color ] []
-                    , span [ class "side:max-lg:flex-1 side:lg:flex-1" ] [ text (playerName me player) ]
+                    , span [ class "side:max-lg:flex-1 side:lg:flex-1" ] [ text (playerName model.texts me player) ]
                     , span [ class "font-semibold tabular-nums" ] [ text (String.fromInt player.score) ]
                     ]
                 )
@@ -1056,13 +1108,19 @@ viewScores model me players =
         )
 
 
-playerName : Me -> Player -> String
-playerName me player =
+{-| A guest has the name of its color, in the language of the page
+-}
+playerName : Texts -> Me -> Player -> String
+playerName texts me player =
+    let
+        name =
+            Maybe.withDefault (tr texts player.colorName) player.name
+    in
     if isMe me player then
-        Maybe.withDefault player.colorName player.name ++ " (you)"
+        tf texts "{name} (you)" [ ( "name", name ) ]
 
     else
-        Maybe.withDefault player.colorName player.name
+        name
 
 
 {-| The board. When it is tall, all of it (the cells and the numbers) is
@@ -1159,13 +1217,13 @@ viewClock model game =
             else
                 max 0 (model.now - model.clockStart)
     in
-    div [ id "nimble-mosaic-clock", class "ml-auto flex gap-4 pr-2 side:max-lg:ml-0 side:max-lg:gap-6 side:max-lg:pr-0 side:max-lg:pl-2 side:lg:order-2 side:lg:ml-0 side:lg:grid side:lg:grid-cols-2 side:lg:gap-0 side:lg:divide-x side:lg:divide-slate-200 side:lg:rounded-2xl side:lg:bg-white side:lg:py-3 side:lg:pr-0 side:lg:shadow-sm side:lg:ring-1 side:lg:ring-slate-200 dark:side:lg:divide-white/10 dark:side:lg:bg-white/5 dark:side:lg:shadow-none dark:side:lg:ring-white/10" ]
+    div [ id "nimble-mosaic-clock", class "ms-auto flex gap-4 pe-2 side:max-lg:ms-0 side:max-lg:gap-6 side:max-lg:pe-0 side:max-lg:ps-2 side:lg:order-2 side:lg:ms-0 side:lg:grid side:lg:grid-cols-2 side:lg:gap-0 side:lg:divide-x rtl:side:lg:divide-x-reverse side:lg:divide-slate-200 side:lg:rounded-2xl side:lg:bg-white side:lg:py-3 side:lg:pe-0 side:lg:shadow-sm side:lg:ring-1 side:lg:ring-slate-200 dark:side:lg:divide-white/10 dark:side:lg:bg-white/5 dark:side:lg:shadow-none dark:side:lg:ring-white/10" ]
         [ div [ class "flex flex-col items-center justify-center side:max-lg:items-start" ]
-            [ span [ class "text-[0.625rem] font-medium tracking-wide text-slate-400 uppercase side:lg:text-xs" ] [ text "time" ]
+            [ span [ class "text-[0.625rem] font-medium tracking-wide text-slate-400 uppercase side:lg:text-xs" ] [ text (tr model.texts "time") ]
             , span [ id "nimble-mosaic-time", class "text-lg leading-tight font-light text-slate-700 tabular-nums side:lg:text-3xl dark:text-slate-100" ] [ text (formatTime elapsedMs) ]
             ]
         , div [ class "flex flex-col items-center justify-center side:max-lg:items-start" ]
-            [ span [ class "text-[0.625rem] font-medium tracking-wide whitespace-nowrap text-slate-400 uppercase side:lg:text-xs" ] [ text "looking for" ]
+            [ span [ class "text-[0.625rem] font-medium tracking-wide whitespace-nowrap text-slate-400 uppercase side:lg:text-xs" ] [ text (tr model.texts "looking for") ]
             , Html.Keyed.node "span"
                 [ class "text-xl leading-tight font-bold text-[#d9534f] tabular-nums side:lg:text-4xl side:lg:leading-none dark:text-[#f0807b]" ]
                 [ ( nextText model game
@@ -1329,22 +1387,23 @@ viewNumber minStretch cell =
 
 {-| Covers the empty board until all players are in.
 -}
-viewWaiting : Game -> Html Msg
-viewWaiting game =
+viewWaiting : Texts -> Game -> Html Msg
+viewWaiting texts game =
     div
         [ id "nimble-mosaic-waiting"
         , class "absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl bg-octo-navy/80 p-4 text-center text-white"
         ]
-        [ p [ class "text-3xl font-semibold" ] [ text "Waiting for players" ]
+        [ p [ class "text-3xl font-semibold" ] [ text (tr texts "Waiting for players") ]
         , p [ id "nimble-mosaic-waiting-count", class "text-lg tabular-nums opacity-80" ]
             [ text
-                (String.fromInt (List.length game.players)
-                    ++ " of "
-                    ++ String.fromInt game.playersNeeded
-                    ++ " players are in"
+                (tf texts
+                    "{players} of {needed} players are in"
+                    [ ( "players", String.fromInt (List.length game.players) )
+                    , ( "needed", String.fromInt game.playersNeeded )
+                    ]
                 )
             ]
-        , p [ class "text-sm opacity-60" ] [ text "Send the link to the other players. The race starts when all of them are in." ]
+        , p [ class "text-sm opacity-60" ] [ text (tr texts "Send the link to the other players. The race starts when all of them are in.") ]
         ]
 
 
@@ -1365,9 +1424,12 @@ viewCountdown seconds =
         ]
 
 
-viewResult : String -> Maybe String -> NextGame -> Bool -> Me -> Game -> Html Msg
-viewResult settingsUrl changeSettingsUrl nextGame guest me game =
+viewResult : Model -> Me -> Game -> Html Msg
+viewResult model me game =
     let
+        texts =
+            model.texts
+
         players =
             game.players
 
@@ -1377,22 +1439,22 @@ viewResult settingsUrl changeSettingsUrl nextGame guest me game =
         message =
             case ( solo, winners players ) of
                 ( True, _ ) ->
-                    "Done!"
+                    tr texts "Done!"
 
                 ( False, [ winner ] ) ->
                     if isMe me winner then
-                        "You win!"
+                        tr texts "You win!"
 
                     else
                         case winner.name of
                             Just name ->
-                                name ++ " wins!"
+                                tf texts "{name} wins!" [ ( "name", name ) ]
 
                             Nothing ->
-                                "The " ++ winner.colorName ++ " player wins!"
+                                tf texts "The {color} player wins!" [ ( "color", tr texts winner.colorName ) ]
 
                 ( False, _ ) ->
-                    "It's a tie!"
+                    tr texts "It's a tie!"
 
         ranked =
             List.reverse (List.sortBy .score players)
@@ -1412,7 +1474,7 @@ viewResult settingsUrl changeSettingsUrl nextGame guest me game =
         ]
         [ p [ class "text-3xl font-semibold" ] [ text message ]
         , p [ id "nimble-mosaic-final-time", class "text-lg tabular-nums opacity-80" ]
-            [ text ("Time " ++ formatTime game.elapsedMs) ]
+            [ text (tf texts "Time {time}" [ ( "time", formatTime game.elapsedMs ) ]) ]
         , if solo then
             text ""
 
@@ -1422,8 +1484,8 @@ viewResult settingsUrl changeSettingsUrl nextGame guest me game =
                     (\player ->
                         li [ class "flex items-center gap-2" ]
                             [ span [ class "size-3 rounded-full", style "background" player.color ] []
-                            , span [ class "flex-1" ] [ text (playerName me player) ]
-                            , span [ class "pl-6 font-semibold tabular-nums" ] [ text (String.fromInt player.score) ]
+                            , span [ class "flex-1" ] [ text (playerName model.texts me player) ]
+                            , span [ class "ps-6 font-semibold tabular-nums" ] [ text (String.fromInt player.score) ]
                             ]
                     )
                     ranked
@@ -1431,15 +1493,18 @@ viewResult settingsUrl changeSettingsUrl nextGame guest me game =
 
         -- Only a guest who played gets the call to sign in, not a spectator.
         -- The call is directly below the scores, because it is about them.
-        , if guest && me /= Nothing then
+        , if model.guest && me /= Nothing then
             p [ id "nimble-mosaic-sign-in", class "mb-2 text-sm text-white/70" ]
-                [ a
-                    [ href "/signin"
-                    , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
-                    ]
-                    [ text "Sign in" ]
-                , text " to keep your scores."
-                ]
+                (withLink texts
+                    "{sign_in} to keep your scores."
+                    "sign_in"
+                    (a
+                        [ href "/signin"
+                        , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
+                        ]
+                        [ text (tr texts "Sign in") ]
+                    )
+                )
 
           else
             text ""
@@ -1449,10 +1514,10 @@ viewResult settingsUrl changeSettingsUrl nextGame guest me game =
                     [ text
                         (case player.name of
                             Just name ->
-                                name ++ " changes the settings…"
+                                tf texts "{name} changes the settings…" [ ( "name", name ) ]
 
                             Nothing ->
-                                "The " ++ player.colorName ++ " player changes the settings…"
+                                tf texts "The {color} player changes the settings…" [ ( "color", tr texts player.colorName ) ]
                         )
                     ]
 
@@ -1469,8 +1534,8 @@ viewResult settingsUrl changeSettingsUrl nextGame guest me game =
                     , onClick Restart
                     , disabled locked
                     ]
-                    [ text "Play again" ]
-                , case changeSettingsUrl of
+                    [ text (tr texts "Play again") ]
+                , case model.changeSettingsUrl of
                     Nothing ->
                         text ""
 
@@ -1481,7 +1546,7 @@ viewResult settingsUrl changeSettingsUrl nextGame guest me game =
                                 , attribute "aria-disabled" "true"
                                 , class "cursor-not-allowed rounded-full px-5 py-2.5 font-medium text-white opacity-50 ring-1 ring-white/40"
                                 ]
-                                [ text "Change settings" ]
+                                [ text (tr texts "Change settings") ]
 
                         else
                             a
@@ -1489,14 +1554,14 @@ viewResult settingsUrl changeSettingsUrl nextGame guest me game =
                                 , href url
                                 , class "rounded-full px-5 py-2.5 font-medium text-white ring-1 ring-white/40 transition hover:bg-white/10"
                                 ]
-                                [ text "Change settings" ]
+                                [ text (tr texts "Change settings") ]
                 ]
         , a
             [ id "nimble-mosaic-leaderboards-link"
-            , href settingsUrl
+            , href model.settingsUrl
             , class "text-sm font-medium text-white/80 underline-offset-4 transition hover:text-white hover:underline"
             ]
-            [ text "Best results" ]
+            [ text (tr texts "Best results") ]
         , let
             -- In a game with other players, a player starts the next game for all of them
             ( element, action ) =
@@ -1504,7 +1569,7 @@ viewResult settingsUrl changeSettingsUrl nextGame guest me game =
                     ( button, onClick StartNextGame )
 
                 else
-                    ( a, href nextGame.path )
+                    ( a, href model.nextGame.path )
           in
           element
             [ id "nimble-mosaic-next-game"
@@ -1512,20 +1577,20 @@ viewResult settingsUrl changeSettingsUrl nextGame guest me game =
             , disabled locked
             , attribute "data-ga-link" "or_try"
             , attribute "data-ga-from" "Nimble Mosaic"
-            , attribute "data-ga-to" nextGame.name
+            , attribute "data-ga-to" model.nextGame.name
             , class "group flex flex-col items-center gap-1.5 text-white disabled:cursor-not-allowed disabled:opacity-50"
             ]
-            [ span [ class "text-sm text-white/70" ] [ text (orLabel nextGame) ]
+            [ span [ class "text-sm text-white/70" ] [ text (tr texts (orLabel model.nextGame)) ]
             , span [ class "flex items-center gap-2.5 text-lg font-semibold" ]
                 -- The images are for a light background, so the image is
                 -- on a white tile
                 [ span [ class "flex size-9 shrink-0 items-center justify-center rounded-xl bg-white" ]
-                    [ img [ id "nimble-mosaic-next-game-icon", src nextGame.icon, alt "", class "size-7" ] [] ]
-                , span [ class "underline-offset-4 group-hover:underline group-disabled:no-underline" ] [ text nextGame.name ]
-                , span [ class "inline-block transition group-hover:translate-x-0.5" ] [ text "→" ]
+                    [ img [ id "nimble-mosaic-next-game-icon", src model.nextGame.icon, alt "", class "size-7" ] [] ]
+                , span [ class "underline-offset-4 group-hover:underline group-disabled:no-underline" ] [ text model.nextGame.name ]
+                , span [ class "inline-block transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" ] [ text "→" ]
                 ]
             ]
-        , viewFeed
+        , viewFeed model
         ]
 
 
@@ -1543,17 +1608,17 @@ orLabel nextGame =
 {-| The link to the page to support Octomocto, at the bottom of a result.
 The link opens in a new tab, so that the player stays in the game.
 -}
-viewFeed : Html msg
-viewFeed =
+viewFeed : Model -> Html msg
+viewFeed model =
     p [ id "nimble-mosaic-feed", class "mt-2 max-w-sm text-center text-sm leading-10 text-balance text-white/80" ]
         [ a
-            [ href "/donate"
+            [ href model.donateUrl
             , target "_blank"
             , rel "noopener"
             , class "group mx-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-octo-orange px-4 py-1.5 align-middle leading-5 font-semibold text-white shadow-lg shadow-octo-orange/30 transition hover:bg-octo-orange-light"
             ]
             [ span [ class "hero-heart-solid size-4 transition group-hover:scale-110" ] []
-            , text "Support the author"
+            , text (tr model.texts "Support the author")
             ]
         ]
 

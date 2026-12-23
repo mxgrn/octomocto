@@ -1,0 +1,284 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "A mosaic of 90 shapes for focus and speed: find the numbers in order."
+msgstr "鍛鍊專注力和速度的找數字遊戲：在 90 個形狀的馬賽克中，依序找出數字。"
+
+#, elixir-autogen, elixir-format
+msgid "Alone, find all numbers as fast as you can."
+msgstr "自己玩時，盡快找出所有數字。"
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "最佳"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "最佳成績"
+
+#, elixir-autogen, elixir-format
+msgid "Board"
+msgstr "棋盤"
+
+#, elixir-autogen, elixir-format
+msgid "Change settings"
+msgstr "變更設定"
+
+#, elixir-autogen, elixir-format
+msgid "Choose the settings of the next game."
+msgstr "選擇下一場遊戲的設定。"
+
+#, elixir-autogen, elixir-format
+msgid "Classic"
+msgstr "經典"
+
+#, elixir-autogen, elixir-format
+msgid "Classic board"
+msgstr "經典棋盤"
+
+#, elixir-autogen, elixir-format
+msgid "Click the numbers in order. The first click gets the point."
+msgstr "依序點擊數字。最先點到的玩家得分。"
+
+#, elixir-autogen, elixir-format
+msgid "Click the numbers in order: 1, 2, 3 and so on."
+msgstr "依序點擊數字：1、2、3，依此類推。"
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "已複製！"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "複製連結"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "無法加入遊戲：{reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Done!"
+msgstr "完成！"
+
+#, elixir-autogen, elixir-format
+msgid "Easy"
+msgstr "簡單"
+
+#, elixir-autogen, elixir-format
+msgid "In the easy mode, the found numbers disappear. In the normal mode, they stay on the board."
+msgstr "在簡單模式中，找到的數字會消失。在普通模式中，數字會留在棋盤上。"
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "平手！"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "正在加入遊戲…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "大廳"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "選單"
+
+#, elixir-autogen, elixir-format
+msgid "Mode"
+msgstr "模式"
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "新遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "Nimble Mosaic"
+msgstr "Nimble Mosaic"
+
+#, elixir-autogen, elixir-format
+msgid "Nimble Mosaic: Find the Numbers 1–90 in Order"
+msgstr "Nimble Mosaic：找數字遊戲 1-90｜線上專注力遊戲"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "還沒有遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "Normal"
+msgstr "普通"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "或來玩"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "或試試"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "再玩一次"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "玩家人數"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "私人"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "公開"
+
+#, elixir-autogen, elixir-format
+msgid "Random"
+msgstr "隨機"
+
+#, elixir-autogen, elixir-format
+msgid "Random board"
+msgstr "隨機棋盤"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "重新開始"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The race starts when all of them are in."
+msgstr "把連結傳給其他玩家。所有人到齊後，比賽就會開始。"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "登入"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "支持作者"
+
+#, elixir-autogen, elixir-format
+msgid "The board has the numbers from 1 to 90 in a random order."
+msgstr "棋盤上有 1 到 90 的數字，順序隨機。"
+
+#, elixir-autogen, elixir-format
+msgid "The board is always the same."
+msgstr "棋盤永遠相同。"
+
+#, elixir-autogen, elixir-format
+msgid "The board is new for each game."
+msgstr "每場遊戲都是新的棋盤。"
+
+#, elixir-autogen, elixir-format
+msgid "The classic board always has the same shapes. The random board has new shapes for each race."
+msgstr "經典棋盤的形狀永遠相同。隨機棋盤每場比賽都有新的形狀。"
+
+#, elixir-autogen, elixir-format
+msgid "The found numbers disappear."
+msgstr "找到的數字會消失。"
+
+#, elixir-autogen, elixir-format
+msgid "The found numbers stay on the board."
+msgstr "找到的數字會留在棋盤上。"
+
+#, elixir-autogen, elixir-format
+msgid "The race starts after a countdown, when all players are in."
+msgstr "所有玩家到齊後，倒數結束就開始比賽。"
+
+#, elixir-autogen, elixir-format
+msgid "The race starts when all players are in."
+msgstr "所有玩家到齊後，比賽就會開始。"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player changes the settings…"
+msgstr "{color}玩家正在變更設定…"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "{color}玩家獲勝！"
+
+#, elixir-autogen, elixir-format
+msgid "Time {time}"
+msgstr "時間 {time}"
+
+#, elixir-autogen, elixir-format
+msgid "Train your focus and speed: find the numbers 1 to 90 in order, solo or in a race with up to 3 friends. Free, in your browser."
+msgstr "免費的線上找數字遊戲：依序找出 1 到 90，鍛鍊專注力和速度。可以自己玩，或和最多 3 位朋友比賽，打開瀏覽器就能玩。"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "關閉音效"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "開啟音效"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "誰能加入"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "等待玩家加入"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "觀眾：{count}"
+
+#, elixir-autogen, elixir-format
+msgid "With other players, all players look for the same next number. The first player to click it gets the point. The player with the most points wins."
+msgstr "和其他玩家一起玩時，所有人都找同一個下一個數字。最先點到的玩家得分。得分最高的人獲勝。"
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "你正在觀看這場遊戲。"
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "你贏了！"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "你的成績"
+
+#, elixir-autogen, elixir-format
+msgid "looking for"
+msgstr "尋找"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "時間"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "即可登上排行榜"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name}（你）"
+
+#, elixir-autogen, elixir-format
+msgid "{name} changes the settings…"
+msgstr "{name} 正在變更設定…"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "{name} 獲勝！"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "已加入 {players}/{needed} 位玩家"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in}即可保存你的分數。"

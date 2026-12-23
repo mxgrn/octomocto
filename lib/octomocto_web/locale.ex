@@ -58,20 +58,20 @@ defmodule OctomoctoWeb.Locale do
 
   # The games with translations, by language
   @games %{
-    "pt" => ["memory", "echo", "set", "trains", "whack"],
-    "de" => ["memory", "echo", "set", "trains", "whack"],
-    "ru" => ["memory", "echo", "set", "trains", "whack"],
-    "fr" => ["memory", "echo", "set", "trains", "whack"],
-    "uk" => ["memory", "echo", "set", "trains", "whack"],
-    "pl" => ["memory", "echo", "set", "trains", "whack"],
-    "it" => ["memory", "echo", "set", "trains", "whack"],
-    "es" => ["memory", "echo", "set", "trains", "whack"],
-    "ja" => ["memory", "echo", "set", "trains", "whack"],
-    "tr" => ["memory", "echo", "set", "trains", "whack"],
-    "ar" => ["memory", "echo", "set", "trains", "whack"],
-    "zh" => ["memory", "echo", "set", "trains", "whack"],
-    "id" => ["memory", "echo", "set", "trains", "whack"],
-    "ko" => ["memory", "echo", "set", "trains", "whack"]
+    "pt" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "de" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "ru" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "fr" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "uk" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "pl" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "it" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "es" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "ja" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "tr" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "ar" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "zh" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "id" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
+    "ko" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"]
   }
 
   def init(locale), do: locale

@@ -6,6 +6,23 @@ defmodule OctomoctoWeb.NimbleMosaicLiveTest do
   alias Octomocto.NimbleMosaic
   alias OctomoctoWeb.NimbleMosaicLive
 
+  test "the page in German has German texts and its own canonical link", %{conn: conn} do
+    document =
+      conn |> get(~p"/de/nimble-mosaic") |> html_response(200) |> LazyHTML.from_document()
+
+    assert LazyHTML.text(LazyHTML.query(document, "title")) =~ "Zahlen"
+
+    assert LazyHTML.query(document, ~s|link[rel="canonical"]|) |> LazyHTML.attribute("href") ==
+             [url(~p"/de/nimble-mosaic")]
+  end
+
+  test "new game on the page in German opens the game in German", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/de/nimble-mosaic")
+
+    assert {:error, {:redirect, %{to: "/de/nimble-mosaic/" <> _id}}} =
+             view |> element("#new-game") |> render_click()
+  end
+
   test "the next game of a match has no creator" do
     id = NimbleMosaicLive.create_default_game(2, false)
     pid = GenServer.whereis(NimbleMosaic.Game.via(id))

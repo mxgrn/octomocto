@@ -1,0 +1,284 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100 != 11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10||n%100>=20) ? 1 : 2);\n"
+
+#, elixir-autogen, elixir-format
+msgid "A mosaic of 90 shapes for focus and speed: find the numbers in order."
+msgstr "Найди цифры от 1 до 90 по порядку: мозаика из 90 фигур на внимательность и скорость."
+
+#, elixir-autogen, elixir-format
+msgid "Alone, find all numbers as fast as you can."
+msgstr "В одиночку найди все числа как можно быстрее."
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "Рекорд"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "Лучшие результаты"
+
+#, elixir-autogen, elixir-format
+msgid "Board"
+msgstr "Поле"
+
+#, elixir-autogen, elixir-format
+msgid "Change settings"
+msgstr "Изменить настройки"
+
+#, elixir-autogen, elixir-format
+msgid "Choose the settings of the next game."
+msgstr "Выбери настройки следующей игры."
+
+#, elixir-autogen, elixir-format
+msgid "Classic"
+msgstr "Классическое"
+
+#, elixir-autogen, elixir-format
+msgid "Classic board"
+msgstr "Классическое поле"
+
+#, elixir-autogen, elixir-format
+msgid "Click the numbers in order. The first click gets the point."
+msgstr "Нажимай на числа по порядку. Очко получает тот, кто нажал первым."
+
+#, elixir-autogen, elixir-format
+msgid "Click the numbers in order: 1, 2, 3 and so on."
+msgstr "Нажимай на числа по порядку: 1, 2, 3 и так далее."
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "Скопировано!"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "Копировать ссылку"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "Не удалось войти в игру: {reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Done!"
+msgstr "Готово!"
+
+#, elixir-autogen, elixir-format
+msgid "Easy"
+msgstr "Лёгкий"
+
+#, elixir-autogen, elixir-format
+msgid "In the easy mode, the found numbers disappear. In the normal mode, they stay on the board."
+msgstr "В лёгком режиме найденные числа исчезают. В обычном режиме они остаются на поле."
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "Ничья!"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "Входим в игру…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "Лобби"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "Меню"
+
+#, elixir-autogen, elixir-format
+msgid "Mode"
+msgstr "Режим"
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "Новая игра"
+
+#, elixir-autogen, elixir-format
+msgid "Nimble Mosaic"
+msgstr "Nimble Mosaic"
+
+#, elixir-autogen, elixir-format
+msgid "Nimble Mosaic: Find the Numbers 1–90 in Order"
+msgstr "Nimble Mosaic: игра «Найди цифры от 1 до 90» онлайн"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "Игр пока нет."
+
+#, elixir-autogen, elixir-format
+msgid "Normal"
+msgstr "Обычный"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Или сыграй в"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Или попробуй"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "Сыграть ещё"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "Игроки"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "Закрытая"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "Открытая"
+
+#, elixir-autogen, elixir-format
+msgid "Random"
+msgstr "Случайное"
+
+#, elixir-autogen, elixir-format
+msgid "Random board"
+msgstr "Случайное поле"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "Начать заново"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The race starts when all of them are in."
+msgstr "Отправь ссылку другим игрокам. Гонка начнётся, когда все войдут."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Войди"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "Поддержи автора"
+
+#, elixir-autogen, elixir-format
+msgid "The board has the numbers from 1 to 90 in a random order."
+msgstr "На поле — числа от 1 до 90 в случайном порядке."
+
+#, elixir-autogen, elixir-format
+msgid "The board is always the same."
+msgstr "Поле всегда одно и то же."
+
+#, elixir-autogen, elixir-format
+msgid "The board is new for each game."
+msgstr "В каждой игре новое поле."
+
+#, elixir-autogen, elixir-format
+msgid "The classic board always has the same shapes. The random board has new shapes for each race."
+msgstr "На классическом поле фигуры всегда одни и те же. На случайном поле в каждой гонке новые фигуры."
+
+#, elixir-autogen, elixir-format
+msgid "The found numbers disappear."
+msgstr "Найденные числа исчезают."
+
+#, elixir-autogen, elixir-format
+msgid "The found numbers stay on the board."
+msgstr "Найденные числа остаются на поле."
+
+#, elixir-autogen, elixir-format
+msgid "The race starts after a countdown, when all players are in."
+msgstr "Гонка начинается после обратного отсчёта, когда все войдут."
+
+#, elixir-autogen, elixir-format
+msgid "The race starts when all players are in."
+msgstr "Гонка начнётся, когда все войдут."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player changes the settings…"
+msgstr "{color} меняет настройки…"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "Побеждает {color}!"
+
+#, elixir-autogen, elixir-format
+msgid "Time {time}"
+msgstr "Время {time}"
+
+#, elixir-autogen, elixir-format
+msgid "Train your focus and speed: find the numbers 1 to 90 in order, solo or in a race with up to 3 friends. Free, in your browser."
+msgstr "Найди цифры от 1 до 90 по порядку: бесплатная онлайн-игра на внимательность и скорость. Играй соло или наперегонки с друзьями (до 3), прямо в браузере."
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "Выключить звук"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "Включить звук"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "Доступ"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "Ждём игроков"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "Зрители: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "With other players, all players look for the same next number. The first player to click it gets the point. The player with the most points wins."
+msgstr "С другими игроками все ищут одно и то же следующее число. Кто первым нажмёт на него, получает очко. Побеждает тот, у кого больше очков."
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "Ты наблюдаешь за этой игрой."
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "Победа!"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "Твои результаты"
+
+#, elixir-autogen, elixir-format
+msgid "looking for"
+msgstr "ищи"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "время"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "и попади в список"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name} (ты)"
+
+#, elixir-autogen, elixir-format
+msgid "{name} changes the settings…"
+msgstr "{name} меняет настройки…"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "Побеждает {name}!"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "Игроков в игре: {players} из {needed}"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in} и сохраняй свои результаты."

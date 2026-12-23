@@ -8,6 +8,7 @@
   guest_name={@guest_name}
   guest_public_id={@guest_public_id}
   guest_unread_notifications={@guest_unread_notifications}
+  languages={@languages}
 >
   <%!--
     Wider than the app container, so that the columns have room. One column
@@ -22,30 +23,35 @@
   --%>
   <div
     id="nimble-mosaic-index"
-    class="relative left-1/2 grid w-[min(96vw,51rem)] -translate-x-1/2 gap-6 pt-4 pb-12 lg:w-[calc(100vw-4rem)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12 lg:pt-6 lg:pb-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)] xl:grid-rows-[auto_1fr]"
+    class="relative start-1/2 grid w-[min(96vw,51rem)] -translate-x-1/2 rtl:translate-x-1/2 gap-6 pt-4 pb-12 lg:w-[calc(100vw-4rem)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12 lg:pt-6 lg:pb-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)] xl:grid-rows-[auto_1fr]"
   >
     <div class="mx-auto w-full max-w-md space-y-2 text-center lg:col-start-1 lg:row-start-1 xl:col-start-2 lg:max-w-none">
       <div class="flex items-center justify-center gap-3">
         <div class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-octo-indigo/10 shadow-inner">
           <OctomoctoWeb.GameIcons.game_icon game="nimble-mosaic" class="size-9" />
         </div>
-        <h1 class="text-3xl font-semibold tracking-tight">Nimble Mosaic</h1>
+        <h1 class="text-3xl font-semibold tracking-tight">
+          {dgettext("nimble-mosaic", "Nimble Mosaic")}
+        </h1>
       </div>
       <p class="text-base-content/70">
         <%= if @match do %>
-          Choose the settings of the next game.
+          {dgettext("nimble-mosaic", "Choose the settings of the next game.")}
         <% else %>
-          A mosaic of 90 shapes for focus and speed: find the numbers in order.
+          {dgettext(
+            "nimble-mosaic",
+            "A mosaic of 90 shapes for focus and speed: find the numbers in order."
+          )}
         <% end %>
       </p>
       <.how_to_play />
       <div :if={!@match} class="pt-2">
         <.mode_tabs
           tab={if(@live_action == :lobby, do: :lobby, else: :free)}
-          free_path={~p"/nimble-mosaic?#{query(@settings, [])}"}
-          free_label="New game"
-          lobby_path={~p"/nimble-mosaic/lobby"}
-          lobby_label="Lobby"
+          free_path={settings_path(@locale, @settings, [])}
+          free_label={dgettext("nimble-mosaic", "New game")}
+          lobby_path={Locale.path(@locale, ~p"/nimble-mosaic/lobby")}
+          lobby_label={dgettext("nimble-mosaic", "Lobby")}
           lobby_count={Enum.count(@lobby_games, &(&1.status == :open))}
         />
       </div>
@@ -61,8 +67,8 @@
         games={@lobby_games}
         watchers={@watchers}
         matches={&same_settings?(&1, @settings)}
-        path={&~p"/nimble-mosaic/#{&1.id}"}
-        new_game_path={~p"/nimble-mosaic?#{query(@settings, [])}"}
+        path={&Locale.path(@locale, ~p"/nimble-mosaic/#{&1.id}")}
+        new_game_path={settings_path(@locale, @settings, [])}
       >
         <:icon>
           <.lobby_icon />
@@ -81,60 +87,69 @@
           players={@match.state.players}
           ties={@match.state.ties}
           me={@match.player_id}
-          back={~p"/nimble-mosaic/#{@match.id}"}
+          back={Locale.path(@locale, ~p"/nimble-mosaic/#{@match.id}")}
         />
         <.setting
           :if={!@match}
           id="setting-players"
-          label="Players"
+          label={dgettext("nimble-mosaic", "Players")}
           icon="hero-users"
-          hint={if(@settings.players > 1, do: "The race starts when all players are in.")}
+          hint={
+            if(@settings.players > 1,
+              do: dgettext("nimble-mosaic", "The race starts when all players are in.")
+            )
+          }
         >
           <.option
             :for={n <- 1..4}
             id={"players-#{n}"}
             selected={@settings.players == n}
-            patch={~p"/nimble-mosaic?#{query(@settings, players: n)}"}
+            patch={settings_path(@locale, @settings, players: n)}
           >
             {n}
           </.option>
         </.setting>
         <.setting
           id="setting-board"
-          label="Board"
+          label={dgettext("nimble-mosaic", "Board")}
           icon="hero-squares-2x2"
           hint={
             if(@settings.board == "classic",
-              do: "The board is always the same.",
-              else: "The board is new for each game."
+              do: dgettext("nimble-mosaic", "The board is always the same."),
+              else: dgettext("nimble-mosaic", "The board is new for each game.")
             )
           }
         >
           <.option
-            :for={{value, label} <- [{"classic", "Classic"}, {"random", "Random"}]}
+            :for={
+              {value, label} <- [
+                {"classic", dgettext("nimble-mosaic", "Classic")},
+                {"random", dgettext("nimble-mosaic", "Random")}
+              ]
+            }
             id={"board-#{value}"}
             selected={@settings.board == value}
-            patch={~p"/nimble-mosaic?#{query(@settings, board: value)}"}
+            patch={settings_path(@locale, @settings, board: value)}
           >
             {label}
           </.option>
         </.setting>
         <.setting
           id="setting-mode"
-          label="Mode"
+          label={dgettext("nimble-mosaic", "Mode")}
           icon="hero-adjustments-horizontal"
           hint={
             if(@settings.mode == "easy",
-              do: "The found numbers disappear.",
-              else: "The found numbers stay on the board."
+              do: dgettext("nimble-mosaic", "The found numbers disappear."),
+              else: dgettext("nimble-mosaic", "The found numbers stay on the board.")
             )
           }
         >
           <.option
-            :for={{value, label} <- [{"easy", "Easy"}, {"normal", "Normal"}]}
+            :for={{value, label} <- [{"easy", mode_name(:easy)}, {"normal", mode_name(:normal)}]}
             id={"mode-#{value}"}
             selected={@settings.mode == value}
-            patch={~p"/nimble-mosaic?#{query(@settings, mode: value)}"}
+            patch={settings_path(@locale, @settings, mode: value)}
           >
             {label}
           </.option>
@@ -142,20 +157,20 @@
         <.setting
           :if={!@match}
           id="setting-visibility"
-          label="Visibility"
+          label={dgettext("nimble-mosaic", "Visibility")}
           icon="hero-eye"
           hint={visibility_hint(@settings)}
         >
           <.option
             :for={
               {value, public, label} <- [
-                {"public", true, "Public"},
-                {"private", false, "Private"}
+                {"public", true, dgettext("nimble-mosaic", "Public")},
+                {"private", false, dgettext("nimble-mosaic", "Private")}
               ]
             }
             id={"visibility-#{value}"}
             selected={@settings.public == public}
-            patch={~p"/nimble-mosaic?#{query(@settings, public: public)}"}
+            patch={settings_path(@locale, @settings, public: public)}
           >
             {label}
           </.option>
@@ -173,9 +188,9 @@
         id="your-results"
         icon="hero-user"
         icon_class="text-octo-indigo"
-        title="Your results"
+        title={dgettext("nimble-mosaic", "Your results")}
         empty={@user_results != nil and @user_results.latest == []}
-        empty_text="No games yet."
+        empty_text={dgettext("nimble-mosaic", "No games yet.")}
         sign_in={!@user_results && Locale.path(@locale, ~p"/signin")}
         preview_key={@results_preview && @results_preview.key}
       >
@@ -185,7 +200,7 @@
             class="flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-sm"
           >
             <.icon name="hero-trophy" class="size-3.5 text-amber-500" />
-            <span class="text-base-content/60">Best</span>
+            <span class="text-base-content/60">{dgettext("nimble-mosaic", "Best")}</span>
             <span class="font-semibold tabular-nums">
               {format_time(@user_results.best.elapsed_ms)}
             </span>
@@ -202,7 +217,7 @@
         <%= if @user_results do %>
           <.result_row :for={%{result: result, players: players} <- @user_results.latest}>
             <span :if={@settings.players == 1} class="flex-1 font-medium">
-              {Calendar.strftime(result.inserted_at, "%b %-d")}
+              {Locale.short_date(result.inserted_at)}
             </span>
             <span :if={@settings.players > 1} class="min-w-0 flex-1 font-medium">
               <.player_list players={players} scores />
@@ -223,7 +238,7 @@
         id="best-results"
         icon="hero-trophy"
         icon_class="text-amber-500"
-        title="Best results"
+        title={dgettext("nimble-mosaic", "Best results")}
         empty={@best_results == []}
         empty_text={OctomoctoWeb.BestResults.empty_text(@best_following)}
       >
@@ -237,13 +252,13 @@
               href={Locale.path(@locale, ~p"/signin")}
               class="font-medium text-octo-indigo transition hover:text-octo-indigo/80 hover:underline"
             >
-              Sign in
+              {dgettext("nimble-mosaic", "Sign in")}
             </.link>
-            to get listed
+            {dgettext("nimble-mosaic", "to get listed")}
           </span>
         </:aside>
         <.result_row :for={{result, place} <- Enum.with_index(@best_results, 1)}>
-          <span class="w-4 shrink-0 text-right tabular-nums text-base-content/40">{place}</span>
+          <span class="w-4 shrink-0 text-end tabular-nums text-base-content/40">{place}</span>
           <span class="min-w-0 flex-1 truncate font-medium"><.player_link player={result.user}>{player_name(
             result.user
           )}</.player_link></span>

@@ -9,10 +9,13 @@
     id="nimble-mosaic-main"
     data-game-id={@id}
     data-user-token={@user_token}
+    data-index-url={@index_path}
     data-settings-url={@settings_path}
     data-change-settings-url={@change_settings_path}
     data-next-game={@next_game.id}
-    data-next-games={OctomoctoWeb.NextGame.games_json()}
+    data-next-games={OctomoctoWeb.NextGame.games_json(@locale)}
+    data-donate-url={Locale.path(@locale, ~p"/donate")}
+    data-texts={Jason.encode!(elm_texts())}
   >
   </div>
 </Layouts.app>

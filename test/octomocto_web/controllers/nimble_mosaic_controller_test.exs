@@ -13,6 +13,21 @@ defmodule OctomoctoWeb.NimbleMosaicControllerTest do
              1
   end
 
+  test "GET /de/nimble-mosaic/:id gives German texts and German links to the game", %{conn: conn} do
+    id = NimbleMosaic.create_game(:random, :easy, 2, false)
+
+    document =
+      conn |> get(~p"/de/nimble-mosaic/#{id}") |> html_response(200) |> LazyHTML.from_document()
+
+    node = LazyHTML.query(document, "#nimble-mosaic-main")
+
+    assert [texts] = LazyHTML.attribute(node, "data-texts")
+    assert Jason.decode!(texts)["It's a tie!"] == "Unentschieden!"
+
+    assert LazyHTML.attribute(node, "data-change-settings-url") ==
+             [~p"/de/nimble-mosaic?match=#{id}"]
+  end
+
   test "GET /nimble-mosaic/:id goes back to /nimble-mosaic for an unknown game", %{conn: conn} do
     conn = get(conn, ~p"/nimble-mosaic/unknown")
 

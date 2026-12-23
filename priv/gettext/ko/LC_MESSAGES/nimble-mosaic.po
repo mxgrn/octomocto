@@ -1,0 +1,284 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "A mosaic of 90 shapes for focus and speed: find the numbers in order."
+msgstr "집중력과 순발력을 키우는 숫자 찾기 게임이에요. 90개의 조각으로 된 모자이크에서 숫자를 순서대로 찾으세요."
+
+#, elixir-autogen, elixir-format
+msgid "Alone, find all numbers as fast as you can."
+msgstr "혼자 할 때는 최대한 빨리 모든 숫자를 찾으세요."
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "최고"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "최고 기록"
+
+#, elixir-autogen, elixir-format
+msgid "Board"
+msgstr "판"
+
+#, elixir-autogen, elixir-format
+msgid "Change settings"
+msgstr "설정 변경"
+
+#, elixir-autogen, elixir-format
+msgid "Choose the settings of the next game."
+msgstr "다음 게임의 설정을 선택하세요."
+
+#, elixir-autogen, elixir-format
+msgid "Classic"
+msgstr "클래식"
+
+#, elixir-autogen, elixir-format
+msgid "Classic board"
+msgstr "클래식 판"
+
+#, elixir-autogen, elixir-format
+msgid "Click the numbers in order. The first click gets the point."
+msgstr "숫자를 순서대로 누르세요. 먼저 누른 사람이 점수를 얻어요."
+
+#, elixir-autogen, elixir-format
+msgid "Click the numbers in order: 1, 2, 3 and so on."
+msgstr "숫자를 순서대로 누르세요. 1, 2, 3, 이렇게 계속해요."
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "복사했어요!"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "링크 복사"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "게임에 참여하지 못했어요: {reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Done!"
+msgstr "완료!"
+
+#, elixir-autogen, elixir-format
+msgid "Easy"
+msgstr "쉬움"
+
+#, elixir-autogen, elixir-format
+msgid "In the easy mode, the found numbers disappear. In the normal mode, they stay on the board."
+msgstr "쉬움 모드에서는 찾은 숫자가 사라져요. 보통 모드에서는 판에 그대로 남아요."
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "무승부!"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "게임에 참여하는 중…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "로비"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "메뉴"
+
+#, elixir-autogen, elixir-format
+msgid "Mode"
+msgstr "모드"
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "새 게임"
+
+#, elixir-autogen, elixir-format
+msgid "Nimble Mosaic"
+msgstr "Nimble Mosaic"
+
+#, elixir-autogen, elixir-format
+msgid "Nimble Mosaic: Find the Numbers 1–90 in Order"
+msgstr "Nimble Mosaic: 숫자 찾기 게임 · 1 to 50처럼 순서대로 누르기"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "아직 게임이 없어요."
+
+#, elixir-autogen, elixir-format
+msgid "Normal"
+msgstr "보통"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "다음은 이 게임 어때요?"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "이것도 해 보세요"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "다시 하기"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "플레이어"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "비공개"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "공개"
+
+#, elixir-autogen, elixir-format
+msgid "Random"
+msgstr "랜덤"
+
+#, elixir-autogen, elixir-format
+msgid "Random board"
+msgstr "랜덤 판"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "게임 다시 시작"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The race starts when all of them are in."
+msgstr "다른 플레이어에게 링크를 보내세요. 모두 들어오면 경주가 시작돼요."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "로그인"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "개발자 후원하기"
+
+#, elixir-autogen, elixir-format
+msgid "The board has the numbers from 1 to 90 in a random order."
+msgstr "판에는 1부터 90까지의 숫자가 무작위로 놓여 있어요."
+
+#, elixir-autogen, elixir-format
+msgid "The board is always the same."
+msgstr "판이 항상 같아요."
+
+#, elixir-autogen, elixir-format
+msgid "The board is new for each game."
+msgstr "게임마다 판이 새로 바뀌어요."
+
+#, elixir-autogen, elixir-format
+msgid "The classic board always has the same shapes. The random board has new shapes for each race."
+msgstr "클래식 판은 조각 모양이 항상 같아요. 랜덤 판은 경주마다 조각 모양이 새로 바뀌어요."
+
+#, elixir-autogen, elixir-format
+msgid "The found numbers disappear."
+msgstr "찾은 숫자가 사라져요."
+
+#, elixir-autogen, elixir-format
+msgid "The found numbers stay on the board."
+msgstr "찾은 숫자가 판에 그대로 남아요."
+
+#, elixir-autogen, elixir-format
+msgid "The race starts after a countdown, when all players are in."
+msgstr "모든 플레이어가 들어오면 카운트다운 후에 경주가 시작돼요."
+
+#, elixir-autogen, elixir-format
+msgid "The race starts when all players are in."
+msgstr "모든 플레이어가 들어오면 경주가 시작돼요."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player changes the settings…"
+msgstr "{color} 플레이어가 설정을 변경하는 중…"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "{color} 플레이어 승리!"
+
+#, elixir-autogen, elixir-format
+msgid "Time {time}"
+msgstr "시간 {time}"
+
+#, elixir-autogen, elixir-format
+msgid "Train your focus and speed: find the numbers 1 to 90 in order, solo or in a race with up to 3 friends. Free, in your browser."
+msgstr "1 to 50처럼 숫자를 순서대로 누르는 숫자 찾기 게임이에요. 1부터 90까지 혼자 찾거나 최대 3명의 친구와 겨루며 집중력과 순발력을 키워 보세요. 브라우저에서 무료."
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "소리 끄기"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "소리 켜기"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "공개 범위"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "플레이어를 기다리는 중"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "관전자: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "With other players, all players look for the same next number. The first player to click it gets the point. The player with the most points wins."
+msgstr "다른 플레이어와 할 때는 모두 같은 다음 숫자를 찾아요. 먼저 누른 플레이어가 점수를 얻어요. 점수가 가장 높은 사람이 이겨요."
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "이 게임을 관전하고 있어요."
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "승리!"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "내 기록"
+
+#, elixir-autogen, elixir-format
+msgid "looking for"
+msgstr "찾을 숫자"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "시간"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "하고 순위에 올라 보세요"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name} (나)"
+
+#, elixir-autogen, elixir-format
+msgid "{name} changes the settings…"
+msgstr "{name}: 설정을 변경하는 중…"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "{name} 승리!"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "참여 인원: {players}/{needed}명"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in}하고 점수를 저장하세요."

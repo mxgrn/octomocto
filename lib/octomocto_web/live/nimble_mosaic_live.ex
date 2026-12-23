@@ -18,18 +18,21 @@ defmodule OctomoctoWeb.NimbleMosaicLive do
 
     {:ok,
      socket
-     |> assign([canonical_url: url(~p"/nimble-mosaic"), rules: rules(), match: match] ++ seo())
+     |> assign([rules: rules(), match: match] ++ seo())
      |> assign_lobby(Lobby.entries(Game, Store))
      |> assign(watchers: Lobby.watchers(Game))
-     |> assign_lobby_title("Nimble Mosaic")}
+     |> assign_lobby_title(dgettext("nimble-mosaic", "Nimble Mosaic"))}
   end
 
   @doc "The title and the description of the Nimble Mosaic pages, for search engines."
   def seo do
     [
-      page_title: "Nimble Mosaic: Find the Numbers 1–90 in Order",
+      page_title: dgettext("nimble-mosaic", "Nimble Mosaic: Find the Numbers 1–90 in Order"),
       page_description:
-        "Train your focus and speed: find the numbers 1 to 90 in order, solo or in a race with up to 3 friends. Free, in your browser."
+        dgettext(
+          "nimble-mosaic",
+          "Train your focus and speed: find the numbers 1 to 90 in order, solo or in a race with up to 3 friends. Free, in your browser."
+        )
     ]
   end
 
@@ -37,8 +40,8 @@ defmodule OctomoctoWeb.NimbleMosaicLive do
   # that the user chose last.
   @settings_params ["board", "mode", "players", "visibility"]
 
-  def handle_params(params, _uri, socket) do
-    match = socket.assigns.match
+  def handle_params(params, uri, socket) do
+    %{match: match, locale: locale} = socket.assigns
 
     settings =
       socket |> settings_params(params, match) |> settings() |> Map.put(:match, match && match.id)
@@ -52,9 +55,26 @@ defmodule OctomoctoWeb.NimbleMosaicLive do
 
     filter = %{"type" => settings.board, "mode" => settings.mode, "players" => settings.players}
 
+    lobby? = socket.assigns.live_action == :lobby
+    canonical_url = OctomoctoWeb.Endpoint.url() <> Locale.path(locale, ~p"/nimble-mosaic")
+
     {:noreply,
      assign(socket,
        settings: settings,
+       # The lobby is a tab of the game page, so search engines get the game page
+       canonical_url: canonical_url,
+       alternate_urls:
+         Locale.alternate_urls(uri, canonical_url, "nimble-mosaic", ~p"/nimble-mosaic"),
+       # The other language keeps the settings of the New game tab
+       languages:
+         Locale.languages(
+           "nimble-mosaic",
+           locale,
+           if(lobby?,
+             do: ~p"/nimble-mosaic/lobby",
+             else: ~p"/nimble-mosaic?#{query(settings, [])}"
+           )
+         ),
        user_results: user_results(socket.assigns.current_scope, filter)
      )
      |> OctomoctoWeb.BestResults.assign_best(NimbleMosaic, filter)
@@ -103,19 +123,19 @@ defmodule OctomoctoWeb.NimbleMosaicLive do
   # The next field of the match, in the same game
   def handle_event("new_game", _params, %{assigns: %{match: %{player_id: id} = match}} = socket)
       when is_binary(id) do
-    settings = socket.assigns.settings
+    %{settings: settings, locale: locale} = socket.assigns
 
     MatchPage.start(Game, match, %{
       layout: if(settings.board == "random", do: :random, else: :classic),
       mode: if(settings.mode == "normal", do: :normal, else: :easy)
     })
 
-    {:noreply, redirect(socket, to: ~p"/nimble-mosaic/#{match.id}")}
+    {:noreply, redirect(socket, to: Locale.path(locale, ~p"/nimble-mosaic/#{match.id}"))}
   end
 
   def handle_event("new_game", _params, socket) do
     id = create_game(socket.assigns.settings)
-    {:noreply, redirect(socket, to: ~p"/nimble-mosaic/#{id}")}
+    {:noreply, redirect(socket, to: Locale.path(socket.assigns.locale, ~p"/nimble-mosaic/#{id}"))}
   end
 
   defp create_game(%{board: board, mode: mode, players: players, public: public}, creator \\ true) do
@@ -153,13 +173,22 @@ defmodule OctomoctoWeb.NimbleMosaicLive do
 
   defp rules do
     [
-      "The board has the numbers from 1 to 90 in a random order.",
-      "Click the numbers in order: 1, 2, 3 and so on.",
-      "With other players, all players look for the same next number. The first player to click it gets the point. The player with the most points wins.",
-      "Alone, find all numbers as fast as you can.",
-      "The race starts after a countdown, when all players are in.",
-      "In the easy mode, the found numbers disappear. In the normal mode, they stay on the board.",
-      "The classic board always has the same shapes. The random board has new shapes for each race."
+      dgettext("nimble-mosaic", "The board has the numbers from 1 to 90 in a random order."),
+      dgettext("nimble-mosaic", "Click the numbers in order: 1, 2, 3 and so on."),
+      dgettext(
+        "nimble-mosaic",
+        "With other players, all players look for the same next number. The first player to click it gets the point. The player with the most points wins."
+      ),
+      dgettext("nimble-mosaic", "Alone, find all numbers as fast as you can."),
+      dgettext("nimble-mosaic", "The race starts after a countdown, when all players are in."),
+      dgettext(
+        "nimble-mosaic",
+        "In the easy mode, the found numbers disappear. In the normal mode, they stay on the board."
+      ),
+      dgettext(
+        "nimble-mosaic",
+        "The classic board always has the same shapes. The random board has new shapes for each race."
+      )
     ]
   end
 
@@ -172,8 +201,8 @@ defmodule OctomoctoWeb.NimbleMosaicLive do
     """
   end
 
-  @doc "The path of this page with the settings of the game in the given state."
-  def settings_path(state) do
+  @doc "The path of this page in the language with the settings of the game in the given state."
+  def settings_path(locale, state) do
     settings = %{
       board: Atom.to_string(state.layout),
       mode: Atom.to_string(state.mode),
@@ -182,11 +211,20 @@ defmodule OctomoctoWeb.NimbleMosaicLive do
       match: nil
     }
 
-    ~p"/nimble-mosaic?#{query(settings, [])}"
+    settings_path(locale, settings, [])
   end
 
-  @doc "The path of the Change settings button of the game, see `OctomoctoWeb.MatchPage.path/2`."
-  def match_path(state), do: MatchPage.path(~p"/nimble-mosaic", state)
+  # The path of this page in the language for the settings, with some of them changed
+  defp settings_path(locale, settings, changes) do
+    Locale.path(locale, ~p"/nimble-mosaic?#{query(settings, changes)}")
+  end
+
+  @doc """
+  The path of the Change settings button of the game in the language, see
+  `OctomoctoWeb.MatchPage.path/2`.
+  """
+  def match_path(locale, state),
+    do: MatchPage.path(Locale.path(locale, ~p"/nimble-mosaic"), state)
 
   # The query of the page for the settings, with some of them changed
   defp query(settings, changes) do
@@ -207,8 +245,14 @@ defmodule OctomoctoWeb.NimbleMosaicLive do
 
   @doc "The settings of a game in the list of public games."
   def game_summary(%{settings: settings}) do
-    board = if settings.layout == :classic, do: "Classic", else: "Random"
-    mode = if settings.mode == :normal, do: "Normal", else: "Easy"
-    "#{board} board · #{mode}"
+    board =
+      if settings.layout == :classic,
+        do: dgettext("nimble-mosaic", "Classic board"),
+        else: dgettext("nimble-mosaic", "Random board")
+
+    "#{board} · #{mode_name(settings.mode)}"
   end
+
+  defp mode_name(:easy), do: dgettext("nimble-mosaic", "Easy")
+  defp mode_name(:normal), do: dgettext("nimble-mosaic", "Normal")
 end
