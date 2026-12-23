@@ -1,0 +1,260 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "A correct digit stays and gets your color. A wrong digit shakes and changes nothing."
+msgstr "正しい数字は自分の色になって残る。間違った数字は揺れるだけで、何も変わらない。"
+
+#, elixir-autogen, elixir-format
+msgid "All players fill the same grid. The first player who puts the correct digit in a cell gets the point."
+msgstr "全員で同じ盤面を埋める。マスに正しい数字を最初に入れた人に1点。"
+
+#, elixir-autogen, elixir-format
+msgid "All players race on the same grid. The game starts when all players are in."
+msgstr "全員が同じ盤面で競争する。全員がそろったらゲーム開始。"
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "ベスト"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "ベスト記録"
+
+#, elixir-autogen, elixir-format
+msgid "Change settings"
+msgstr "設定を変える"
+
+#, elixir-autogen, elixir-format
+msgid "Choose the settings of the next game."
+msgstr "次のゲームの設定を選ぼう。"
+
+#, elixir-autogen, elixir-format
+msgid "Click a cell, then click a digit below the grid. You can also type the digit, and move with the arrow keys."
+msgstr "マスをクリックしてから、盤面の下の数字をクリックしよう。数字はキーボードでも入力でき、矢印キーで移動できる。"
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "コピーした！"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "リンクをコピー"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "ゲームに参加できなかった：{reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Difficulty"
+msgstr "難易度"
+
+#, elixir-autogen, elixir-format
+msgid "Each row, each column and each box must have each digit one time."
+msgstr "どの行、どの列、どのブロックにも、それぞれの数字が1回ずつ入る。"
+
+#, elixir-autogen, elixir-format
+msgid "Easy"
+msgstr "初級"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "上級"
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "引き分け！"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "ゲームに参加中…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "ロビー"
+
+#, elixir-autogen, elixir-format
+msgid "Medium"
+msgstr "中級"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "メニュー"
+
+#, elixir-autogen, elixir-format
+msgid "Multiplayer Sudoku Online: Race Your Friends"
+msgstr "ナンプレ（数独）オンライン対戦：友達と無料で遊べるゲーム"
+
+#, elixir-autogen, elixir-format
+msgid "Multiplayer sudoku: all players fill the same grid."
+msgstr "ナンプレ（数独）のオンライン対戦。全員で同じ盤面を埋めよう。"
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "新しいゲーム"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "まだゲームはない。"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "次はこれで遊ぼう"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "これも遊んでみよう"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "もう一度遊ぶ"
+
+#, elixir-autogen, elixir-format
+msgid "Play sudoku online alone or with up to 3 friends on the same grid. The first to put the correct digit in a cell gets the point. Free, no sign-up."
+msgstr "無料で遊べるナンプレ（数独）のオンライン対戦ゲーム。最大3人の友達と同じ盤面を埋めて、正しい数字を最初に入れた人がポイントをゲット。ひとりでもOK、登録不要。"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "プレイヤー"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "非公開"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "公開"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "やり直す"
+
+#, elixir-autogen, elixir-format
+msgid "Row {row}, column {column}, empty"
+msgstr "{row}行{column}列、空き"
+
+#, elixir-autogen, elixir-format
+msgid "Row {row}, column {column}, {digit}"
+msgstr "{row}行{column}列、{digit}"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The game starts when all of them are in."
+msgstr "ほかのプレイヤーにリンクを送ろう。全員がそろったらゲーム開始。"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "ログイン"
+
+#, elixir-autogen, elixir-format
+msgid "Solved!"
+msgstr "クリア！"
+
+#, elixir-autogen, elixir-format
+msgid "Sudoku Race"
+msgstr "Sudoku Race"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "作者を応援しよう"
+
+#, elixir-autogen, elixir-format
+msgid "The game ends when all cells are full. Alone, solve the puzzle as fast as you can. With other players, fill the most cells."
+msgstr "すべてのマスが埋まったら終了。ひとりのときは、できるだけ速く解こう。ほかのプレイヤーと遊ぶときは、いちばん多くのマスを埋めよう。"
+
+#, elixir-autogen, elixir-format
+msgid "The grid has 9 rows, 9 columns and 9 boxes of 3 by 3 cells. Put a digit from 1 to 9 in each empty cell."
+msgstr "盤面は9行、9列と、3×3マスのブロック9個。空いているマスに1から9までの数字を入れよう。"
+
+#, elixir-autogen, elixir-format
+msgid "The puzzle starts with %{count} of 81 digits."
+msgstr "最初に81マス中%{count}マスの数字が入っている。"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player changes the settings…"
+msgstr "{color}のプレイヤーが設定を変更中…"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "{color}のプレイヤーの勝ち！"
+
+#, elixir-autogen, elixir-format
+msgid "Time {time}"
+msgstr "タイム {time}"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "音をオフにする"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "音をオンにする"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "公開設定"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "プレイヤー待ち"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "観戦者：{count}"
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "このゲームを観戦中です。"
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "勝ち！"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "自分の記録"
+
+#, elixir-autogen, elixir-format
+msgid "empty"
+msgstr "空きマス"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "タイム"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "してランキングに載ろう"
+
+#, elixir-autogen, elixir-format
+msgid "{difficulty}. Each row, column and box has each digit one time."
+msgstr "{difficulty}。どの行、列、ブロックにも、それぞれの数字が1回ずつ入る。"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name}（自分）"
+
+#, elixir-autogen, elixir-format
+msgid "{name} changes the settings…"
+msgstr "{name}が設定を変更中…"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "{name}の勝ち！"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "参加者：{players}/{needed}人"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in}して、スコアを残そう。"

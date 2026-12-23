@@ -23,7 +23,7 @@ defmodule OctomoctoWeb.LocaleRedirectTest do
   end
 
   test "keeps a page without a translation in English", %{conn: conn} do
-    conn = conn |> browser("pt-BR") |> get(~p"/sudoku")
+    conn = conn |> browser("pt-BR") |> get(~p"/overlap")
     assert html_response(conn, 200)
   end
 
@@ -49,7 +49,7 @@ defmodule OctomoctoWeb.LocaleRedirectTest do
       conn
       |> init_test_session(%{"locale" => "ru"})
       |> browser("pt-BR")
-      |> get(~p"/sudoku")
+      |> get(~p"/overlap")
 
     assert html_response(conn, 200)
   end
@@ -94,7 +94,7 @@ defmodule OctomoctoWeb.LocaleRedirectTest do
 
   test "redirects a live navigation to a page with a translation", %{conn: conn} do
     conn = conn |> init_test_session(%{"locale" => "pt"}) |> browser("en")
-    {:ok, view, _html} = live(conn, ~p"/sudoku")
+    {:ok, view, _html} = live(conn, ~p"/overlap")
 
     assert {:error, {:redirect, %{to: "/pt/memory"}}} = live_redirect(view, to: ~p"/memory")
   end

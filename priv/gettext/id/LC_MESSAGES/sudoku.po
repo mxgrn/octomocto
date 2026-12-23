@@ -1,0 +1,260 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "A correct digit stays and gets your color. A wrong digit shakes and changes nothing."
+msgstr "Angka yang benar tetap di papan dan memakai warnamu. Angka yang salah bergetar dan tidak mengubah apa pun."
+
+#, elixir-autogen, elixir-format
+msgid "All players fill the same grid. The first player who puts the correct digit in a cell gets the point."
+msgstr "Semua pemain mengisi papan yang sama. Pemain pertama yang menaruh angka yang benar di sebuah kotak mendapat poin."
+
+#, elixir-autogen, elixir-format
+msgid "All players race on the same grid. The game starts when all players are in."
+msgstr "Semua pemain beradu di papan yang sama. Game dimulai saat semua pemain sudah gabung."
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "Terbaik"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "Hasil terbaik"
+
+#, elixir-autogen, elixir-format
+msgid "Change settings"
+msgstr "Ubah pengaturan"
+
+#, elixir-autogen, elixir-format
+msgid "Choose the settings of the next game."
+msgstr "Pilih pengaturan game berikutnya."
+
+#, elixir-autogen, elixir-format
+msgid "Click a cell, then click a digit below the grid. You can also type the digit, and move with the arrow keys."
+msgstr "Klik sebuah kotak, lalu klik angka di bawah papan. Kamu juga bisa mengetik angkanya dan berpindah dengan tombol panah."
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "Tersalin!"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "Salin link"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "Tidak bisa gabung ke game: {reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Difficulty"
+msgstr "Tingkat kesulitan"
+
+#, elixir-autogen, elixir-format
+msgid "Each row, each column and each box must have each digit one time."
+msgstr "Setiap baris, setiap kolom, dan setiap blok harus berisi setiap angka satu kali."
+
+#, elixir-autogen, elixir-format
+msgid "Easy"
+msgstr "Mudah"
+
+#, elixir-autogen, elixir-format
+msgid "Hard"
+msgstr "Sulit"
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "Seri!"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "Gabung ke game…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "Lobi"
+
+#, elixir-autogen, elixir-format
+msgid "Medium"
+msgstr "Sedang"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "Menu"
+
+#, elixir-autogen, elixir-format
+msgid "Multiplayer Sudoku Online: Race Your Friends"
+msgstr "Sudoku online multiplayer: game sudoku mabar"
+
+#, elixir-autogen, elixir-format
+msgid "Multiplayer sudoku: all players fill the same grid."
+msgstr "Game sudoku multiplayer: semua pemain mengisi papan yang sama."
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "Game baru"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "Belum ada game."
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Atau main"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Atau coba"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "Main lagi"
+
+#, elixir-autogen, elixir-format
+msgid "Play sudoku online alone or with up to 3 friends on the same grid. The first to put the correct digit in a cell gets the point. Free, no sign-up."
+msgstr "Main sudoku online gratis, sendiri, berdua, atau mabar dengan sampai 3 teman di papan yang sama. Yang pertama menaruh angka yang benar dapat poin. Tanpa daftar."
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "Pemain"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "Privat"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "Publik"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "Ulangi game"
+
+#, elixir-autogen, elixir-format
+msgid "Row {row}, column {column}, empty"
+msgstr "Baris {row}, kolom {column}, kosong"
+
+#, elixir-autogen, elixir-format
+msgid "Row {row}, column {column}, {digit}"
+msgstr "Baris {row}, kolom {column}, {digit}"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The game starts when all of them are in."
+msgstr "Kirim link ke pemain lain. Game dimulai saat semuanya sudah gabung."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Masuk"
+
+#, elixir-autogen, elixir-format
+msgid "Solved!"
+msgstr "Selesai!"
+
+#, elixir-autogen, elixir-format
+msgid "Sudoku Race"
+msgstr "Sudoku Race"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "Dukung pembuatnya"
+
+#, elixir-autogen, elixir-format
+msgid "The game ends when all cells are full. Alone, solve the puzzle as fast as you can. With other players, fill the most cells."
+msgstr "Game selesai saat semua kotak terisi. Kalau sendiri, selesaikan sudoku secepat mungkin. Dengan pemain lain, isi kotak paling banyak."
+
+#, elixir-autogen, elixir-format
+msgid "The grid has 9 rows, 9 columns and 9 boxes of 3 by 3 cells. Put a digit from 1 to 9 in each empty cell."
+msgstr "Papan punya 9 baris, 9 kolom, dan 9 blok berisi 3 kali 3 kotak. Taruh angka 1 sampai 9 di setiap kotak kosong."
+
+#, elixir-autogen, elixir-format
+msgid "The puzzle starts with %{count} of 81 digits."
+msgstr "Sudoku dimulai dengan %{count} dari 81 angka."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player changes the settings…"
+msgstr "Pemain {color} sedang mengubah pengaturan…"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "Pemain {color} menang!"
+
+#, elixir-autogen, elixir-format
+msgid "Time {time}"
+msgstr "Waktu {time}"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "Matikan suara"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "Nyalakan suara"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "Visibilitas"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "Menunggu pemain"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "Penonton: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "Kamu sedang menonton game ini."
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "Kamu menang!"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "Hasilmu"
+
+#, elixir-autogen, elixir-format
+msgid "empty"
+msgstr "kosong"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "waktu"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "untuk tampil di daftar"
+
+#, elixir-autogen, elixir-format
+msgid "{difficulty}. Each row, column and box has each digit one time."
+msgstr "{difficulty}. Setiap baris, kolom, dan blok berisi setiap angka satu kali."
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name} (kamu)"
+
+#, elixir-autogen, elixir-format
+msgid "{name} changes the settings…"
+msgstr "{name} sedang mengubah pengaturan…"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "{name} menang!"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "{players} dari {needed} pemain sudah gabung"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in} untuk menyimpan skormu."

@@ -94,7 +94,7 @@ defmodule OctomoctoWeb.MemoryGameLiveTest do
       games = next_games(conn, "/pt/memory/#{create_game()}")
 
       assert %{"path" => "/pt/set", "live" => true} = games["set"]
-      assert %{"path" => "/sudoku", "live" => false} = games["sudoku"]
+      assert %{"path" => "/overlap", "live" => false} = games["overlap"]
     end
   end
 

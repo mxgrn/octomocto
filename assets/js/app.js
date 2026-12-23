@@ -806,7 +806,7 @@ if (sudokuNode) {
   try { muted = localStorage.getItem("sudoku-muted") === "true" } catch (_e) {}
 
   const nextPick = nextGame(sudokuNode.dataset)
-  const sudoku = window.Elm.Sudoku.init({node: sudokuNode, flags: {gameUrl: window.location.href, settingsUrl: sudokuNode.dataset.settingsUrl, changeSettingsUrl: sudokuNode.dataset.changeSettingsUrl || null, nextGame: nextPick.flags, guest: !sudokuNode.dataset.userToken, muted}})
+  const sudoku = window.Elm.Sudoku.init({node: sudokuNode, flags: {gameUrl: window.location.href, indexUrl: sudokuNode.dataset.indexUrl, settingsUrl: sudokuNode.dataset.settingsUrl, changeSettingsUrl: sudokuNode.dataset.changeSettingsUrl || null, nextGame: nextPick.flags, donateUrl: sudokuNode.dataset.donateUrl, guest: !sudokuNode.dataset.userToken, muted, texts: JSON.parse(sudokuNode.dataset.texts)}})
   const socket = new Socket("/socket", {params: {user_token: sudokuNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 

@@ -198,7 +198,7 @@ defmodule OctomoctoWeb.HomeLiveTest do
 
       assert has_element?(view, ~s(#game-memory[href="/pt/memory"]))
       assert has_element?(view, ~s(#game-set[href="/pt/set"]))
-      assert has_element?(view, ~s(#game-sudoku[href="/sudoku"]))
+      assert has_element?(view, ~s(#game-overlap[href="/overlap"]))
     end
 
     test "keeps the language in the tag filter", %{conn: conn} do

@@ -20,6 +20,7 @@ defmodule OctomoctoWeb.HreflangTest do
         "/whack",
         "/de/whack",
         "/nimble-mosaic",
+        "/sudoku",
         "/faq"
       ] do
     test "#{path} has the hreflang links", %{conn: conn} do
@@ -51,6 +52,8 @@ defmodule OctomoctoWeb.HreflangTest do
         "/whack/lobby",
         "/nimble-mosaic?players=2",
         "/nimble-mosaic/lobby",
+        "/sudoku?players=2",
+        "/sudoku/lobby",
         "/faq?utm_source=x"
       ] do
     test "#{path} has no hreflang links", %{conn: conn} do

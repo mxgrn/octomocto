@@ -22,7 +22,7 @@ defmodule OctomoctoWeb.SudokuLive do
   import OctomoctoWeb.GamePageComponents
 
   alias Octomocto.{Lobby, Sudoku}
-  alias OctomoctoWeb.{MatchPage, SavedSettings, SudokuChannel}
+  alias OctomoctoWeb.{Locale, MatchPage, SavedSettings, SudokuChannel}
   alias Octomocto.Sudoku.{Game, Puzzle, Store}
 
   def mount(params, _session, socket) do
@@ -32,18 +32,21 @@ defmodule OctomoctoWeb.SudokuLive do
 
     {:ok,
      socket
-     |> assign([canonical_url: url(~p"/sudoku"), rules: rules(), match: match] ++ seo())
+     |> assign([rules: rules(), match: match] ++ seo())
      |> assign_lobby(Lobby.entries(Game, Store))
      |> assign(watchers: Lobby.watchers(Game))
-     |> assign_lobby_title("Sudoku Race")}
+     |> assign_lobby_title(dgettext("sudoku", "Sudoku Race"))}
   end
 
   @doc "The title and the description of the sudoku pages, for search engines."
   def seo do
     [
-      page_title: "Multiplayer Sudoku Online: Race Your Friends",
+      page_title: dgettext("sudoku", "Multiplayer Sudoku Online: Race Your Friends"),
       page_description:
-        "Play sudoku online alone or with up to 3 friends on the same grid. The first to put the correct digit in a cell gets the point. Free, no sign-up."
+        dgettext(
+          "sudoku",
+          "Play sudoku online alone or with up to 3 friends on the same grid. The first to put the correct digit in a cell gets the point. Free, no sign-up."
+        )
     ]
   end
 
@@ -51,8 +54,8 @@ defmodule OctomoctoWeb.SudokuLive do
   # that the user chose last.
   @settings_params ["players", "difficulty", "visibility"]
 
-  def handle_params(params, _uri, socket) do
-    match = socket.assigns.match
+  def handle_params(params, uri, socket) do
+    %{match: match, locale: locale} = socket.assigns
 
     settings =
       socket |> settings_params(params, match) |> settings() |> Map.put(:match, match && match.id)
@@ -61,9 +64,22 @@ defmodule OctomoctoWeb.SudokuLive do
 
     filter = %{"difficulty" => settings.difficulty, "players" => settings.players}
 
+    lobby? = socket.assigns.live_action == :lobby
+    canonical_url = OctomoctoWeb.Endpoint.url() <> Locale.path(locale, ~p"/sudoku")
+
     {:noreply,
      assign(socket,
        settings: settings,
+       # The lobby is a tab of the game page, so search engines get the game page
+       canonical_url: canonical_url,
+       alternate_urls: Locale.alternate_urls(uri, canonical_url, "sudoku", ~p"/sudoku"),
+       # The other language keeps the settings of the New game tab
+       languages:
+         Locale.languages(
+           "sudoku",
+           locale,
+           if(lobby?, do: ~p"/sudoku/lobby", else: ~p"/sudoku?#{query(settings, [])}")
+         ),
        user_results: user_results(socket.assigns.current_scope, filter)
      )
      |> OctomoctoWeb.BestResults.assign_best(Sudoku, filter)
@@ -110,16 +126,16 @@ defmodule OctomoctoWeb.SudokuLive do
   # The next puzzle of the match, in the same game
   def handle_event("new_game", _params, %{assigns: %{match: %{player_id: id} = match}} = socket)
       when is_binary(id) do
-    settings = socket.assigns.settings
+    %{settings: settings, locale: locale} = socket.assigns
 
     MatchPage.start(Game, match, Map.take(settings, [:difficulty]))
 
-    {:noreply, redirect(socket, to: ~p"/sudoku/#{match.id}")}
+    {:noreply, redirect(socket, to: Locale.path(locale, ~p"/sudoku/#{match.id}"))}
   end
 
   def handle_event("new_game", _params, socket) do
     id = Sudoku.create_game(socket.assigns.settings)
-    {:noreply, redirect(socket, to: ~p"/sudoku/#{id}")}
+    {:noreply, redirect(socket, to: Locale.path(socket.assigns.locale, ~p"/sudoku/#{id}"))}
   end
 
   # One player, an easy puzzle and a public game, when the params do not
@@ -152,12 +168,27 @@ defmodule OctomoctoWeb.SudokuLive do
 
   defp rules do
     [
-      "The grid has 9 rows, 9 columns and 9 boxes of 3 by 3 cells. Put a digit from 1 to 9 in each empty cell.",
-      "Each row, each column and each box must have each digit one time.",
-      "Click a cell, then click a digit below the grid. You can also type the digit, and move with the arrow keys.",
-      "A correct digit stays and gets your color. A wrong digit shakes and changes nothing.",
-      "All players fill the same grid. The first player who puts the correct digit in a cell gets the point.",
-      "The game ends when all cells are full. Alone, solve the puzzle as fast as you can. With other players, fill the most cells."
+      dgettext(
+        "sudoku",
+        "The grid has 9 rows, 9 columns and 9 boxes of 3 by 3 cells. Put a digit from 1 to 9 in each empty cell."
+      ),
+      dgettext("sudoku", "Each row, each column and each box must have each digit one time."),
+      dgettext(
+        "sudoku",
+        "Click a cell, then click a digit below the grid. You can also type the digit, and move with the arrow keys."
+      ),
+      dgettext(
+        "sudoku",
+        "A correct digit stays and gets your color. A wrong digit shakes and changes nothing."
+      ),
+      dgettext(
+        "sudoku",
+        "All players fill the same grid. The first player who puts the correct digit in a cell gets the point."
+      ),
+      dgettext(
+        "sudoku",
+        "The game ends when all cells are full. Alone, solve the puzzle as fast as you can. With other players, fill the most cells."
+      )
     ]
   end
 
@@ -192,8 +223,8 @@ defmodule OctomoctoWeb.SudokuLive do
     """
   end
 
-  @doc "The path of this page with the settings of the game in the given state."
-  def settings_path(state) do
+  @doc "The path of this page in the language with the settings of the game in the given state."
+  def settings_path(locale, state) do
     settings = %{
       players: state.needed,
       difficulty: state.difficulty,
@@ -201,11 +232,19 @@ defmodule OctomoctoWeb.SudokuLive do
       match: nil
     }
 
-    ~p"/sudoku?#{query(settings, [])}"
+    settings_path(locale, settings, [])
   end
 
-  @doc "The path of the Change settings button of the game, see `OctomoctoWeb.MatchPage.path/2`."
-  def match_path(state), do: MatchPage.path(~p"/sudoku", state)
+  # The path of this page in the language for the settings, with some of them changed
+  defp settings_path(locale, settings, changes) do
+    Locale.path(locale, ~p"/sudoku?#{query(settings, changes)}")
+  end
+
+  @doc """
+  The path of the Change settings button of the game in the language, see
+  `OctomoctoWeb.MatchPage.path/2`.
+  """
+  def match_path(locale, state), do: MatchPage.path(Locale.path(locale, ~p"/sudoku"), state)
 
   # The query of the page for the settings, with some of them changed
   defp query(settings, changes) do
@@ -218,7 +257,9 @@ defmodule OctomoctoWeb.SudokuLive do
   end
 
   defp difficulty_hint(difficulty) do
-    "The puzzle starts with #{Puzzle.givens(difficulty)} of 81 digits."
+    dgettext("sudoku", "The puzzle starts with %{count} of 81 digits.",
+      count: Puzzle.givens(difficulty)
+    )
   end
 
   # True when the open game has the same settings as the new game
@@ -227,5 +268,9 @@ defmodule OctomoctoWeb.SudokuLive do
   end
 
   @doc "The settings of a game in the list of public games."
-  def game_summary(game), do: String.capitalize(game.settings.difficulty)
+  def game_summary(game), do: difficulty_name(game.settings.difficulty)
+
+  defp difficulty_name("easy"), do: dgettext("sudoku", "Easy")
+  defp difficulty_name("medium"), do: dgettext("sudoku", "Medium")
+  defp difficulty_name("hard"), do: dgettext("sudoku", "Hard")
 end

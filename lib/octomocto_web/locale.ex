@@ -58,20 +58,20 @@ defmodule OctomoctoWeb.Locale do
 
   # The games with translations, by language
   @games %{
-    "pt" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "de" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "ru" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "fr" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "uk" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "pl" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "it" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "es" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "ja" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "tr" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "ar" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "zh" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "id" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"],
-    "ko" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic"]
+    "pt" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "de" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "ru" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "fr" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "uk" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "pl" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "it" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "es" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "ja" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "tr" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "ar" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "zh" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "id" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"],
+    "ko" => ["memory", "echo", "set", "trains", "whack", "nimble-mosaic", "sudoku"]
   }
 
   def init(locale), do: locale
