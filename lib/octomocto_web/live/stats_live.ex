@@ -48,6 +48,7 @@ defmodule OctomoctoWeb.StatsLive do
        page_title: "#{days_count}-day stats",
        today?: today?,
        days_count: days_count,
+       last_day: last,
        all_days: days,
        today: if(today?, do: List.last(days), else: hd(Stats.games_per_day(1))),
        all_games: games_by_count(days)
@@ -71,7 +72,7 @@ defmodule OctomoctoWeb.StatsLive do
   # The stats of the games that are selected at the top of the page
   defp assign_selected(socket) do
     %{all_days: all_days, all_games: all_games, today: today, hidden: hidden} = socket.assigns
-    {count, last} = period(socket.assigns.today?, socket.assigns.days_count)
+    %{days_count: count, last_day: last} = socket.assigns
     games = Enum.reject(all_games, &MapSet.member?(hidden, &1.id))
     days = Enum.map(all_days, &Map.put(&1, :total, games_total(&1, games)))
 
@@ -201,6 +202,7 @@ defmodule OctomoctoWeb.StatsLive do
   attr :languages, :list, required: true, doc: "the languages, the most played first"
   attr :today?, :boolean, required: true, doc: "true when the page includes today"
   attr :days, :integer, required: true, doc: "the number of days of the page"
+  attr :last_day, Date, required: true, doc: "the date of the last day of the page"
 
   def languages_section(assigns) do
     most = assigns.languages |> Enum.map(& &1.count) |> Enum.max(fn -> 0 end)
@@ -232,6 +234,7 @@ defmodule OctomoctoWeb.StatsLive do
               <PlayerLive.sparkline
                 id={"stats-language-activity-#{item.language}"}
                 days={item.days}
+                last_day={@last_day}
               />
               <%!-- 5ch: the counts of the languages have up to five digits --%>
               <span class="min-w-[5ch] text-right font-semibold text-octo-navy tabular-nums dark:text-base-content">

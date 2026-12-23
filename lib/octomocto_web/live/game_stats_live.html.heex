@@ -91,7 +91,11 @@
                 <.registered_mark :if={player.user} id={"top-player-#{place}-registered"} />
               </span>
               <span class="flex shrink-0 items-center gap-3">
-                <PlayerLive.sparkline id={"top-player-activity-#{place}"} days={player.days} />
+                <PlayerLive.sparkline
+                  id={"top-player-activity-#{place}"}
+                  days={player.days}
+                  last_day={@last_day}
+                />
                 <span class="min-w-[4ch] text-right font-semibold text-octo-navy tabular-nums dark:text-base-content">
                   {player.count}
                 </span>
@@ -109,6 +113,11 @@
       </ol>
     </section>
 
-    <StatsLive.languages_section languages={@by_language} today?={@today?} days={@days} />
+    <StatsLive.languages_section
+      languages={@by_language}
+      today?={@today?}
+      days={@days}
+      last_day={@last_day}
+    />
   </div>
 </Layouts.app>

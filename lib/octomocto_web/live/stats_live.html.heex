@@ -112,7 +112,11 @@
                 {game.name}
               </.link>
               <span class="flex items-center gap-3">
-                <PlayerLive.sparkline id={"stats-activity-#{game.id}"} days={game.days} />
+                <PlayerLive.sparkline
+                  id={"stats-activity-#{game.id}"}
+                  days={game.days}
+                  last_day={@last_day}
+                />
                 <span class="min-w-[4ch] text-right font-semibold text-octo-navy tabular-nums dark:text-base-content">
                   {game.count}
                 </span>
@@ -139,6 +143,11 @@
       </ul>
     </section>
 
-    <.languages_section languages={@by_language} today?={@today?} days={@days_count} />
+    <.languages_section
+      languages={@by_language}
+      today?={@today?}
+      days={@days_count}
+      last_day={@last_day}
+    />
   </div>
 </Layouts.app>

@@ -31,6 +31,6 @@ defmodule OctomoctoWeb.LanguageStatsLive do
       end)
       |> Enum.sort_by(& &1.count, :desc)
 
-    {:noreply, assign(socket, today?: today?, days: days, games: games)}
+    {:noreply, assign(socket, today?: today?, days: days, last_day: last, games: games)}
   end
 end

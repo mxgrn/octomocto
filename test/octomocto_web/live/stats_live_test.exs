@@ -74,6 +74,21 @@ defmodule OctomoctoWeb.StatsLiveTest do
            )
   end
 
+  test "the small graphs end yesterday, or today when the page includes today", %{conn: conn} do
+    today = Date.utc_today()
+
+    {:ok, view, _html} = live(conn, ~p"/stats")
+
+    assert has_element?(
+             view,
+             "#stats-activity-memory[data-last-day='#{Date.add(today, -1)}']"
+           )
+
+    view |> element("#include-today") |> render_click()
+
+    assert has_element?(view, "#stats-activity-memory[data-last-day='#{today}']")
+  end
+
   test "counts the games of the 30 days before today", %{conn: conn} do
     user = user_fixture()
     NimbleMosaic.save_results("a", @settings, 1000, [%{user_id: user.id, score: 90}])

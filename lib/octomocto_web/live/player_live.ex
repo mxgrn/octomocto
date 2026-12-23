@@ -51,6 +51,7 @@ defmodule OctomoctoWeb.PlayerLive do
        public_id: profile.handle || profile.public_id,
        games: games,
        days: @days,
+       last_day: Date.utc_today(),
        total: profile.games |> Map.values() |> Enum.sum()
      )
      |> assign_follow()}
@@ -102,9 +103,14 @@ defmodule OctomoctoWeb.PlayerLive do
   Renders a small line graph of the games per day, oldest first. Each graph
   has its own scale: the top is the most games in one of its days. So the
   graph shows the trend, and the bar next to it shows the size.
+
+  A pointer on the graph shows a dot on the nearest day, and a label with
+  the date and the number of games. On a touch screen, a tap or a slide of
+  the finger does the same, and a tap outside the graph hides the label.
   """
   attr :id, :string, required: true
   attr :days, :list, required: true, doc: "the number of games in each day"
+  attr :last_day, Date, required: true, doc: "the date of the last of the `days`"
 
   def sparkline(assigns) do
     count = length(assigns.days)
@@ -113,7 +119,7 @@ defmodule OctomoctoWeb.PlayerLive do
     points =
       assigns.days
       |> Enum.with_index()
-      |> Enum.map(fn {n, i} ->
+      |> Enum.map_join(" ", fn {n, i} ->
         x = i * @width / max(count - 1, 1)
         # Keep the line inside the box, also at 0 and at the top
         y = @height - 1 - n / most * (@height - 2)
@@ -124,33 +130,114 @@ defmodule OctomoctoWeb.PlayerLive do
 
     assigns =
       assign(assigns,
-        line: "M" <> Enum.join(points, " L"),
-        area: "M0,#{@height} L" <> Enum.join(points, " L") <> " L#{@width},#{@height} Z",
+        line: points,
+        area: "0,#{@height} #{points} #{@width},#{@height}",
         label: "#{total} #{if total == 1, do: "game", else: "games"} in the last #{count} days",
         view_box: "0 0 #{@width} #{@height}"
       )
 
     ~H"""
-    <svg
+    <%!-- The `before:` makes the area for the pointer larger than the graph --%>
+    <span
       id={@id}
-      viewBox={@view_box}
-      preserveAspectRatio="none"
+      phx-hook=".Sparkline"
+      data-counts={Enum.join(@days, " ")}
+      data-last-day={@last_day}
       role="img"
       aria-label={@label}
-      class="h-6 w-20 shrink-0 overflow-visible text-octo-indigo sm:w-28 dark:text-octo-indigo-light"
+      class="relative block h-6 w-20 shrink-0 touch-pan-y text-octo-indigo select-none before:absolute before:-inset-x-1.5 before:-inset-y-2 sm:w-28 dark:text-octo-indigo-light"
     >
-      <title>{@label}</title>
-      <path d={@area} fill="currentColor" fill-opacity="0.12" />
-      <path
-        d={@line}
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linejoin="round"
-        stroke-linecap="round"
-        vector-effect="non-scaling-stroke"
-      />
-    </svg>
+      <svg
+        viewBox={@view_box}
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        class="size-full overflow-visible"
+      >
+        <polygon points={@area} fill="currentColor" fill-opacity="0.12" />
+        <polyline
+          points={@line}
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          vector-effect="non-scaling-stroke"
+        />
+      </svg>
+      <%!-- The hook puts this on a day, and writes the label --%>
+      <span
+        id={"#{@id}-day"}
+        phx-update="ignore"
+        hidden
+        aria-hidden="true"
+        class="pointer-events-none absolute z-20"
+      >
+        <span class="absolute size-2 -translate-1/2 rounded-full bg-current ring-2 ring-white dark:ring-base-100"></span>
+        <span
+          data-label
+          class="absolute bottom-3 -translate-x-1/2 rounded-lg bg-white px-2.5 py-1.5 text-xs leading-snug whitespace-nowrap text-base-content/80 shadow-md ring-1 ring-base-content/10 dark:bg-base-300"
+        ></span>
+      </span>
+    </span>
+    <script :type={Phoenix.LiveView.ColocatedHook} name=".Sparkline">
+      // The dates have no time zone, so they are read and shown in UTC
+      const dateFormat = new Intl.DateTimeFormat("en-US", {
+        weekday: "short", month: "short", day: "numeric", timeZone: "UTC"
+      })
+
+      export default {
+        mounted() {
+          this.day = this.el.querySelector("[phx-update=ignore]")
+          this.x = null
+
+          const show = e => this.show(e.clientX)
+          this.el.addEventListener("pointerdown", show)
+          this.el.addEventListener("pointermove", show)
+          // A finger that goes up also leaves: then the label stays
+          this.el.addEventListener("pointerleave", e => {
+            if (e.pointerType !== "touch") this.hide()
+          })
+          // The finger scrolls the page
+          this.el.addEventListener("pointercancel", () => this.hide())
+
+          this.onOutside = e => {
+            if (!this.el.contains(e.target)) this.hide()
+          }
+          document.addEventListener("pointerdown", this.onOutside)
+        },
+        // The counts can change below the pointer
+        updated() {
+          if (this.x !== null) this.show(this.x)
+        },
+        destroyed() {
+          document.removeEventListener("pointerdown", this.onOutside)
+        },
+        show(x) {
+          this.x = x
+          const counts = this.el.dataset.counts.split(" ")
+          const last = counts.length - 1
+          const box = this.el.getBoundingClientRect()
+          const place = Math.round((x - box.left) / box.width * last)
+          const i = Math.min(Math.max(place, 0), last)
+
+          const point = this.el.querySelector("polyline").points.getItem(i)
+          const { width, height } = this.el.querySelector("svg").viewBox.baseVal
+          this.day.style.left = `${point.x / width * 100}%`
+          this.day.style.top = `${point.y / height * 100}%`
+
+          const date = new Date(this.el.dataset.lastDay)
+          date.setUTCDate(date.getUTCDate() - (last - i))
+          const games = counts[i] === "1" ? "game" : "games"
+          this.day.querySelector("[data-label]").textContent =
+            `${dateFormat.format(date)}: ${counts[i]} ${games}`
+          this.day.hidden = false
+        },
+        hide() {
+          this.x = null
+          this.day.hidden = true
+        }
+      }
+    </script>
     """
   end
 

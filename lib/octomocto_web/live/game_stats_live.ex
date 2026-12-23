@@ -31,6 +31,7 @@ defmodule OctomoctoWeb.GameStatsLive do
      assign(socket,
        today?: today?,
        days: days,
+       last_day: last,
        players: Stats.top_players(socket.assigns.game.id, count, last),
        by_language: Stats.games_by_language(count, last, [socket.assigns.game.id])
      )}
