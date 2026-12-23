@@ -1,0 +1,269 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} point"
+msgid_plural "%{count} points"
+msgstr[0] "%{count}点"
+
+#, elixir-autogen, elixir-format
+msgid "A fast arcade game in your browser: your circle eats squares to stay alive but keeps away from red ones. Play alone or with up to 3 friends in one field. Free."
+msgstr "赤い四角を避けるアクションゲーム。自分の丸を動かし、四角を食べて生き残ろう。ブラウザですぐ遊べて、ひとりでも、最大3人の友達と同じフィールドでもプレイできるよ。"
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "ベスト"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "ベスト記録"
+
+#, elixir-autogen, elixir-format
+msgid "Best with a mouse or trackpad."
+msgstr "マウスかトラックパッドがおすすめ。"
+
+#, elixir-autogen, elixir-format
+msgid "But keep away from the red squares. One touch, and you are out."
+msgstr "でも赤い四角には近づかないで。1回でも触れたらアウト。"
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "コピーした！"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "リンクをコピー"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "ゲームに参加できなかった：{reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Eat the squares, but keep away from the red ones."
+msgstr "四角を食べて、でも赤い四角は避けよう。"
+
+#, elixir-autogen, elixir-format
+msgid "Game over"
+msgstr "ゲームオーバー"
+
+#, elixir-autogen, elixir-format
+msgid "Graze & Dodge"
+msgstr "Graze & Dodge"
+
+#, elixir-autogen, elixir-format
+msgid "Graze & Dodge: Eat the Squares, Avoid the Red Ones"
+msgstr "Graze & Dodge：避けるゲーム｜友達と遊べるブラウザゲーム"
+
+#, elixir-autogen, elixir-format
+msgid "Invisible!"
+msgstr "透明化！"
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "引き分け！"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "ゲームに参加中…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "ロビー"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "メニュー"
+
+#, elixir-autogen, elixir-format
+msgid "More and more red squares come, and they get faster."
+msgstr "赤い四角はどんどん増えて、どんどん速くなるよ。"
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "新しいゲーム"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "まだゲームはない。"
+
+#, elixir-autogen, elixir-format
+msgid "No perks"
+msgstr "アイテムなし"
+
+#, elixir-autogen, elixir-format
+msgid "Off"
+msgstr "オフ"
+
+#, elixir-autogen, elixir-format
+msgid "On"
+msgstr "オン"
+
+#, elixir-autogen, elixir-format
+msgid "Only the food squares and the red squares."
+msgstr "食べられる四角と赤い四角だけ。"
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "次はこれで遊ぼう"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "これも遊んでみよう"
+
+#, elixir-autogen, elixir-format
+msgid "Perks"
+msgstr "アイテム"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "もう一度遊ぶ"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "プレイヤー"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "非公開"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "公開"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "やり直す"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The game starts when all of them are in."
+msgstr "ほかのプレイヤーにリンクを送ろう。全員がそろったらゲーム開始。"
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "ログイン"
+
+#, elixir-autogen, elixir-format
+msgid "Sometimes a square with an eye comes: after you eat it, the red squares cannot touch you for 10 seconds."
+msgstr "目のマークがついた四角がときどき出てくるよ。食べると10秒間、赤い四角に触れてもアウトにならない。"
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "作者を応援しよう"
+
+#, elixir-autogen, elixir-format
+msgid "The game starts after a countdown, when all players are in."
+msgstr "全員がそろったら、カウントダウンのあとにゲーム開始。"
+
+#, elixir-autogen, elixir-format
+msgid "The game starts when all players are in."
+msgstr "全員がそろったらゲーム開始。"
+
+#, elixir-autogen, elixir-format
+msgid "The ring around your circle is its energy. It goes down all the time, faster and faster. Each square that you eat fills part of it. When the ring is empty, you are out."
+msgstr "丸のまわりのリングはエネルギー。いつも減り続け、だんだん速く減っていくよ。四角を食べると少し回復する。リングが空になったらアウト。"
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "{color}のプレイヤーの勝ち！"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "音をオフにする"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "音をオンにする"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "公開設定"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "プレイヤー待ち"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "観戦者：{count}"
+
+#, elixir-autogen, elixir-format
+msgid "When you are out, your score stays. The game ends when all circles are out. The highest score wins."
+msgstr "アウトになってもスコアはそのまま。全員の丸がアウトになったらゲーム終了。スコアが一番高い人の勝ち。"
+
+#, elixir-autogen, elixir-format
+msgid "With other players, all circles are in the same field and go through each other. The first circle to touch a square eats it."
+msgstr "ほかのプレイヤーがいるときは、全員の丸が同じフィールドにいて、お互いにすり抜けるよ。四角は最初に触れた丸のもの。"
+
+#, elixir-autogen, elixir-format
+msgid "With perks"
+msgstr "アイテムあり"
+
+#, elixir-autogen, elixir-format
+msgid "With the perks on, sometimes a spinning square with an eye comes. It is faster than the others. It is food, and it also gives a perk for 10 seconds: the red squares cannot touch you. Your circle blinks just before the perk ends. When it ends in a red square, you are out."
+msgstr "アイテムをオンにすると、目のマークがついた回る四角がときどき出てくるよ。ほかの四角より速い。食べられるうえに、10秒間、赤い四角に触れてもアウトにならない。効果が切れる直前に丸が点滅する。赤い四角の中で効果が切れたらアウト。"
+
+#, elixir-autogen, elixir-format
+msgid "You are out with {points}. The others still play."
+msgstr "アウト！{points}。ほかのプレイヤーはまだプレイ中。"
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "このゲームを観戦中です。"
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "勝ち！"
+
+#, elixir-autogen, elixir-format
+msgid "Your circle eats the squares to stay alive but keeps away from the red ones."
+msgstr "赤い四角を避けるゲーム。自分の丸で四角を食べて生き残ろう。"
+
+#, elixir-autogen, elixir-format
+msgid "Your circle follows the pointer, and on a touch screen your finger hides it."
+msgstr "丸はポインターについてくるので、タッチ画面では指で隠れてしまうよ。"
+
+#, elixir-autogen, elixir-format
+msgid "Your circle follows the pointer. Move it over the squares to eat them. Each square is one point."
+msgstr "丸はポインターについてくるよ。四角の上に動かして食べよう。四角1つで1点。"
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "自分の記録"
+
+#, elixir-autogen, elixir-format
+msgid "score"
+msgstr "スコア"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "タイム"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "してランキングに載ろう"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name}（自分）"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "{name}の勝ち！"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "参加者：{players}/{needed}人"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in}して、スコアを残そう。"

@@ -1,0 +1,269 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} point"
+msgid_plural "%{count} points"
+msgstr[0] "%{count} poin"
+
+#, elixir-autogen, elixir-format
+msgid "A fast arcade game in your browser: your circle eats squares to stay alive but keeps away from red ones. Play alone or with up to 3 friends in one field. Free."
+msgstr "Game arcade cepat di browser: lingkaranmu makan kotak untuk bertahan hidup dan menghindari yang merah. Main online sendiri atau mabar dengan sampai 3 teman di satu arena."
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "Terbaik"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "Hasil terbaik"
+
+#, elixir-autogen, elixir-format
+msgid "Best with a mouse or trackpad."
+msgstr "Paling enak pakai mouse atau trackpad."
+
+#, elixir-autogen, elixir-format
+msgid "But keep away from the red squares. One touch, and you are out."
+msgstr "Tapi jauhi kotak merah. Sekali tersentuh, kamu gugur."
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "Tersalin!"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "Salin link"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "Tidak bisa gabung ke game: {reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Eat the squares, but keep away from the red ones."
+msgstr "Makan kotak-kotaknya, tapi jauhi yang merah."
+
+#, elixir-autogen, elixir-format
+msgid "Game over"
+msgstr "Game berakhir"
+
+#, elixir-autogen, elixir-format
+msgid "Graze & Dodge"
+msgstr "Graze & Dodge"
+
+#, elixir-autogen, elixir-format
+msgid "Graze & Dodge: Eat the Squares, Avoid the Red Ones"
+msgstr "Graze & Dodge: Game Arcade Online, Main Solo atau Mabar"
+
+#, elixir-autogen, elixir-format
+msgid "Invisible!"
+msgstr "Tak terlihat!"
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "Seri!"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "Gabung ke game…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "Lobi"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "Menu"
+
+#, elixir-autogen, elixir-format
+msgid "More and more red squares come, and they get faster."
+msgstr "Kotak merah makin banyak dan makin cepat."
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "Game baru"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "Belum ada game."
+
+#, elixir-autogen, elixir-format
+msgid "No perks"
+msgstr "Tanpa bonus"
+
+#, elixir-autogen, elixir-format
+msgid "Off"
+msgstr "Nonaktif"
+
+#, elixir-autogen, elixir-format
+msgid "On"
+msgstr "Aktif"
+
+#, elixir-autogen, elixir-format
+msgid "Only the food squares and the red squares."
+msgstr "Hanya kotak makanan dan kotak merah."
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "Atau main"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "Atau coba"
+
+#, elixir-autogen, elixir-format
+msgid "Perks"
+msgstr "Bonus"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "Main lagi"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "Pemain"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "Privat"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "Publik"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "Ulangi game"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The game starts when all of them are in."
+msgstr "Kirim link ke pemain lain. Game dimulai saat semuanya sudah gabung."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Masuk"
+
+#, elixir-autogen, elixir-format
+msgid "Sometimes a square with an eye comes: after you eat it, the red squares cannot touch you for 10 seconds."
+msgstr "Kadang muncul kotak dengan gambar mata: setelah kamu memakannya, kotak merah tidak bisa menyentuhmu selama 10 detik."
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "Dukung pembuatnya"
+
+#, elixir-autogen, elixir-format
+msgid "The game starts after a countdown, when all players are in."
+msgstr "Game dimulai setelah hitung mundur, saat semua pemain sudah gabung."
+
+#, elixir-autogen, elixir-format
+msgid "The game starts when all players are in."
+msgstr "Game dimulai saat semua pemain sudah gabung."
+
+#, elixir-autogen, elixir-format
+msgid "The ring around your circle is its energy. It goes down all the time, faster and faster. Each square that you eat fills part of it. When the ring is empty, you are out."
+msgstr "Cincin di sekeliling lingkaranmu adalah energinya. Energi terus berkurang, makin lama makin cepat. Setiap kotak yang kamu makan mengisi sebagian. Kalau cincinnya kosong, kamu gugur."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "Pemain {color} menang!"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "Matikan suara"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "Nyalakan suara"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "Visibilitas"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "Menunggu pemain"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "Penonton: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "When you are out, your score stays. The game ends when all circles are out. The highest score wins."
+msgstr "Saat kamu gugur, skormu tetap. Game berakhir saat semua lingkaran gugur. Skor tertinggi menang."
+
+#, elixir-autogen, elixir-format
+msgid "With other players, all circles are in the same field and go through each other. The first circle to touch a square eats it."
+msgstr "Dengan pemain lain, semua lingkaran ada di arena yang sama dan bisa saling menembus. Lingkaran pertama yang menyentuh kotak akan memakannya."
+
+#, elixir-autogen, elixir-format
+msgid "With perks"
+msgstr "Dengan bonus"
+
+#, elixir-autogen, elixir-format
+msgid "With the perks on, sometimes a spinning square with an eye comes. It is faster than the others. It is food, and it also gives a perk for 10 seconds: the red squares cannot touch you. Your circle blinks just before the perk ends. When it ends in a red square, you are out."
+msgstr "Kalau bonus aktif, kadang muncul kotak berputar dengan gambar mata. Kotak ini lebih cepat dari yang lain. Bisa dimakan, dan juga memberi bonus selama 10 detik: kotak merah tidak bisa menyentuhmu. Lingkaranmu berkedip tepat sebelum bonus habis. Kalau bonus habis di dalam kotak merah, kamu gugur."
+
+#, elixir-autogen, elixir-format
+msgid "You are out with {points}. The others still play."
+msgstr "Kamu gugur dengan {points}. Yang lain masih main."
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "Kamu sedang menonton game ini."
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "Kamu menang!"
+
+#, elixir-autogen, elixir-format
+msgid "Your circle eats the squares to stay alive but keeps away from the red ones."
+msgstr "Game arcade menghindari rintangan: lingkaranmu makan kotak untuk bertahan hidup, tapi menjauhi yang merah."
+
+#, elixir-autogen, elixir-format
+msgid "Your circle follows the pointer, and on a touch screen your finger hides it."
+msgstr "Lingkaranmu mengikuti kursor, dan di layar sentuh jarimu menutupinya."
+
+#, elixir-autogen, elixir-format
+msgid "Your circle follows the pointer. Move it over the squares to eat them. Each square is one point."
+msgstr "Lingkaranmu mengikuti kursor. Gerakkan ke atas kotak untuk memakannya. Setiap kotak bernilai satu poin."
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "Hasilmu"
+
+#, elixir-autogen, elixir-format
+msgid "score"
+msgstr "skor"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "waktu"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "untuk tampil di daftar"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name} (kamu)"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "{name} menang!"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "{players} dari {needed} pemain sudah gabung"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in} untuk menyimpan skormu."

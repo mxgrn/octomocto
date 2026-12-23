@@ -13,25 +13,28 @@ defmodule OctomoctoWeb.GrazeLive do
 
   alias Octomocto.{Graze, Lobby}
   alias Octomocto.Graze.{Game, Store}
-  alias OctomoctoWeb.SavedSettings
+  alias OctomoctoWeb.{Locale, SavedSettings}
 
   def mount(_params, _session, socket) do
     if connected?(socket), do: Lobby.subscribe(Game)
 
     {:ok,
      socket
-     |> assign([canonical_url: url(~p"/graze"), rules: rules()] ++ seo())
+     |> assign([rules: rules()] ++ seo())
      |> assign_lobby(Lobby.entries(Game, Store))
      |> assign(watchers: Lobby.watchers(Game))
-     |> assign_lobby_title("Graze & Dodge")}
+     |> assign_lobby_title(dgettext("graze", "Graze & Dodge"))}
   end
 
   @doc "The title and the description of the Graze pages, for search engines."
   def seo do
     [
-      page_title: "Graze & Dodge: Eat the Squares, Avoid the Red Ones",
+      page_title: dgettext("graze", "Graze & Dodge: Eat the Squares, Avoid the Red Ones"),
       page_description:
-        "A fast arcade game in your browser: your circle eats squares to stay alive but keeps away from red ones. Play alone or with up to 3 friends in one field. Free."
+        dgettext(
+          "graze",
+          "A fast arcade game in your browser: your circle eats squares to stay alive but keeps away from red ones. Play alone or with up to 3 friends in one field. Free."
+        )
     ]
   end
 
@@ -39,7 +42,7 @@ defmodule OctomoctoWeb.GrazeLive do
   # that the user chose last.
   @settings_params ["players", "perks", "visibility"]
 
-  def handle_params(params, _uri, socket) do
+  def handle_params(params, uri, socket) do
     settings =
       SavedSettings.params(socket, "graze", params, @settings_params) |> settings()
 
@@ -47,9 +50,23 @@ defmodule OctomoctoWeb.GrazeLive do
 
     filter = %{"players" => settings.players, "perks" => settings.perks}
 
+    locale = socket.assigns.locale
+    lobby? = socket.assigns.live_action == :lobby
+    canonical_url = OctomoctoWeb.Endpoint.url() <> Locale.path(locale, ~p"/graze")
+
     {:noreply,
      assign(socket,
        settings: settings,
+       # The lobby is a tab of the game page, so search engines get the game page
+       canonical_url: canonical_url,
+       alternate_urls: Locale.alternate_urls(uri, canonical_url, "graze", ~p"/graze"),
+       # The other language keeps the settings of the New game tab
+       languages:
+         Locale.languages(
+           "graze",
+           locale,
+           if(lobby?, do: ~p"/graze/lobby", else: ~p"/graze?#{query(settings, [])}")
+         ),
        user_results: user_results(socket.assigns.current_scope, filter)
      )
      |> OctomoctoWeb.BestResults.assign_best(Graze, filter)
@@ -78,7 +95,7 @@ defmodule OctomoctoWeb.GrazeLive do
   def handle_event("new_game", _params, socket) do
     %{perks: perks, players: players, public: public} = socket.assigns.settings
     id = Graze.create_game(perks, players, public)
-    {:noreply, redirect(socket, to: ~p"/graze/#{id}")}
+    {:noreply, redirect(socket, to: Locale.path(socket.assigns.locale, ~p"/graze/#{id}"))}
   end
 
   # One player, no perks and a public game, when the params do not say
@@ -103,14 +120,29 @@ defmodule OctomoctoWeb.GrazeLive do
 
   defp rules do
     [
-      "Your circle follows the pointer. Move it over the squares to eat them. Each square is one point.",
-      "But keep away from the red squares. One touch, and you are out.",
-      "The ring around your circle is its energy. It goes down all the time, faster and faster. Each square that you eat fills part of it. When the ring is empty, you are out.",
-      "More and more red squares come, and they get faster.",
-      "With the perks on, sometimes a spinning square with an eye comes. It is faster than the others. It is food, and it also gives a perk for 10 seconds: the red squares cannot touch you. Your circle blinks just before the perk ends. When it ends in a red square, you are out.",
-      "With other players, all circles are in the same field and go through each other. The first circle to touch a square eats it.",
-      "When you are out, your score stays. The game ends when all circles are out. The highest score wins.",
-      "The game starts after a countdown, when all players are in."
+      dgettext(
+        "graze",
+        "Your circle follows the pointer. Move it over the squares to eat them. Each square is one point."
+      ),
+      dgettext("graze", "But keep away from the red squares. One touch, and you are out."),
+      dgettext(
+        "graze",
+        "The ring around your circle is its energy. It goes down all the time, faster and faster. Each square that you eat fills part of it. When the ring is empty, you are out."
+      ),
+      dgettext("graze", "More and more red squares come, and they get faster."),
+      dgettext(
+        "graze",
+        "With the perks on, sometimes a spinning square with an eye comes. It is faster than the others. It is food, and it also gives a perk for 10 seconds: the red squares cannot touch you. Your circle blinks just before the perk ends. When it ends in a red square, you are out."
+      ),
+      dgettext(
+        "graze",
+        "With other players, all circles are in the same field and go through each other. The first circle to touch a square eats it."
+      ),
+      dgettext(
+        "graze",
+        "When you are out, your score stays. The game ends when all circles are out. The highest score wins."
+      ),
+      dgettext("graze", "The game starts after a countdown, when all players are in.")
     ]
   end
 
@@ -123,11 +155,16 @@ defmodule OctomoctoWeb.GrazeLive do
     """
   end
 
-  @doc "The path of this page with the settings of the game in the given state."
-  def settings_path(state) do
+  @doc "The path of this page in the language with the settings of the game in the given state."
+  def settings_path(locale, state) do
     # A game that started before the perks setting has the perks
     settings = %{players: state.needed, perks: Map.get(state, :perks, true), public: state.public}
-    ~p"/graze?#{query(settings, [])}"
+    settings_path(locale, settings, [])
+  end
+
+  # The path of this page in the language for the settings, with some of them changed
+  defp settings_path(locale, settings, changes) do
+    Locale.path(locale, ~p"/graze?#{query(settings, changes)}")
   end
 
   # The query of the page for the settings, with some of them changed
@@ -145,7 +182,11 @@ defmodule OctomoctoWeb.GrazeLive do
     do: {game.players_needed, perks?(game)} == {settings.players, settings.perks}
 
   @doc "The settings of a game in the list of public games."
-  def game_summary(game), do: if(perks?(game), do: "With perks", else: "No perks")
+  def game_summary(game) do
+    if perks?(game),
+      do: dgettext("graze", "With perks"),
+      else: dgettext("graze", "No perks")
+  end
 
   # A game that started before the perks setting has the perks
   defp perks?(%{settings: settings}), do: Map.get(settings, :perks, true)

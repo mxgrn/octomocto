@@ -1,0 +1,270 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} point"
+msgid_plural "%{count} points"
+msgstr[0] "%{count} punto"
+msgstr[1] "%{count} puntos"
+
+#, elixir-autogen, elixir-format
+msgid "A fast arcade game in your browser: your circle eats squares to stay alive but keeps away from red ones. Play alone or with up to 3 friends in one field. Free."
+msgstr "Juego arcade rápido en el navegador: tu círculo come cuadrados para sobrevivir y esquiva los rojos. Juega online solo o con hasta 3 amigos en el mismo campo."
+
+#, elixir-autogen, elixir-format
+msgid "Best"
+msgstr "Récord"
+
+#, elixir-autogen, elixir-format
+msgid "Best results"
+msgstr "Mejores resultados"
+
+#, elixir-autogen, elixir-format
+msgid "Best with a mouse or trackpad."
+msgstr "Mejor con mouse o trackpad."
+
+#, elixir-autogen, elixir-format
+msgid "But keep away from the red squares. One touch, and you are out."
+msgstr "Pero aléjate de los cuadrados rojos. Un solo toque y quedas fuera."
+
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "¡Copiado!"
+
+#, elixir-autogen, elixir-format
+msgid "Copy link"
+msgstr "Copiar enlace"
+
+#, elixir-autogen, elixir-format
+msgid "Could not join the game: {reason}"
+msgstr "No se pudo entrar a la partida: {reason}"
+
+#, elixir-autogen, elixir-format
+msgid "Eat the squares, but keep away from the red ones."
+msgstr "Cómete los cuadrados, pero aléjate de los rojos."
+
+#, elixir-autogen, elixir-format
+msgid "Game over"
+msgstr "Fin del juego"
+
+#, elixir-autogen, elixir-format
+msgid "Graze & Dodge"
+msgstr "Graze & Dodge"
+
+#, elixir-autogen, elixir-format
+msgid "Graze & Dodge: Eat the Squares, Avoid the Red Ones"
+msgstr "Graze & Dodge: juego arcade online para jugar con amigos"
+
+#, elixir-autogen, elixir-format
+msgid "Invisible!"
+msgstr "¡Invisible!"
+
+#, elixir-autogen, elixir-format
+msgid "It's a tie!"
+msgstr "¡Empate!"
+
+#, elixir-autogen, elixir-format
+msgid "Joining the game…"
+msgstr "Entrando a la partida…"
+
+#, elixir-autogen, elixir-format
+msgid "Lobby"
+msgstr "Lobby"
+
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr "Menú"
+
+#, elixir-autogen, elixir-format
+msgid "More and more red squares come, and they get faster."
+msgstr "Aparecen cada vez más cuadrados rojos, y son cada vez más rápidos."
+
+#, elixir-autogen, elixir-format
+msgid "New game"
+msgstr "Nueva partida"
+
+#, elixir-autogen, elixir-format
+msgid "No games yet."
+msgstr "Todavía no hay partidas."
+
+#, elixir-autogen, elixir-format
+msgid "No perks"
+msgstr "Sin bonos"
+
+#, elixir-autogen, elixir-format
+msgid "Off"
+msgstr "Desactivados"
+
+#, elixir-autogen, elixir-format
+msgid "On"
+msgstr "Activados"
+
+#, elixir-autogen, elixir-format
+msgid "Only the food squares and the red squares."
+msgstr "Solo los cuadrados de comida y los cuadrados rojos."
+
+#, elixir-autogen, elixir-format
+msgid "Or play"
+msgstr "O juega a"
+
+#, elixir-autogen, elixir-format
+msgid "Or try"
+msgstr "O prueba"
+
+#, elixir-autogen, elixir-format
+msgid "Perks"
+msgstr "Bonos"
+
+#, elixir-autogen, elixir-format
+msgid "Play again"
+msgstr "Jugar de nuevo"
+
+#, elixir-autogen, elixir-format
+msgid "Players"
+msgstr "Jugadores"
+
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr "Privada"
+
+#, elixir-autogen, elixir-format
+msgid "Public"
+msgstr "Pública"
+
+#, elixir-autogen, elixir-format
+msgid "Restart game"
+msgstr "Reiniciar partida"
+
+#, elixir-autogen, elixir-format
+msgid "Send the link to the other players. The game starts when all of them are in."
+msgstr "Envía el enlace a los demás jugadores. La partida empieza cuando todos estén dentro."
+
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Inicia sesión"
+
+#, elixir-autogen, elixir-format
+msgid "Sometimes a square with an eye comes: after you eat it, the red squares cannot touch you for 10 seconds."
+msgstr "A veces aparece un cuadrado con un ojo: después de comértelo, los cuadrados rojos no pueden tocarte por 10 segundos."
+
+#, elixir-autogen, elixir-format
+msgid "Support the author"
+msgstr "Apoya al autor"
+
+#, elixir-autogen, elixir-format
+msgid "The game starts after a countdown, when all players are in."
+msgstr "La partida empieza después de una cuenta regresiva, cuando todos estén dentro."
+
+#, elixir-autogen, elixir-format
+msgid "The game starts when all players are in."
+msgstr "La partida empieza cuando todos estén dentro."
+
+#, elixir-autogen, elixir-format
+msgid "The ring around your circle is its energy. It goes down all the time, faster and faster. Each square that you eat fills part of it. When the ring is empty, you are out."
+msgstr "El anillo alrededor de tu círculo es su energía. Baja todo el tiempo, cada vez más rápido. Cada cuadrado que comes recarga una parte. Cuando el anillo está vacío, quedas fuera."
+
+#, elixir-autogen, elixir-format
+msgid "The {color} player wins!"
+msgstr "¡Gana {color}!"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds off"
+msgstr "Desactivar sonidos"
+
+#, elixir-autogen, elixir-format
+msgid "Turn the sounds on"
+msgstr "Activar sonidos"
+
+#, elixir-autogen, elixir-format
+msgid "Visibility"
+msgstr "Visibilidad"
+
+#, elixir-autogen, elixir-format
+msgid "Waiting for players"
+msgstr "Esperando jugadores"
+
+#, elixir-autogen, elixir-format
+msgid "Watchers: {count}"
+msgstr "Espectadores: {count}"
+
+#, elixir-autogen, elixir-format
+msgid "When you are out, your score stays. The game ends when all circles are out. The highest score wins."
+msgstr "Cuando quedas fuera, tus puntos se conservan. La partida termina cuando todos los círculos están fuera. Gana el puntaje más alto."
+
+#, elixir-autogen, elixir-format
+msgid "With other players, all circles are in the same field and go through each other. The first circle to touch a square eats it."
+msgstr "Con otros jugadores, todos los círculos están en el mismo campo y se atraviesan. El primer círculo que toca un cuadrado se lo come."
+
+#, elixir-autogen, elixir-format
+msgid "With perks"
+msgstr "Con bonos"
+
+#, elixir-autogen, elixir-format
+msgid "With the perks on, sometimes a spinning square with an eye comes. It is faster than the others. It is food, and it also gives a perk for 10 seconds: the red squares cannot touch you. Your circle blinks just before the perk ends. When it ends in a red square, you are out."
+msgstr "Con los bonos activados, a veces aparece un cuadrado giratorio con un ojo. Es más rápido que los demás. Es comida y también da un bono por 10 segundos: los cuadrados rojos no pueden tocarte. Tu círculo parpadea justo antes de que termine el bono. Si termina dentro de un cuadrado rojo, quedas fuera."
+
+#, elixir-autogen, elixir-format
+msgid "You are out with {points}. The others still play."
+msgstr "Quedaste fuera con {points}. Los demás siguen jugando."
+
+#, elixir-autogen, elixir-format
+msgid "You are watching this game."
+msgstr "Estás mirando esta partida."
+
+#, elixir-autogen, elixir-format
+msgid "You win!"
+msgstr "¡Ganaste!"
+
+#, elixir-autogen, elixir-format
+msgid "Your circle eats the squares to stay alive but keeps away from the red ones."
+msgstr "Juego arcade de esquivar: tu círculo come los cuadrados para sobrevivir, pero se aleja de los rojos."
+
+#, elixir-autogen, elixir-format
+msgid "Your circle follows the pointer, and on a touch screen your finger hides it."
+msgstr "Tu círculo sigue el puntero, y en una pantalla táctil tu dedo lo tapa."
+
+#, elixir-autogen, elixir-format
+msgid "Your circle follows the pointer. Move it over the squares to eat them. Each square is one point."
+msgstr "Tu círculo sigue el puntero. Pásalo sobre los cuadrados para comértelos. Cada cuadrado es un punto."
+
+#, elixir-autogen, elixir-format
+msgid "Your results"
+msgstr "Tus resultados"
+
+#, elixir-autogen, elixir-format
+msgid "score"
+msgstr "puntos"
+
+#, elixir-autogen, elixir-format
+msgid "time"
+msgstr "tiempo"
+
+#, elixir-autogen, elixir-format
+msgid "to get listed"
+msgstr "para aparecer en la lista"
+
+#, elixir-autogen, elixir-format
+msgid "{name} (you)"
+msgstr "{name} (tú)"
+
+#, elixir-autogen, elixir-format
+msgid "{name} wins!"
+msgstr "¡Gana {name}!"
+
+#, elixir-autogen, elixir-format
+msgid "{players} of {needed} players are in"
+msgstr "Jugadores dentro: {players} de {needed}"
+
+#, elixir-autogen, elixir-format
+msgid "{sign_in} to keep your scores."
+msgstr "{sign_in} para guardar tus puntajes."

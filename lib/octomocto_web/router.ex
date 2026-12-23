@@ -237,6 +237,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -246,6 +248,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -291,6 +294,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -300,6 +305,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -345,6 +351,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -354,6 +362,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -399,6 +408,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -408,6 +419,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -453,6 +465,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -462,6 +476,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -507,6 +522,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -516,6 +533,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -561,6 +579,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -570,6 +590,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -615,6 +636,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -624,6 +647,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -669,6 +693,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -678,6 +704,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -723,6 +750,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -732,6 +761,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -777,6 +807,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -786,6 +818,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -831,6 +864,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -840,6 +875,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -885,6 +921,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -894,6 +932,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq
@@ -939,6 +978,8 @@ defmodule OctomoctoWeb.Router do
       live "/nimble-mosaic/lobby", NimbleMosaicLive, :lobby
       live "/sudoku", SudokuLive, :index
       live "/sudoku/lobby", SudokuLive, :lobby
+      live "/graze", GrazeLive, :index
+      live "/graze/lobby", GrazeLive, :lobby
     end
 
     # After the live routes, so that "campaign" and "lobby" are not game ids
@@ -948,6 +989,7 @@ defmodule OctomoctoWeb.Router do
     get "/whack/:id", WhackController, :show
     get "/nimble-mosaic/:id", NimbleMosaicController, :show
     get "/sudoku/:id", SudokuController, :show
+    get "/graze/:id", GrazeController, :show
 
     get "/donate", PageController, :donate
     get "/faq", PageController, :faq

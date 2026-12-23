@@ -204,10 +204,28 @@ type alias NextGame =
     }
 
 
+{-| The texts in the language of the page, by the English text (see
+`OctomoctoWeb.GrazeHTML.elm_texts/0`). The `plurals` have each plural form
+of the `locale` (see `OctomoctoWeb.GrazeHTML.elm_plurals/0`).
+-}
+type alias Texts =
+    { strings : Dict String String
+    , plurals : Dict String (List String)
+    , locale : String
+    }
+
+
 type alias Model =
     { gameUrl : String
+
+    -- The page of the game, in the language of the page
+    , indexUrl : String
     , settingsUrl : String
     , nextGame : NextGame
+
+    -- The page to support the author, in the language of the page
+    , donateUrl : String
+    , texts : Texts
     , guest : Bool
     , connection : Connection
     , copied : Bool
@@ -253,18 +271,30 @@ type alias Model =
 
 type alias Flags =
     { gameUrl : String
+    , indexUrl : String
     , settingsUrl : String
     , nextGame : NextGame
+    , donateUrl : String
     , guest : Bool
     , muted : Bool
+    , texts : Decode.Value
+    , plurals : Decode.Value
+    , locale : String
     }
 
 
 init : Flags -> ( Model, Cmd Msg )
 init flags =
     ( { gameUrl = flags.gameUrl
+      , indexUrl = flags.indexUrl
       , settingsUrl = flags.settingsUrl
       , nextGame = flags.nextGame
+      , donateUrl = flags.donateUrl
+      , texts =
+            { strings = Decode.decodeValue (Decode.dict Decode.string) flags.texts |> Result.withDefault Dict.empty
+            , plurals = Decode.decodeValue (Decode.dict (Decode.list Decode.string)) flags.plurals |> Result.withDefault Dict.empty
+            , locale = flags.locale
+            }
       , guest = flags.guest
       , connection = Connecting
       , copied = False
@@ -925,14 +955,138 @@ subscriptions model =
 -- VIEW
 
 
+{-| The text in the language of the page. A text without a translation
+stays in English.
+-}
+tr : Texts -> String -> String
+tr texts english =
+    Dict.get english texts.strings |> Maybe.withDefault english
+
+
+{-| The text in the language of the page, with the values in its `{name}`
+parts.
+-}
+tf : Texts -> String -> List ( String, String ) -> String
+tf texts english values =
+    List.foldl (\( name, value ) result -> String.replace ("{" ++ name ++ "}") value result) (tr texts english) values
+
+
+{-| The text with the number in the plural form of the language. Without
+the forms, the text is in English. A negative number has the form of the
+same number above zero.
+-}
+plural : Texts -> String -> Int -> String
+plural texts english n =
+    Dict.get english texts.plurals
+        |> Maybe.andThen (List.drop (pluralForm texts.locale (abs n)) >> List.head)
+        |> Maybe.withDefault english
+        |> String.replace "{count}" (String.fromInt n)
+
+
+{-| The index of the plural form of the number in the language. The rules
+are the same as in `Gettext.Plural` on the server.
+-}
+pluralForm : String -> Int -> Int
+pluralForm locale n =
+    let
+        ones =
+            modBy 10 n
+
+        hundreds =
+            modBy 100 n
+
+        few =
+            ones >= 2 && ones <= 4 && (hundreds < 10 || hundreds >= 20)
+    in
+    case locale of
+        "ru" ->
+            slavicForm (ones == 1 && hundreds /= 11) few
+
+        "uk" ->
+            slavicForm (ones == 1 && hundreds /= 11) few
+
+        "pl" ->
+            slavicForm (n == 1) few
+
+        "ar" ->
+            if n <= 2 then
+                n
+
+            else if hundreds >= 3 && hundreds <= 10 then
+                3
+
+            else if hundreds >= 11 then
+                4
+
+            else
+                5
+
+        "fr" ->
+            boolToInt (n > 1)
+
+        "tr" ->
+            boolToInt (n > 1)
+
+        "ja" ->
+            0
+
+        "zh" ->
+            0
+
+        "id" ->
+            0
+
+        "ko" ->
+            0
+
+        _ ->
+            boolToInt (n /= 1)
+
+
+{-| The form for one, for a few, or for many
+-}
+slavicForm : Bool -> Bool -> Int
+slavicForm one few =
+    if one then
+        0
+
+    else if few then
+        1
+
+    else
+        2
+
+
+boolToInt : Bool -> Int
+boolToInt value =
+    if value then
+        1
+
+    else
+        0
+
+
+{-| The text in the language of the page, with the link in its `{name}`
+part
+-}
+withLink : Texts -> String -> String -> Html msg -> List (Html msg)
+withLink texts english name link =
+    case String.split ("{" ++ name ++ "}") (tr texts english) of
+        [ before, after ] ->
+            [ text before, link, text after ]
+
+        _ ->
+            [ text (tr texts english), link ]
+
+
 view : Model -> Html Msg
 view model =
     case model.connection of
         Connecting ->
-            p [ id "graze-connecting", class "py-24 text-center opacity-60" ] [ text "Joining the game…" ]
+            p [ id "graze-connecting", class "py-24 text-center opacity-60" ] [ text (tr model.texts "Joining the game…") ]
 
         Failed reason ->
-            p [ id "graze-failed", class "py-24 text-center text-red-600 dark:text-red-400" ] [ text ("Could not join the game: " ++ reason) ]
+            p [ id "graze-failed", class "py-24 text-center text-red-600 dark:text-red-400" ] [ text (tf model.texts "Could not join the game: {reason}" [ ( "reason", reason ) ]) ]
 
         Joined me game ->
             viewGame model me game
@@ -952,7 +1106,7 @@ viewGame model me game =
                         [ a
                             [ id "graze-home"
                             , href "/"
-                            , class "mr-1 shrink-0 transition lg:mr-0"
+                            , class "me-1 shrink-0 transition lg:me-0"
                             ]
                             [ img [ src "/images/mark.svg", alt "octomocto", class "h-8 w-auto dark:hidden lg:h-9" ] []
                             , img [ src "/images/mark-on-dark.svg", alt "octomocto", class "hidden h-8 w-auto dark:block lg:h-9" ] []
@@ -960,17 +1114,17 @@ viewGame model me game =
                         , h1 [ class "truncate text-xl font-semibold tracking-tight lg:text-2xl" ]
                             [ a
                                 [ id "graze-title-link"
-                                , href "/graze"
+                                , href model.indexUrl
                                 , class "transition hover:text-octo-indigo dark:hover:text-octo-indigo-light"
                                 ]
-                                [ text "Graze & Dodge" ]
+                                [ text (tr model.texts "Graze & Dodge") ]
                             ]
-                        , viewWatchers (me == Nothing) model.watchers
+                        , viewWatchers model.texts (me == Nothing) model.watchers
                         ]
-                    , p [ class "hidden text-sm opacity-60 lg:block" ] [ text "Eat the squares, but keep away from the red ones." ]
+                    , p [ class "hidden text-sm opacity-60 lg:block" ] [ text (tr model.texts "Eat the squares, but keep away from the red ones.") ]
                     ]
                 , viewClock model me game
-                , viewMenu model.muted (me /= Nothing)
+                , viewMenu model.texts model.muted (me /= Nothing)
                 ]
             , if game.playersNeeded > 1 then
                 viewShareLink model
@@ -978,7 +1132,7 @@ viewGame model me game =
               else
                 text ""
             , if game.playersNeeded > 1 then
-                viewScores me game
+                viewScores model.texts me game
 
               else
                 text ""
@@ -1006,7 +1160,7 @@ viewBoard model me game =
             ]
             []
         , if game.waiting then
-            viewWaiting game
+            viewWaiting model.texts game
 
           else if Maybe.withDefault 0 (countdownStep model) > 0 then
             viewCountdown (Maybe.withDefault 0 (countdownStep model))
@@ -1015,7 +1169,7 @@ viewBoard model me game =
             viewResult model me game
 
           else if out then
-            viewOut me game
+            viewOut model.texts me game
 
           else
             text ""
@@ -1038,7 +1192,7 @@ viewHint model me game =
                 Just c ->
                     if c.alive && invisibleLeft model circle > 0 then
                         [ ( String.fromFloat c.invisibleUntil
-                          , span [ class "graze-hint-flash text-base font-semibold text-octo-indigo dark:text-octo-indigo-light" ] [ text "Invisible!" ]
+                          , span [ class "graze-hint-flash text-base font-semibold text-octo-indigo dark:text-octo-indigo-light" ] [ text (tr model.texts "Invisible!") ]
                           )
                         ]
 
@@ -1115,8 +1269,8 @@ fieldWidth model me game =
     "min(100%, calc(100dvh - " ++ String.fromFloat (reservedHeight model me game) ++ "px))"
 
 
-viewWatchers : Bool -> Int -> Html Msg
-viewWatchers watching count =
+viewWatchers : Texts -> Bool -> Int -> Html Msg
+viewWatchers texts watching count =
     if watching || count > 0 then
         span
             [ id "graze-watchers"
@@ -1127,10 +1281,10 @@ viewWatchers watching count =
                 ]
             , Html.Attributes.title
                 (if watching then
-                    "You are watching this game."
+                    tr texts "You are watching this game."
 
                  else
-                    "Watchers: " ++ String.fromInt count
+                    tf texts "Watchers: {count}" [ ( "count", String.fromInt count ) ]
                 )
             ]
             [ span [ class "hero-eye size-4" ] [], text (String.fromInt (max count 1)) ]
@@ -1139,14 +1293,14 @@ viewWatchers watching count =
         text ""
 
 
-viewMenu : Bool -> Bool -> Html Msg
-viewMenu muted player =
+viewMenu : Texts -> Bool -> Bool -> Html Msg
+viewMenu texts muted player =
     Html.node "octo-game-menu"
         [ class "relative shrink-0 lg:order-5 lg:self-start"
-        , attribute "menu-label" "Menu"
-        , attribute "restart-label" "Restart game"
-        , attribute "sound-on-label" "Turn the sounds on"
-        , attribute "sound-off-label" "Turn the sounds off"
+        , attribute "menu-label" (tr texts "Menu")
+        , attribute "restart-label" (tr texts "Restart game")
+        , attribute "sound-on-label" (tr texts "Turn the sounds on")
+        , attribute "sound-off-label" (tr texts "Turn the sounds off")
         , attribute "locked" "false"
         , attribute "muted" (boolAttribute muted)
         , attribute "player" (boolAttribute player)
@@ -1158,7 +1312,7 @@ viewMenu muted player =
 
 viewShareLink : Model -> Html Msg
 viewShareLink model =
-    div [ class "flex items-center gap-2 rounded-full bg-octo-mist p-1 pl-4 text-sm lg:order-3 ring-1 ring-octo-indigo/20 max-lg:landscape:flex-col max-lg:landscape:items-stretch max-lg:landscape:rounded-2xl max-lg:landscape:p-2 lg:flex-col lg:items-stretch lg:rounded-2xl lg:p-2 lg:pl-2 dark:bg-octo-indigo/15 dark:ring-octo-indigo-light/25" ]
+    div [ class "flex items-center gap-2 rounded-full bg-octo-mist p-1 ps-4 text-sm lg:order-3 ring-1 ring-octo-indigo/20 max-lg:landscape:flex-col max-lg:landscape:items-stretch max-lg:landscape:rounded-2xl max-lg:landscape:p-2 lg:flex-col lg:items-stretch lg:rounded-2xl lg:p-2 lg:ps-2 dark:bg-octo-indigo/15 dark:ring-octo-indigo-light/25" ]
         [ input
             [ id "graze-link"
             , readonly True
@@ -1173,10 +1327,10 @@ viewShareLink model =
             ]
             [ text
                 (if model.copied then
-                    "Copied!"
+                    tr model.texts "Copied!"
 
                  else
-                    "Copy link"
+                    tr model.texts "Copy link"
                 )
             ]
         ]
@@ -1186,8 +1340,8 @@ viewShareLink model =
 the color of my circle in the field (black, or white in the dark theme), the
 others are gray, as in the field.
 -}
-viewScores : Me -> Game -> Html Msg
-viewScores me game =
+viewScores : Texts -> Me -> Game -> Html Msg
+viewScores texts me game =
     ul [ id "graze-scores", class "flex flex-wrap gap-2 max-lg:landscape:flex-col lg:order-4 lg:flex-col" ]
         (List.map
             (\player ->
@@ -1215,7 +1369,7 @@ viewScores me game =
                             )
                         ]
                         []
-                    , span [ class "max-lg:landscape:flex-1 lg:flex-1" ] [ text (playerName me player) ]
+                    , span [ class "max-lg:landscape:flex-1 lg:flex-1" ] [ text (playerName texts me player) ]
                     , span [ class "font-semibold tabular-nums" ] [ text (String.fromInt player.score) ]
                     ]
             )
@@ -1223,13 +1377,17 @@ viewScores me game =
         )
 
 
-playerName : Me -> Player -> String
-playerName me player =
+playerName : Texts -> Me -> Player -> String
+playerName texts me player =
+    let
+        name =
+            Maybe.withDefault (tr texts player.colorName) player.name
+    in
     if Just player.id == me then
-        Maybe.withDefault player.colorName player.name ++ " (you)"
+        tf texts "{name} (you)" [ ( "name", name ) ]
 
     else
-        Maybe.withDefault player.colorName player.name
+        name
 
 
 {-| The time on the left, and the score of this player (or the best score,
@@ -1253,13 +1411,13 @@ viewClock model me game =
                 [] ->
                     List.maximum (List.map .score game.players) |> Maybe.withDefault 0
     in
-    div [ id "graze-clock", class "ml-auto flex gap-4 pr-2 max-lg:landscape:ml-0 max-lg:landscape:gap-6 max-lg:landscape:pr-0 max-lg:landscape:pl-2 lg:order-2 lg:ml-0 lg:grid lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-slate-200 lg:rounded-2xl lg:bg-white lg:py-3 lg:pr-0 lg:shadow-sm lg:ring-1 lg:ring-slate-200 dark:lg:divide-white/10 dark:lg:bg-white/5 dark:lg:shadow-none dark:lg:ring-white/10" ]
+    div [ id "graze-clock", class "ms-auto flex gap-4 pe-2 max-lg:landscape:ms-0 max-lg:landscape:gap-6 max-lg:landscape:pe-0 max-lg:landscape:ps-2 lg:order-2 lg:ms-0 lg:grid lg:grid-cols-2 lg:gap-0 lg:divide-x rtl:lg:divide-x-reverse lg:divide-slate-200 lg:rounded-2xl lg:bg-white lg:py-3 lg:pe-0 lg:shadow-sm lg:ring-1 lg:ring-slate-200 dark:lg:divide-white/10 dark:lg:bg-white/5 dark:lg:shadow-none dark:lg:ring-white/10" ]
         [ div [ class "flex flex-col items-center justify-center max-lg:landscape:items-start" ]
-            [ span [ class "text-[0.625rem] font-medium tracking-wide text-slate-400 uppercase lg:text-xs" ] [ text "time" ]
+            [ span [ class "text-[0.625rem] font-medium tracking-wide text-slate-400 uppercase lg:text-xs" ] [ text (tr model.texts "time") ]
             , span [ id "graze-time", class "text-lg leading-tight font-light text-slate-700 tabular-nums lg:text-3xl dark:text-slate-100" ] [ text (formatTime elapsedMs) ]
             ]
         , div [ class "flex flex-col items-center justify-center max-lg:landscape:items-start" ]
-            [ span [ class "text-[0.625rem] font-medium tracking-wide text-slate-400 uppercase lg:text-xs" ] [ text "score" ]
+            [ span [ class "text-[0.625rem] font-medium tracking-wide text-slate-400 uppercase lg:text-xs" ] [ text (tr model.texts "score") ]
             , Html.Keyed.node "span"
                 [ class "text-xl leading-tight font-bold text-octo-indigo tabular-nums lg:text-4xl lg:leading-none dark:text-octo-indigo-light" ]
                 [ ( String.fromInt score
@@ -1322,7 +1480,7 @@ viewField model me game =
                                 game.players
                                     |> List.filter (\p -> p.id == c.id)
                                     |> List.head
-                                    |> Maybe.map (\p -> Maybe.withDefault p.colorName p.name)
+                                    |> Maybe.map (\p -> Maybe.withDefault (tr model.texts p.colorName) p.name)
                                     |> Maybe.withDefault ""
                         in
                         ( c.id, viewCircle game False (Just name) x y c.alive (energyOf c) (invisibleLeft model (Just c)) )
@@ -1544,22 +1702,23 @@ initials name =
 
 {-| Covers the empty field until all players are in.
 -}
-viewWaiting : Game -> Html Msg
-viewWaiting game =
+viewWaiting : Texts -> Game -> Html Msg
+viewWaiting texts game =
     div
         [ id "graze-waiting"
         , class "absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl bg-octo-navy/80 p-4 text-center text-white"
         ]
-        [ p [ class "text-3xl font-semibold" ] [ text "Waiting for players" ]
+        [ p [ class "text-3xl font-semibold" ] [ text (tr texts "Waiting for players") ]
         , p [ id "graze-waiting-count", class "text-lg tabular-nums opacity-80" ]
             [ text
-                (String.fromInt (List.length game.players)
-                    ++ " of "
-                    ++ String.fromInt game.playersNeeded
-                    ++ " players are in"
+                (tf texts
+                    "{players} of {needed} players are in"
+                    [ ( "players", String.fromInt (List.length game.players) )
+                    , ( "needed", String.fromInt game.playersNeeded )
+                    ]
                 )
             ]
-        , p [ class "text-sm opacity-60" ] [ text "Send the link to the other players. The game starts when all of them are in." ]
+        , p [ class "text-sm opacity-60" ] [ text (tr texts "Send the link to the other players. The game starts when all of them are in.") ]
         ]
 
 
@@ -1584,8 +1743,8 @@ viewCountdown seconds =
 {-| My circle is out, and other circles still play. The message is small and
 at the top, so that the player can watch the others.
 -}
-viewOut : Me -> Game -> Html Msg
-viewOut me game =
+viewOut : Texts -> Me -> Game -> Html Msg
+viewOut texts me game =
     let
         score =
             List.filter (\p -> Just p.id == me) game.players |> List.head |> Maybe.map .score |> Maybe.withDefault 0
@@ -1595,7 +1754,7 @@ viewOut me game =
             [ id "graze-out"
             , class "rounded-full bg-octo-navy/80 px-5 py-2 text-sm font-medium text-white shadow-lg backdrop-blur-sm"
             ]
-            [ text ("You are out with " ++ pointsText score ++ ". The others still play.") ]
+            [ text (tf texts "You are out with {points}. The others still play." [ ( "points", pointsText texts score ) ]) ]
         ]
 
 
@@ -1606,18 +1765,17 @@ perkEndingMs =
     2000
 
 
-pointsText : Int -> String
-pointsText score =
-    if score == 1 then
-        "1 point"
-
-    else
-        String.fromInt score ++ " points"
+pointsText : Texts -> Int -> String
+pointsText texts score =
+    plural texts "{count} points" score
 
 
 viewResult : Model -> Me -> Game -> Html Msg
 viewResult model me game =
     let
+        texts =
+            model.texts
+
         players =
             game.players
 
@@ -1627,22 +1785,22 @@ viewResult model me game =
         message =
             case ( solo, winners players ) of
                 ( True, _ ) ->
-                    "Game over"
+                    tr texts "Game over"
 
                 ( False, [ winner ] ) ->
                     if Just winner.id == me then
-                        "You win!"
+                        tr texts "You win!"
 
                     else
                         case winner.name of
                             Just name ->
-                                name ++ " wins!"
+                                tf texts "{name} wins!" [ ( "name", name ) ]
 
                             Nothing ->
-                                "The " ++ winner.colorName ++ " player wins!"
+                                tf texts "The {color} player wins!" [ ( "color", tr texts winner.colorName ) ]
 
                 ( False, _ ) ->
-                    "It's a tie!"
+                    tr texts "It's a tie!"
 
         ranked =
             List.reverse (List.sortBy .score players)
@@ -1659,7 +1817,7 @@ viewResult model me game =
             p [ id "graze-final-score", class "text-lg tabular-nums opacity-80" ]
                 [ text
                     (List.head players
-                        |> Maybe.map (\player -> pointsText player.score ++ " · " ++ formatTime (survived player.id))
+                        |> Maybe.map (\player -> pointsText texts player.score ++ " · " ++ formatTime (survived player.id))
                         |> Maybe.withDefault ""
                     )
                 ]
@@ -1669,9 +1827,9 @@ viewResult model me game =
                 (List.map
                     (\player ->
                         li [ class "flex items-center gap-2" ]
-                            [ span [ class "flex-1" ] [ text (playerName me player) ]
-                            , span [ class "pl-6 tabular-nums opacity-60" ] [ text (formatTime (survived player.id)) ]
-                            , span [ class "pl-4 font-semibold tabular-nums" ] [ text (String.fromInt player.score) ]
+                            [ span [ class "flex-1" ] [ text (playerName texts me player) ]
+                            , span [ class "ps-6 tabular-nums opacity-60" ] [ text (formatTime (survived player.id)) ]
+                            , span [ class "ps-4 font-semibold tabular-nums" ] [ text (String.fromInt player.score) ]
                             ]
                     )
                     ranked
@@ -1681,13 +1839,11 @@ viewResult model me game =
         -- The call is directly below the scores, because it is about them.
         , if model.guest && me /= Nothing then
             p [ id "graze-sign-in", class "mb-2 text-sm text-white/70" ]
-                [ a
-                    [ href "/signin"
-                    , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"
-                    ]
-                    [ text "Sign in" ]
-                , text " to keep your scores."
-                ]
+                (withLink texts
+                    "{sign_in} to keep your scores."
+                    "sign_in"
+                    (a [ href "/signin", class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist" ] [ text (tr texts "Sign in") ])
+                )
 
           else
             text ""
@@ -1700,13 +1856,13 @@ viewResult model me game =
                 , class "rounded-full bg-white px-6 py-2.5 font-medium text-octo-indigo shadow-lg transition hover:bg-octo-mist"
                 , onClick Restart
                 ]
-                [ text "Play again" ]
+                [ text (tr texts "Play again") ]
         , a
             [ id "graze-leaderboards-link"
             , href model.settingsUrl
             , class "text-sm font-medium text-white/80 underline-offset-4 transition hover:text-white hover:underline"
             ]
-            [ text "Best results" ]
+            [ text (tr texts "Best results") ]
         , let
             -- In a game with other players, a player starts the next game for all of them
             ( element, action ) =
@@ -1724,17 +1880,17 @@ viewResult model me game =
             , attribute "data-ga-to" model.nextGame.name
             , class "group flex flex-col items-center gap-1.5 text-white"
             ]
-            [ span [ class "text-sm text-white/70" ] [ text (orLabel model.nextGame) ]
+            [ span [ class "text-sm text-white/70" ] [ text (tr texts (orLabel model.nextGame)) ]
             , span [ class "flex items-center gap-2.5 text-lg font-semibold" ]
                 -- The images are for a light background, so the image is
                 -- on a white tile
                 [ span [ class "flex size-9 shrink-0 items-center justify-center rounded-xl bg-white" ]
                     [ img [ id "graze-next-game-icon", src model.nextGame.icon, alt "", class "size-7" ] [] ]
                 , span [ class "underline-offset-4 group-hover:underline" ] [ text model.nextGame.name ]
-                , span [ class "inline-block transition group-hover:translate-x-0.5" ] [ text "→" ]
+                , span [ class "inline-block transition group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" ] [ text "→" ]
                 ]
             ]
-        , viewFeed
+        , viewFeed model
         ]
 
 
@@ -1752,17 +1908,17 @@ orLabel nextGame =
 {-| The link to the page to support Octomocto, at the bottom of a result.
 The link opens in a new tab, so that the player stays in the game.
 -}
-viewFeed : Html msg
-viewFeed =
+viewFeed : Model -> Html msg
+viewFeed model =
     p [ id "graze-feed", class "mt-2 max-w-sm text-center text-sm leading-10 text-balance text-white/80" ]
         [ a
-            [ href "/donate"
+            [ href model.donateUrl
             , target "_blank"
             , rel "noopener"
             , class "group mx-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-octo-orange px-4 py-1.5 align-middle leading-5 font-semibold text-white shadow-lg shadow-octo-orange/30 transition hover:bg-octo-orange-light"
             ]
             [ span [ class "hero-heart-solid size-4 transition group-hover:scale-110" ] []
-            , text "Support the author"
+            , text (tr model.texts "Support the author")
             ]
         ]
 

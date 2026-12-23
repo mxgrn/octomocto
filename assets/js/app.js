@@ -520,7 +520,7 @@ if (grazeNode) {
   try { muted = localStorage.getItem("graze-muted") === "true" } catch (_e) {}
 
   const nextPick = nextGame(grazeNode.dataset)
-  const graze = window.Elm.Graze.init({node: grazeNode, flags: {gameUrl: window.location.href, settingsUrl: grazeNode.dataset.settingsUrl, nextGame: nextPick.flags, guest: !grazeNode.dataset.userToken, muted}})
+  const graze = window.Elm.Graze.init({node: grazeNode, flags: {gameUrl: window.location.href, indexUrl: grazeNode.dataset.indexUrl, settingsUrl: grazeNode.dataset.settingsUrl, nextGame: nextPick.flags, donateUrl: grazeNode.dataset.donateUrl, guest: !grazeNode.dataset.userToken, muted, texts: JSON.parse(grazeNode.dataset.texts), plurals: JSON.parse(grazeNode.dataset.plurals), locale: grazeNode.dataset.locale}})
   const socket = new Socket("/socket", {params: {user_token: grazeNode.dataset.userToken, _csrf_token: csrfToken}})
   socket.connect()
 
