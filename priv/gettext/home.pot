@@ -184,3 +184,39 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Top 5"
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Next day"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "No past challenges yet."
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "No results"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Past challenges"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Previous day"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Show more"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Winner"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Yesterday"
+msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "You"
+msgstr ""

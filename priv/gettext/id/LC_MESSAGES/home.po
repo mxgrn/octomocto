@@ -183,3 +183,39 @@ msgstr "Waktu sampai tantangan berikutnya"
 #, elixir-autogen, elixir-format
 msgid "Top 5"
 msgstr "5 teratas"
+
+#, elixir-autogen, elixir-format
+msgid "Next day"
+msgstr "Hari berikutnya"
+
+#, elixir-autogen, elixir-format
+msgid "No past challenges yet."
+msgstr "Belum ada tantangan sebelumnya."
+
+#, elixir-autogen, elixir-format
+msgid "No results"
+msgstr "Tidak ada hasil"
+
+#, elixir-autogen, elixir-format
+msgid "Past challenges"
+msgstr "Tantangan sebelumnya"
+
+#, elixir-autogen, elixir-format
+msgid "Previous day"
+msgstr "Hari sebelumnya"
+
+#, elixir-autogen, elixir-format
+msgid "Show more"
+msgstr "Tampilkan lebih banyak"
+
+#, elixir-autogen, elixir-format
+msgid "Winner"
+msgstr "Pemenang"
+
+#, elixir-autogen, elixir-format
+msgid "Yesterday"
+msgstr "Kemarin"
+
+#, elixir-autogen, elixir-format
+msgid "You"
+msgstr "Kamu"

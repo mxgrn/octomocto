@@ -15,6 +15,9 @@ defmodule Octomocto.DailyChallenge do
     * `start(day)` - starts a game of the day, gives its id
     * `best_results(day)` - the best run of each user and of each guest, the
       best first, each with its `:user` and `:guest`
+    * `summaries(days, user_id, guest_id)` - for each of the days with
+      results, by its date: the result of the `:winner`, and `:mine`, the
+      best result of the player with its position, or nil
   """
 
   import Ecto.Query
@@ -26,6 +29,7 @@ defmodule Octomocto.DailyChallenge do
 
   @topic "daily_challenge"
   @list_size 5
+  @history_size 30
 
   @doc """
   The challenge of the `date`. The first call of a day makes it and
@@ -68,19 +72,89 @@ defmodule Octomocto.DailyChallenge do
       not in the top, else nil
   """
   def standings(%Day{} = day, scope, guest_id) do
-    results =
-      day
-      |> @games[day.game].best_results()
-      |> Enum.with_index(1)
-      |> Enum.map(fn {result, position} ->
-        %{position: position, result: result, mine?: mine?(result, scope, guest_id)}
-      end)
+    results = results(day, scope, guest_id)
 
     %{
       top: Enum.take(results, @list_size),
       mine: Enum.find(results, &(&1.position > @list_size and &1.mine?))
     }
   end
+
+  @doc """
+  The best result of each player of the day, the best first, each in the
+  form of `standings/3`.
+  """
+  def results(%Day{} = day, scope, guest_id) do
+    day
+    |> @games[day.game].best_results()
+    |> Enum.with_index(1)
+    |> Enum.map(fn {result, position} -> entry({position, result}, scope, guest_id) end)
+  end
+
+  defp entry(nil, _scope, _guest_id), do: nil
+
+  defp entry({position, result}, scope, guest_id),
+    do: %{position: position, result: result, mine?: mine?(result, scope, guest_id)}
+
+  @doc "The number of the days that `history/3` gives at most."
+  def history_size, do: @history_size
+
+  @doc """
+  The challenges of the past days, the newest first, at most
+  `history_size/0`. Each has its `:day`, its `:winner`, and `:mine`, the
+  best result of the player, both in the form of `standings/3` or nil.
+
+  Options:
+
+    * `:before` - only the days before this date, by default today
+  """
+  def history(scope, guest_id, opts \\ []) do
+    before = Keyword.get_lazy(opts, :before, &Date.utc_today/0)
+
+    days =
+      Repo.all(
+        from d in Day, where: d.date < ^before, order_by: [desc: d.date], limit: @history_size
+      )
+
+    summaries =
+      for {game, days} <- Enum.group_by(days, & &1.game),
+          summary <- @games[game].summaries(days, user_id(scope), guest_id),
+          into: %{},
+          do: summary
+
+    for day <- days do
+      summary = Map.get(summaries, day.date, %{winner: nil, mine: nil})
+
+      %{
+        day: day,
+        winner: entry(summary.winner, scope, guest_id),
+        mine: entry(summary.mine, scope, guest_id)
+      }
+    end
+  end
+
+  @doc """
+  The challenge of a day before today, or nil. It makes no challenge,
+  not as `get/1`: the date can come from a URL.
+  """
+  def get_past(date) do
+    if Date.before?(date, Date.utc_today()), do: Repo.get_by(Day, date: date)
+  end
+
+  @doc """
+  The dates of the nearest past challenges as `{previous, next}`, each one
+  nil when there is none.
+  """
+  def neighbors(%Day{date: date}) do
+    Repo.one(
+      from d in Day,
+        where: d.date < ^Date.utc_today(),
+        select: {filter(max(d.date), d.date < ^date), filter(min(d.date), d.date > ^date)}
+    )
+  end
+
+  defp user_id(%{user: %{id: id}}), do: id
+  defp user_id(_scope), do: nil
 
   # A signed-in user can also have a guest id, from before the sign-in
   defp mine?(result, %{user: %{id: user_id}}, _guest_id), do: result.user_id == user_id

@@ -1,0 +1,113 @@
+<Layouts.app
+  notices={@notices}
+  flash={@flash}
+  games_played={@games_played}
+  online_count={@online_count}
+  banners={@banners}
+  current_scope={@current_scope}
+  guest_name={@guest_name}
+  guest_public_id={@guest_public_id}
+  guest_unread_notifications={@guest_unread_notifications}
+  languages={@languages}
+>
+  <div id="daily-history-page" class="mx-auto flex w-full max-w-2xl flex-col gap-6 pt-2 pb-4">
+    <div class="flex flex-col gap-3">
+      <.link
+        id="daily-history-back"
+        navigate={Locale.path(@locale, ~p"/")}
+        class="inline-flex items-center gap-1 self-start text-sm text-base-content/60 transition hover:text-octo-indigo dark:hover:text-octo-indigo-light"
+      >
+        <.icon name="hero-arrow-left" class="size-4 rtl:rotate-180" />
+        {dgettext("home", "Daily challenge")}
+      </.link>
+      <h1 class="text-2xl font-semibold tracking-tight text-octo-navy dark:text-base-content">
+        {dgettext("home", "Past challenges")}
+      </h1>
+    </div>
+
+    <section class="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-base-content/10 dark:bg-base-100 sm:p-4">
+      <p
+        :if={@empty?}
+        id="daily-history-empty"
+        class="py-6 text-center text-sm text-base-content/50"
+      >
+        {dgettext("home", "No past challenges yet.")}
+      </p>
+      <ul id="daily-history-list" phx-update="stream" class="space-y-3">
+        <%!--
+          The link covers the row, and the name of the winner is above it: a
+          link cannot be in a link
+        --%>
+        <li
+          :for={{dom_id, %{day: day, winner: winner, mine: mine}} <- @streams.days}
+          id={dom_id}
+          class="relative flex flex-col gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-base-200/60 sm:flex-row sm:items-center"
+        >
+          <.link
+            id={"#{dom_id}-link"}
+            navigate={Locale.path(@locale, "/daily/#{day.date}")}
+            class="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:outline-octo-indigo"
+          >
+            <span class="sr-only">{date_text(day.date)}</span>
+          </.link>
+          <div class="min-w-0 flex-1">
+            <p class="mb-1 text-xs font-semibold text-base-content/50">
+              <time datetime={day.date}>{date_text(day.date)}</time>
+            </p>
+            <div class="flex items-center gap-3">
+              <DailyCard.challenge
+                id={dom_id}
+                name={DailyCard.game_name(day)}
+                texts={DailyCard.texts(day)}
+              />
+            </div>
+          </div>
+          <p :if={!winner} id={"#{dom_id}-no-results"} class="text-sm text-base-content/50">
+            {dgettext("home", "No results")}
+          </p>
+          <dl :if={winner} class="grid gap-1.5 text-sm sm:w-60 sm:shrink-0">
+            <div id={"#{dom_id}-winner"} class="flex items-center gap-2">
+              <dt class="shrink-0">
+                <.icon name="hero-trophy-mini" class="size-4 text-amber-500" />
+                <span class="sr-only">{dgettext("home", "Winner")}</span>
+              </dt>
+              <dd class="flex min-w-0 flex-1 items-center gap-1.5">
+                <.player_link
+                  player={winner.result.user || winner.result.guest}
+                  class="relative truncate font-medium"
+                >
+                  {result_name(winner.result)}
+                </.player_link>
+                <.registered_mark :if={winner.result.user} id={"#{dom_id}-registered"} />
+                <span class="ms-auto">
+                  <.result_pill>{format_time(winner.result.elapsed_ms)}</.result_pill>
+                </span>
+              </dd>
+            </div>
+            <div :if={mine} id={"#{dom_id}-mine"} class="flex items-center gap-2">
+              <dt class="shrink-0">
+                <.icon name="hero-user-mini" class="size-4 text-octo-indigo" />
+              </dt>
+              <dd class="flex min-w-0 flex-1 items-center gap-1.5">
+                <span class="truncate text-base-content/60">{dgettext("home", "You")}</span>
+                <span class="font-semibold tabular-nums">#{mine.position}</span>
+                <span class="ms-auto">
+                  <.result_pill best>{format_time(mine.result.elapsed_ms)}</.result_pill>
+                </span>
+              </dd>
+            </div>
+          </dl>
+        </li>
+      </ul>
+      <button
+        :if={@more?}
+        id="daily-history-more"
+        type="button"
+        phx-click="more"
+        class="mx-auto mt-3 block cursor-pointer rounded-full px-5 py-2 text-sm font-medium text-base-content/70 ring-1 ring-base-content/15 transition-colors hover:bg-base-200/60 active:scale-95"
+      >
+        {dgettext("home", "Show more")}
+      </button>
+    </section>
+  </div>
+</Layouts.app>

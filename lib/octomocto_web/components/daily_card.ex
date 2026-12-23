@@ -21,7 +21,8 @@ defmodule OctomoctoWeb.DailyCard do
   end of the day. It also handles the click of the Play button.
 
   The settings page of the game of the day gives the texts of its
-  configuration (see `texts/1`).
+  configuration (see `texts/1`). The link below the list opens the past
+  challenges (see `OctomoctoWeb.DailyHistoryLive`).
   """
   use OctomoctoWeb, :html
 
@@ -84,15 +85,20 @@ defmodule OctomoctoWeb.DailyCard do
 
     assign(socket, :daily, %{
       day: day,
-      name: HomeLive.game_name(Enum.find(HomeLive.games(), &(&1.id == day.game))),
+      name: game_name(day),
       texts: texts(day),
       standings: DailyChallenge.standings(day, scope, socket.assigns[:guest_id])
     })
   end
 
-  # The texts of the card, by the game of the day. A new game of the
-  # challenge needs a line here.
-  defp texts(%{game: "memory", config: config}), do: MemoryLive.daily_card(config)
+  @doc "The name of the game of the day, in the language of the page."
+  def game_name(day), do: HomeLive.game_name(Enum.find(HomeLive.games(), &(&1.id == day.game)))
+
+  @doc """
+  The texts of the configuration of the day, by its game. A new game of the
+  challenge needs a line here.
+  """
+  def texts(%{game: "memory", config: config}), do: MemoryLive.daily_card(config)
 
   # A little after the end of the day, so that the new day is there
   defp schedule_change(day) do
@@ -181,46 +187,7 @@ defmodule OctomoctoWeb.DailyCard do
       </div>
 
       <div class="flex items-center gap-3">
-        <img src={@texts.cover} alt="" class="size-12 shrink-0" />
-        <div class="min-w-0 flex-1">
-          <p class="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-octo-navy dark:text-base-content">
-            <span id={"#{@id}-game"}>{@daily.name} · {@texts.title}</span>
-            <span
-              :if={@texts.hard}
-              id={"#{@id}-hard"}
-              class="rounded-full bg-octo-navy/10 px-2 py-0.5 text-[11px] leading-none font-semibold tracking-wide uppercase text-octo-navy/70 dark:bg-white/10 dark:text-base-content/70"
-            >
-              {dgettext("home", "Hard")}
-            </span>
-          </p>
-          <p
-            id={"#{@id}-settings"}
-            class="text-sm text-octo-navy/60 dark:text-base-content/60"
-          >
-            <%!-- The lock: one more heart than the errors that the player can make.
-                 The separator is text, the same as the separators in the details. --%>
-            {@texts.details}
-            <%= cond do %>
-              <% @texts.max_errors == 0 -> %>
-                {" · "}<span
-                  id={"#{@id}-no-errors"}
-                  class="font-semibold whitespace-nowrap text-octo-navy dark:text-base-content"
-                >{dgettext("home", "No errors")}</span>
-              <% @texts.max_errors != nil -> %>
-                {" · "}
-                <span
-                  id={"#{@id}-hearts"}
-                  role="img"
-                  aria-label={errors_permitted(@texts.max_errors)}
-                  title={errors_permitted(@texts.max_errors)}
-                  class="tracking-wider text-rose-500"
-                >
-                  {String.duplicate("♥", @texts.max_errors + 1)}
-                </span>
-              <% true -> %>
-            <% end %>
-          </p>
-        </div>
+        <.challenge id={@id} name={@daily.name} texts={@texts} />
         <button
           id={"#{@id}-play"}
           type="button"
@@ -280,7 +247,68 @@ defmodule OctomoctoWeb.DailyCard do
           />
         </.result_row>
       </ol>
+      <.link
+        id={"#{@id}-history"}
+        navigate={Locale.path(@locale, ~p"/daily")}
+        class="mt-3 flex items-center justify-center gap-1 text-sm text-base-content/60 transition hover:text-octo-indigo dark:hover:text-octo-indigo-light"
+      >
+        {dgettext("home", "Past challenges")}
+        <.icon name="hero-chevron-right-mini" class="size-4 rtl:rotate-180" />
+      </.link>
     </section>
+    """
+  end
+
+  attr :id, :string, required: true, doc: "the start of the DOM ids"
+  attr :name, :string, required: true, doc: "the name of the game, see `game_name/1`"
+  attr :texts, :map, required: true, doc: "see `texts/1`"
+
+  @doc """
+  The cover, the title and the settings of a challenge, for a flex row. Also
+  for the pages of the past challenges.
+  """
+  def challenge(assigns) do
+    ~H"""
+    <img src={@texts.cover} alt="" class="size-12 shrink-0" />
+    <div class="min-w-0 flex-1">
+      <p class="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-octo-navy dark:text-base-content">
+        <span id={"#{@id}-game"}>{@name} · {@texts.title}</span>
+        <span
+          :if={@texts.hard}
+          id={"#{@id}-hard"}
+          class="rounded-full bg-octo-navy/10 px-2 py-0.5 text-[11px] leading-none font-semibold tracking-wide uppercase text-octo-navy/70 dark:bg-white/10 dark:text-base-content/70"
+        >
+          {dgettext("home", "Hard")}
+        </span>
+      </p>
+      <p
+        id={"#{@id}-settings"}
+        class="text-sm text-octo-navy/60 dark:text-base-content/60"
+      >
+        <%!-- The lock: one more heart than the errors that the player can make.
+             The separator is text, the same as the separators in the details. --%>
+        {@texts.details}
+        <%= cond do %>
+          <% @texts.max_errors == 0 -> %>
+            {" · "}<span
+              id={"#{@id}-no-errors"}
+              class="font-semibold whitespace-nowrap text-octo-navy dark:text-base-content"
+            >{dgettext("home", "No errors")}</span>
+          <% @texts.max_errors != nil -> %>
+            {" · "}
+            <span
+              id={"#{@id}-hearts"}
+              role="img"
+              aria-label={errors_permitted(@texts.max_errors)}
+              title={errors_permitted(@texts.max_errors)}
+              class="tracking-wider text-rose-500"
+            >
+              {String.duplicate("♥", @texts.max_errors + 1)}
+            </span>
+          <% true -> %>
+        <% end %>
+      </p>
+    </div>
     """
   end
 
@@ -304,11 +332,13 @@ defmodule OctomoctoWeb.DailyCard do
 
   attr :mine, :boolean, default: false, doc: "true for the result of the player of the page"
 
-  # A row of the list of the day, as a row of the Best results of a game.
-  # The pill of the player of the page is amber.
-  defp result(assigns) do
+  @doc """
+  A row of the list of the day, as a row of the Best results of a game. The
+  pill of the player of the page is amber.
+  """
+  def result(assigns) do
     ~H"""
-    <span class="w-4 shrink-0 text-end tabular-nums text-base-content/40">{@position}</span>
+    <span class="min-w-4 shrink-0 text-end tabular-nums text-base-content/40">{@position}</span>
     <span class="flex min-w-0 flex-1 items-center gap-1.5">
       <.player_link player={@result.user || @result.guest} class="truncate font-medium">
         {result_name(@result)}

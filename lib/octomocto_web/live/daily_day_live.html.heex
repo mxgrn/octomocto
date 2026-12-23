@@ -1,0 +1,71 @@
+<Layouts.app
+  notices={@notices}
+  flash={@flash}
+  games_played={@games_played}
+  online_count={@online_count}
+  banners={@banners}
+  current_scope={@current_scope}
+  guest_name={@guest_name}
+  guest_public_id={@guest_public_id}
+  guest_unread_notifications={@guest_unread_notifications}
+  languages={@languages}
+>
+  <div id="daily-day-page" class="mx-auto flex w-full max-w-md flex-col gap-4 pt-2 pb-4">
+    <.link
+      id="daily-day-back"
+      navigate={Locale.path(@locale, ~p"/daily")}
+      class="inline-flex items-center gap-1 self-start text-sm text-base-content/60 transition hover:text-octo-indigo dark:hover:text-octo-indigo-light"
+    >
+      <.icon name="hero-arrow-left" class="size-4 rtl:rotate-180" />
+      {dgettext("home", "Past challenges")}
+    </.link>
+
+    <div class="flex items-center justify-between gap-2">
+      <.arrow
+        id="daily-day-previous"
+        date={@previous}
+        locale={@locale}
+        icon="hero-chevron-left"
+        label={dgettext("home", "Previous day")}
+      />
+      <h1 class="text-2xl font-semibold tracking-tight text-octo-navy dark:text-base-content">
+        <time datetime={@day.date}>{date_text(@day.date)}</time>
+      </h1>
+      <.arrow
+        id="daily-day-next"
+        date={@next}
+        locale={@locale}
+        icon="hero-chevron-right"
+        label={dgettext("home", "Next day")}
+      />
+    </div>
+
+    <section class="min-w-0 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-base-content/10 dark:bg-base-100">
+      <div class="flex items-center gap-3">
+        <DailyCard.challenge id="daily-day" name={@name} texts={@texts} />
+      </div>
+      <p
+        :if={@empty?}
+        id="daily-day-empty"
+        class="mt-3 py-2 text-center text-sm text-base-content/50"
+      >
+        {dgettext("home", "No results")}
+      </p>
+      <ol id="daily-day-results" phx-update="stream" class="-mx-2 mt-4 space-y-1">
+        <OctomoctoWeb.SettingsComponents.result_row
+          :for={{dom_id, entry} <- @streams.results}
+          id={dom_id}
+          data-mine={entry.mine?}
+        >
+          <DailyCard.result
+            id={dom_id}
+            position={entry.position}
+            result={entry.result}
+            note={@texts.note}
+            mine={entry.mine?}
+          />
+        </OctomoctoWeb.SettingsComponents.result_row>
+      </ol>
+    </section>
+  </div>
+</Layouts.app>

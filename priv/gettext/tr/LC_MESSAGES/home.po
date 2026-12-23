@@ -184,3 +184,39 @@ msgstr "Sonraki göreve kalan süre"
 #, elixir-autogen, elixir-format
 msgid "Top 5"
 msgstr "İlk 5"
+
+#, elixir-autogen, elixir-format
+msgid "Next day"
+msgstr "Sonraki gün"
+
+#, elixir-autogen, elixir-format
+msgid "No past challenges yet."
+msgstr "Henüz geçmiş görev yok."
+
+#, elixir-autogen, elixir-format
+msgid "No results"
+msgstr "Sonuç yok"
+
+#, elixir-autogen, elixir-format
+msgid "Past challenges"
+msgstr "Geçmiş görevler"
+
+#, elixir-autogen, elixir-format
+msgid "Previous day"
+msgstr "Önceki gün"
+
+#, elixir-autogen, elixir-format
+msgid "Show more"
+msgstr "Daha fazla göster"
+
+#, elixir-autogen, elixir-format
+msgid "Winner"
+msgstr "Kazanan"
+
+#, elixir-autogen, elixir-format
+msgid "Yesterday"
+msgstr "Dün"
+
+#, elixir-autogen, elixir-format
+msgid "You"
+msgstr "Sen"

@@ -183,3 +183,39 @@ msgstr "次のお題までの時間"
 #, elixir-autogen, elixir-format
 msgid "Top 5"
 msgstr "トップ5"
+
+#, elixir-autogen, elixir-format
+msgid "Next day"
+msgstr "次の日"
+
+#, elixir-autogen, elixir-format
+msgid "No past challenges yet."
+msgstr "過去のお題はまだない。"
+
+#, elixir-autogen, elixir-format
+msgid "No results"
+msgstr "記録なし"
+
+#, elixir-autogen, elixir-format
+msgid "Past challenges"
+msgstr "過去のお題"
+
+#, elixir-autogen, elixir-format
+msgid "Previous day"
+msgstr "前の日"
+
+#, elixir-autogen, elixir-format
+msgid "Show more"
+msgstr "もっと見る"
+
+#, elixir-autogen, elixir-format
+msgid "Winner"
+msgstr "1位"
+
+#, elixir-autogen, elixir-format
+msgid "Yesterday"
+msgstr "昨日"
+
+#, elixir-autogen, elixir-format
+msgid "You"
+msgstr "あなた"

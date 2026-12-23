@@ -183,3 +183,39 @@ msgstr "다음 도전까지 남은 시간"
 #, elixir-autogen, elixir-format
 msgid "Top 5"
 msgstr "톱 5"
+
+#, elixir-autogen, elixir-format
+msgid "Next day"
+msgstr "다음 날"
+
+#, elixir-autogen, elixir-format
+msgid "No past challenges yet."
+msgstr "아직 지난 도전이 없어요."
+
+#, elixir-autogen, elixir-format
+msgid "No results"
+msgstr "기록 없음"
+
+#, elixir-autogen, elixir-format
+msgid "Past challenges"
+msgstr "지난 도전"
+
+#, elixir-autogen, elixir-format
+msgid "Previous day"
+msgstr "이전 날"
+
+#, elixir-autogen, elixir-format
+msgid "Show more"
+msgstr "더 보기"
+
+#, elixir-autogen, elixir-format
+msgid "Winner"
+msgstr "우승자"
+
+#, elixir-autogen, elixir-format
+msgid "Yesterday"
+msgstr "어제"
+
+#, elixir-autogen, elixir-format
+msgid "You"
+msgstr "나"

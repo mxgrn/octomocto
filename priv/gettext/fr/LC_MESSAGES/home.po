@@ -184,3 +184,39 @@ msgstr "Temps avant le prochain défi"
 #, elixir-autogen, elixir-format
 msgid "Top 5"
 msgstr "Top 5"
+
+#, elixir-autogen, elixir-format
+msgid "Next day"
+msgstr "Jour suivant"
+
+#, elixir-autogen, elixir-format
+msgid "No past challenges yet."
+msgstr "Aucun défi passé pour l’instant."
+
+#, elixir-autogen, elixir-format
+msgid "No results"
+msgstr "Aucun résultat"
+
+#, elixir-autogen, elixir-format
+msgid "Past challenges"
+msgstr "Défis passés"
+
+#, elixir-autogen, elixir-format
+msgid "Previous day"
+msgstr "Jour précédent"
+
+#, elixir-autogen, elixir-format
+msgid "Show more"
+msgstr "Afficher plus"
+
+#, elixir-autogen, elixir-format
+msgid "Winner"
+msgstr "Vainqueur"
+
+#, elixir-autogen, elixir-format
+msgid "Yesterday"
+msgstr "Hier"
+
+#, elixir-autogen, elixir-format
+msgid "You"
+msgstr "Toi"

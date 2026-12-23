@@ -183,3 +183,39 @@ msgstr "距離下一個挑戰的時間"
 #, elixir-autogen, elixir-format
 msgid "Top 5"
 msgstr "前 5 名"
+
+#, elixir-autogen, elixir-format
+msgid "Next day"
+msgstr "後一天"
+
+#, elixir-autogen, elixir-format
+msgid "No past challenges yet."
+msgstr "還沒有過去的挑戰。"
+
+#, elixir-autogen, elixir-format
+msgid "No results"
+msgstr "沒有成績"
+
+#, elixir-autogen, elixir-format
+msgid "Past challenges"
+msgstr "過往挑戰"
+
+#, elixir-autogen, elixir-format
+msgid "Previous day"
+msgstr "前一天"
+
+#, elixir-autogen, elixir-format
+msgid "Show more"
+msgstr "顯示更多"
+
+#, elixir-autogen, elixir-format
+msgid "Winner"
+msgstr "優勝者"
+
+#, elixir-autogen, elixir-format
+msgid "Yesterday"
+msgstr "昨天"
+
+#, elixir-autogen, elixir-format
+msgid "You"
+msgstr "你"

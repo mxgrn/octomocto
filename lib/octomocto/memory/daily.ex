@@ -209,4 +209,61 @@ defmodule Octomocto.Memory.Daily do
     )
     |> Repo.all()
   end
+
+  @doc """
+  The winner of each of the `days`, and the best run of the user, else of
+  the guest, as a map from the date to `%{winner: run, mine: run}`. A run
+  is `{position, result}`, or nil. The positions are the same as the order
+  of `best_results/1`. A day with no runs is not in the map.
+  """
+  def summaries(days, user_id, guest_id) do
+    settings = Enum.map(days, &result_settings/1)
+
+    best_of_each_player =
+      from(r in Result,
+        where: r.settings in type(^settings, {:array, :map}),
+        where: not is_nil(r.user_id) or not is_nil(r.guest_id),
+        distinct: [r.settings, r.user_id, r.guest_id],
+        order_by: [
+          asc: r.settings,
+          asc: r.user_id,
+          asc: r.guest_id,
+          asc: r.elapsed_ms,
+          asc: r.inserted_at
+        ]
+      )
+
+    positions =
+      from(r in subquery(best_of_each_player),
+        windows: [day: [partition_by: r.settings, order_by: [r.elapsed_ms, r.inserted_at]]],
+        select: %{id: r.id, position: over(row_number(), :day)}
+      )
+
+    from(r in Result,
+      join: p in subquery(positions),
+      on: p.id == r.id,
+      where: ^mine(user_id, guest_id),
+      or_where: p.position == 1,
+      select: {p.position, r},
+      preload: [:user, :guest]
+    )
+    |> Repo.all()
+    |> Enum.group_by(fn {_position, result} -> Date.from_iso8601!(result.settings["daily"]) end)
+    |> Map.new(fn {date, runs} ->
+      {date,
+       %{
+         winner: Enum.find(runs, &match?({1, _result}, &1)),
+         mine: Enum.find(runs, fn {_position, result} -> mine?(result, user_id, guest_id) end)
+       }}
+    end)
+  end
+
+  # A signed-in user can also have a guest id, from before the sign-in
+  defp mine(nil, nil), do: dynamic(false)
+  defp mine(nil, guest_id), do: dynamic([r], r.guest_id == ^guest_id)
+  defp mine(user_id, _guest_id), do: dynamic([r], r.user_id == ^user_id)
+
+  defp mine?(_result, nil, nil), do: false
+  defp mine?(result, nil, guest_id), do: result.guest_id == guest_id
+  defp mine?(result, user_id, _guest_id), do: result.user_id == user_id
 end

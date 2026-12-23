@@ -185,3 +185,39 @@ msgstr "Время до следующего испытания"
 #, elixir-autogen, elixir-format
 msgid "Top 5"
 msgstr "Топ-5"
+
+#, elixir-autogen, elixir-format
+msgid "Next day"
+msgstr "Следующий день"
+
+#, elixir-autogen, elixir-format
+msgid "No past challenges yet."
+msgstr "Прошлых испытаний пока нет."
+
+#, elixir-autogen, elixir-format
+msgid "No results"
+msgstr "Нет результатов"
+
+#, elixir-autogen, elixir-format
+msgid "Past challenges"
+msgstr "Прошлые испытания"
+
+#, elixir-autogen, elixir-format
+msgid "Previous day"
+msgstr "Предыдущий день"
+
+#, elixir-autogen, elixir-format
+msgid "Show more"
+msgstr "Показать ещё"
+
+#, elixir-autogen, elixir-format
+msgid "Winner"
+msgstr "Победитель"
+
+#, elixir-autogen, elixir-format
+msgid "Yesterday"
+msgstr "Вчера"
+
+#, elixir-autogen, elixir-format
+msgid "You"
+msgstr "Ты"
