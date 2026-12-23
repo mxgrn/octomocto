@@ -150,64 +150,6 @@
           locale={@locale}
         />
 
-        <.lobby_games
-          games={@lobby_games}
-          watchers={@watchers}
-          path={&game_path(@locale, &1)}
-        >
-          <:action>
-            <%!-- The hook plays a sound for a new open game, see lobby_sounds.js --%>
-            <button
-              id="lobby-sound"
-              type="button"
-              phx-hook="LobbySound"
-              phx-update="ignore"
-              aria-pressed="false"
-              aria-label={dgettext("home", "Sound for new games")}
-              class={[
-                "group -my-1 flex size-8 items-center justify-center rounded-full transition",
-                "text-base-content/40 hover:bg-base-200 hover:text-base-content/70 active:scale-90",
-                "aria-pressed:text-octo-indigo aria-pressed:hover:text-octo-indigo dark:aria-pressed:text-octo-indigo-light"
-              ]}
-            >
-              <.icon name="hero-bell-slash" class="size-5 group-aria-pressed:hidden" />
-              <.icon name="hero-bell-alert" class="hidden size-5 group-aria-pressed:block" />
-            </button>
-          </:action>
-          <%!-- A game with themes shows the cover of its theme --%>
-          <:icon :let={game}>
-            <img
-              :if={game.kind == "memory"}
-              src={~p"/images/memory/#{game.settings.theme}/#{Themes.cover(game.settings.theme)}"}
-              alt=""
-              class="size-9 shrink-0"
-            />
-            <img
-              :if={game.kind == "overlap"}
-              src={OverlapLive.lobby_cover_path(game)}
-              alt=""
-              class="size-9 shrink-0"
-            />
-            <.game_icon
-              :if={game.kind not in ["memory", "overlap"]}
-              game={@kinds[game.kind]}
-              small
-            />
-          </:icon>
-          <:summary :let={game}>
-            <.link
-              id={"lobby-game-name-#{game.id}"}
-              navigate={Locale.game_path(@locale, @kinds[game.kind])}
-              class="font-semibold transition hover:text-octo-indigo dark:hover:text-octo-indigo-light"
-            >
-              {game_name(@kinds[game.kind])}
-            </.link>
-            <span :if={game_summary(game)} class="text-base-content/60">
-              · {game_summary(game)}
-            </span>
-          </:summary>
-        </.lobby_games>
-
         <section
           id="friends-online"
           class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-base-content/10 dark:bg-base-100"
@@ -280,6 +222,64 @@
               </ul>
           <% end %>
         </section>
+
+        <.lobby_games
+          games={@lobby_games}
+          watchers={@watchers}
+          path={&game_path(@locale, &1)}
+        >
+          <:action>
+            <%!-- The hook plays a sound for a new open game, see lobby_sounds.js --%>
+            <button
+              id="lobby-sound"
+              type="button"
+              phx-hook="LobbySound"
+              phx-update="ignore"
+              aria-pressed="false"
+              aria-label={dgettext("home", "Sound for new games")}
+              class={[
+                "group -my-1 flex size-8 items-center justify-center rounded-full transition",
+                "text-base-content/40 hover:bg-base-200 hover:text-base-content/70 active:scale-90",
+                "aria-pressed:text-octo-indigo aria-pressed:hover:text-octo-indigo dark:aria-pressed:text-octo-indigo-light"
+              ]}
+            >
+              <.icon name="hero-bell-slash" class="size-5 group-aria-pressed:hidden" />
+              <.icon name="hero-bell-alert" class="hidden size-5 group-aria-pressed:block" />
+            </button>
+          </:action>
+          <%!-- A game with themes shows the cover of its theme --%>
+          <:icon :let={game}>
+            <img
+              :if={game.kind == "memory"}
+              src={~p"/images/memory/#{game.settings.theme}/#{Themes.cover(game.settings.theme)}"}
+              alt=""
+              class="size-9 shrink-0"
+            />
+            <img
+              :if={game.kind == "overlap"}
+              src={OverlapLive.lobby_cover_path(game)}
+              alt=""
+              class="size-9 shrink-0"
+            />
+            <.game_icon
+              :if={game.kind not in ["memory", "overlap"]}
+              game={@kinds[game.kind]}
+              small
+            />
+          </:icon>
+          <:summary :let={game}>
+            <.link
+              id={"lobby-game-name-#{game.id}"}
+              navigate={Locale.game_path(@locale, @kinds[game.kind])}
+              class="font-semibold transition hover:text-octo-indigo dark:hover:text-octo-indigo-light"
+            >
+              {game_name(@kinds[game.kind])}
+            </.link>
+            <span :if={game_summary(game)} class="text-base-content/60">
+              · {game_summary(game)}
+            </span>
+          </:summary>
+        </.lobby_games>
       </div>
     </div>
   </div>
