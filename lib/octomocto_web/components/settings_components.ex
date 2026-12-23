@@ -151,23 +151,30 @@ defmodule OctomoctoWeb.SettingsComponents do
   attr :selected, :boolean, required: true
   slot :inner_block, required: true
 
-  @doc "One option of a setting. A click changes the settings in the URL without a page load."
+  @doc """
+  One option of a setting. A click changes the settings in the URL without a
+  page load.
+
+  It is a button and not a link: each combination of the settings has its own
+  URL, so with links a crawler finds new URLs almost without end.
+  """
   def option(assigns) do
     ~H"""
-    <.link
+    <button
+      type="button"
       id={@id}
-      patch={@patch}
+      phx-click={JS.patch(@patch)}
       aria-current={@selected && "true"}
       class={[
         "min-w-10 rounded-full px-4 py-1.5 text-sm font-medium transition",
         if(@selected,
           do: "cursor-default bg-white text-base-content shadow-sm dark:bg-white/12",
-          else: "text-base-content/70 hover:text-base-content"
+          else: "cursor-pointer text-base-content/70 hover:text-base-content"
         )
       ]}
     >
       {render_slot(@inner_block)}
-    </.link>
+    </button>
     """
   end
 

@@ -498,15 +498,16 @@ defmodule OctomoctoWeb.MemoryLive do
   # A round button that makes the number of cards smaller or larger
   defp step_button(assigns) do
     ~H"""
-    <.link
+    <button
       :if={@patch}
+      type="button"
       id={@id}
-      patch={@patch}
+      phx-click={JS.patch(@patch)}
       aria-label={@label}
-      class="grid size-9 place-items-center rounded-full text-base-content/70 transition hover:bg-base-100 hover:text-base-content active:scale-90"
+      class="grid size-9 cursor-pointer place-items-center rounded-full text-base-content/70 transition hover:bg-base-100 hover:text-base-content active:scale-90"
     >
       <.icon name={@icon} class="size-4" />
-    </.link>
+    </button>
     <span
       :if={!@patch}
       id={@id}
@@ -759,7 +760,8 @@ defmodule OctomoctoWeb.MemoryLive do
   # next to the header, out of the grid, so that it does not look like a
   # theme. The game picks the theme when it starts, and again for each new
   # field. When the switch is on, the themes are hidden. Off, it goes back
-  # to the last chosen theme.
+  # to the last chosen theme. All choices are buttons and not links (see
+  # `OctomoctoWeb.SettingsComponents.option/1`).
   defp theme_picker(assigns) do
     ~H"""
     <div
@@ -768,12 +770,13 @@ defmodule OctomoctoWeb.MemoryLive do
     >
       <div class="flex items-center justify-between gap-2">
         <.setting_header label={dgettext("memory", "Theme")} icon="hero-swatch" />
-        <.link
+        <button
+          type="button"
           id="theme-random"
-          patch={@path.(if(@theme == "random", do: @last_theme, else: "random"))}
+          phx-click={JS.patch(@path.(if(@theme == "random", do: @last_theme, else: "random")))}
           role="switch"
           aria-checked={to_string(@theme == "random")}
-          class="group flex items-center gap-2 text-sm font-medium text-base-content/70 transition hover:text-base-content"
+          class="group flex cursor-pointer items-center gap-2 text-sm font-medium text-base-content/70 transition hover:text-base-content"
         >
           <img
             src={~p"/images/memory/random.svg"}
@@ -793,7 +796,7 @@ defmodule OctomoctoWeb.MemoryLive do
               @theme == "random" && "translate-x-4 rtl:-translate-x-4"
             ]} />
           </span>
-        </.link>
+        </button>
       </div>
       <p
         :if={@theme == "random"}
@@ -804,17 +807,19 @@ defmodule OctomoctoWeb.MemoryLive do
       </p>
       <div :if={@theme != "random"} class="memory-themes-box">
         <div id="memory-themes" class="memory-themes grid">
-          <.link
+          <button
             :for={theme <- @themes}
+            type="button"
             id={"theme-#{theme.name}"}
-            patch={@path.(theme.name)}
+            phx-click={JS.patch(@path.(theme.name))}
             aria-current={@theme == theme.name && "true"}
             class={[
               "group relative flex flex-col items-center gap-1 rounded-xl p-1.5 transition",
               if(@theme == theme.name,
                 do:
                   "cursor-default bg-octo-mist ring-2 ring-octo-indigo dark:bg-octo-indigo-light/10",
-                else: "ring-1 ring-base-content/5 hover:bg-base-200 hover:ring-base-content/15"
+                else:
+                  "cursor-pointer ring-1 ring-base-content/5 hover:bg-base-200 hover:ring-base-content/15"
               )
             ]}
           >
@@ -846,7 +851,7 @@ defmodule OctomoctoWeb.MemoryLive do
             >
               {theme_title(theme)}
             </span>
-          </.link>
+          </button>
         </div>
       </div>
     </div>
