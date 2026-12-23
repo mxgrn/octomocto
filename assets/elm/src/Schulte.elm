@@ -300,9 +300,12 @@ update msg model =
                                 [] ->
                                     model
 
-                        -- A new table starts again from 1
+                        -- A new table starts again from 1. It has no cells
+                        -- during its countdown. The next number does not
+                        -- show a new table: it stays 1 when another player
+                        -- restarts the game before my first click arrives.
                         sent =
-                            if game.next < old.next then
+                            if List.isEmpty game.cells then
                                 0
 
                             else
