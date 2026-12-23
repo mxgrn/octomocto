@@ -11,6 +11,11 @@ app.js connects the ports to a Phoenix channel.
 A click on a wrong number does nothing, but its number shakes for this
 player only.
 
+A click on the right number shows at once, before the server confirms it:
+the number bursts, the sound plays and the score goes up (see
+`optimistic`). When another player was faster, the next state of the
+server corrects it.
+
 The module compares each new state with the old one and sends the names
 of the sounds to play out through a port. The player can mute the sounds.
 
@@ -193,6 +198,11 @@ type alias Model =
     , shaking : Maybe Int
     , shakeCount : Int
 
+    -- The last number that this browser sent, 0 before the first. The
+    -- player can click the next number before the server confirms the
+    -- last one, see `expectedNext`.
+    , sent : Int
+
     -- The player who found the last number. The count goes up on each
     -- found number, so that the row flashes again for the same player.
     , lastFinder : Maybe String
@@ -237,6 +247,7 @@ init flags =
       , copied = False
       , shaking = Nothing
       , shakeCount = 0
+      , sent = 0
       , lastFinder = Nothing
       , findCount = 0
       , clockStart = 0
@@ -286,7 +297,7 @@ update msg model =
         GotJoined value ->
             case Decode.decodeValue joinedDecoder value of
                 Ok ( me, game ) ->
-                    ( { model | connection = Joined me game }, syncClock game )
+                    ( { model | connection = Joined me game, sent = 0 }, syncClock game )
 
                 Err err ->
                     ( { model | connection = Failed (Decode.errorToString err) }, Cmd.none )
@@ -302,8 +313,19 @@ update msg model =
 
                                 [] ->
                                     model
+
+                        -- A new field starts again from 1. It has no cells
+                        -- during its countdown. The next number does not
+                        -- show a new field: it stays 1 when another player
+                        -- restarts the game before my first click arrives.
+                        sent =
+                            if List.isEmpty game.cells then
+                                0
+
+                            else
+                                model.sent
                     in
-                    ( { withFinder | connection = Joined me game }
+                    ( { withFinder | connection = Joined me game, sent = sent }
                     , Cmd.batch [ syncClock game, playSounds model (stateSounds me old game) ]
                     )
 
@@ -322,10 +344,12 @@ update msg model =
                     if game.waiting then
                         ( model, Cmd.none )
 
-                    else if number == game.next then
-                        ( model, nimbleMosaicPick number )
+                    else if number == expectedNext model game then
+                        ( { model | sent = number }
+                        , Cmd.batch [ nimbleMosaicPick number, playSounds model [ "found" ] ]
+                        )
 
-                    else if number > game.next || not game.hidesFound then
+                    else if number > expectedNext model game || not game.hidesFound then
                         let
                             count =
                                 model.shakeCount + 1
@@ -382,6 +406,64 @@ update msg model =
 
         ToggleMuted ->
             ( { model | muted = not model.muted }, nimbleMosaicSaveMuted (not model.muted) )
+
+
+{-| The number that the player looks for: the next number of the server,
+or the number after the last number that this browser sent, when the
+server did not confirm it yet. Then the player can click the numbers as
+fast as the hand allows. When another player was faster, the server
+ignores the click, and its next state corrects the number.
+-}
+expectedNext : Model -> Game -> Int
+expectedNext model game =
+    if model.sent >= game.next && not (finished game) then
+        model.sent + 1
+
+    else
+        game.next
+
+
+{-| The game with the numbers that this browser sent, but the server did
+not confirm yet, as found by me: they burst (and disappear in the easy
+mode), and my score counts them.
+-}
+optimistic : Model -> Me -> Game -> Game
+optimistic model me game =
+    case me of
+        Just id ->
+            if model.sent >= game.next && not (finished game) then
+                let
+                    pending number =
+                        number >= game.next && number <= model.sent
+                in
+                { game
+                    | cells =
+                        List.map
+                            (\cell ->
+                                if pending cell.number then
+                                    { cell | foundBy = Just id }
+
+                                else
+                                    cell
+                            )
+                            game.cells
+                    , players =
+                        List.map
+                            (\player ->
+                                if player.id == id then
+                                    { player | score = player.score + model.sent - game.next + 1 }
+
+                                else
+                                    player
+                            )
+                            game.players
+                }
+
+            else
+                game
+
+        Nothing ->
+            game
 
 
 {-| The seconds left in the countdown (3, 2, 1), 0 after it, and Nothing
@@ -443,8 +525,8 @@ playSounds model names =
 
 
 {-| The sounds for the change from the old state to the new one: the start
-of the game, a found number (by this player or by another one), and the end
-of the game.
+of the game, a number found by another player, and the end of the game. My
+own found numbers play their sound on the click, see `optimistic`.
 -}
 stateSounds : Me -> Game -> Game -> List String
 stateSounds me old new =
@@ -461,10 +543,7 @@ stateSounds me old new =
             newFinders old new
 
         foundSound =
-            if List.any (\id -> me == Just id) finders then
-                [ "found" ]
-
-            else if finders /= [] then
+            if List.any (\id -> me /= Just id) finders then
                 [ "other_found" ]
 
             else
@@ -630,7 +709,7 @@ view model =
             p [ id "nimble-mosaic-failed", class "py-24 text-center text-red-600 dark:text-red-400" ] [ text ("Could not join the game: " ++ reason) ]
 
         Joined me game ->
-            viewGame model me game
+            viewGame model me (optimistic model me game)
 
 
 viewGame : Model -> Me -> Game -> Html Msg
@@ -903,13 +982,13 @@ viewMenu layout locked muted player =
         []
 
 
-nextText : Game -> String
-nextText game =
-    if finished game then
+nextText : Model -> Game -> String
+nextText model game =
+    if finished game || expectedNext model game > game.total then
         "✓"
 
     else
-        String.fromInt game.next
+        String.fromInt (expectedNext model game)
 
 
 viewShareLink : Model -> Html Msg
@@ -1089,8 +1168,8 @@ viewClock model game =
             [ span [ class "text-[0.625rem] font-medium tracking-wide whitespace-nowrap text-slate-400 uppercase side:lg:text-xs" ] [ text "looking for" ]
             , Html.Keyed.node "span"
                 [ class "text-xl leading-tight font-bold text-[#d9534f] tabular-nums side:lg:text-4xl side:lg:leading-none dark:text-[#f0807b]" ]
-                [ ( nextText game
-                  , span [ id "nimble-mosaic-next", class "nimble-mosaic-next inline-block" ] [ text (nextText game) ]
+                [ ( nextText model game
+                  , span [ id "nimble-mosaic-next", class "nimble-mosaic-next inline-block" ] [ text (nextText model game) ]
                   )
                 ]
             ]
