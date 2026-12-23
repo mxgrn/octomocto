@@ -43,7 +43,10 @@ defmodule OctomoctoWeb.HomeLive do
           "Tap each squid as fast as you can — but don't make mistakes! Alone or against a friend on one board."
         ),
       path: "/whack",
-      badges: [{"New", "hero-sparkles-mini"}],
+      badges: [
+        {"New", "hero-sparkles-mini"},
+        {dgettext_noop("home", "Trending now"), "hero-fire-mini"}
+      ],
       icon_class: "bg-octo-indigo/10 dark:bg-octo-indigo-light/15"
     },
     %{
@@ -56,7 +59,6 @@ defmodule OctomoctoWeb.HomeLive do
           "Find the numbers in order. The first player to click the next number gets the point."
         ),
       path: "/nimble-mosaic",
-      badges: [{dgettext_noop("home", "Trending now"), "hero-fire-mini"}],
       icon_class: "bg-octo-indigo/10 dark:bg-octo-indigo-light/15"
     },
     %{

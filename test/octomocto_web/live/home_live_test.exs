@@ -23,7 +23,7 @@ defmodule OctomoctoWeb.HomeLiveTest do
   test "a game can have a badge", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
 
-    assert has_element?(view, "#game-badges-nimble-mosaic #game-badge-nimble-mosaic-trending-now")
+    assert has_element?(view, "#game-badges-whack #game-badge-whack-trending-now")
     refute has_element?(view, "#game-badges-afterglow")
   end
 
