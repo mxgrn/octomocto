@@ -139,7 +139,7 @@ msgstr "Schick den Link an den anderen Spieler. Das Spiel beginnt, wenn ihr beid
 
 #, elixir-autogen, elixir-format
 msgid "Sign in"
-msgstr "Melde dich an"
+msgstr "Anmelden"
 
 #, elixir-autogen, elixir-format
 msgid "Support the author"
