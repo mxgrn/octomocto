@@ -47,6 +47,30 @@ defmodule OctomoctoWeb.GamePageComponentsTest do
              |> LazyHTML.attribute("href") ==
                ["/memory/abc?from=lobby"]
     end
+
+    test "marks the registered players, but not the guests" do
+      game = %{
+        id: "abc",
+        status: :started,
+        players: [
+          %{name: "Ann", away: false, registered: true},
+          %{name: "Bob", away: false, registered: false}
+        ]
+      }
+
+      html =
+        render_component(&GamePageComponents.lobby_games/1,
+          games: [game],
+          path: fn game -> "/memory/#{game.id}" end,
+          icon: [],
+          summary: []
+        )
+
+      assert html
+             |> LazyHTML.from_fragment()
+             |> LazyHTML.query("#lobby-game-abc [id$=registered]")
+             |> LazyHTML.attribute("id") == ["lobby-game-abc-player-0-registered"]
+    end
   end
 
   # The page of Trains is not a LiveView

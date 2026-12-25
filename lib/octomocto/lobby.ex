@@ -79,15 +79,17 @@ defmodule Octomocto.Lobby do
   end
 
   @doc """
-  The row of a player. The `:name` is nil for a player that is known by the color, and `:away` is true
-  during the grace time. A game can add more, such as `:score` and
+  The row of a player. The `:name` is nil for a player that is known by the
+  color, `:registered` is false for a guest, and `:away` is true during the
+  grace time. A game can add more, such as `:score` and
   `:turn` (true for the player of the turn).
   """
   def player(player) do
     %{
       name: player.name,
-      # A seat from before the profile pages has no `:public_id`
+      # A seat from older code can have no `:public_id` or `:user_id`
       public_id: Map.get(player, :public_id),
+      registered: Map.get(player, :user_id) != nil,
       color_name: player.color_name,
       away: player.left != nil
     }

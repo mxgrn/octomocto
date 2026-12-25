@@ -11,4 +11,11 @@ defmodule Octomocto.LobbyTest do
 
     assert Enum.map(Lobby.games(entries), & &1.id) == ["new", "old"]
   end
+
+  test "player/1 tells a registered player from a guest" do
+    player = %{name: "Ann", color_name: "pink", left: nil}
+
+    assert Lobby.player(Map.put(player, :user_id, 1)).registered
+    refute Lobby.player(Map.put(player, :user_id, nil)).registered
+  end
 end

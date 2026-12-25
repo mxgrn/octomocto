@@ -9,7 +9,7 @@ defmodule OctomoctoWeb.GamePageComponents do
   use Gettext, backend: OctomoctoWeb.Gettext
 
   import OctomoctoWeb.CoreComponents, only: [icon: 1, show: 2, hide: 1, player_link: 1]
-  import OctomoctoWeb.SettingsComponents, only: [option: 1, option_slider: 1]
+  import OctomoctoWeb.SettingsComponents, only: [option: 1, option_slider: 1, registered_mark: 1]
 
   alias OctomoctoWeb.{EnterGame, GameIcons, HomeLive, Locale}
   alias Phoenix.LiveView.JS
@@ -166,7 +166,10 @@ defmodule OctomoctoWeb.GamePageComponents do
               "flex flex-wrap gap-x-2.5 text-base-content/70",
               if(@summary == [], do: "text-sm", else: "text-xs")
             ]}>
-              <span :for={player <- game.players} class="flex items-center gap-1">
+              <span
+                :for={{player, index} <- Enum.with_index(game.players)}
+                class="flex items-center gap-1"
+              >
                 <.presence away={player.away} />
                 <.player_link
                   player={player}
@@ -177,6 +180,12 @@ defmodule OctomoctoWeb.GamePageComponents do
                 >
                   {player_name(player)}
                 </.player_link>
+                <%!-- A row from a node with older code has no `:registered` --%>
+                <.registered_mark
+                  :if={player[:registered]}
+                  id={"lobby-game-#{game.id}-player-#{index}-registered"}
+                  size="size-3"
+                />
                 <span :if={player[:score]} class="tabular-nums text-base-content/50">
                   {player.score}
                 </span>

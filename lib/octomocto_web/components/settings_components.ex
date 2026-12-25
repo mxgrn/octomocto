@@ -425,6 +425,7 @@ defmodule OctomoctoWeb.SettingsComponents do
   def result_name(result), do: player_name(result.user)
 
   attr :id, :string, required: true
+  attr :size, :string, default: "size-4", doc: "a smaller size is for a list with small text"
 
   @doc """
   The octopus of a registered player, with a tooltip. It goes after the name
@@ -444,7 +445,7 @@ defmodule OctomoctoWeb.SettingsComponents do
       phx-click-away={JS.remove_attribute("data-open")}
       class="group/tip relative shrink-0 rounded-full before:absolute before:-inset-x-1.5 before:-inset-y-2 focus-visible:outline-2 focus-visible:outline-octo-indigo"
     >
-      <OctomoctoWeb.PageHTML.mini_octopus class="size-4 text-zinc-600 dark:text-zinc-300" />
+      <OctomoctoWeb.PageHTML.mini_octopus class={[@size, "text-zinc-600 dark:text-zinc-300"]} />
       <span
         aria-hidden="true"
         class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 rounded-lg bg-white px-2.5 py-1.5 text-xs leading-snug whitespace-nowrap text-base-content/80 opacity-0 shadow-md ring-1 ring-base-content/10 transition group-hover/tip:opacity-100 group-hover/tip:delay-300 group-focus-visible/tip:opacity-100 [@media(hover:none)]:group-data-open/tip:opacity-100 dark:bg-base-300"
