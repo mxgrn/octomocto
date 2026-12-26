@@ -25,18 +25,9 @@ defmodule Octomocto.Memory.Daily do
   alias Octomocto.Memory.{Result, Themes}
   alias Octomocto.Repo
 
-  # {set, cards, true when the field can have the lock with no errors}.
-  # The largest field is small enough for a run of 1 to 3 minutes.
-  @boards [
-    {2, 16, true},
-    {2, 20, true},
-    {2, 24, true},
-    {2, 30, false},
-    {2, 36, false},
-    {3, 18, true},
-    {3, 24, true},
-    {3, 30, false}
-  ]
+  # {set, cards}. The fields are small, so that each day is easy enough for
+  # most players, also with a lock or with bombs.
+  @boards [{2, 16}, {2, 20}, {2, 24}, {3, 18}, {3, 24}]
 
   # The chance of each set size and of each lock, in percent
   @set_weights [{2, 70}, {3, 30}]
@@ -50,7 +41,7 @@ defmodule Octomocto.Memory.Daily do
   @top_days 30
 
   # The images that the field with the most sets needs
-  @most_images @boards |> Enum.map(fn {set, cards, _strict} -> div(cards, set) end) |> Enum.max()
+  @most_images @boards |> Enum.map(fn {set, cards} -> div(cards, set) end) |> Enum.max()
 
   @doc """
   The configuration of the `date`. The `previous` is the configuration of
@@ -124,10 +115,10 @@ defmodule Octomocto.Memory.Daily do
 
   @doc """
   A random field and lock for the `theme` (an item of `Themes`): the
-  `"set"`, the `"cards"`, the `"bombs"` and the `"max_errors"`. A field
-  with no errors permitted is small, and a hard theme never has it: its
-  cards are almost the same. The result is never the same as the
-  `previous` one (the configuration of the day before, or nil).
+  `"set"`, the `"cards"`, the `"bombs"` and the `"max_errors"`. A hard
+  theme never has the lock with no errors: its cards are almost the same.
+  The result is never the same as the `previous` one (the configuration of
+  the day before, or nil).
   """
   def pick_board(theme, previous) do
     set = weighted(@set_weights)
@@ -136,11 +127,7 @@ defmodule Octomocto.Memory.Daily do
       if theme[:hard], do: Enum.reject(@lock_weights, &match?({0, _}, &1)), else: @lock_weights
 
     max_errors = weighted(locks)
-
-    cards =
-      for({^set, cards, strict} <- @boards, strict or max_errors != 0, do: cards)
-      |> Enum.random()
-
+    cards = Enum.random(for {^set, cards} <- @boards, do: cards)
     bombs = if cards >= @bomb_min_cards and :rand.uniform() < @bomb_chance, do: set, else: 0
     board = %{"set" => set, "cards" => cards, "bombs" => bombs, "max_errors" => max_errors}
 

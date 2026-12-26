@@ -132,8 +132,8 @@ defmodule Octomocto.Memory.DailyTest do
                [0, 2, nil]
     end
 
-    test "a field with no errors permitted has at most 24 cards" do
-      for %{"max_errors" => 0} = board <- boards("sushi"), do: assert(board["cards"] <= 24)
+    test "a field has at most 24 cards" do
+      for board <- boards("sushi"), do: assert(board["cards"] <= 24)
     end
 
     test "a hard theme never has the lock with no errors" do
