@@ -13,8 +13,8 @@ defmodule OctomoctoWeb.PageControllerTest do
 
     assert hrefs == [
              "/whack",
-             "/nimble-mosaic",
              "/memory",
+             "/nimble-mosaic",
              "/schulte",
              "/graze",
              "/trains",
