@@ -187,6 +187,7 @@ defmodule OctomoctoWeb.PageHTML do
       {"faq-play-with-friends", dgettext("faq", "How do I play with a friend?")},
       {"faq-public-private", dgettext("faq", "What are public and private games?")},
       {"faq-why-sign-in", dgettext("faq", "Why sign in?")},
+      {"faq-guest-results", dgettext("faq", "Do I keep my guest results when I register?")},
       {"faq-friends-follow", dgettext("faq", "How do friends and follows work?")},
       {"faq-suggest", dgettext("faq", "Can I suggest a game or report a bug?")}
     ]

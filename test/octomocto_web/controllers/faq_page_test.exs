@@ -7,7 +7,7 @@ defmodule OctomoctoWeb.FaqPageTest do
     document = LazyHTML.from_document(html_response(get(conn, ~p"/faq"), 200))
     hrefs = LazyHTML.query(document, "#faq-toc a") |> LazyHTML.attribute("href")
 
-    assert length(hrefs) == 6
+    assert length(hrefs) == 7
 
     for "#" <> id <- hrefs do
       assert LazyHTML.query(document, "section##{id}") |> Enum.count() == 1

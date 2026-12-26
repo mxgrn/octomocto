@@ -142,3 +142,15 @@ msgstr "在所有裝置上保留進度"
 #, elixir-autogen, elixir-format
 msgid "Answers about Octomocto: is it free, how to play with a friend, public and private games, why to sign in, and how friends and follows work."
 msgstr "關於 Octomocto 的解答：是否免費、如何和朋友一起玩、公開和私人遊戲、為什麼要登入，以及朋友和追蹤的運作方式。"
+
+#, elixir-autogen, elixir-format
+msgid "Do I keep my guest results when I register?"
+msgstr "註冊後，我的訪客成績會保留嗎？"
+
+#, elixir-autogen, elixir-format
+msgid "If you register by email, this is the browser where you ask for the sign-in link. Later sign-ins do not move guest results, so register in the browser where you played the most."
+msgstr "如果你用電子郵件註冊，指的是你索取登入連結的那個瀏覽器。之後再登入時，訪客成績不會移過去，所以請在你最常玩的瀏覽器上註冊。"
+
+#, elixir-autogen, elixir-format
+msgid "Yes. When you sign in for the first time, your guest results move to your new account. But only the results from the browser where you register move. Results from your other browsers and devices stay with the guests there."
+msgstr "會。你第一次登入時，訪客成績會移到你的新帳號。但只有你註冊時所用瀏覽器裡的成績會移過去。其他瀏覽器和裝置上的成績，會留給那裡的訪客。"

@@ -142,3 +142,15 @@ msgstr "모든 기기에서 이어지는 진행 상황"
 #, elixir-autogen, elixir-format
 msgid "Answers about Octomocto: is it free, how to play with a friend, public and private games, why to sign in, and how friends and follows work."
 msgstr "Octomocto에 대한 답변: 무료인지, 친구와 플레이하는 방법, 공개 게임과 비공개 게임, 로그인하는 이유, 친구와 팔로우의 작동 방식."
+
+#, elixir-autogen, elixir-format
+msgid "Do I keep my guest results when I register?"
+msgstr "가입하면 게스트 기록이 유지되나요?"
+
+#, elixir-autogen, elixir-format
+msgid "If you register by email, this is the browser where you ask for the sign-in link. Later sign-ins do not move guest results, so register in the browser where you played the most."
+msgstr "이메일로 가입하면 로그인 링크를 요청한 브라우저가 기준이에요. 그 후에 다시 로그인할 때는 게스트 기록이 옮겨지지 않으니, 가장 많이 플레이한 브라우저에서 가입하세요."
+
+#, elixir-autogen, elixir-format
+msgid "Yes. When you sign in for the first time, your guest results move to your new account. But only the results from the browser where you register move. Results from your other browsers and devices stay with the guests there."
+msgstr "네. 처음 로그인하면 게스트 기록이 새 계정으로 옮겨져요. 하지만 가입한 브라우저의 기록만 옮겨져요. 다른 브라우저나 기기의 기록은 그곳의 게스트에게 그대로 남아요."

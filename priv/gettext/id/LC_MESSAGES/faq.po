@@ -142,3 +142,15 @@ msgstr "Progresmu di semua perangkat"
 #, elixir-autogen, elixir-format
 msgid "Answers about Octomocto: is it free, how to play with a friend, public and private games, why to sign in, and how friends and follows work."
 msgstr "Jawaban seputar Octomocto: apakah gratis, cara main bareng teman, game publik dan privat, kenapa perlu masuk, serta cara kerja teman dan mengikuti."
+
+#, elixir-autogen, elixir-format
+msgid "Do I keep my guest results when I register?"
+msgstr "Apakah hasilku sebagai tamu tetap ada saat aku mendaftar?"
+
+#, elixir-autogen, elixir-format
+msgid "If you register by email, this is the browser where you ask for the sign-in link. Later sign-ins do not move guest results, so register in the browser where you played the most."
+msgstr "Kalau kamu mendaftar lewat email, itu adalah browser tempat kamu meminta link masuk. Saat kamu masuk lagi nanti, hasil tamu tidak dipindahkan, jadi daftarlah di browser yang paling sering kamu pakai bermain."
+
+#, elixir-autogen, elixir-format
+msgid "Yes. When you sign in for the first time, your guest results move to your new account. But only the results from the browser where you register move. Results from your other browsers and devices stay with the guests there."
+msgstr "Ya. Saat kamu masuk untuk pertama kali, hasilmu sebagai tamu pindah ke akun barumu. Tapi hanya hasil dari browser tempat kamu mendaftar yang pindah. Hasil dari browser dan perangkatmu yang lain tetap milik tamu di sana."

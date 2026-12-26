@@ -142,3 +142,15 @@ msgstr "Dein Fortschritt auf allen Geräten"
 #, elixir-autogen, elixir-format
 msgid "Answers about Octomocto: is it free, how to play with a friend, public and private games, why to sign in, and how friends and follows work."
 msgstr "Antworten zu Octomocto: Ist es kostenlos, wie spielst du mit einem Freund, öffentliche und private Spiele, warum anmelden und wie Freunde und Folgen funktionieren."
+
+#, elixir-autogen, elixir-format
+msgid "Do I keep my guest results when I register?"
+msgstr "Behalte ich meine Gastergebnisse, wenn ich mich registriere?"
+
+#, elixir-autogen, elixir-format
+msgid "If you register by email, this is the browser where you ask for the sign-in link. Later sign-ins do not move guest results, so register in the browser where you played the most."
+msgstr "Wenn du dich per E-Mail registrierst, ist das der Browser, in dem du den Anmeldelink anforderst. Spätere Anmeldungen übernehmen keine Gastergebnisse. Registriere dich also in dem Browser, in dem du am meisten gespielt hast."
+
+#, elixir-autogen, elixir-format
+msgid "Yes. When you sign in for the first time, your guest results move to your new account. But only the results from the browser where you register move. Results from your other browsers and devices stay with the guests there."
+msgstr "Ja. Wenn du dich zum ersten Mal anmeldest, ziehen deine Gastergebnisse in dein neues Konto um. Aber nur die Ergebnisse aus dem Browser, in dem du dich registrierst. Ergebnisse aus deinen anderen Browsern und Geräten bleiben bei den Gästen dort."
