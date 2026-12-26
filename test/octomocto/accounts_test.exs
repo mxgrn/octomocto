@@ -523,6 +523,16 @@ defmodule Octomocto.AccountsTest do
       refute Repo.get(User, user.id)
     end
 
+    test "moves the results of the newer user to the older user" do
+      older = telegram_user_fixture(%{"id" => "42"})
+      user = user_fixture()
+      Octomocto.NimbleMosaic.save_results("a", %{}, 1000, [%{user_id: user.id, score: 5}])
+
+      {:ok, _merged} = Accounts.connect_telegram(user, %{telegram_id: 42})
+
+      assert Octomocto.Stats.games_of(:user_id, older.id) == %{"nimble-mosaic" => 1}
+    end
+
     test "keeps the handle of the newer user when the older user has none" do
       telegram_user_fixture(%{"id" => "42"})
       {:ok, user} = Accounts.update_user_profile(user_fixture(), %{handle: "ada"})

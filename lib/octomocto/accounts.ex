@@ -183,8 +183,9 @@ defmodule Octomocto.Accounts do
   end
 
   # The older user stays. It gets the values that it does not have yet from
-  # the newer user, and the newer user is deleted. When other tables refer to
-  # users, their rows must move to the older user here.
+  # the newer user. The rows of the newer user, for example the results, move
+  # to the older user (see `Octomocto.MovePlayer`), and the newer user is
+  # deleted. Call it in a transaction.
   defp merge_users(a, b) do
     if mergeable?(a, b) do
       [older, newer] = Enum.sort_by([a, b], & &1.id)
@@ -207,6 +208,7 @@ defmodule Octomocto.Accounts do
             into: %{},
             do: {field, Map.get(newer, field)}
 
+      MovePlayer.user_to_user(newer.id, older.id)
       Repo.delete!(newer)
 
       older
