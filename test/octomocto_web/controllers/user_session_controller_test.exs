@@ -255,6 +255,56 @@ defmodule OctomoctoWeb.UserSessionControllerTest do
     end
   end
 
+  describe "the results of a guest who registers" do
+    # Gives the conn of a guest who finished a game
+    defp play_as_guest(conn) do
+      conn = get(conn, ~p"/signin")
+
+      Octomocto.NimbleMosaic.save_results("a", %{}, 1000, [
+        %{
+          user_id: nil,
+          guest_id: get_session(conn, "guest_id"),
+          name: conn.assigns.guest_name,
+          score: 5
+        }
+      ])
+
+      conn
+    end
+
+    defp games(user), do: Octomocto.Stats.games_of(:user_id, user.id)
+
+    test "move when the email link opens in a different browser", %{conn: conn} do
+      email = unique_user_email()
+      conn |> play_as_guest() |> post(~p"/signin", %{"user" => %{"email" => email}})
+
+      assert_received {:email, %{text_body: body}}
+      [path] = Regex.run(~r"/signin/[\w-]+", body)
+      "/signin/" <> token = path
+      post(build_conn(), ~p"/signin", %{"user" => %{"token" => token}})
+
+      assert games(Accounts.get_user_by_email(email)) == %{"nimble-mosaic" => 1}
+    end
+
+    test "move with Telegram", %{conn: conn} do
+      conn |> play_as_guest() |> get(~p"/auth/telegram", telegram_params(%{"id" => "42"}))
+
+      assert games(Accounts.get_user_by_telegram_id(42)) == %{"nimble-mosaic" => 1}
+    end
+
+    test "move with Google", %{conn: conn} do
+      conn = conn |> play_as_guest() |> get(~p"/auth/google")
+      stub_google_token(%{"email" => "ada@example.com"})
+
+      get(conn, ~p"/auth/google/callback", %{
+        "state" => get_session(conn, :google_auth_state),
+        "code" => "the-code"
+      })
+
+      assert games(Accounts.get_user_by_email("ada@example.com")) == %{"nimble-mosaic" => 1}
+    end
+  end
+
   describe "DELETE /signout" do
     test "signs the user out", %{conn: conn} do
       conn = conn |> log_in_user(user_fixture()) |> delete(~p"/signout")

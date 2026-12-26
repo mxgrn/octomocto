@@ -22,6 +22,9 @@ defmodule Octomocto.Accounts.UserToken do
     # The time of the sign-in that made this session token. `phx.gen.auth` used it
     # for sudo mode, which we removed. Nothing reads it now, but we keep the column.
     field :authenticated_at, :utc_datetime
+    # The guest who asked for a magic link, else nil. The link can open in a
+    # different browser, which has a different guest id.
+    field :guest_id, :binary_id
     belongs_to :user, Octomocto.Accounts.User
 
     timestamps(type: :utc_datetime, updated_at: false)

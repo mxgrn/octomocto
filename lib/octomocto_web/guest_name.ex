@@ -9,7 +9,9 @@ defmodule OctomoctoWeb.GuestName do
 
   The guest id is only for statistics, for the names in the results (see
   `Octomocto.Guests.Guest`) and for the last settings of the games (see
-  `Octomocto.GameSettings`). Never use it for authentication or access.
+  `Octomocto.GameSettings`). When the guest registers, they move to the
+  user (see `Octomocto.MovePlayer`). Never use the id for authentication or
+  access.
 
   Use the plug in the browser pipeline, and `on_mount/4` in a `live_session`
   (it also assigns the id as `:guest_id`).

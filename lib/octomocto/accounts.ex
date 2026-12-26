@@ -1,10 +1,15 @@
 defmodule Octomocto.Accounts do
   @moduledoc """
   The Accounts context.
+
+  At the first sign-in of an account, the results of the guest move to the
+  user (see `Octomocto.MovePlayer`). At a later sign-in they do not: the
+  browser keeps the guest id after sign-out, so on a shared computer the
+  games of the guest can be the games of a different person.
   """
 
   import Ecto.Query, warn: false
-  alias Octomocto.Repo
+  alias Octomocto.{MovePlayer, Repo}
 
   alias Octomocto.Accounts.{User, UserToken, UserNotifier}
 
@@ -92,17 +97,29 @@ defmodule Octomocto.Accounts do
   registers a new user with the display name (the guest name). Returns
   `{:error, :conflict}` when the user with this email has a different
   Google account.
+
+  The results of the guest move to a new user, and to a user who asked for
+  an email link before but never signed in.
   """
-  def sign_in_with_google(%{google_id: google_id, email: email} = attrs, display_name) do
+  def sign_in_with_google(
+        %{google_id: google_id, email: email} = attrs,
+        display_name,
+        guest_id \\ nil
+      ) do
     case Repo.get_by(User, google_id: google_id) || get_user_by_email(email) do
       nil ->
         %User{}
         |> User.registration_changeset(%{email: email}, display_name)
         |> User.google_changeset(attrs)
-        |> Repo.insert()
+        |> first_sign_in(guest_id)
 
       %User{google_id: other_id} when other_id not in [nil, google_id] ->
         {:error, :conflict}
+
+      %User{confirmed_at: nil} = user ->
+        user
+        |> User.google_changeset(attrs)
+        |> first_sign_in(guest_id)
 
       user ->
         user
@@ -116,12 +133,24 @@ defmodule Octomocto.Accounts do
   @doc """
   Signs in with the verified data from the Telegram Login Widget.
 
-  Registers a new user if no user has this Telegram ID.
+  Registers a new user if no user has this Telegram ID. The results of the
+  guest move to the new user.
   """
-  def sign_in_with_telegram(%{telegram_id: telegram_id} = attrs) do
-    (get_user_by_telegram_id(telegram_id) || %User{})
-    |> User.telegram_changeset(attrs)
-    |> Repo.insert_or_update()
+  def sign_in_with_telegram(%{telegram_id: telegram_id} = attrs, guest_id \\ nil) do
+    case get_user_by_telegram_id(telegram_id) do
+      nil -> %User{} |> User.telegram_changeset(attrs) |> first_sign_in(guest_id)
+      user -> user |> User.telegram_changeset(attrs) |> Repo.update()
+    end
+  end
+
+  # Saves the user of the changeset, and moves the results of the guest
+  defp first_sign_in(changeset, guest_id) do
+    Repo.transact(fn ->
+      with {:ok, user} <- Repo.insert_or_update(changeset) do
+        MovePlayer.guest_to_user(guest_id, user.id)
+        {:ok, user}
+      end
+    end)
   end
 
   @doc """
@@ -360,10 +389,8 @@ defmodule Octomocto.Accounts do
     {:ok, query} = UserToken.verify_magic_link_token_query(token)
 
     case Repo.one(query) do
-      {%User{confirmed_at: nil} = user, _token} ->
-        user
-        |> User.confirm_changeset()
-        |> update_user_and_delete_all_tokens()
+      {%User{confirmed_at: nil} = user, token} ->
+        confirm_user_and_delete_all_tokens(user, token.guest_id)
 
       {user, token} ->
         Repo.delete!(token)
@@ -394,13 +421,24 @@ defmodule Octomocto.Accounts do
   @doc """
   Delivers the magic link login instructions to the given user.
 
-  The `device` (for example "Chrome on macOS") tells the user where the request came from.
+  Options:
+
+    * `:device` - for example "Chrome on macOS", tells the user where the
+      request came from
+    * `:guest_id` - the guest who asked for the link. When the link makes
+      the first sign-in of the user, the results of this guest move to the
+      user, also when the link opens in a different browser.
   """
-  def deliver_login_instructions(%User{} = user, magic_link_url_fun, device \\ nil)
+  def deliver_login_instructions(%User{} = user, magic_link_url_fun, opts \\ [])
       when is_function(magic_link_url_fun, 1) do
     {encoded_token, user_token} = UserToken.build_email_token(user, "login")
-    Repo.insert!(user_token)
-    UserNotifier.deliver_login_instructions(user, magic_link_url_fun.(encoded_token), device)
+    Repo.insert!(%{user_token | guest_id: opts[:guest_id]})
+
+    UserNotifier.deliver_login_instructions(
+      user,
+      magic_link_url_fun.(encoded_token),
+      opts[:device]
+    )
   end
 
   @doc """
@@ -413,9 +451,9 @@ defmodule Octomocto.Accounts do
 
   ## Token helper
 
-  defp update_user_and_delete_all_tokens(changeset) do
+  defp confirm_user_and_delete_all_tokens(user, guest_id) do
     Repo.transact(fn ->
-      with {:ok, user} <- Repo.update(changeset) do
+      with {:ok, user} <- user |> User.confirm_changeset() |> first_sign_in(guest_id) do
         tokens_to_expire = Repo.all_by(UserToken, user_id: user.id)
 
         Repo.delete_all(from(t in UserToken, where: t.id in ^Enum.map(tokens_to_expire, & &1.id)))

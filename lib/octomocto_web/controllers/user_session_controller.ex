@@ -4,6 +4,7 @@ defmodule OctomoctoWeb.UserSessionController do
   alias Octomocto.Accounts
   alias Octomocto.Accounts.GoogleAuth
   alias Octomocto.Accounts.TelegramAuth
+  alias OctomoctoWeb.GuestName
   alias OctomoctoWeb.Locale
   alias OctomoctoWeb.Turnstile
   alias OctomoctoWeb.UserAgent
@@ -86,7 +87,11 @@ defmodule OctomoctoWeb.UserSessionController do
     with :ok <- Turnstile.verify(params),
          {:ok, user} <- Accounts.get_or_register_user(email, conn.assigns.guest_name) do
       device = conn |> get_req_header("user-agent") |> List.first() |> UserAgent.describe()
-      Accounts.deliver_login_instructions(user, &url(~p"/signin/#{&1}"), device)
+
+      Accounts.deliver_login_instructions(user, &url(~p"/signin/#{&1}"),
+        device: device,
+        guest_id: guest_id(conn)
+      )
 
       conn
       |> put_resp_cookie(@magic_link_cookie, user.email, @magic_link_cookie_options)
@@ -148,7 +153,7 @@ defmodule OctomoctoWeb.UserSessionController do
   # The Telegram Login Widget sends the user here
   def telegram(conn, params) do
     with {:ok, attrs} <- TelegramAuth.verify(params),
-         {:ok, user} <- Accounts.sign_in_with_telegram(attrs) do
+         {:ok, user} <- Accounts.sign_in_with_telegram(attrs, guest_id(conn)) do
       conn
       |> put_flash(:info, "Welcome!")
       |> UserAuth.log_in_user(user, %{"remember_me" => "true"})
@@ -178,7 +183,8 @@ defmodule OctomoctoWeb.UserSessionController do
 
     with true <- is_binary(saved_state) and Plug.Crypto.secure_compare(saved_state, state),
          {:ok, attrs} <- GoogleAuth.fetch_user(code, google_redirect_uri()),
-         {:ok, user} <- Accounts.sign_in_with_google(attrs, conn.assigns.guest_name) do
+         {:ok, user} <-
+           Accounts.sign_in_with_google(attrs, conn.assigns.guest_name, guest_id(conn)) do
       conn
       |> put_flash(:info, "Welcome!")
       |> UserAuth.log_in_user(user, %{"remember_me" => "true"})
@@ -211,6 +217,9 @@ defmodule OctomoctoWeb.UserSessionController do
     |> put_flash(:info, "Signed out successfully.")
     |> UserAuth.log_out_user()
   end
+
+  # The results of this guest move to the user at the first sign-in
+  defp guest_id(conn), do: conn |> get_session() |> GuestName.id_from_session()
 
   # A returning user gets no flash, so `info` can be nil
   defp log_in_by_magic_link(conn, token, user_params, info) do

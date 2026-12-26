@@ -10,6 +10,9 @@ defmodule Octomocto.Guests.Guest do
   Use a guest only for statistics and for the names in the results. Never
   use it for authentication or access: a guest is not a user. Guest names
   are not unique.
+
+  When the guest registers, the results move to the user, and the row of
+  the guest is deleted (see `Octomocto.MovePlayer`).
   """
   use Ecto.Schema
 

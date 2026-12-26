@@ -447,6 +447,63 @@ defmodule Octomocto.AccountsTest do
     end
   end
 
+  describe "the first sign-in of an account" do
+    setup do
+      guest_id = Ecto.UUID.generate()
+
+      Octomocto.NimbleMosaic.save_results("a", %{}, 1000, [
+        %{user_id: nil, guest_id: guest_id, name: "Brave Otter", score: 5}
+      ])
+
+      %{guest_id: guest_id}
+    end
+
+    defp games(user), do: Octomocto.Stats.games_of(:user_id, user.id)
+
+    defp sign_in_with_email(user, guest_id) do
+      token =
+        extract_user_token(&Accounts.deliver_login_instructions(user, &1, guest_id: guest_id))
+
+      {:ok, {user, _tokens}} = Accounts.login_user_by_magic_link(token)
+      user
+    end
+
+    test "with an email link moves the results of the guest", %{guest_id: guest_id} do
+      user = sign_in_with_email(unconfirmed_user_fixture(), guest_id)
+
+      assert games(user) == %{"nimble-mosaic" => 1}
+    end
+
+    test "with Telegram moves the results of the guest", %{guest_id: guest_id} do
+      {:ok, user} = Accounts.sign_in_with_telegram(%{telegram_id: 42}, guest_id)
+
+      assert games(user) == %{"nimble-mosaic" => 1}
+    end
+
+    test "with Google moves the results, also when the email was not confirmed yet", %{
+      guest_id: guest_id
+    } do
+      %{email: email} = unconfirmed_user_fixture()
+
+      {:ok, user} =
+        Accounts.sign_in_with_google(%{google_id: "123", email: email}, nil, guest_id)
+
+      assert games(user) == %{"nimble-mosaic" => 1}
+    end
+
+    test "a later sign-in does not move the results", %{guest_id: guest_id} do
+      %{email: email} = user = user_fixture()
+      %{telegram_id: telegram_id} = telegram_user = telegram_user_fixture()
+
+      sign_in_with_email(user, guest_id)
+      {:ok, _} = Accounts.sign_in_with_google(%{google_id: "123", email: email}, nil, guest_id)
+      {:ok, _} = Accounts.sign_in_with_telegram(%{telegram_id: telegram_id}, guest_id)
+
+      assert games(user) == %{}
+      assert games(telegram_user) == %{}
+    end
+  end
+
   describe "connect_telegram/2" do
     test "adds the Telegram account to the user" do
       user = user_fixture()
