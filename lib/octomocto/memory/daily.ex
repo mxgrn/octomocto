@@ -33,7 +33,8 @@ defmodule Octomocto.Memory.Daily do
   @set_weights [{2, 70}, {3, 30}]
   @lock_weights [{nil, 40}, {2, 35}, {0, 25}]
 
-  # One day in 4 has bombs, on a field with this number of cards or more
+  # One day in 4 has bombs, on a field with this number of cards or more,
+  # and never with the lock with no errors
   @bomb_chance 0.25
   @bomb_min_cards 20
 
@@ -117,6 +118,8 @@ defmodule Octomocto.Memory.Daily do
   A random field and lock for the `theme` (an item of `Themes`): the
   `"set"`, the `"cards"`, the `"bombs"` and the `"max_errors"`. A hard
   theme never has the lock with no errors: its cards are almost the same.
+  A field with that lock never has bombs: each error stops the run, thus a
+  bomb is almost no extra danger.
   The result is never the same as the `previous` one (the configuration of
   the day before, or nil).
   """
@@ -128,7 +131,8 @@ defmodule Octomocto.Memory.Daily do
 
     max_errors = weighted(locks)
     cards = Enum.random(for {^set, cards} <- @boards, do: cards)
-    bombs = if cards >= @bomb_min_cards and :rand.uniform() < @bomb_chance, do: set, else: 0
+    bombs? = max_errors != 0 and cards >= @bomb_min_cards and :rand.uniform() < @bomb_chance
+    bombs = if bombs?, do: set, else: 0
     board = %{"set" => set, "cards" => cards, "bombs" => bombs, "max_errors" => max_errors}
 
     if previous && board == Map.take(previous, Map.keys(board)),

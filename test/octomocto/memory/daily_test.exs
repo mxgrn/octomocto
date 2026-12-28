@@ -140,6 +140,10 @@ defmodule Octomocto.Memory.DailyTest do
       refute Enum.any?(boards("cats"), &(&1["max_errors"] == 0))
     end
 
+    test "a field with the lock with no errors never has bombs" do
+      refute Enum.any?(boards("sushi"), &(&1["max_errors"] == 0 and &1["bombs"] > 0))
+    end
+
     test "bombs are only on a field of 20 or more cards, in the places of one set" do
       for %{"bombs" => bombs} = board when bombs > 0 <- boards("sushi") do
         assert board["cards"] >= 20
