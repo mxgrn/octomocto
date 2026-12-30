@@ -33,6 +33,7 @@ defmodule OctomoctoWeb.DailyCard do
       format_time: 1,
       registered_mark: 1,
       result_name: 1,
+      result_note: 1,
       result_pill: 1,
       result_row: 1
     ]
@@ -330,8 +331,7 @@ defmodule OctomoctoWeb.DailyCard do
     required: true,
     doc: """
     a second value of the result from the game of the day, for example the
-    accuracy: its `:title`, and `:text`, a function of the result. Nil for
-    no value.
+    accuracy, see `result_note/1`. Nil for no value.
     """
 
   attr :mine, :boolean, default: false, doc: "true for the result of the player of the page"
@@ -350,14 +350,7 @@ defmodule OctomoctoWeb.DailyCard do
       <%!-- A long name is cut, the mark always shows --%>
       <.registered_mark :if={@result.user} id={"#{@id}-registered"} />
     </span>
-    <span
-      :if={@note}
-      id={"#{@id}-note"}
-      class="w-12 text-end tabular-nums text-base-content/60"
-      title={@note.title}
-    >
-      {@note.text.(@result)}
-    </span>
+    <.result_note :if={@note} id={"#{@id}-note"} result={@result} note={@note} />
     <.result_pill best={@mine}>{format_time(@result.elapsed_ms)}</.result_pill>
     """
   end

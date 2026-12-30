@@ -151,6 +151,7 @@ defmodule OctomoctoWeb.HomeDailyChallengeTest do
     {:ok, view, _html} = live(conn, ~p"/")
 
     assert has_element?(view, "#daily-result-1 #daily-result-1-note", "80%")
+    assert has_element?(view, "#daily-result-1-note [role='tooltip']")
   end
 
   test "shows no accuracy on a day that permits no errors", %{conn: conn} do

@@ -15,6 +15,7 @@ defmodule OctomoctoWeb.MemoryLive do
       setting_header: 1,
       score_list: 1,
       player_list: 1,
+      result_note: 1,
       result_row: 1,
       result_pill: 1,
       format_time: 1,
@@ -703,10 +704,7 @@ defmodule OctomoctoWeb.MemoryLive do
       details: Enum.join([cards, set | bombs], " · "),
       max_errors: config["max_errors"],
       # A finished run of a day with no errors permitted always has 100%
-      note:
-        if(config["max_errors"] != 0,
-          do: %{title: dgettext("memory", "Accuracy"), text: &format_accuracy/1}
-        )
+      note: if(config["max_errors"] != 0, do: accuracy_note())
     }
   end
 
@@ -742,6 +740,9 @@ defmodule OctomoctoWeb.MemoryLive do
   @doc "The title of a theme in the language of the page."
   def theme_title(%{title: title}) when title in @theme_titles,
     do: Gettext.dgettext(OctomoctoWeb.Gettext, "memory", title)
+
+  # The accuracy as the `:note` of a result, see `result_note/1`
+  defp accuracy_note, do: %{title: dgettext("memory", "Accuracy"), text: &format_accuracy/1}
 
   @doc "Shows the accuracy of a player or a result, for example \"92%\", or \"—\" when it has none."
   def format_accuracy(player) do

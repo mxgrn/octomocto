@@ -380,13 +380,13 @@ defmodule OctomoctoWeb.SettingsComponents do
   attr :players, :list, required: true, doc: "the results of the players of one game"
   attr :scores, :boolean, required: true, doc: "shows the points next to each player"
 
-  attr :accuracy, :any,
+  attr :note, :map,
     default: nil,
-    doc: "a function that gives the accuracy text of a player, shown after the points"
+    doc: "a second value of each player, shown after the points, see `result_note/1`"
 
   @doc """
   The players of one game, one line for each player. A long name is cut,
-  the points and the accuracy always show.
+  the points and the note always show.
   """
   def player_list(assigns) do
     ~H"""
@@ -398,8 +398,11 @@ defmodule OctomoctoWeb.SettingsComponents do
         <span :if={@scores} class="ms-1 shrink-0 tabular-nums text-base-content/60">
           {gettext("%{score} pts", score: player.score)}
         </span>
-        <span :if={@accuracy} class="ms-1 shrink-0 tabular-nums text-base-content/60">
-          · {@accuracy.(player)}
+        <span :if={@note} class="ms-1 shrink-0 tabular-nums text-base-content/60">
+          ·
+          <.tooltip id={"result-#{player.id}-note"} text={@note.title}>
+            {@note.text.(player)}
+          </.tooltip>
         </span>
       </span>
     </span>
@@ -431,28 +434,63 @@ defmodule OctomoctoWeb.SettingsComponents do
   The octopus of a registered player, with a tooltip. It goes after the name
   in a list with guests and registered players.
   """
+  def registered_mark(assigns) do
+    ~H"""
+    <.tooltip id={@id} text={gettext("Registered player")} class="shrink-0">
+      <OctomoctoWeb.PageHTML.mini_octopus class={[@size, "text-zinc-600 dark:text-zinc-300"]} />
+    </.tooltip>
+    """
+  end
+
+  attr :id, :string, required: true
+  attr :text, :string, required: true
+  attr :class, :any, default: nil
+  slot :inner_block, required: true, doc: "a small mark or a short value"
+
+  @doc "A small mark or a short value with a tooltip that tells what it is."
   # With a mouse, the tooltip shows on hover, after a short delay. A touch
   # screen has no hover: there, a tap shows it, and a tap on it or outside it
   # hides it. The `before:` makes the area for the finger larger than the
-  # octopus.
-  def registered_mark(assigns) do
+  # content. A screen reader reads the content, then the text.
+  def tooltip(assigns) do
     ~H"""
     <button
       id={@id}
       type="button"
-      aria-label={gettext("Registered player")}
       phx-click={JS.toggle_attribute({"data-open", "true"})}
       phx-click-away={JS.remove_attribute("data-open")}
-      class="group/tip relative shrink-0 rounded-full before:absolute before:-inset-x-1.5 before:-inset-y-2 focus-visible:outline-2 focus-visible:outline-octo-indigo"
+      class={[
+        "group/tip relative rounded-full before:absolute before:-inset-x-1.5 before:-inset-y-2 focus-visible:outline-2 focus-visible:outline-octo-indigo",
+        @class
+      ]}
     >
-      <OctomoctoWeb.PageHTML.mini_octopus class={[@size, "text-zinc-600 dark:text-zinc-300"]} />
+      {render_slot(@inner_block)}
       <span
-        aria-hidden="true"
-        class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 rounded-lg bg-white px-2.5 py-1.5 text-xs leading-snug whitespace-nowrap text-base-content/80 opacity-0 shadow-md ring-1 ring-base-content/10 transition group-hover/tip:opacity-100 group-hover/tip:delay-300 group-focus-visible/tip:opacity-100 [@media(hover:none)]:group-data-open/tip:opacity-100 dark:bg-base-300"
+        role="tooltip"
+        class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-1.5 -translate-x-1/2 rounded-lg bg-white px-2.5 py-1.5 text-xs leading-snug font-normal whitespace-nowrap text-base-content/80 opacity-0 shadow-md ring-1 ring-base-content/10 transition group-hover/tip:opacity-100 group-hover/tip:delay-300 group-focus-visible/tip:opacity-100 [@media(hover:none)]:group-data-open/tip:opacity-100 dark:bg-base-300"
       >
-        {gettext("Registered player")}
+        {@text}
       </span>
     </button>
+    """
+  end
+
+  attr :id, :string, required: true
+  attr :result, :map, required: true
+
+  attr :note, :map,
+    required: true,
+    doc: """
+    a second value of a result, for example the accuracy: its `:title` for
+    the tooltip, and `:text`, a function of the result
+    """
+
+  @doc "The second value of a result in a `result_row/1`, before the pill."
+  def result_note(assigns) do
+    ~H"""
+    <span class="w-12 shrink-0 text-end tabular-nums text-base-content/60">
+      <.tooltip id={@id} text={@note.title}>{@note.text.(@result)}</.tooltip>
+    </span>
     """
   end
 end

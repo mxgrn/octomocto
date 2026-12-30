@@ -439,15 +439,14 @@
                 {Locale.short_date(result.inserted_at)}
               </span>
               <span :if={@settings.players > 1} class="min-w-0 flex-1 font-medium">
-                <.player_list players={players} scores accuracy={&format_accuracy/1} />
+                <.player_list players={players} scores note={accuracy_note()} />
               </span>
-              <span
+              <.result_note
                 :if={@settings.players == 1}
-                class="w-12 text-end tabular-nums text-base-content/60"
-                title={dgettext("memory", "Accuracy")}
-              >
-                {format_accuracy(result)}
-              </span>
+                id={"your-result-#{result.id}-note"}
+                result={result}
+                note={accuracy_note()}
+              />
               <.result_pill best={
                 @user_results.best != nil and result.id == @user_results.best.id
               }>
@@ -490,12 +489,11 @@
             <span class="min-w-0 flex-1 truncate font-medium"><.player_link player={result.user}>{player_name(
               result.user
             )}</.player_link></span>
-            <span
-              class="w-12 text-end tabular-nums text-base-content/60"
-              title={dgettext("memory", "Accuracy")}
-            >
-              {format_accuracy(result)}
-            </span>
+            <.result_note
+              id={"best-result-#{result.id}-note"}
+              result={result}
+              note={accuracy_note()}
+            />
             <.result_pill>{format_time(result.elapsed_ms)}</.result_pill>
           </.result_row>
         </.score_list>
