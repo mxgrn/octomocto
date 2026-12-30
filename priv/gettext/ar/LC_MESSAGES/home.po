@@ -224,3 +224,7 @@ msgstr "أمس"
 #, elixir-autogen, elixir-format
 msgid "You"
 msgstr "أنت"
+
+#, elixir-autogen, elixir-format
+msgid "Top 5 of %{total}"
+msgstr "أفضل 5 من %{total}"

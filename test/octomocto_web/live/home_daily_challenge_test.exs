@@ -27,6 +27,15 @@ defmodule OctomoctoWeb.HomeDailyChallengeTest do
     )
   end
 
+  defp list_title(view) do
+    view
+    |> element("#daily-top")
+    |> render()
+    |> LazyHTML.from_fragment()
+    |> LazyHTML.text()
+    |> String.trim()
+  end
+
   test "shows the challenge of the day above the ongoing games", %{conn: conn} do
     challenge()
 
@@ -95,6 +104,20 @@ defmodule OctomoctoWeb.HomeDailyChallengeTest do
 
     assert has_element?(view, "#daily-result-1")
     refute has_element?(view, "#daily-empty")
+  end
+
+  test "the title of the list tells the number of players from 5 players", %{conn: conn} do
+    challenge()
+    for ms <- 1..4, do: run(%{user_id: user_fixture().id, elapsed_ms: ms * 1000})
+
+    {:ok, view, _html} = live(conn, ~p"/")
+
+    assert list_title(view) == "Top 5"
+
+    run(%{user_id: user_fixture().id, elapsed_ms: 5000})
+    DailyChallenge.broadcast_result(today())
+
+    assert list_title(view) == "Top 5 of 5"
   end
 
   describe "a guest" do

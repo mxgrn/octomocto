@@ -212,7 +212,7 @@ defmodule OctomoctoWeb.DailyCard do
         id={"#{@id}-top"}
         class="mt-4 text-xs font-semibold text-base-content/50"
       >
-        {dgettext("home", "Top 5")}
+        {list_title(@standings.total)}
       </h4>
       <ol :if={@standings.top != []} id={"#{@id}-results"} class="-mx-2 mt-1 space-y-1">
         <.result_row
@@ -258,6 +258,10 @@ defmodule OctomoctoWeb.DailyCard do
     </section>
     """
   end
+
+  # The number of the players shows only when the list is full
+  defp list_title(total) when total < 5, do: dgettext("home", "Top 5")
+  defp list_title(total), do: dgettext("home", "Top 5 of %{total}", total: total)
 
   attr :id, :string, required: true, doc: "the start of the DOM ids"
   attr :name, :string, required: true, doc: "the name of the game, see `game_name/1`"

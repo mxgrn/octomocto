@@ -221,3 +221,7 @@ msgstr "Wczoraj"
 #, elixir-autogen, elixir-format
 msgid "You"
 msgstr "Ty"
+
+#, elixir-autogen, elixir-format
+msgid "Top 5 of %{total}"
+msgstr "Top 5 z %{total}"

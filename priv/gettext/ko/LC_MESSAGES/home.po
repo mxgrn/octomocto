@@ -219,3 +219,7 @@ msgstr "어제"
 #, elixir-autogen, elixir-format
 msgid "You"
 msgstr "나"
+
+#, elixir-autogen, elixir-format
+msgid "Top 5 of %{total}"
+msgstr "%{total}명 중 톱 5"

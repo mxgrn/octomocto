@@ -219,3 +219,7 @@ msgstr "Kemarin"
 #, elixir-autogen, elixir-format
 msgid "You"
 msgstr "Kamu"
+
+#, elixir-autogen, elixir-format
+msgid "Top 5 of %{total}"
+msgstr "5 teratas dari %{total}"

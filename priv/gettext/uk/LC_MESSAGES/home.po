@@ -221,3 +221,7 @@ msgstr "Вчора"
 #, elixir-autogen, elixir-format
 msgid "You"
 msgstr "Ти"
+
+#, elixir-autogen, elixir-format
+msgid "Top 5 of %{total}"
+msgstr "Топ-5 із %{total}"

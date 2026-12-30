@@ -70,13 +70,15 @@ defmodule Octomocto.DailyChallenge do
       `:result`, and `:mine?`, true for the result of the player
     * `:mine` - the best result of the player in the same form, when it is
       not in the top, else nil
+    * `:total` - the number of the players with a result
   """
   def standings(%Day{} = day, scope, guest_id) do
     results = results(day, scope, guest_id)
 
     %{
       top: Enum.take(results, @list_size),
-      mine: Enum.find(results, &(&1.position > @list_size and &1.mine?))
+      mine: Enum.find(results, &(&1.position > @list_size and &1.mine?)),
+      total: length(results)
     }
   end
 

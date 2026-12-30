@@ -219,3 +219,7 @@ msgstr "昨日"
 #, elixir-autogen, elixir-format
 msgid "You"
 msgstr "あなた"
+
+#, elixir-autogen, elixir-format
+msgid "Top 5 of %{total}"
+msgstr "%{total}人中トップ5"
