@@ -224,3 +224,9 @@ msgstr "Sen"
 #, elixir-autogen, elixir-format
 msgid "Top 5 of %{total}"
 msgstr "%{total} oyuncu arasında ilk 5"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} player"
+msgid_plural "%{count} players"
+msgstr[0] "%{count} oyuncu"
+msgstr[1] "%{count} oyuncu"

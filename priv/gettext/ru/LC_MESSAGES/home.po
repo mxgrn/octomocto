@@ -225,3 +225,10 @@ msgstr "Ты"
 #, elixir-autogen, elixir-format
 msgid "Top 5 of %{total}"
 msgstr "Топ-5 из %{total}"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} player"
+msgid_plural "%{count} players"
+msgstr[0] "%{count} игрок"
+msgstr[1] "%{count} игрока"
+msgstr[2] "%{count} игроков"

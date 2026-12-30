@@ -228,3 +228,13 @@ msgstr "أنت"
 #, elixir-autogen, elixir-format
 msgid "Top 5 of %{total}"
 msgstr "أفضل 5 من %{total}"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} player"
+msgid_plural "%{count} players"
+msgstr[0] "%{count} لاعب"
+msgstr[1] "لاعب واحد"
+msgstr[2] "لاعبان"
+msgstr[3] "%{count} لاعبين"
+msgstr[4] "%{count} لاعبًا"
+msgstr[5] "%{count} لاعب"

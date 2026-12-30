@@ -54,6 +54,16 @@ defmodule OctomoctoWeb.DailyHistoryLiveTest do
       assert has_element?(day, "#daily-day-empty")
     end
 
+    test "a row shows the number of players of a day with results", %{conn: conn} do
+      for days <- 1..2, do: challenge(ago(days))
+      for ms <- [1000, 2000], do: run(ago(1), user_fixture(), ms)
+
+      {:ok, view, _html} = live(conn, ~p"/daily")
+
+      assert has_element?(view, "#daily-#{ago(1)}-total", "2 players")
+      refute has_element?(view, "#daily-#{ago(2)}-total")
+    end
+
     test "Show more adds the older days", %{conn: conn} do
       for days <- 1..31, do: challenge(ago(days))
       {:ok, view, _html} = live(conn, ~p"/daily")

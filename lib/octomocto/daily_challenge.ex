@@ -16,8 +16,9 @@ defmodule Octomocto.DailyChallenge do
     * `best_results(day)` - the best run of each user and of each guest, the
       best first, each with its `:user` and `:guest`
     * `summaries(days, user_id, guest_id)` - for each of the days with
-      results, by its date: the result of the `:winner`, and `:mine`, the
-      best result of the player with its position, or nil
+      results, by its date: the result of the `:winner`, `:mine`, the best
+      result of the player with its position, or nil, and the `:total`
+      number of the players
   """
 
   import Ecto.Query
@@ -104,7 +105,8 @@ defmodule Octomocto.DailyChallenge do
   @doc """
   The challenges of the past days, the newest first, at most
   `history_size/0`. Each has its `:day`, its `:winner`, and `:mine`, the
-  best result of the player, both in the form of `standings/3` or nil.
+  best result of the player, both in the form of `standings/3` or nil, and
+  the `:total` number of the players with a result.
 
   Options:
 
@@ -125,12 +127,13 @@ defmodule Octomocto.DailyChallenge do
           do: summary
 
     for day <- days do
-      summary = Map.get(summaries, day.date, %{winner: nil, mine: nil})
+      summary = Map.get(summaries, day.date, %{winner: nil, mine: nil, total: 0})
 
       %{
         day: day,
         winner: entry(summary.winner, scope, guest_id),
-        mine: entry(summary.mine, scope, guest_id)
+        mine: entry(summary.mine, scope, guest_id),
+        total: summary.total
       }
     end
   end

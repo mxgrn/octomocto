@@ -202,10 +202,11 @@ defmodule Octomocto.Memory.Daily do
   end
 
   @doc """
-  The winner of each of the `days`, and the best run of the user, else of
-  the guest, as a map from the date to `%{winner: run, mine: run}`. A run
-  is `{position, result}`, or nil. The positions are the same as the order
-  of `best_results/1`. A day with no runs is not in the map.
+  The winner of each of the `days`, the best run of the user, else of the
+  guest, and the number of the players, as a map from the date to
+  `%{winner: run, mine: run, total: total}`. A run is
+  `{position, result}`, or nil. The positions are the same as the order of
+  `best_results/1`. A day with no runs is not in the map.
   """
   def summaries(days, user_id, guest_id) do
     settings = Enum.map(days, &result_settings/1)
@@ -226,8 +227,15 @@ defmodule Octomocto.Memory.Daily do
 
     positions =
       from(r in subquery(best_of_each_player),
-        windows: [day: [partition_by: r.settings, order_by: [r.elapsed_ms, r.inserted_at]]],
-        select: %{id: r.id, position: over(row_number(), :day)}
+        windows: [
+          day: [partition_by: r.settings],
+          ranking: [partition_by: r.settings, order_by: [r.elapsed_ms, r.inserted_at]]
+        ],
+        select: %{
+          id: r.id,
+          position: over(row_number(), :ranking),
+          total: over(count(), :day)
+        }
       )
 
     from(r in Result,
@@ -235,16 +243,21 @@ defmodule Octomocto.Memory.Daily do
       on: p.id == r.id,
       where: ^mine(user_id, guest_id),
       or_where: p.position == 1,
-      select: {p.position, r},
+      select: {p.position, r, p.total},
       preload: [:user, :guest]
     )
     |> Repo.all()
-    |> Enum.group_by(fn {_position, result} -> Date.from_iso8601!(result.settings["daily"]) end)
-    |> Map.new(fn {date, runs} ->
+    |> Enum.group_by(fn {_position, result, _total} ->
+      Date.from_iso8601!(result.settings["daily"])
+    end)
+    |> Map.new(fn {date, [{_position, _result, total} | _] = rows} ->
+      runs = for {position, result, _total} <- rows, do: {position, result}
+
       {date,
        %{
          winner: Enum.find(runs, &match?({1, _result}, &1)),
-         mine: Enum.find(runs, fn {_position, result} -> mine?(result, user_id, guest_id) end)
+         mine: Enum.find(runs, fn {_position, result} -> mine?(result, user_id, guest_id) end),
+         total: total
        }}
     end)
   end

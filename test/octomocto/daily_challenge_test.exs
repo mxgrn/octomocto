@@ -160,9 +160,23 @@ defmodule Octomocto.DailyChallengeTest do
                DailyChallenge.history(nil, guest_id)
     end
 
+    test "history/3 gives the number of the players of each day" do
+      [yesterday, older] = for days <- 1..2, do: past_day(days)
+      user = user_fixture()
+      guest_id = Ecto.UUID.generate()
+      Octomocto.Guests.save([%{guest_id: guest_id, name: "Zippy Sponge"}], DateTime.utc_now())
+      # Two runs of one player count one time
+      for ms <- [1000, 2000], do: past_run(yesterday, user_id: user.id, elapsed_ms: ms)
+      past_run(yesterday, user_id: user_fixture().id, elapsed_ms: 3000)
+      past_run(yesterday, guest_id: guest_id, elapsed_ms: 4000)
+      past_run(older, user_id: user.id, elapsed_ms: 1000)
+
+      assert nil |> DailyChallenge.history(nil) |> Enum.map(& &1.total) == [3, 1]
+    end
+
     test "history/3 gives no winner for a day with no results" do
       past_day(1)
-      assert [%{winner: nil, mine: nil}] = DailyChallenge.history(nil, nil)
+      assert [%{winner: nil, mine: nil, total: 0}] = DailyChallenge.history(nil, nil)
     end
 
     test "get_past/1 gives only a stored day before today, and makes no day" do

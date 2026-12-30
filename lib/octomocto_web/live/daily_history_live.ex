@@ -1,10 +1,11 @@
 defmodule OctomoctoWeb.DailyHistoryLive do
   @moduledoc """
   The past daily challenges, at `/daily` and in each language, for example
-  `/pt/daily`: a row for each day, the newest first, with its winner and
-  the best result of the user or the guest of the page. A row opens the
-  page of the day (see `OctomoctoWeb.DailyDayLive`). The challenge of today
-  is not here: it is on the front page (see `OctomoctoWeb.DailyCard`).
+  `/pt/daily`: a row for each day, the newest first, with the number of
+  its players, its winner and the best result of the user or the guest of
+  the page. A row opens the page of the day (see
+  `OctomoctoWeb.DailyDayLive`). The challenge of today is not here: it is
+  on the front page (see `OctomoctoWeb.DailyCard`).
   """
   use OctomoctoWeb, :live_view
 

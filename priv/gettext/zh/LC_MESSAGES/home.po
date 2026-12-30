@@ -223,3 +223,8 @@ msgstr "你"
 #, elixir-autogen, elixir-format
 msgid "Top 5 of %{total}"
 msgstr "前 5 名，共 %{total} 人"
+
+#, elixir-autogen, elixir-format
+msgid "%{count} player"
+msgid_plural "%{count} players"
+msgstr[0] "%{count} 人"

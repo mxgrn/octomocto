@@ -39,7 +39,7 @@
           link cannot be in a link
         --%>
         <li
-          :for={{dom_id, %{day: day, winner: winner, mine: mine}} <- @streams.days}
+          :for={{dom_id, %{day: day, winner: winner, mine: mine, total: total}} <- @streams.days}
           id={dom_id}
           class="relative flex flex-col gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-base-200/60 sm:flex-row sm:items-center"
         >
@@ -53,6 +53,9 @@
           <div class="min-w-0 flex-1">
             <p class="mb-1 text-xs font-semibold text-base-content/50">
               <time datetime={day.date}>{date_text(day.date)}</time>
+              <span :if={total > 0} id={"#{dom_id}-total"} class="font-normal">
+                · {dngettext("home", "%{count} player", "%{count} players", total)}
+              </span>
             </p>
             <div class="flex items-center gap-3">
               <DailyCard.challenge
