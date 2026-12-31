@@ -271,6 +271,24 @@ defmodule Octomocto.Stats do
   end
 
   @doc """
+  The time of the first finished game of the user (`field` is `:user_id`)
+  or the guest (`:guest_id`) `id` in each game, by the game id of the front
+  page. A game with no results of the player is not in the map.
+  """
+  def first_finished_of(field, id) when field in [:user_id, :guest_id] do
+    @results
+    |> Enum.map(fn {game, schema} ->
+      from r in schema,
+        where: field(r, ^field) == ^id,
+        select: %{game: type(^game, :string), at: min(r.inserted_at)}
+    end)
+    |> Enum.reduce(fn query, acc -> union_all(acc, ^query) end)
+    |> Repo.all()
+    |> Enum.reject(&is_nil(&1.at))
+    |> Map.new(&{&1.game, &1.at})
+  end
+
+  @doc """
   The game ids of the front page that the user (`field` is `:user_id`) or
   the guest (`:guest_id`) `id` played, the last played game first.
   """

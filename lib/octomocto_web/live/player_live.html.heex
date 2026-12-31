@@ -142,6 +142,104 @@
     </section>
 
     <section
+      :if={@achievements != []}
+      id="player-achievements"
+      class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-base-content/10 dark:bg-base-100 sm:p-6"
+    >
+      <h2 class="mb-4 font-semibold text-octo-navy dark:text-base-content">Achievements</h2>
+      <ul class="flex flex-col gap-6">
+        <li
+          :for={achievement <- @achievements}
+          id={"achievement-#{achievement.id}"}
+          data-state={achievement.state}
+          class={[
+            "flex gap-4",
+            case achievement.state do
+              :earned -> "items-center"
+              :claimable -> "items-start sm:items-center"
+              :locked -> "items-start"
+            end
+          ]}
+        >
+          <%!-- The margin removes the empty space at the sides of the medal. --%>
+          <.achievement_badge
+            id={achievement.id}
+            state={achievement.state}
+            class="-mx-2 size-16"
+          />
+          <div class={[
+            "min-w-0 flex-1",
+            achievement.state == :claimable &&
+              "sm:flex sm:items-center sm:justify-between sm:gap-4"
+          ]}>
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class={[
+                  "font-medium",
+                  if(achievement.state == :locked,
+                    do: "text-base-content/60",
+                    else: "text-octo-navy dark:text-base-content"
+                  )
+                ]}>
+                  {achievement.name}
+                </h3>
+                <time
+                  :if={achievement.state == :earned}
+                  datetime={DateTime.to_iso8601(achievement.earned_at)}
+                  class="shrink-0 text-xs text-base-content/50 tabular-nums"
+                >
+                  {Calendar.strftime(achievement.earned_at, "%b %-d, %Y")}
+                </time>
+                <span
+                  :if={achievement.state == :locked}
+                  class="shrink-0 text-xs text-base-content/50 tabular-nums"
+                >
+                  {achievement.done} of {achievement.games}
+                </span>
+              </div>
+              <p class="text-sm text-base-content/60">{achievement.description}</p>
+            </div>
+            <div
+              :if={achievement.state == :locked}
+              class="mt-2 h-1.5 overflow-hidden rounded-full bg-base-content/5"
+            >
+              <div
+                class="h-full rounded-full bg-octo-indigo dark:bg-octo-indigo-light"
+                style={"width: #{achievement.done / achievement.games * 100}%"}
+              >
+              </div>
+            </div>
+            <.link
+              :if={achievement.state == :claimable}
+              id={"claim-#{achievement.id}"}
+              href={~p"/signin?claim=true"}
+              class="mt-2 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-octo-indigo px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-octo-indigo/85 active:scale-95 sm:mt-0"
+            >
+              <.icon name="hero-lock-open" class="size-4" /> Create an account to claim
+            </.link>
+            <div :if={achievement[:missing_games]} id="missing-games" class="mt-3">
+              <h4 class="mb-1.5 text-xs text-base-content/50">Still to finish</h4>
+              <div class="flex flex-wrap gap-2">
+                <.link
+                  :for={game <- achievement.missing_games}
+                  navigate={game.path}
+                  title={game.name}
+                  aria-label={game.name}
+                  class={[
+                    "flex size-10 items-center justify-center rounded-xl transition-opacity hover:opacity-75",
+                    game.icon_class
+                  ]}
+                >
+                  <GameIcons.game_icon game={game.id} class="size-8" />
+                </.link>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section
       id="player-by-game"
       class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-base-content/10 dark:bg-base-100 sm:p-6"
     >

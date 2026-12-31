@@ -95,6 +95,7 @@ defmodule Octomocto.Whack do
 
     Octomocto.Guests.save(players, now)
     Repo.insert_all(Result, rows)
+    Octomocto.Achievements.award(players)
     Octomocto.Locales.broadcast_saved(players)
   end
 

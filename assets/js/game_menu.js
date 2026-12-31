@@ -48,8 +48,9 @@ let game = null
 
 export const setGameMenu = g => { game = g }
 
-// The game of the page ({kind, id, socket}), or null. The rating card of
-// the result screen (rating.js) joins its channel on the same socket.
+// The game of the page ({kind, id, socket}), or null. The rating card and
+// the call to sign in of the result screen (rating.js, sign_in.js) join
+// their channels on the same socket.
 export const pageGame = () => game
 
 // A small helper to make elements: h("div", {class: "a"}, [child, "text"])

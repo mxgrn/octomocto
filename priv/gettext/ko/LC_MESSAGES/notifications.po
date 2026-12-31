@@ -66,3 +66,11 @@ msgstr "님이 %{game} 1위 자리를 가져갔어요"
 #, elixir-autogen, elixir-format
 msgid "beat your best in %{game}"
 msgstr "님이 %{game}에서 내 최고 기록을 넘었어요"
+
+#, elixir-autogen, elixir-format
+msgid "Create an account to claim it"
+msgstr "계정을 만들고 배지를 받으세요"
+
+#, elixir-autogen, elixir-format
+msgid "You earned the %{achievement} badge."
+msgstr "‘%{achievement}’ 배지를 획득했어요."

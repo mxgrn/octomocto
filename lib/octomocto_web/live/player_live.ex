@@ -7,12 +7,20 @@ defmodule OctomoctoWeb.PlayerLive do
   finished game ("Online now" for a user that is online), and the numbers
   of followers and followed users of a user. Anyone can open it. A signed-in user can follow
   another user here (see `Octomocto.Friends`).
+
+  The page shows the achievements that a user has (see
+  `Octomocto.Achievements`). Only on the own profile, the player also sees
+  the progress of the others and the games that are not finished yet. A
+  guest sees the reached ones there too, with a link to create an account
+  and claim them.
   """
   use OctomoctoWeb, :live_view
 
   on_mount {OctomoctoWeb.SiteBanners, nil}
 
-  alias Octomocto.{Friends, Players}
+  import OctomoctoWeb.AchievementComponents
+
+  alias Octomocto.{Achievements, Friends, Players}
   alias OctomoctoWeb.{GameIcons, HomeLive, NotFoundError}
 
   # The number of days of the activity graphs (see `Octomocto.Players`)
@@ -54,7 +62,54 @@ defmodule OctomoctoWeb.PlayerLive do
        last_day: Date.utc_today(),
        total: profile.games |> Map.values() |> Enum.sum()
      )
+     |> assign_achievements()
      |> assign_follow()}
+  end
+
+  # Each achievement gets a `:state`: `:earned`, `:claimable` (a guest
+  # reached it) or `:locked`. A locked Grand Tour on the own profile also
+  # gets `:missing_games`.
+  defp assign_achievements(socket) do
+    %{profile: profile, guest_id: guest_id, guest_public_id: guest_public_id} = socket.assigns
+
+    achievements =
+      cond do
+        profile.user_id && profile.user_id == viewer_id(socket) ->
+          own_achievements(:user_id, profile.user_id, :earned)
+
+        profile.guest && profile.public_id == guest_public_id ->
+          own_achievements(:guest_id, guest_id, :claimable)
+
+        profile.user_id ->
+          earned = Achievements.earned(profile.user_id)
+
+          for %{id: id} = achievement <- Achievements.all(),
+              earned_at = earned[id],
+              do: Map.merge(achievement, %{state: :earned, earned_at: earned_at})
+
+        true ->
+          []
+      end
+
+    assign(socket, :achievements, achievements)
+  end
+
+  defp own_achievements(field, id, reached_state) do
+    %{achievements: achievements, missing: missing} = Achievements.progress(field, id)
+
+    for achievement <- achievements do
+      cond do
+        achievement.earned_at ->
+          Map.put(achievement, :state, reached_state)
+
+        achievement.id == "grand-tour" ->
+          missing_games = Enum.filter(HomeLive.games(), &(&1.id in missing))
+          Map.merge(achievement, %{state: :locked, missing_games: missing_games})
+
+        true ->
+          Map.put(achievement, :state, :locked)
+      end
+    end
   end
 
   def handle_event("follow", _params, socket) do

@@ -1043,7 +1043,7 @@ viewResult model watching game =
                 )
             ]
         , if model.guest then
-            p [ id "afterglow-sign-in", class "mb-2 text-sm text-white/70" ]
+            Html.node "octo-sign-in" [ id "afterglow-sign-in", class "mb-2 text-sm text-white/70" ]
                 [ a
                     [ href "/signin"
                     , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"

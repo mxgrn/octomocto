@@ -7,7 +7,8 @@ defmodule Octomocto.DataMigrations do
   import Ecto.Query
 
   alias Octomocto.Accounts.User
-  alias Octomocto.{GuestName, Repo}
+  alias Octomocto.Achievements.UserAchievement
+  alias Octomocto.{Achievements, GuestName, Repo}
 
   @doc """
   Gives each user without a display name a random ocean name, so that other
@@ -21,5 +22,16 @@ defmodule Octomocto.DataMigrations do
     end
 
     length(users)
+  end
+
+  @doc """
+  Gives each user the achievements that the results from before the
+  achievements reach, with a notification for each (see
+  `Octomocto.Achievements`). Gives the number of users with an achievement.
+  """
+  def award_achievements do
+    for id <- Repo.all(from u in User, select: u.id), do: Achievements.award_user(id)
+
+    Repo.one(from a in UserAchievement, select: count(a.user_id, :distinct))
   end
 end

@@ -41,6 +41,7 @@ import {setGameMenu} from "./game_menu"
 import {liveGame, PrefetchElm, startOnLoad} from "./live_game"
 import {gameSocket, releaseGameSocket} from "./game_socket"
 import "./rating"
+import "./sign_in"
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 
@@ -1074,6 +1075,8 @@ if (afterglowNode) {
     } catch (_e) {}
     afterglow.ports.afterglowJoined.send(reply)
   }
+  // This game has no menu, but the result screen joins its channel on the socket
+  setGameMenu({kind: "afterglow", id: afterglowNode.dataset.gameId, socket})
   const channel = socket.channel(`afterglow:${afterglowNode.dataset.gameId}`, () => token ? {token} : {})
   channel.on("state", state => afterglow.ports.afterglowState.send(state))
   channel.on("joined", joined)

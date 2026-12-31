@@ -2,6 +2,7 @@ defmodule OctomoctoWeb.UserSessionControllerTest do
   use OctomoctoWeb.ConnCase, async: true
 
   import Octomocto.AccountsFixtures
+  import Octomocto.ResultsFixtures
   alias Octomocto.Accounts
 
   defp has_element?(conn, selector) do
@@ -302,6 +303,47 @@ defmodule OctomoctoWeb.UserSessionControllerTest do
       })
 
       assert games(Accounts.get_user_by_email("ada@example.com")) == %{"nimble-mosaic" => 1}
+    end
+  end
+
+  describe "a guest who claims an achievement" do
+    defp sign_in_token(email) do
+      assert_received {:email, %{to: [{_name, ^email}], text_body: body}}
+      [_, token] = Regex.run(~r"/signin/([\w-]+)", body)
+      token
+    end
+
+    defp reach_achievement(conn),
+      do: finish_games([guest_id: get_session(conn, "guest_id")], ["memory", "trains", "echo"])
+
+    test "opens the profile after the registration", %{conn: conn} do
+      conn = get(conn, ~p"/signin?claim=true")
+      reach_achievement(conn)
+      conn = get(conn, ~p"/auth/telegram", telegram_params(%{"id" => "42"}))
+
+      assert redirected_to(conn) == ~p"/profile"
+    end
+
+    test "opens the profile when the email link opens in a different browser", %{conn: conn} do
+      email = unique_user_email()
+      conn = get(conn, ~p"/signin?claim=true")
+      reach_achievement(conn)
+      post(conn, ~p"/signin", %{"user" => %{"email" => email}})
+
+      conn = post(build_conn(), ~p"/signin", %{"user" => %{"token" => sign_in_token(email)}})
+
+      assert redirected_to(conn) == ~p"/profile"
+    end
+
+    test "with no achievement, an email link in a different browser opens the front page", %{
+      conn: conn
+    } do
+      email = unique_user_email()
+      post(conn, ~p"/signin", %{"user" => %{"email" => email}})
+
+      conn = post(build_conn(), ~p"/signin", %{"user" => %{"token" => sign_in_token(email)}})
+
+      assert redirected_to(conn) == ~p"/"
     end
   end
 

@@ -245,10 +245,10 @@ defmodule Octomocto.NotificationsTest do
       {:ok, broadcast} = Notifications.create_broadcast(%{text: "New game"})
       before = DateTime.add(broadcast.inserted_at, -1, :second)
 
-      assert Notifications.guest_unread_count(before) == 1
-      assert Notifications.guest_unread_count(broadcast.inserted_at) == 0
-      assert [%Broadcast{}] = Notifications.guest_list(before)
-      assert Notifications.guest_list(broadcast.inserted_at) == []
+      assert Notifications.guest_unread_count(before, nil) == 1
+      assert Notifications.guest_unread_count(broadcast.inserted_at, nil) == 0
+      assert [%Broadcast{}] = Notifications.guest_list(before, nil)
+      assert Notifications.guest_list(broadcast.inserted_at, nil) == []
     end
 
     test "a test broadcast goes only to the admins", %{user: user} do
@@ -259,8 +259,8 @@ defmodule Octomocto.NotificationsTest do
 
       assert Notifications.unread_count(admin.id) == 1
       assert Notifications.unread_count(user) == 0
-      assert Notifications.guest_unread_count(before) == 0
-      assert Notifications.guest_list(before) == []
+      assert Notifications.guest_unread_count(before, nil) == 0
+      assert Notifications.guest_list(before, nil) == []
     end
 
     test "a test broadcast sent to all gets the new text and time", %{user: user} do
@@ -281,7 +281,7 @@ defmodule Octomocto.NotificationsTest do
       before = DateTime.add(broadcast.inserted_at, -1, :second)
 
       assert Notifications.unread_count(user) == 1
-      assert Notifications.guest_unread_count(before) == 0
+      assert Notifications.guest_unread_count(before, nil) == 0
     end
 
     test "a broadcast to the guests does not go to the users", %{user: user} do
@@ -289,7 +289,7 @@ defmodule Octomocto.NotificationsTest do
       before = DateTime.add(broadcast.inserted_at, -1, :second)
 
       assert Notifications.unread_count(user) == 0
-      assert Notifications.guest_unread_count(before) == 1
+      assert Notifications.guest_unread_count(before, nil) == 1
     end
 
     test "a test to the guests goes to the admins" do

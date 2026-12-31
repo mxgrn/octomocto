@@ -6,6 +6,7 @@ defmodule OctomoctoWeb.UserSocket do
   channel "afterglow:*", OctomoctoWeb.AfterglowChannel
   channel "afterglow_turns:*", OctomoctoWeb.AfterglowTurnsChannel
   channel "astronaut:*", OctomoctoWeb.AstronautChannel
+  channel "claims", OctomoctoWeb.ClaimChannel
   channel "invites:*", OctomoctoWeb.InviteChannel
   channel "echo:*", OctomoctoWeb.EchoChannel
   channel "graze:*", OctomoctoWeb.GrazeChannel

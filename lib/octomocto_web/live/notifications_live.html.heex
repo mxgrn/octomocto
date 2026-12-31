@@ -50,6 +50,39 @@
           ]}
         >
           <%= case notification do %>
+            <% %Notification{kind: :achievement} -> %>
+              <.achievement_badge
+                id={notification.achievement}
+                state={if(@current_scope, do: :earned, else: :claimable)}
+              />
+              <div class="min-w-0 flex-1 text-sm">
+                <p>
+                  <span class="text-base-content/70">
+                    {dgettext("notifications", "You earned the %{achievement} badge.",
+                      achievement: achievement_name(notification)
+                    )}
+                  </span>
+                  <span class="ms-1 whitespace-nowrap text-xs text-base-content/45 tabular-nums">
+                    {ago(notification.inserted_at)}
+                  </span>
+                </p>
+                <.link
+                  :if={!@current_scope}
+                  id={"claim-#{notification.achievement}"}
+                  href={claim_path(@locale)}
+                  class="font-medium text-octo-indigo transition-colors hover:text-octo-indigo/75 dark:text-octo-indigo-light dark:hover:text-octo-indigo-light/75"
+                >
+                  {dgettext("notifications", "Create an account to claim it")}
+                </.link>
+              </div>
+              <.link
+                :if={@current_scope}
+                id={"show-#{notification.achievement}"}
+                navigate={~p"/players/#{profile_id(@current_scope.user)}"}
+                class="shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium text-base-content/60 ring-1 ring-base-content/15 transition-colors hover:text-octo-indigo hover:ring-octo-indigo/30 dark:hover:text-octo-indigo-light"
+              >
+                {gettext("Profile")}
+              </.link>
             <% %Notification{kind: kind, actor: actor} when kind in [:lost_top, :passed] -> %>
               <.avatar actor={actor} />
               <p class="min-w-0 flex-1 text-sm">

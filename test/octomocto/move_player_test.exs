@@ -3,10 +3,11 @@ defmodule Octomocto.MovePlayerTest do
 
   import Ecto.Query
   import Octomocto.AccountsFixtures
+  import Octomocto.ResultsFixtures
 
   alias Octomocto.Accounts.Scope
   alias Octomocto.Guests.Guest
-  alias Octomocto.{Banners, Friends, GameSettings, Memory, MovePlayer, NimbleMosaic}
+  alias Octomocto.{Achievements, Banners, Friends, GameSettings, Memory, MovePlayer, NimbleMosaic}
   alias Octomocto.{Notifications, Overlap, Ratings, Stats, Trains}
 
   defp guest_with_results do
@@ -58,6 +59,17 @@ defmodule Octomocto.MovePlayerTest do
       MovePlayer.guest_to_user(guest_id, scope.user.id)
 
       assert Banners.active_banners(nil, scope) == []
+    end
+
+    test "gives the user the achievements of the guest, without a notification" do
+      guest_id = Ecto.UUID.generate()
+      finish_games([guest_id: guest_id], ["memory", "trains", "echo"])
+      user = user_fixture()
+
+      MovePlayer.guest_to_user(guest_id, user.id)
+
+      assert Map.keys(Achievements.earned(user.id)) == ["testing-the-waters"]
+      assert Notifications.list(user.id) == []
     end
   end
 
@@ -136,6 +148,38 @@ defmodule Octomocto.MovePlayerTest do
 
       assert [%{kind: :passed, actor_id: actor_id}] = Notifications.list(other.id)
       assert actor_id == to.id
+    end
+
+    test "moves the achievements and their notifications, but only one of each", %{
+      from: from,
+      to: to
+    } do
+      for user <- [from, to] do
+        finish_games([user_id: user.id], ["memory", "trains", "echo"])
+        Achievements.award_user(user.id)
+      end
+
+      finish_games([user_id: from.id], all_games())
+      Achievements.award_user(from.id)
+
+      MovePlayer.user_to_user(from.id, to.id)
+      Repo.delete!(from)
+
+      assert Enum.sort(Map.keys(Achievements.earned(to.id))) == [
+               "grand-tour",
+               "testing-the-waters"
+             ]
+
+      assert length(Notifications.list(to.id)) == 2
+    end
+
+    test "gives an achievement that only the results of both users reach", %{from: from, to: to} do
+      finish_games([user_id: from.id], ["memory", "trains"])
+      finish_games([user_id: to.id], ["echo"])
+
+      MovePlayer.user_to_user(from.id, to.id)
+
+      assert Map.keys(Achievements.earned(to.id)) == ["testing-the-waters"]
     end
   end
 end

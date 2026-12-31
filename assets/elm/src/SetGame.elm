@@ -1716,7 +1716,7 @@ viewResult model me game =
         -- Only a guest who played gets the call to sign in, not a spectator.
         -- The call is directly below the scores, because it is about them.
         , if model.guest && me /= Nothing then
-            p [ id "set-sign-in", class "mb-2 text-sm text-white/70" ]
+            Html.node "octo-sign-in" [ id "set-sign-in", class "mb-2 text-sm text-white/70" ]
                 (withLink texts
                     "{sign_in} to keep your scores."
                     "sign_in"

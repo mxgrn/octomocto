@@ -8,19 +8,21 @@ defmodule Octomocto.MovePlayer do
   """
   import Ecto.Query
 
+  alias Octomocto.Achievements.UserAchievement
   alias Octomocto.Banners.Close
   alias Octomocto.Friends.Follow
   alias Octomocto.GameSettings.Saved
   alias Octomocto.Guests.Guest
   alias Octomocto.Notifications.Notification
   alias Octomocto.Ratings.Rating
-  alias Octomocto.{Memory, Repo, Stats, Trains}
+  alias Octomocto.{Achievements, Memory, Repo, Stats, Trains}
 
   @doc """
   Moves the results, the settings and the closed banners of the guest to
   the user, and deletes the guest. When the user has a row for the same
   game or the same banner, the row of the user stays. Makes no
   notifications, also when a result is now the first in the Best results.
+  The user gets the achievements that the guest reached.
   A guest id without rows, or nil, changes nothing.
   """
   def guest_to_user(nil, _user_id), do: :ok
@@ -33,6 +35,9 @@ defmodule Octomocto.MovePlayer do
       # the guest does not delete the settings that did not move
       Repo.delete_all(from s in Saved, where: s.guest_id == ^guest_id)
       Repo.delete_all(from g in Guest, where: g.id == ^guest_id)
+
+      # The guest had a notification to claim them
+      Achievements.award_user(user_id, notify: false)
       {:ok, nil}
     end)
 
@@ -48,6 +53,9 @@ defmodule Octomocto.MovePlayer do
       have a row for the same game or the same banner, the row of `to_id`
       stays
     * the campaign levels: the best run of the two users stays
+    * the achievements: when both users have one, the row of `to_id` stays.
+      The user also gets the achievements that only the results of both
+      users reach.
     * the follows and the notifications, without those between the two
       users
 
@@ -63,18 +71,25 @@ defmodule Octomocto.MovePlayer do
       move_levels(Memory.CampaignLevel, :best_cleared, from_id, to_id)
       move_levels(Trains.CampaignLevel, :best_correct, from_id, to_id)
 
+      move_new(UserAchievement, :achievement, from, to_id)
+
       move_pairs(Follow, :follower_id, :followed_id, from_id, to_id)
       move_pairs(Follow, :followed_id, :follower_id, from_id, to_id)
 
-      # A user has one `:followed` notification from each actor, and any
-      # number of the other kinds
+      # A user has one `:followed` notification from each actor, one for each
+      # achievement (it has no actor), and any number of the other kinds
       followed = from n in Notification, where: n.kind == :followed
       move_pairs(followed, :user_id, :actor_id, from_id, to_id)
       move_pairs(followed, :actor_id, :user_id, from_id, to_id)
 
-      others = from n in Notification, where: n.kind != :followed
+      achievements = from n in Notification, where: n.kind == :achievement
+      move_new(achievements, :achievement, from, to_id)
+
+      others = from n in Notification, where: n.kind not in [:followed, :achievement]
       move(where(others, [n], n.actor_id != ^to_id), {:user_id, from_id}, to_id)
       move(where(others, [n], n.user_id != ^to_id), {:actor_id, from_id}, to_id)
+
+      Achievements.award_user(to_id)
       {:ok, nil}
     end)
 

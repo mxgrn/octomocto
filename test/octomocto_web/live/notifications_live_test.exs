@@ -3,8 +3,9 @@ defmodule OctomoctoWeb.NotificationsLiveTest do
 
   import Phoenix.LiveViewTest
   import Octomocto.AccountsFixtures
+  import Octomocto.ResultsFixtures
 
-  alias Octomocto.{Friends, Notifications}
+  alias Octomocto.{Achievements, Friends, Notifications}
 
   describe "a guest" do
     test "has the Notifications link in the menu", %{conn: conn} do
@@ -56,6 +57,23 @@ defmodule OctomoctoWeb.NotificationsLiveTest do
       assert_push_event(view, "unread-notifications", %{count: 1})
     end
 
+    test "sees the achievements to claim, and opening the page marks them read", %{conn: conn} do
+      conn = get(conn, ~p"/")
+      finish_games([guest_id: get_session(conn, "guest_id")], all_games())
+
+      {:ok, view, _html} = live(conn, ~p"/")
+      assert view |> element("#guest-menu #notifications-count") |> render() =~ "2"
+
+      conn = get(conn, ~p"/notifications")
+      {:ok, view, _html} = live(conn)
+
+      assert has_element?(view, ~s|#claim-grand-tour[href="/signin?claim=true"]|)
+      assert has_element?(view, ~s|#notifications-testing-the-waters[data-new="true"]|)
+
+      {:ok, view, _html} = live(conn, ~p"/")
+      assert has_element?(view, "#guest-menu #notifications-dot[hidden]")
+    end
+
     test "comes back to the page after sign-in", %{conn: conn} do
       conn = get(conn, ~p"/notifications")
       assert get_session(conn, :user_return_to) == "/notifications"
@@ -94,6 +112,20 @@ defmodule OctomoctoWeb.NotificationsLiveTest do
 
       assert has_element?(view, ~s|#notifications-follow-#{notification.id}[data-new="true"]|)
       assert Notifications.unread_count(user.id) == 0
+    end
+
+    test "sees a new achievement with a link to the profile", %{conn: conn, user: user} do
+      finish_games([user_id: user.id], ["memory", "trains", "echo"])
+      Achievements.award_user(user.id)
+
+      {:ok, view, _html} = live(conn, ~p"/notifications")
+
+      assert has_element?(
+               view,
+               ~s|#show-testing-the-waters[href="/players/#{user.public_id}"]|
+             )
+
+      refute has_element?(view, "#claim-testing-the-waters")
     end
 
     test "Follow back follows the follower", %{conn: conn, user: user} do
@@ -178,6 +210,16 @@ defmodule OctomoctoWeb.NotificationsLiveTest do
   end
 
   describe "in a language" do
+    test "a guest sees the achievements to claim in the language", %{conn: conn} do
+      conn = get(conn, ~p"/de")
+      finish_games([guest_id: get_session(conn, "guest_id")], ["memory", "trains", "echo"])
+
+      {:ok, view, _html} = live(conn, ~p"/de/notifications")
+
+      assert has_element?(view, ~s|#claim-testing-the-waters[href="/de/signin?claim=true"]|)
+      refute view |> element("#claim-testing-the-waters") |> render() =~ "Create an account"
+    end
+
     test "a guest sees the broadcasts in the language", %{conn: conn} do
       conn = get(conn, ~p"/pt")
       {:ok, broadcast} = Notifications.create_broadcast(%{text: "New game"})

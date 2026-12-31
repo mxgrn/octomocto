@@ -3,9 +3,10 @@ defmodule OctomoctoWeb.PlayerLiveTest do
 
   import Phoenix.LiveViewTest
   import Octomocto.AccountsFixtures
+  import Octomocto.ResultsFixtures
 
   alias Octomocto.Guests.Guest
-  alias Octomocto.{OnlineUsers, Repo, NimbleMosaic}
+  alias Octomocto.{Achievements, OnlineUsers, Repo, NimbleMosaic}
   alias OctomoctoWeb.PlayerLive
 
   @settings %{"type" => "random", "mode" => "easy", "players" => 1}
@@ -183,6 +184,75 @@ defmodule OctomoctoWeb.PlayerLiveTest do
     {:ok, view, _html} = live(conn, ~p"/nimble-mosaic?board=random&players=2")
 
     assert has_element?(view, ~s|#best-results a[href="/players/#{user.public_id}"]|)
+  end
+
+  describe "achievements" do
+    test "another player sees only the achievements that a user has", %{conn: conn} do
+      user = user_fixture()
+      finish_games([user_id: user.id], ["memory", "trains", "echo"])
+      Achievements.award_user(user.id)
+
+      {:ok, view, _html} = live(conn, ~p"/players/#{user.public_id}")
+
+      assert has_element?(view, ~s|#achievement-testing-the-waters[data-state="earned"]|)
+      refute has_element?(view, "#achievement-grand-tour")
+      refute has_element?(view, "#missing-games")
+    end
+
+    test "another player sees no achievements of a guest", %{conn: conn} do
+      guest_id = Ecto.UUID.generate()
+      finish_games([guest_id: guest_id], ["memory", "trains", "echo"])
+
+      {:ok, view, _html} = live(conn, ~p"/players/#{Repo.get!(Guest, guest_id).public_id}")
+
+      refute has_element?(view, "#player-achievements")
+    end
+
+    test "a guest sees the achievements to claim and the progress", %{conn: conn} do
+      conn = get(conn, ~p"/")
+      guest_id = get_session(conn, "guest_id")
+      finish_games([guest_id: guest_id], ["memory", "trains", "echo"])
+
+      {:ok, view, _html} = live(conn, ~p"/players/#{Repo.get!(Guest, guest_id).public_id}")
+
+      assert has_element?(view, ~s|#achievement-testing-the-waters[data-state="claimable"]|)
+
+      assert has_element?(
+               view,
+               ~s|#achievement-testing-the-waters a[href="/signin?claim=true"]|
+             )
+
+      refute has_element?(view, "#claim-grand-tour")
+      assert has_element?(view, ~s|#achievement-grand-tour[data-state="locked"]|, "3 of 12")
+      assert has_element?(view, ~s|#achievement-grand-tour #missing-games a[href="/sudoku"]|)
+      refute has_element?(view, ~s|#missing-games a[href="/memory"]|)
+    end
+  end
+
+  describe "the own achievements of a user" do
+    setup :register_and_log_in_user
+
+    test "show the progress before the first game", %{conn: conn, user: user} do
+      {:ok, view, _html} = live(conn, ~p"/players/#{user.public_id}")
+
+      assert has_element?(
+               view,
+               ~s|#achievement-testing-the-waters[data-state="locked"]|,
+               "0 of 3"
+             )
+
+      refute has_element?(view, "#claim-testing-the-waters")
+    end
+
+    test "show no missing games when the user has them all", %{conn: conn, user: user} do
+      finish_games([user_id: user.id], all_games())
+      Achievements.award_user(user.id)
+
+      {:ok, view, _html} = live(conn, ~p"/players/#{user.public_id}")
+
+      assert has_element?(view, ~s|#achievement-grand-tour[data-state="earned"]|)
+      refute has_element?(view, "#missing-games")
+    end
   end
 
   describe "a signed-in user" do

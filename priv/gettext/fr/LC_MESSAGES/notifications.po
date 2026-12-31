@@ -66,3 +66,11 @@ msgstr "t’a pris la 1re place à %{game}"
 #, elixir-autogen, elixir-format
 msgid "beat your best in %{game}"
 msgstr "a battu ton record à %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "Create an account to claim it"
+msgstr "Crée un compte pour le récupérer"
+
+#, elixir-autogen, elixir-format
+msgid "You earned the %{achievement} badge."
+msgstr "Tu as gagné le badge « %{achievement} »."

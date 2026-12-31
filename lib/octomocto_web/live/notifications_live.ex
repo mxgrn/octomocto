@@ -10,16 +10,20 @@ defmodule OctomoctoWeb.NotificationsLive do
   the user already follows the follower. A lost first place, and a better
   result of a user whom the user follows, have a "Win it back" link to the
   settings page of the game with the settings of the Best results (see
-  `OctomoctoWeb.BestResults.path/2`).
+  `OctomoctoWeb.BestResults.path/2`). An achievement of a user links to the
+  profile.
 
-  A guest gets only the broadcasts, and a link to sign in. The session of
+  A guest gets only the broadcasts, the achievements to claim (with a link
+  to create an account), and a link to sign in. The session of
   the guest keeps the read state (see `OctomoctoWeb.UnreadNotifications`).
   """
   use OctomoctoWeb, :live_view
 
   on_mount {OctomoctoWeb.SiteBanners, nil}
 
-  alias Octomocto.{Accounts, Friends, Notifications}
+  import OctomoctoWeb.AchievementComponents
+
+  alias Octomocto.{Accounts, Achievements, Friends, Notifications}
   alias Octomocto.Notifications.{Broadcast, Notification}
   alias OctomoctoWeb.{BestResults, HomeLive, Locale, SiteBanners, UnreadNotifications}
 
@@ -28,8 +32,12 @@ defmodule OctomoctoWeb.NotificationsLive do
   def mount(_params, session, %{assigns: %{current_scope: nil}} = socket) do
     notifications =
       case UnreadNotifications.first_visit(session) do
-        nil -> []
-        first_visit -> Notifications.guest_list(first_visit)
+        nil ->
+          []
+
+        first_visit ->
+          guest_id = UnreadNotifications.claiming_guest_id(socket.assigns, session)
+          Notifications.guest_list(first_visit, guest_id)
       end
 
     {:ok,
@@ -89,6 +97,12 @@ defmodule OctomoctoWeb.NotificationsLive do
 
   defp dom_id(%Notification{kind: :lost_top, id: id}), do: "notifications-lost-top-#{id}"
   defp dom_id(%Notification{kind: :passed, id: id}), do: "notifications-passed-#{id}"
+
+  # A guest and a user have each achievement one time, and the one of a
+  # guest has no row
+  defp dom_id(%Notification{kind: :achievement, achievement: achievement}),
+    do: "notifications-#{achievement}"
+
   defp dom_id(%Notification{id: id}), do: "notifications-follow-#{id}"
   defp dom_id(%Broadcast{id: id}), do: "notifications-broadcast-#{id}"
 
@@ -161,6 +175,10 @@ defmodule OctomoctoWeb.NotificationsLive do
 
   defp result_text(%Notification{kind: :passed, game: game}),
     do: dgettext("notifications", "beat your best in %{game}", game: game_name(game))
+
+  defp claim_path(locale), do: Locale.path(locale, ~p"/signin?claim=true")
+
+  defp achievement_name(%Notification{achievement: id}), do: Achievements.get(id).name
 
   # In the language of the page, when the game has translations
   defp game_path(%Notification{game: game, settings: settings}, locale),

@@ -1288,7 +1288,7 @@ viewResult settingsUrl changeSettingsUrl nextGame guest me game =
         -- Only a guest who played gets the call to sign in, not a spectator.
         -- The call is directly below the scores, because it is about them.
         , if guest && me /= Nothing then
-            p [ id "schulte-sign-in", class "mb-2 text-sm text-white/70" ]
+            Html.node "octo-sign-in" [ id "schulte-sign-in", class "mb-2 text-sm text-white/70" ]
                 [ a
                     [ href "/signin"
                     , class "font-medium text-white underline underline-offset-4 transition hover:text-octo-mist"

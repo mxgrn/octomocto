@@ -1675,7 +1675,7 @@ viewResult model me game =
                     ranked
                 )
         , if model.guest && me /= Nothing then
-            p [ id "whack-sign-in", class "mb-2 text-sm text-white/70" ]
+            Html.node "octo-sign-in" [ id "whack-sign-in", class "mb-2 text-sm text-white/70" ]
                 (withLink texts
                     "{sign_in} to keep your scores."
                     "sign_in"

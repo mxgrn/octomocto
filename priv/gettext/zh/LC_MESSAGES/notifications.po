@@ -66,3 +66,11 @@ msgstr "搶走了你在 %{game} 的第 1 名"
 #, elixir-autogen, elixir-format
 msgid "beat your best in %{game}"
 msgstr "超越了你在 %{game} 的最佳成績"
+
+#, elixir-autogen, elixir-format
+msgid "Create an account to claim it"
+msgstr "建立帳號即可領取"
+
+#, elixir-autogen, elixir-format
+msgid "You earned the %{achievement} badge."
+msgstr "你獲得了「%{achievement}」徽章。"

@@ -6,13 +6,15 @@ defmodule OctomoctoWeb.UnreadNotifications do
   A user has the count in the scope (see `OctomoctoWeb.UserAuth`). A guest
   has it in the `:guest_unread_notifications` assign. The session of a
   guest keeps the time of the first visit and the time when the guest
-  last opened `/notifications`. The guest gets the broadcasts after the
-  first visit, and the ones after the last time are unread.
+  last opened `/notifications`. The guest gets the broadcasts and the
+  achievements to claim after the first visit, and the ones after the last
+  time are unread.
 
   Use the plug in the browser pipeline, after the plug that assigns
-  `:current_scope`, and `mark_guest_seen/2` before `/notifications`.
-  Use `on_mount/4` in a `live_session`, after the hook that assigns
-  `:current_scope`.
+  `:current_scope` and `OctomoctoWeb.GuestName`, and `mark_guest_seen/2`
+  before `/notifications`.
+  Use `on_mount/4` in a `live_session`, after the hooks that assign the
+  same.
 
   The page renders the count. The menu of the header does not change
   after the first render (`phx-update="ignore"`), thus the hook sends each
@@ -24,6 +26,7 @@ defmodule OctomoctoWeb.UnreadNotifications do
   import Phoenix.LiveView
 
   alias Octomocto.Notifications
+  alias OctomoctoWeb.GuestName
 
   @first_visit_key "notifications_first_visit"
   @seen_key "notifications_seen_at"
@@ -40,7 +43,7 @@ defmodule OctomoctoWeb.UnreadNotifications do
         do: conn,
         else: put_session(conn, @first_visit_key, now())
 
-    assign(conn, :guest_unread_notifications, guest_count(get_session(conn)))
+    assign(conn, :guest_unread_notifications, guest_count(conn.assigns, get_session(conn)))
   end
 
   @doc """
@@ -75,11 +78,25 @@ defmodule OctomoctoWeb.UnreadNotifications do
   defp to_time(nil), do: nil
   defp to_time(time), do: DateTime.from_unix!(time, :microsecond)
 
-  # The broadcasts after the first visit and after the last visit of the page
-  defp guest_count(session) do
+  @doc """
+  The guest id for the achievements that the guest can claim. Nil for a
+  guest without a row: this guest has no results, so there is nothing to
+  look for. Most visitors, and all bots, are such guests.
+  """
+  def claiming_guest_id(%{guest_public_id: nil}, _session), do: nil
+  def claiming_guest_id(_assigns, session), do: GuestName.id_from_session(session)
+
+  # The notifications after the first visit and after the last visit of the page
+  defp guest_count(assigns, session) do
     case Enum.reject([session[@first_visit_key], session[@seen_key]], &is_nil/1) do
-      [] -> 0
-      times -> times |> Enum.max() |> to_time() |> Notifications.guest_unread_count()
+      [] ->
+        0
+
+      times ->
+        times
+        |> Enum.max()
+        |> to_time()
+        |> Notifications.guest_unread_count(claiming_guest_id(assigns, session))
     end
   end
 
@@ -91,7 +108,11 @@ defmodule OctomoctoWeb.UnreadNotifications do
           Phoenix.Component.assign(socket, :guest_unread_notifications, 0)
 
         _guest ->
-          Phoenix.Component.assign(socket, :guest_unread_notifications, guest_count(session))
+          Phoenix.Component.assign(
+            socket,
+            :guest_unread_notifications,
+            guest_count(socket.assigns, session)
+          )
       end
 
     if connected?(socket) do
@@ -113,7 +134,7 @@ defmodule OctomoctoWeb.UnreadNotifications do
     count =
       case socket.assigns.current_scope do
         %{user: %{id: user_id}} -> Notifications.unread_count(user_id)
-        _guest -> guest_count(session)
+        _guest -> guest_count(socket.assigns, session)
       end
 
     {:halt, push_count(socket, count)}

@@ -66,3 +66,11 @@ msgstr "merebut peringkat 1-mu di %{game}"
 #, elixir-autogen, elixir-format
 msgid "beat your best in %{game}"
 msgstr "melampaui skor terbaikmu di %{game}"
+
+#, elixir-autogen, elixir-format
+msgid "Create an account to claim it"
+msgstr "Buat akun untuk mengklaimnya"
+
+#, elixir-autogen, elixir-format
+msgid "You earned the %{achievement} badge."
+msgstr "Kamu meraih lencana “%{achievement}”."

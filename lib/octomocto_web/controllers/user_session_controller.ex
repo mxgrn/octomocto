@@ -4,6 +4,7 @@ defmodule OctomoctoWeb.UserSessionController do
   alias Octomocto.Accounts
   alias Octomocto.Accounts.GoogleAuth
   alias Octomocto.Accounts.TelegramAuth
+  alias Octomocto.Achievements
   alias OctomoctoWeb.GuestName
   alias OctomoctoWeb.Locale
   alias OctomoctoWeb.Turnstile
@@ -20,11 +21,18 @@ defmodule OctomoctoWeb.UserSessionController do
 
   # The sign-in links of all pages and the redirects from pages that need a
   # sign-in come here. A signed-in user goes to the home page.
-  def new(conn, _params) do
+  def new(conn, params) do
     if conn.assigns.current_scope,
       do: redirect(conn, to: Locale.path(conn.assigns.locale, ~p"/")),
-      else: conn |> store_referer_return_to() |> render_sign_in(~p"/signin")
+      else: conn |> store_return_to(params) |> render_sign_in(~p"/signin")
   end
+
+  # A guest who claims an achievement (see `Octomocto.Achievements`) goes to
+  # the profile after the sign-in, which shows it
+  defp store_return_to(conn, %{"claim" => _}),
+    do: put_session(conn, :user_return_to, ~p"/profile")
+
+  defp store_return_to(conn, _params), do: store_referer_return_to(conn)
 
   # After sign-in, the guest goes back to the page of the sign-in link. That
   # page replaces a return path from an earlier visit. Without a Referer
@@ -223,11 +231,14 @@ defmodule OctomoctoWeb.UserSessionController do
 
   # A returning user gets no flash, so `info` can be nil
   defp log_in_by_magic_link(conn, token, user_params, info) do
+    first? = match?(%{confirmed_at: nil}, Accounts.get_user_by_magic_link_token(token))
+
     case Accounts.login_user_by_magic_link(token) do
       {:ok, {user, _expired_tokens}} ->
         conn
         |> delete_resp_cookie(@magic_link_cookie, @magic_link_cookie_options)
         |> then(&if(info, do: put_flash(&1, :info, info), else: &1))
+        |> then(&if(first?, do: return_to_claimed(&1, user), else: &1))
         |> UserAuth.log_in_user(user, user_params)
 
       {:error, :not_found} ->
@@ -235,6 +246,15 @@ defmodule OctomoctoWeb.UserSessionController do
         |> put_flash(:error, "The link is invalid or it has expired.")
         |> redirect(to: ~p"/signin")
     end
+  end
+
+  # The email link of a guest who claims an achievement can open in a
+  # different browser, for example in the one of the mail app. Its session
+  # has no return path.
+  defp return_to_claimed(conn, user) do
+    if get_session(conn, :user_return_to) == nil and Achievements.earned(user.id) != %{},
+      do: put_session(conn, :user_return_to, ~p"/profile"),
+      else: conn
   end
 
   # A signed-in user signs in again on /reauth. The page is in the language

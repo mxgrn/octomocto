@@ -123,6 +123,7 @@ defmodule Octomocto.Sudoku do
       Repo.insert_all(Result, rows)
     end)
 
+    Octomocto.Achievements.award(players)
     Octomocto.Locales.broadcast_saved(players)
     Octomocto.Stats.broadcast_game_finished()
   end

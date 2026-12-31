@@ -18,6 +18,10 @@ defmodule Octomocto.Notifications do
       * `:passed`: a user whom the user follows got a better result than
         the user in the Best results of a game (see `watch_top/5`). Each
         pass is a new notification.
+      * `:achievement`: the user got an achievement (see
+        `Octomocto.Achievements`). A guest gets it too, to claim the
+        achievement: it comes from the results of the guest and has no row
+        (see `guest_list/2`).
     * `Octomocto.Notifications.Broadcast`, from the admins to all users
       and guests (at `/admin/notifications`). A user gets the broadcasts
       from after the signup. A guest gets the broadcasts from after the
@@ -36,7 +40,7 @@ defmodule Octomocto.Notifications do
   alias Octomocto.Accounts.User
   alias Octomocto.Friends.Follow
   alias Octomocto.Notifications.{Broadcast, Notification}
-  alias Octomocto.Repo
+  alias Octomocto.{Achievements, Repo}
 
   @doc "The number of notifications that show on the page."
   def limit, do: 50
@@ -161,6 +165,13 @@ defmodule Octomocto.Notifications do
   def passed(user_id, actor_id, game, settings),
     do: notify(:passed, user_id, actor_id, game, settings)
 
+  @doc "Notifies the user `user_id` that they got the achievement with the id."
+  def achievement(user_id, achievement) do
+    Repo.insert!(%Notification{user_id: user_id, kind: :achievement, achievement: achievement})
+    broadcast_count(user_id)
+    :ok
+  end
+
   defp notify(kind, user_id, actor_id, game, settings) do
     Repo.insert_all(Notification, [
       %{
@@ -252,25 +263,47 @@ defmodule Octomocto.Notifications do
           where: n.kind == :followed
       )
 
-    results = Repo.all(from n in newest, where: n.kind in [:lost_top, :passed])
+    others = Repo.all(from n in newest, where: n.kind in [:lost_top, :passed, :achievement])
 
     broadcasts =
       Repo.all(
         from b in user_broadcasts(user_id), order_by: [desc: b.inserted_at], limit: ^limit()
       )
 
-    (follows ++ results ++ broadcasts)
+    (follows ++ others ++ broadcasts)
     |> Enum.sort_by(& &1.inserted_at, {:desc, DateTime})
     |> Enum.take(limit())
   end
 
-  @doc "The number of broadcasts after `since`, for a guest."
-  def guest_unread_count(%DateTime{} = since),
-    do: Repo.aggregate(broadcasts_after(since), :count)
+  @doc "The number of broadcasts and claims after `since`, for a guest."
+  def guest_unread_count(%DateTime{} = since, guest_id),
+    do: Repo.aggregate(broadcasts_after(since), :count) + length(claims_after(since, guest_id))
 
-  @doc "The newest broadcasts after `since` (the first visit), for a guest."
-  def guest_list(%DateTime{} = since) do
-    Repo.all(from b in broadcasts_after(since), order_by: [desc: b.inserted_at], limit: ^limit())
+  @doc """
+  The newest broadcasts after `since` (the first visit), and an
+  `:achievement` notification for each achievement that the guest can claim
+  (see `Octomocto.Achievements.claims/1`), for a guest.
+  """
+  def guest_list(%DateTime{} = since, guest_id) do
+    broadcasts =
+      Repo.all(
+        from b in broadcasts_after(since), order_by: [desc: b.inserted_at], limit: ^limit()
+      )
+
+    (claims_after(since, guest_id) ++ broadcasts)
+    |> Enum.sort_by(& &1.inserted_at, {:desc, DateTime})
+    |> Enum.take(limit())
+  end
+
+  # The day when the site got the achievements. The guests who reached one
+  # before it get the notification at this time, so that it is unread.
+  @claims_start ~U[2026-12-31 00:00:00.000000Z]
+
+  defp claims_after(since, guest_id) do
+    for claim <- Achievements.claims(guest_id),
+        time = Enum.max([claim.earned_at, @claims_start], DateTime),
+        DateTime.after?(time, since),
+        do: %Notification{kind: :achievement, achievement: claim.id, inserted_at: time}
   end
 
   defp broadcasts_after(since),

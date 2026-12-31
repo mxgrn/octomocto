@@ -2192,7 +2192,7 @@ viewResult model me game =
                         _ ->
                             ( "", "" )
             in
-            p [ id "memory-sign-in", class "mb-2 text-sm text-white/70" ]
+            Html.node "octo-sign-in" [ id "memory-sign-in", class "mb-2 text-sm text-white/70" ]
                 [ text before
                 , a
                     [ href "/signin"
@@ -2495,7 +2495,7 @@ viewDailyResult model me game daily =
                         _ ->
                             ( "", "" )
             in
-            p [ id "memory-sign-in", class "text-sm text-white/70" ]
+            Html.node "octo-sign-in" [ id "memory-sign-in", class "text-sm text-white/70" ]
                 [ text before
                 , a
                     [ href "/signin"
