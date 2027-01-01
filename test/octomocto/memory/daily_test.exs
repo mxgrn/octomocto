@@ -57,7 +57,7 @@ defmodule Octomocto.Memory.DailyTest do
     end
 
     test "takes only the 10 themes with the most results" do
-      themes = ~w(sushi food desert ocean monsters insects eighties spring flowers birds)
+      themes = ~w(sushi food desert ocean monsters insects eighties animals flowers birds)
 
       for {theme, days_before} <- Enum.with_index(themes, 1) do
         result(theme)
@@ -101,10 +101,10 @@ defmodule Octomocto.Memory.DailyTest do
     end
 
     test "a season with no end gives no place to a theme with no results" do
-      date = ~D[2027-04-01]
-      Repo.insert!(%Day{date: ~D[2027-03-31], game: "memory", config: %{"theme" => "sushi"}})
+      date = ~D[2027-08-01]
+      Repo.insert!(%Day{date: ~D[2027-07-31], game: "memory", config: %{"theme" => "sushi"}})
 
-      result("sushi", %{inserted_at: ~U[2027-03-30 12:00:00.000000Z]})
+      result("sushi", %{inserted_at: ~U[2027-07-30 12:00:00.000000Z]})
 
       assert Daily.pick_theme(date) == "sushi"
     end
