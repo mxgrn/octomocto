@@ -615,3 +615,7 @@ msgstr "Или попробуй"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "Или сыграй в"
+
+#, elixir-autogen, elixir-format
+msgid "Winter"
+msgstr "Зима"

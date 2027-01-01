@@ -624,3 +624,7 @@ msgstr "أو جرّب"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "أو العب"
+
+#, elixir-autogen, elixir-format
+msgid "Winter"
+msgstr "الشتاء"

@@ -609,3 +609,7 @@ msgstr "或試試"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "或來玩"
+
+#, elixir-autogen, elixir-format
+msgid "Winter"
+msgstr "冬天"

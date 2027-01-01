@@ -609,3 +609,7 @@ msgstr "Atau coba"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "Atau main"
+
+#, elixir-autogen, elixir-format
+msgid "Winter"
+msgstr "Musim dingin"

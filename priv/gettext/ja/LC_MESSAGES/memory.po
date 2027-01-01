@@ -609,3 +609,7 @@ msgstr "これも遊んでみよう"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "次はこれで遊ぼう"
+
+#, elixir-autogen, elixir-format
+msgid "Winter"
+msgstr "冬"

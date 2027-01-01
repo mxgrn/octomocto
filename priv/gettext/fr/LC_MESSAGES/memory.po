@@ -612,3 +612,7 @@ msgstr "Ou essaie"
 #, elixir-autogen, elixir-format
 msgid "Or play"
 msgstr "Ou joue à"
+
+#, elixir-autogen, elixir-format
+msgid "Winter"
+msgstr "Hiver"
