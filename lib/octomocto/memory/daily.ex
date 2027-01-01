@@ -70,7 +70,7 @@ defmodule Octomocto.Memory.Daily do
     shown = date |> Themes.list() |> Enum.filter(&(&1.cards >= @most_images))
     names = Enum.map(shown, & &1.name)
 
-    seasonal = for %{season: {_first, last}} = theme <- shown, last != nil, do: theme.name
+    seasonal = for theme <- shown, Themes.seasonal?(theme), do: theme.name
     top = Enum.filter(top_themes(date), &(&1 in names))
 
     pool =

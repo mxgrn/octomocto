@@ -19,7 +19,15 @@ defmodule Octomocto.Memory.Themes do
   such day: after the first day, or before the last day. When the last
   day is `nil`, the season has no end: the theme shows from the first
   day, which must have a year.
+
+  A `season` can also be a list of seasons. The theme shows in each of
+  them. The themes of the four seasons of the year use this: when it is
+  spring in one half of the world, it is autumn in the other half. Thus
+  the two themes show together, two times each year.
   """
+
+  @spring_and_autumn [{{3, 1}, {5, 31}}, {{9, 1}, {11, 30}}]
+  @summer_and_winter [{{6, 1}, {8, 31}}, {{12, 1}, {2, 29}}]
 
   @themes [
     %{
@@ -59,7 +67,7 @@ defmodule Octomocto.Memory.Themes do
       cards: 50,
       cover: 31,
       new: true,
-      season: {{12, 1}, {2, 29}}
+      season: @summer_and_winter
     },
     %{
       name: "summer",
@@ -67,7 +75,7 @@ defmodule Octomocto.Memory.Themes do
       cards: 50,
       cover: 6,
       new: true,
-      season: {{6, 1}, {8, 31}}
+      season: @summer_and_winter
     },
     %{
       name: "autumn",
@@ -75,7 +83,7 @@ defmodule Octomocto.Memory.Themes do
       cards: 50,
       cover: 45,
       new: true,
-      season: {{9, 1}, {11, 30}}
+      season: @spring_and_autumn
     },
     %{name: "snowflakes", title: "Snowflakes", cards: 50, new: true, hard: true},
     %{
@@ -107,7 +115,8 @@ defmodule Octomocto.Memory.Themes do
       title: "Spring",
       cards: 50,
       cover: 17,
-      season: {{3, 1}, {5, 31}}
+      new: true,
+      season: @spring_and_autumn
     },
     %{name: "flowers", title: "Flowers", cards: 50},
     %{name: "birds", title: "Birds", cards: 49},
@@ -133,6 +142,9 @@ defmodule Octomocto.Memory.Themes do
   documentation). A theme without a season is always in season.
   """
   def in_season?(nil, _date), do: true
+
+  def in_season?(seasons, date) when is_list(seasons),
+    do: Enum.any?(seasons, &in_season?(&1, date))
 
   def in_season?({{_, _} = first, {_, _} = last}, date) do
     day = {date.month, date.day}
@@ -163,6 +175,13 @@ defmodule Octomocto.Memory.Themes do
 
   defp dates({year, month, day}, {last_year, last_month, last_day}),
     do: {Date.new!(year, month, day), Date.new!(last_year, last_month, last_day)}
+
+  @doc """
+  True when the theme has a season that ends. A theme that shows from a
+  day with no end is not seasonal.
+  """
+  def seasonal?(theme),
+    do: theme[:season] |> List.wrap() |> Enum.any?(fn {_first, last} -> last != nil end)
 
   @doc """
   The themes of `list/1` in the order of the theme picker for a player

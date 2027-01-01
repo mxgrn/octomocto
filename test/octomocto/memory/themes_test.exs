@@ -53,6 +53,25 @@ defmodule Octomocto.Memory.ThemesTest do
     assert Themes.in_season?(season, ~D[2030-01-01])
   end
 
+  test "in_season?/2 with a list: in each season of the list" do
+    seasons = [{{3, 1}, {5, 31}}, {{9, 1}, {11, 30}}]
+
+    assert Themes.in_season?(seasons, ~D[2027-03-01])
+    refute Themes.in_season?(seasons, ~D[2027-06-01])
+    assert Themes.in_season?(seasons, ~D[2027-11-30])
+    refute Themes.in_season?(seasons, ~D[2027-12-01])
+  end
+
+  test "list/1 has the themes of opposite seasons at the same time" do
+    themes = ~w(winter spring summer autumn)
+    shown = fn date -> Enum.filter(themes, &(&1 in names(date))) end
+
+    assert shown.(~D[2027-01-15]) == ~w(winter summer)
+    assert shown.(~D[2027-04-15]) == ~w(spring autumn)
+    assert shown.(~D[2027-07-15]) == ~w(winter summer)
+    assert shown.(~D[2027-10-15]) == ~w(spring autumn)
+  end
+
   test "visible?/2 is false for a theme out of its season" do
     assert Themes.visible?("christmas_26", ~D[2026-12-25])
     refute Themes.visible?("christmas_26", ~D[2027-06-01])
