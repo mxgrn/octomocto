@@ -35,7 +35,6 @@ defmodule Octomocto.Memory.Themes do
       title: "Christmas 26",
       cards: 100,
       cover: 76,
-      new: true,
       season: {{12, 1}, {2027, 1, 14}}
     },
     %{
@@ -85,7 +84,7 @@ defmodule Octomocto.Memory.Themes do
       new: true,
       season: @spring_and_autumn
     },
-    %{name: "snowflakes", title: "Snowflakes", cards: 50, new: true, hard: true},
+    %{name: "snowflakes", title: "Snowflakes", cards: 50, hard: true},
     %{
       name: "butterflies",
       title: "Butterflies",
