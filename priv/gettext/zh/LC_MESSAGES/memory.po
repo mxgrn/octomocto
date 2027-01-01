@@ -613,3 +613,7 @@ msgstr "或來玩"
 #, elixir-autogen, elixir-format
 msgid "Winter"
 msgstr "冬天"
+
+#, elixir-autogen, elixir-format
+msgid "Summer"
+msgstr "夏天"

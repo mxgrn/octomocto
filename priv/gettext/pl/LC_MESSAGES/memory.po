@@ -619,3 +619,7 @@ msgstr "Albo zagraj w"
 #, elixir-autogen, elixir-format
 msgid "Winter"
 msgstr "Zima"
+
+#, elixir-autogen, elixir-format
+msgid "Summer"
+msgstr "Lato"

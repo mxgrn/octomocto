@@ -616,3 +616,7 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Winter"
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Summer"
+msgstr ""

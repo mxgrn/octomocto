@@ -7,7 +7,7 @@ defmodule Octomocto.Memory.DailyTest do
   alias Octomocto.Memory
   alias Octomocto.Memory.{Daily, Result, Themes}
 
-  @date ~D[2027-07-10]
+  @date ~D[2027-10-10]
 
   # A result with the theme, some days before @date
   defp result(theme, attrs \\ %{}) do
@@ -72,7 +72,7 @@ defmodule Octomocto.Memory.DailyTest do
 
     test "does not count the runs of the daily challenge" do
       result("sushi")
-      result("ocean", %{settings: %{"daily" => "2027-07-07"}})
+      result("ocean", %{settings: %{"daily" => "2027-10-07"}})
 
       assert Daily.pick_theme(@date) == "sushi"
     end
@@ -101,10 +101,10 @@ defmodule Octomocto.Memory.DailyTest do
     end
 
     test "a season with no end gives no place to a theme with no results" do
-      date = ~D[2027-08-01]
-      Repo.insert!(%Day{date: ~D[2027-07-31], game: "memory", config: %{"theme" => "sushi"}})
+      date = ~D[2027-10-01]
+      Repo.insert!(%Day{date: ~D[2027-09-30], game: "memory", config: %{"theme" => "sushi"}})
 
-      result("sushi", %{inserted_at: ~U[2027-07-30 12:00:00.000000Z]})
+      result("sushi", %{inserted_at: ~U[2027-09-29 12:00:00.000000Z]})
 
       assert Daily.pick_theme(date) == "sushi"
     end
@@ -160,7 +160,7 @@ defmodule Octomocto.Memory.DailyTest do
 
   test "result_settings/4 has the day, and the bombs only when the field has them" do
     assert Daily.result_settings(@date, 2, 24, 0) ==
-             %{"set" => 2, "cards" => 24, "players" => 1, "daily" => "2027-07-10"}
+             %{"set" => 2, "cards" => 24, "players" => 1, "daily" => "2027-10-10"}
 
     assert %{"bombs" => 2} = Daily.result_settings(@date, 2, 24, 2)
   end

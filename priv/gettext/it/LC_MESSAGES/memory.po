@@ -616,3 +616,7 @@ msgstr "Oppure gioca a"
 #, elixir-autogen, elixir-format
 msgid "Winter"
 msgstr "Inverno"
+
+#, elixir-autogen, elixir-format
+msgid "Summer"
+msgstr "Estate"

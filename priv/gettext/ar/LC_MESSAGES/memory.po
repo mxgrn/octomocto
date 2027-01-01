@@ -628,3 +628,7 @@ msgstr "أو العب"
 #, elixir-autogen, elixir-format
 msgid "Winter"
 msgstr "الشتاء"
+
+#, elixir-autogen, elixir-format
+msgid "Summer"
+msgstr "الصيف"

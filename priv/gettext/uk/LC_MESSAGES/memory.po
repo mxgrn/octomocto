@@ -619,3 +619,7 @@ msgstr "Або зіграй у"
 #, elixir-autogen, elixir-format
 msgid "Winter"
 msgstr "Зима"
+
+#, elixir-autogen, elixir-format
+msgid "Summer"
+msgstr "Літо"

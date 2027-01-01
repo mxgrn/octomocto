@@ -616,3 +616,7 @@ msgstr "Ya da şunu oyna:"
 #, elixir-autogen, elixir-format
 msgid "Winter"
 msgstr "Kış"
+
+#, elixir-autogen, elixir-format
+msgid "Summer"
+msgstr "Yaz"

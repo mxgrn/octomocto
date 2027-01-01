@@ -613,3 +613,7 @@ msgstr "次はこれで遊ぼう"
 #, elixir-autogen, elixir-format
 msgid "Winter"
 msgstr "冬"
+
+#, elixir-autogen, elixir-format
+msgid "Summer"
+msgstr "夏"

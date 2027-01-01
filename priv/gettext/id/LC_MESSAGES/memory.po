@@ -613,3 +613,7 @@ msgstr "Atau main"
 #, elixir-autogen, elixir-format
 msgid "Winter"
 msgstr "Musim dingin"
+
+#, elixir-autogen, elixir-format
+msgid "Summer"
+msgstr "Musim panas"

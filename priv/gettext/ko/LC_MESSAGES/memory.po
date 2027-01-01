@@ -613,3 +613,7 @@ msgstr "다음은 이 게임 어때요?"
 #, elixir-autogen, elixir-format
 msgid "Winter"
 msgstr "겨울"
+
+#, elixir-autogen, elixir-format
+msgid "Summer"
+msgstr "여름"
