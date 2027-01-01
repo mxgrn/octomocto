@@ -617,3 +617,7 @@ msgstr "겨울"
 #, elixir-autogen, elixir-format
 msgid "Summer"
 msgstr "여름"
+
+#, elixir-autogen, elixir-format
+msgid "Autumn"
+msgstr "가을"

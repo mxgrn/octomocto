@@ -620,3 +620,7 @@ msgstr "Kış"
 #, elixir-autogen, elixir-format
 msgid "Summer"
 msgstr "Yaz"
+
+#, elixir-autogen, elixir-format
+msgid "Autumn"
+msgstr "Sonbahar"

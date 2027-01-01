@@ -617,3 +617,7 @@ msgstr "Musim dingin"
 #, elixir-autogen, elixir-format
 msgid "Summer"
 msgstr "Musim panas"
+
+#, elixir-autogen, elixir-format
+msgid "Autumn"
+msgstr "Musim gugur"

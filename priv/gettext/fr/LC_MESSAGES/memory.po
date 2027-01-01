@@ -620,3 +620,7 @@ msgstr "Hiver"
 #, elixir-autogen, elixir-format
 msgid "Summer"
 msgstr "Été"
+
+#, elixir-autogen, elixir-format
+msgid "Autumn"
+msgstr "Automne"

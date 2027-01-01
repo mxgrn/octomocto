@@ -39,10 +39,17 @@ defmodule Octomocto.Memory.DailyTest do
   end
 
   describe "pick_theme/1" do
+    # Each day is in the season of a theme, which is always in the pool.
+    # Autumn was the theme of the day before @date, so its turn is last.
+    setup do
+      theme_of_the_day("autumn", 1)
+      :ok
+    end
+
     test "takes a theme that was never the theme of the day first" do
       result("sushi")
       result("ocean")
-      theme_of_the_day("sushi", 1)
+      theme_of_the_day("sushi", 2)
 
       assert Daily.pick_theme(@date) == "ocean"
     end
@@ -50,8 +57,8 @@ defmodule Octomocto.Memory.DailyTest do
     test "takes the theme that was the theme of the day longest ago" do
       result("sushi")
       result("ocean")
-      theme_of_the_day("ocean", 1)
-      theme_of_the_day("sushi", 2)
+      theme_of_the_day("ocean", 2)
+      theme_of_the_day("sushi", 3)
 
       assert Daily.pick_theme(@date) == "sushi"
     end
@@ -59,7 +66,7 @@ defmodule Octomocto.Memory.DailyTest do
     test "takes only the 10 themes with the most results" do
       themes = ~w(sushi food desert ocean monsters insects eighties animals flowers birds)
 
-      for {theme, days_before} <- Enum.with_index(themes, 1) do
+      for {theme, days_before} <- Enum.with_index(themes, 2) do
         result(theme)
         result(theme)
         theme_of_the_day(theme, days_before)
@@ -101,12 +108,10 @@ defmodule Octomocto.Memory.DailyTest do
     end
 
     test "a season with no end gives no place to a theme with no results" do
-      date = ~D[2027-10-01]
-      Repo.insert!(%Day{date: ~D[2027-09-30], game: "memory", config: %{"theme" => "sushi"}})
+      result("sushi")
+      theme_of_the_day("sushi", 2)
 
-      result("sushi", %{inserted_at: ~U[2027-09-29 12:00:00.000000Z]})
-
-      assert Daily.pick_theme(date) == "sushi"
+      assert Daily.pick_theme(@date) == "sushi"
     end
 
     test "with no results, takes one of the themes of the day" do

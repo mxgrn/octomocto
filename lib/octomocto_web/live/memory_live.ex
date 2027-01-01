@@ -736,7 +736,8 @@ defmodule OctomoctoWeb.MemoryLive do
     dgettext_noop("memory", "Butterflies"),
     dgettext_noop("memory", "Japan"),
     dgettext_noop("memory", "Winter"),
-    dgettext_noop("memory", "Summer")
+    dgettext_noop("memory", "Summer"),
+    dgettext_noop("memory", "Autumn")
   ]
 
   @doc "The title of a theme in the language of the page."

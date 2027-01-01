@@ -69,6 +69,14 @@ defmodule Octomocto.Memory.Themes do
       new: true,
       season: {{6, 1}, {8, 31}}
     },
+    %{
+      name: "autumn",
+      title: "Autumn",
+      cards: 50,
+      cover: 45,
+      new: true,
+      season: {{9, 1}, {11, 30}}
+    },
     %{name: "snowflakes", title: "Snowflakes", cards: 50, new: true, hard: true},
     %{
       name: "butterflies",
