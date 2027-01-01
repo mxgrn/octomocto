@@ -64,7 +64,7 @@ defmodule Octomocto.Memory.Themes do
       name: "winter",
       title: "Winter",
       cards: 50,
-      cover: 31,
+      cover: 47,
       new: true,
       season: @summer_and_winter
     },
@@ -72,7 +72,7 @@ defmodule Octomocto.Memory.Themes do
       name: "summer",
       title: "Summer",
       cards: 50,
-      cover: 6,
+      cover: 9,
       new: true,
       season: @summer_and_winter
     },
